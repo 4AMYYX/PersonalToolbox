@@ -145,6 +145,8 @@ npm run verify:dist  # 静默安装 → 校验版本 → 启动 → 卸载
 - `npm run smoke`：启动真实窗口，依次访问首页 / 命令面板 / 京东工具 / 凭据抽屉 / 模拟响应 / 请求历史 / JSON 工具 / 设置 / 关于 / 深色主题，断言 DOM 并生成 `docs/screenshots/*.png`；失败退出码非 0
 - `npm run test:live`：只使用假凭据与空报文，网关返回 400/503 即视为连通；**不要**在自动化里填真实凭据
 
+完整验收记录见 [docs/TEST-REPORT.md](docs/TEST-REPORT.md)。
+
 ## 项目结构
 
 ```text
