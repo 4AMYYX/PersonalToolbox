@@ -1,0 +1,147 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import http from 'node:http';
+import zlib from 'node:zlib';
+import { forward } from '../src/main/http-core.js';
+
+let server;
+let base;
+let receivedHeaders = {};
+
+test.before(async () => {
+  server = http.createServer((request, response) => {
+    const chunks = [];
+    request.on('data', (chunk) => chunks.push(chunk));
+    request.on('end', () => {
+      const body = Buffer.concat(chunks).toString('utf8');
+      receivedHeaders = request.headers;
+
+      if (request.url === '/redirect') {
+        response.writeHead(302, { Location: '/echo' });
+        response.end();
+        return;
+      }
+
+      if (request.url === '/redirect307') {
+        response.writeHead(307, { Location: '/echo' });
+        response.end();
+        return;
+      }
+
+      if (request.url === '/gzip') {
+        const payload = zlib.gzipSync(JSON.stringify({ compressed: true }));
+        response.writeHead(200, { 'Content-Type': 'application/json', 'Content-Encoding': 'gzip' });
+        response.end(payload);
+        return;
+      }
+
+      if (request.url === '/status503') {
+        response.writeHead(503, { 'Content-Type': 'application/json' });
+        response.end(JSON.stringify({ code: '10206001001', message: '参数校验失败' }));
+        return;
+      }
+
+      response.writeHead(200, { 'Content-Type': 'application/json', 'X-Test-Header': 'yes' });
+      response.end(JSON.stringify({ method: request.method, body, headers: request.headers }));
+    });
+  });
+
+  await new Promise((resolve) => server.listen(0, '127.0.0.1', resolve));
+  base = `http://127.0.0.1:${server.address().port}`;
+});
+
+test.after(async () => {
+  await new Promise((resolve) => server.close(resolve));
+});
+
+test('POST 转发：方法、请求头、body、状态码与耗时', async () => {
+  const result = await forward({
+    url: `${base}/echo`,
+    method: 'POST',
+    headers: {
+      'X-Custom': 'abc',
+      'X-JOS-Sign-Method': 'md5',
+      'Content-Length': '999',
+      Host: 'evil.example.com',
+      'Bad\nHeader': 'x'
+    },
+    body: '{"a":1}'
+  });
+
+  assert.equal(result.status, 200);
+  assert.equal(result.ok, true);
+  assert.equal(result.redirected, false);
+  assert.ok(result.ms >= 0);
+  assert.equal(result.headers['x-test-header'], 'yes');
+
+  const echoed = JSON.parse(result.body);
+  assert.equal(echoed.method, 'POST');
+  assert.equal(echoed.body, '{"a":1}');
+  assert.equal(echoed.headers['x-custom'], 'abc');
+  assert.equal(echoed.headers['x-jos-sign-method'], 'md5');
+  assert.equal(echoed.headers['content-length'], '7');
+  assert.equal(echoed.headers.host, `127.0.0.1:${server.address().port}`);
+});
+
+test('GET 忽略 body，也忽略请求头里的 Content-Length', async () => {
+  const result = await forward({
+    url: `${base}/echo`,
+    method: 'GET',
+    headers: { 'Content-Length': '100' },
+    body: 'should-be-ignored'
+  });
+  const echoed = JSON.parse(result.body);
+  assert.equal(echoed.method, 'GET');
+  assert.equal(echoed.body, '');
+  assert.equal(echoed.headers['content-length'], undefined);
+});
+
+test('302 重定向：POST 转 GET 并丢弃 body', async () => {
+  const result = await forward({
+    url: `${base}/redirect`,
+    method: 'POST',
+    headers: { 'X-Custom': 'redirect-test' },
+    body: '{"a":1}'
+  });
+  assert.equal(result.status, 200);
+  assert.equal(result.redirected, true);
+  assert.ok(result.finalUrl.endsWith('/echo'));
+  const echoed = JSON.parse(result.body);
+  assert.equal(echoed.method, 'GET');
+  assert.equal(echoed.body, '');
+});
+
+test('307 重定向保留方法与 body', async () => {
+  const result = await forward({
+    url: `${base}/redirect307`,
+    method: 'POST',
+    body: 'keep-me'
+  });
+  assert.equal(result.redirected, true);
+  const echoed = JSON.parse(result.body);
+  assert.equal(echoed.method, 'POST');
+  assert.equal(echoed.body, 'keep-me');
+});
+
+test('gzip 响应自动解压', async () => {
+  const result = await forward({ url: `${base}/gzip`, method: 'GET' });
+  assert.equal(result.status, 200);
+  assert.deepEqual(JSON.parse(result.body), { compressed: true });
+});
+
+test('业务错误状态（503）正常返回而不是抛异常', async () => {
+  const result = await forward({ url: `${base}/status503`, method: 'POST', body: '{}' });
+  assert.equal(result.status, 503);
+  assert.equal(result.ok, false);
+  assert.equal(JSON.parse(result.body).code, '10206001001');
+});
+
+test('非法输入被拒绝', async () => {
+  await assert.rejects(() => forward({ url: 'ftp://example.com', method: 'GET' }), /只支持 http/);
+  await assert.rejects(() => forward({ url: 'not-a-url', method: 'GET' }), /请求地址不合法/);
+  await assert.rejects(() => forward({ url: `${base}/echo`, method: 'TRACE' }), /不支持的请求方法/);
+  await assert.rejects(
+    () => forward({ url: `${base}/echo`, method: 'POST', body: 'x'.repeat(8 * 1024 * 1024 + 1) }),
+    /请求体超过 8 MB/
+  );
+});

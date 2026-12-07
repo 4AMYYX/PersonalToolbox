@@ -1,0 +1,52 @@
+const { contextBridge, ipcRenderer } = require('electron');
+
+const invoke = (channel, ...args) => ipcRenderer.invoke(channel, ...args);
+
+const api = {
+  platform: process.platform,
+  versions: {
+    electron: process.versions.electron,
+    chrome: process.versions.chrome,
+    node: process.versions.node
+  },
+  app: {
+    info: () => invoke('app:info'),
+    openDataDir: () => invoke('app:open-data-dir'),
+    openLogDir: () => invoke('app:open-log-dir'),
+    setTheme: (source) => invoke('app:set-theme', source)
+  },
+  state: {
+    load: () => invoke('state:load'),
+    saveSettings: (settings) => invoke('settings:save', settings),
+    saveCredentials: (credentials) => invoke('credentials:save', credentials),
+    clearCredentials: () => invoke('credentials:clear'),
+    saveHistory: (history) => invoke('history:save', history),
+    clearAll: () => invoke('data:clear'),
+    dataInfo: () => invoke('data:info')
+  },
+  http: {
+    request: (payload) => invoke('http:request', payload)
+  },
+  file: {
+    saveText: (options) => invoke('file:save-text', options)
+  },
+  clipboard: {
+    write: (text) => invoke('clipboard:write', text)
+  },
+  shell: {
+    openExternal: (url) => invoke('shell:open-external', url)
+  },
+  nav: {
+    onGo: (callback) => {
+      const listener = (_event, id) => callback(id);
+      ipcRenderer.on('nav:goto', listener);
+      return () => ipcRenderer.removeListener('nav:goto', listener);
+    }
+  },
+  smoke: {
+    capture: (name) => invoke('smoke:capture', name),
+    done: (result) => invoke('smoke:done', result)
+  }
+};
+
+contextBridge.exposeInMainWorld('toolbox', api);

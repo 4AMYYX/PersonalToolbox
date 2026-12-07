@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>个人工具箱</title>
+  <link rel="stylesheet" href="./styles/tokens.css">
+  <link rel="stylesheet" href="./styles/base.css">
+  <link rel="stylesheet" href="./styles/layout.css">
+  <link rel="stylesheet" href="./styles/components.css">
+  <link rel="stylesheet" href="./styles/tools/home.css">
+  <link rel="stylesheet" href="./styles/tools/jos.css">
+  <link rel="stylesheet" href="./styles/tools/json.css">
+  <link rel="stylesheet" href="./styles/tools/settings.css">
+</head>
+<body>
+  <div class="boot" id="boot">
+    <div class="boot__logo">
+      <svg viewBox="0 0 48 48" width="52" height="52" aria-hidden="true">
+        <defs>
+          <linearGradient id="boot-gradient" x1="6" y1="2" x2="42" y2="46" gradientUnits="userSpaceOnUse">
+            <stop stop-color="#6366F1"/><stop offset="0.55" stop-color="#7C3AED"/><stop offset="1" stop-color="#A855F7"/>
+          </linearGradient>
+        </defs>
+        <rect x="1" y="1" width="46" height="46" rx="13" fill="url(#boot-gradient)"/>
+        <path d="M15.5 15.5h17" stroke="#fff" stroke-width="4.4" fill="none" stroke-linecap="round"/>
+        <path d="M24 15.5v17" stroke="#fff" stroke-width="4.4" fill="none" stroke-linecap="round"/>
+        <path d="M12.5 33h23" stroke="#fff" stroke-width="4.4" fill="none" stroke-linecap="round"/>
+      </svg>
+    </div>
+    <div class="boot__title">个人工具箱</div>
+    <div class="boot__hint"><span class="boot__spinner"></span>正在打开本地工作台…</div>
+  </div>
+
+  <div id="app" class="app-shell">
+    <aside class="sidebar" id="sidebar"></aside>
+    <div class="workspace">
+      <header class="topbar" id="topbar"></header>
+      <main class="view" id="view"></main>
+    </div>
+  </div>
+
+  <div id="toast-root" class="toast-root" aria-live="polite"></div>
+  <div id="modal-root"></div>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

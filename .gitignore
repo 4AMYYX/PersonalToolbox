@@ -1,0 +1,12 @@
+node_modules/
+release/
+dist/
+out/
+*.log
+src/build-info.json
+docs/screenshots/smoke-report.json
+.DS_Store
+Thumbs.db
+*.tsbuildinfo
+.vscode/
+.idea/

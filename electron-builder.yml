@@ -1,0 +1,41 @@
+appId: com.personaltoolbox.desktop
+productName: PersonalToolbox
+copyright: Copyright © 2026 YYYYX
+directories:
+  output: release
+  buildResources: build
+files:
+  - src/**/*
+  - package.json
+  - build/icon.png
+  - "!**/*.map"
+  - "!**/*.log"
+asar: true
+npmRebuild: false
+compression: normal
+win:
+  target:
+    - target: nsis
+      arch:
+        - x64
+    - target: portable
+      arch:
+        - x64
+  icon: build/icon.ico
+  requestedExecutionLevel: asInvoker
+nsis:
+  oneClick: false
+  perMachine: false
+  allowElevation: true
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  shortcutName: 个人工具箱
+  uninstallDisplayName: 个人工具箱 ${version}
+  installerLanguages:
+    - zh_CN
+  deleteAppDataOnUninstall: false
+  runAfterFinish: true
+  artifactName: PersonalToolbox-Setup-${version}.${ext}
+portable:
+  artifactName: PersonalToolbox-${version}-Portable.${ext}
