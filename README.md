@@ -73,7 +73,7 @@
 
 ## 下载与安装
 
-构建产物在 `release/` 目录，文件名遵循：
+构建产物在 `release/` 目录（该目录不提交到 Git，发布时上传到 GitHub Releases），文件名遵循：
 
 ```text
 PersonalToolbox-Setup-<version>.exe        # NSIS 安装包
@@ -122,7 +122,7 @@ npm run release -- patch --skip-smoke
 npm install
 npm run dev          # 启动客户端
 npm test             # 签名 / HTTP 转发 / 版本 / 接口目录 共 20 项单测
-npm run smoke        # 真实 Electron 冒烟测试：遍历菜单、截图、退出码
+npm run smoke        # 真实 Electron 冒烟测试：28 项断言 + 截图，失败退出码非 0
 npm run test:live    # 真实访问京东网关（假凭据，预期 400/503，不产生运单）
 npm run dist         # 构建带版本的安装包与便携版
 npm run verify:dist  # 静默安装 → 校验版本 → 启动 → 卸载
@@ -136,7 +136,7 @@ npm run verify:dist  # 静默安装 → 校验版本 → 启动 → 卸载
 ### 测试说明
 
 - `npm test`：MD5 已知向量 + Node crypto 对拍、签名串顺序、换行剥离、请求头、HTTP 转发（本地服务器：重定向 / gzip / 状态码 / 参数校验）、版本递增、接口目录
-- `npm run smoke`：启动真实窗口，依次访问首页 / 京东工具 / 抽屉 / JSON / 设置 / 关于，断言 DOM 并生成 `docs/screenshots/*.png`；失败退出码非 0
+- `npm run smoke`：启动真实窗口，依次访问首页 / 命令面板 / 京东工具 / 凭据抽屉 / 模拟响应 / 请求历史 / JSON 工具 / 设置 / 关于 / 深色主题，断言 DOM 并生成 `docs/screenshots/*.png`；失败退出码非 0
 - `npm run test:live`：只使用假凭据与空报文，网关返回 400/503 即视为连通；**不要**在自动化里填真实凭据
 
 ## 项目结构
