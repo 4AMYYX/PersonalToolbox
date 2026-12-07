@@ -30,6 +30,10 @@
 
 ![请求历史](docs/screenshots/jos-history.png)
 
+**首页最近请求**
+
+![首页最近请求](docs/screenshots/home-recent.png)
+
 **深色主题**
 
 ![深色主题](docs/screenshots/jos-tester-dark.png)
@@ -73,6 +77,8 @@
 
 ## 下载与安装
 
+当前交付版本：**v1.0.1**（安装包 / 便携版 / 安装包验收均已通过）。
+
 构建产物在 `release/` 目录（该目录不提交到 Git，发布时上传到 GitHub Releases），文件名遵循：
 
 ```text
@@ -80,11 +86,11 @@ PersonalToolbox-Setup-<version>.exe        # NSIS 安装包
 PersonalToolbox-<version>-Portable.exe     # 免安装便携版
 ```
 
-例如 `v1.0.0`：
+例如当前版本 `v1.0.1`：
 
 ```text
-PersonalToolbox-Setup-1.0.0.exe
-PersonalToolbox-1.0.0-Portable.exe
+PersonalToolbox-Setup-1.0.1.exe
+PersonalToolbox-1.0.1-Portable.exe
 ```
 
 安装说明：
@@ -144,6 +150,7 @@ npm run verify:dist  # 静默安装 → 校验版本 → 启动 → 卸载
 ```text
 .
 ├─ electron-builder.yml        # 打包 / NSIS / 版本化文件名
+├─ CHANGELOG.md                # 版本变更记录
 ├─ build/icon.svg|png|ico      # 应用图标
 ├─ scripts/
 │  ├─ build-info.mjs           # 版本 + commit + 构建时间
