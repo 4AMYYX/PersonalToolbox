@@ -34,7 +34,8 @@ const dirty = Boolean(
     '--',
     '.',
     ':(exclude)package.json',
-    ':(exclude)package-lock.json'
+    ':(exclude)package-lock.json',
+    ':(exclude)docs'
   ])
 );
 const info = {
