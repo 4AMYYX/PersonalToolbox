@@ -34,7 +34,9 @@ export function createSidebar({ container, groups, version, onSearch }) {
         const link = h(
           'a',
           { class: 'nav-item', href: `#/${tool.id}`, dataset: { tool: tool.id }, title: tool.description || tool.title },
-          icon(tool.icon, 18),
+          tool.id === 'jos-tester'
+            ? h('span', { class: 'nav-item__jd-icon', 'aria-hidden': 'true', text: 'JD' })
+            : icon(tool.icon, 18),
           h('span', { class: 'nav-item__label', text: tool.title }),
           tool.shortcut ? h('kbd', { class: 'nav-item__kbd', text: String(tool.shortcut) }) : null
         );

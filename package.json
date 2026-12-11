@@ -1,7 +1,7 @@
 {
   "name": "personal-toolbox",
   "version": "1.0.1",
-  "description": "可扩展的个人桌面工具箱：京东无界接口调试、JSON 工具等",
+  "description": "可扩展的个人桌面工具箱：京东 SP-API 平台通用请求调试、JSON 工具等",
   "author": "YYYYX <yuyx@flux.com.cn>",
   "license": "MIT",
   "private": true,

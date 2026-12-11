@@ -139,7 +139,7 @@ test('业务错误状态（503）正常返回而不是抛异常', async () => {
 test('非法输入被拒绝', async () => {
   await assert.rejects(() => forward({ url: 'ftp://example.com', method: 'GET' }), /只支持 http/);
   await assert.rejects(() => forward({ url: 'not-a-url', method: 'GET' }), /请求地址不合法/);
-  await assert.rejects(() => forward({ url: `${base}/echo`, method: 'TRACE' }), /不支持的请求方法/);
+  await assert.rejects(() => forward({ url: `${base}/echo`, method: 'CONNECT' }), /不支持的请求方法/);
   await assert.rejects(
     () => forward({ url: `${base}/echo`, method: 'POST', body: 'x'.repeat(8 * 1024 * 1024 + 1) }),
     /请求体超过 8 MB/

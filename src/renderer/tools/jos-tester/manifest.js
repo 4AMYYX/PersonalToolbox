@@ -2,12 +2,12 @@ import { mountJosTester } from './view.js';
 
 export default {
   id: 'jos-tester',
-  title: '京东无界接口',
+  title: '京东 SP-API 平台',
   group: '接口调试',
   icon: 'zap',
   order: 20,
   shortcut: 2,
-  description: 'JOS / SP-API 签名调试，运单号与打印数据接口开箱即用',
-  keywords: ['京东', 'jd', 'jos', 'sp-api', '运单', '接口', '签名', 'waybill'],
+  description: '京东 SP-API 平台通用请求调试，支持接口选择、签名和预发环境验证',
+  keywords: ['京东', 'jd', 'jos', 'sp-api', 'SP平台', '运单', '接口', '签名', 'waybill'],
   mount: mountJosTester
 };

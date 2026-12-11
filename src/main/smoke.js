@@ -8,7 +8,10 @@ import path from 'node:path';
  */
 export function runSmoke(win) {
   const captures = [];
-  const screenshotsDir = path.join(app.getAppPath(), 'docs', 'screenshots');
+  const outputArgument = process.argv.find((argument) => argument.startsWith('--smoke-output-dir='));
+  const screenshotsDir = outputArgument
+    ? path.resolve(outputArgument.slice('--smoke-output-dir='.length))
+    : path.join(app.getAppPath(), 'docs', 'screenshots');
   fs.mkdirSync(screenshotsDir, { recursive: true });
 
   const timeout = setTimeout(() => {

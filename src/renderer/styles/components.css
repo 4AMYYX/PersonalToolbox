@@ -114,6 +114,44 @@
   color: var(--brand-ink);
 }
 
+.input-context-menu {
+  position: fixed;
+  z-index: 100;
+  display: grid;
+  min-width: 150px;
+  padding: 5px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: var(--surface);
+  box-shadow: var(--shadow-lg);
+}
+
+.input-context-menu[hidden] {
+  display: none;
+}
+
+.input-context-menu__item {
+  min-height: 34px;
+  padding: 0 10px;
+  border-radius: 6px;
+  color: var(--ink-2);
+  font-size: 12px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.input-context-menu__item:hover:not(:disabled),
+.input-context-menu__item:focus-visible {
+  outline: none;
+  background: var(--surface-2);
+  color: var(--ink);
+}
+
+.input-context-menu__item:disabled {
+  color: var(--muted-2);
+  cursor: not-allowed;
+}
+
 /* ============ 输入控件 ============ */
 .input,
 .select,
@@ -261,6 +299,13 @@
   white-space: nowrap;
 }
 
+.section-heading {
+  color: var(--ink-2);
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
 .panel__title::before {
   content: "";
   width: 3px;
@@ -286,6 +331,104 @@
   position: relative;
   flex: 1;
   min-height: 0;
+}
+
+.json-tree-host {
+  position: absolute;
+  inset: 0;
+  overflow: auto;
+  padding: 13px 15px;
+  background: var(--code-bg);
+  color: var(--code-ink);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 1.65;
+  tab-size: 2;
+}
+
+.json-tree {
+  min-width: max-content;
+}
+
+.json-tree__line {
+  min-height: 1.65em;
+  white-space: pre-wrap;
+}
+
+.json-tree__line--container,
+.json-tree__line--closing {
+  display: flex;
+  align-items: baseline;
+  min-width: max-content;
+}
+
+.json-tree__toggle,
+.json-tree__toggle-spacer {
+  display: inline-grid;
+  flex: 0 0 14px;
+  place-items: center;
+  width: 14px;
+  height: 14px;
+  margin-right: 5px;
+  border: 1px solid var(--brand);
+  border-radius: 4px;
+  color: var(--brand);
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1;
+  vertical-align: middle;
+}
+
+.json-tree__toggle {
+  cursor: pointer;
+}
+
+.json-tree__toggle-spacer {
+  border-color: transparent;
+}
+
+.json-tree__toggle:hover,
+.json-tree__toggle:focus-visible {
+  outline: 2px solid var(--brand-soft);
+  outline-offset: 1px;
+  background: var(--brand-soft);
+}
+
+.json-tree__key,
+.json-tree__primitive,
+.json-tree__bracket,
+.json-tree__summary,
+.json-tree__comma,
+.json-tree__colon {
+  white-space: pre-wrap;
+}
+
+.json-tree__primitive {
+  overflow-wrap: anywhere;
+}
+
+.json-tree__bracket,
+.json-tree__comma,
+.json-tree__colon {
+  color: var(--muted);
+}
+
+.json-tree__summary {
+  margin: 0 4px;
+  color: var(--muted);
+  font-family: var(--font-sans);
+  font-size: 11px;
+}
+
+.json-tree__children {
+  margin-left: 7px;
+  padding-left: 13px;
+  border-left: 1px solid color-mix(in srgb, var(--line-2) 60%, transparent);
+}
+
+.json-tree [hidden] {
+  display: none;
 }
 
 /* ============ 标签 ============ */
@@ -750,13 +893,15 @@ details[open] > summary::before {
 /* ============ 通知 ============ */
 .toast-root {
   position: fixed;
-  right: 20px;
-  bottom: 20px;
+  top: 18px;
+  left: 50%;
   z-index: 90;
   display: flex;
   flex-direction: column;
-  align-items: flex-end;
+  align-items: center;
   gap: 8px;
+  width: min(560px, calc(100vw - 32px));
+  transform: translateX(-50%);
   pointer-events: none;
 }
 
@@ -764,16 +909,16 @@ details[open] > summary::before {
   display: flex;
   align-items: center;
   gap: 9px;
-  max-width: min(440px, 80vw);
-  padding: 10px 14px;
+  max-width: 100%;
+  padding: 12px 17px;
   border-radius: 11px;
   background: var(--ink);
   box-shadow: var(--shadow-lg);
   color: var(--surface);
-  font-size: 12.5px;
+  font-size: 13px;
   opacity: 0;
   pointer-events: auto;
-  transform: translateY(10px);
+  transform: translateY(-8px) scale(0.98);
   transition: opacity 0.2s var(--ease), transform 0.2s var(--ease);
 }
 
@@ -785,7 +930,7 @@ details[open] > summary::before {
 
 .toast.is-visible {
   opacity: 1;
-  transform: none;
+  transform: translateY(0) scale(1);
 }
 
 .toast--success .icon {
@@ -895,6 +1040,14 @@ details[open] > summary::before {
   border-radius: 8px;
   background: var(--surface-3);
   color: var(--brand);
+}
+
+.palette__item-icon--jd {
+  background: linear-gradient(135deg, rgba(225, 37, 27, 0.14), rgba(255, 91, 69, 0.07));
+  color: var(--jd);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: -0.06em;
 }
 
 .palette__item-main {

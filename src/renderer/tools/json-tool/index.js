@@ -4,12 +4,13 @@ import { toast } from '../../core/toast.js';
 import { copyText } from '../../core/clipboard.js';
 import { byteLength, debounce, formatBytes } from '../../core/format.js';
 import { highlightJson, jsonErrorSummary } from '../../core/json.js';
+import { renderJsonTree } from '../../core/json-tree.js';
 
 const SAMPLE = {
   name: '个人工具箱',
   version: '1.0.0',
   local: true,
-  tools: ['京东无界接口', 'JSON 工具'],
+  tools: ['京东 SP-API 平台', 'JSON 工具'],
   features: { signing: 'MD5', storage: 'DPAPI', theme: ['light', 'dark'] }
 };
 
@@ -31,6 +32,7 @@ export default {
       placeholder: '在这里粘贴 JSON…\n\n支持 Ctrl+Enter 格式化，输出区可复制或保存为文件。'
     });
     const output = h('pre', { class: 'code json-output' });
+    const outputTree = h('div', { class: 'json-tree-host json-output-tree', hidden: true });
     const outputMeta = h('span', { class: 'panel__meta' });
     const outputEmpty = h(
       'div',
@@ -77,16 +79,19 @@ export default {
     }
     const updateValidationSoon = debounce(updateValidation, 180);
 
-    function renderOutput(text) {
+    function renderOutput(text, { folded = false, data = null } = {}) {
       outputText = text;
       hasOutput = Boolean(text);
-      output.innerHTML = text ? highlightJson(text) : '';
-      output.hidden = !text;
+      output.innerHTML = text && !folded ? highlightJson(text) : '';
+      outputTree.hidden = !text || !folded;
+      if (text && folded) outputTree.replaceChildren(renderJsonTree(data));
+      else outputTree.replaceChildren();
+      output.hidden = !text || folded;
       outputEmpty.hidden = Boolean(text);
       outputMeta.textContent = text ? `${formatBytes(byteLength(text))} · ${text.split('\n').length} 行` : '';
     }
 
-    function apply(transform, successMessage) {
+    function apply(transform, successMessage, folded = false) {
       if (!input.value.trim()) {
         toast('请先粘贴 JSON 内容', { tone: 'warning' });
         return;
@@ -99,7 +104,7 @@ export default {
       }
       const indent = Number(indentSelect.value) || 2;
       const text = transform(parsed.data, indent);
-      renderOutput(text);
+      renderOutput(text, { folded, data: parsed.data });
       updateValidation();
       toast(successMessage, { tone: 'success' });
     }
@@ -109,7 +114,7 @@ export default {
       {
         class: 'btn btn--primary btn--sm',
         type: 'button',
-        onclick: () => apply((data, indent) => JSON.stringify(data, null, indent), '已格式化')
+        onclick: () => apply((data, indent) => JSON.stringify(data, null, indent), '已格式化', true)
       },
       icon('sparkles', 14),
       h('span', { text: '格式化' })
@@ -210,7 +215,7 @@ export default {
           text: '保存'
         })
       ),
-      h('div', { class: 'panel__body' }, output, outputEmpty)
+      h('div', { class: 'panel__body' }, output, outputTree, outputEmpty)
     );
 
     const page = h(

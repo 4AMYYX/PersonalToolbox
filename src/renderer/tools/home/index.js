@@ -94,7 +94,7 @@ export default {
             'a',
             { class: 'btn btn--primary btn--lg', href: '#/jos-tester' },
             icon('zap', 16),
-            h('span', { text: '打开京东无界接口' })
+            h('span', { text: '打开京东 SP-API 平台' })
           ),
           h(
             'button',
@@ -190,7 +190,7 @@ export default {
       h(
         'section',
         { class: 'home-section' },
-        sectionHead(recent.length ? '最近请求' : '快速上手', recent.length ? '来自京东无界接口调试' : '三步开始第一次调试'),
+        sectionHead(recent.length ? '最近请求' : '快速上手', recent.length ? '来自京东 SP-API 平台调试' : '三步开始第一次调试'),
         activity
       ),
       h(

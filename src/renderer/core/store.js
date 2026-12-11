@@ -33,6 +33,7 @@ class AppStore {
   settings = structuredClone(DEFAULT_SETTINGS);
   credentials = null;
   credentialsStored = false;
+  credentialHistory = [];
   encryptionAvailable = false;
   history = [];
   dataPath = '';
@@ -51,6 +52,7 @@ class AppStore {
     this.settings = deepMerge(structuredClone(DEFAULT_SETTINGS), state.settings || {});
     this.credentials = state.credentials || null;
     this.credentialsStored = Boolean(state.credentialsStored);
+    this.credentialHistory = Array.isArray(state.credentialHistory) ? state.credentialHistory : [];
     this.encryptionAvailable = Boolean(state.encryptionAvailable);
     this.history = Array.isArray(state.history) ? state.history : [];
     this.dataPath = state.dataPath || '';
@@ -130,6 +132,19 @@ class AppStore {
     this.emit();
   }
 
+  async saveCredentialHistory(credentials) {
+    const result = await window.toolbox.state.saveCredentialHistory({
+      token: String(credentials?.token ?? ''),
+      appKey: String(credentials?.appKey ?? ''),
+      secret: String(credentials?.secret ?? '')
+    });
+    if (result?.status === 'saved' && result.record) {
+      this.credentialHistory = [...this.credentialHistory, result.record];
+      this.emit();
+    }
+    return result;
+  }
+
   async addHistory(entry) {
     const record = {
       id: crypto.randomUUID(),
@@ -157,6 +172,7 @@ class AppStore {
     this.settings = structuredClone(DEFAULT_SETTINGS);
     this.credentials = null;
     this.credentialsStored = false;
+    this.credentialHistory = [];
     this.history = [];
     this.#dirty = false;
     this.emit();

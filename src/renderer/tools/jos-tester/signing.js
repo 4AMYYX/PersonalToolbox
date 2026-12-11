@@ -2,11 +2,9 @@
  * JOS 签名算法（纯函数，可被 Node 单测直接 import）。
  *
  * signStr = AppSecret
- *         + "X-JOS-Access-Token" + token
- *         + "X-JOS-App-Key"      + appKey
- *         + "X-JOS-Timestamp"    + 13 位毫秒时间戳
- *         + "body"               + 报文
+ *         + 按参数名 ASCII 升序拼接签名参数名和值
  *         + AppSecret
+ * 固定参数为 Access-Token、App-Key、Timestamp；非空 body 和 Query 参数按同一规则排序。
  * X-JOS-Sign = MD5(signStr).toUpperCase()
  *
  * 网关验签前会剥掉报文中的 \r \n（空格、tab 保留），所以签名用的 body
@@ -121,10 +119,43 @@ export function effectiveBody(body) {
   return stripNewlines(text);
 }
 
-export function buildSignString({ secret = '', token = '', appKey = '', timestamp = '', body = '' }) {
-  let result = secret + 'X-JOS-Access-Token' + token + 'X-JOS-App-Key' + appKey + 'X-JOS-Timestamp' + timestamp;
-  if (body) result += 'body' + body;
-  return result + secret;
+function compareParameterNames(left, right) {
+  if (left < right) return -1;
+  if (left > right) return 1;
+  return 0;
+}
+
+function buildSignEntries({ token = '', appKey = '', timestamp = '', body = '', queryParams = [] }) {
+  const entries = [
+    { key: 'X-JOS-Access-Token', value: String(token ?? ''), source: 'header' },
+    { key: 'X-JOS-App-Key', value: String(appKey ?? ''), source: 'header' },
+    { key: 'X-JOS-Timestamp', value: String(timestamp ?? ''), source: 'header' }
+  ];
+
+  if (body) entries.push({ key: 'body', value: String(body), source: 'body' });
+
+  if (Array.isArray(queryParams)) {
+    for (const param of queryParams) {
+      if (!param || typeof param !== 'object') continue;
+      entries.push({
+        key: String(param.key ?? ''),
+        value: String(param.value ?? ''),
+        source: 'query'
+      });
+    }
+  }
+
+  // String comparison is deliberately locale-independent: for ASCII names this
+  // follows byte order, including uppercase letters before lowercase letters.
+  return entries
+    .map((entry, index) => ({ ...entry, index }))
+    .sort((left, right) => compareParameterNames(left.key, right.key) || left.index - right.index)
+    .map(({ index, ...entry }) => entry);
+}
+
+export function buildSignString({ secret = '', token = '', appKey = '', timestamp = '', body = '', queryParams = [] }) {
+  const entries = buildSignEntries({ token, appKey, timestamp, body, queryParams });
+  return String(secret ?? '') + entries.map(({ key, value }) => key + value).join('') + String(secret ?? '');
 }
 
 export function buildHeaders({ token = '', appKey = '', identity = '', body = '' }, timestamp, sign) {
@@ -144,23 +175,29 @@ export function buildHeaders({ token = '', appKey = '', identity = '', body = ''
 
 /**
  * 一次性生成时间戳、签名串、签名与实际发送的 body。
- * GET/HEAD 不发送 body，签名串里也不含 body 段。
+ * GET/HEAD/TRACE 不发送 body，签名串里也不含 body 段。
  */
 export function signRequest(params, timestamp = Date.now()) {
   const method = String(params.method || 'POST').toUpperCase();
   const timestampText = String(timestamp);
-  const body = method === 'GET' || method === 'HEAD' ? '' : effectiveBody(params.body);
-  const signString = buildSignString({
+  const body = ['GET', 'HEAD', 'TRACE'].includes(method) ? '' : effectiveBody(params.body);
+  const signParams = {
     secret: params.secret || '',
     token: params.token || '',
     appKey: params.appKey || '',
     timestamp: timestampText,
-    body
-  });
+    body,
+    queryParams: params.queryParams
+  };
+  const sortedEntries = buildSignEntries(signParams);
+  const signString = String(signParams.secret ?? '')
+    + sortedEntries.map(({ key, value }) => key + value).join('')
+    + String(signParams.secret ?? '');
   return {
     timestamp: timestampText,
     sign: md5HexUpper(signString),
     signString,
-    body
+    body,
+    sortedEntries
   };
 }

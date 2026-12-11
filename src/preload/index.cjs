@@ -20,6 +20,7 @@ const api = {
     saveSettings: (settings) => invoke('settings:save', settings),
     saveCredentials: (credentials) => invoke('credentials:save', credentials),
     clearCredentials: () => invoke('credentials:clear'),
+    saveCredentialHistory: (credentials) => invoke('credential-history:save', credentials),
     saveHistory: (history) => invoke('history:save', history),
     clearAll: () => invoke('data:clear'),
     dataInfo: () => invoke('data:info')
@@ -31,7 +32,8 @@ const api = {
     saveText: (options) => invoke('file:save-text', options)
   },
   clipboard: {
-    write: (text) => invoke('clipboard:write', text)
+    write: (text) => invoke('clipboard:write', text),
+    read: () => invoke('clipboard:read')
   },
   shell: {
     openExternal: (url) => invoke('shell:open-external', url)

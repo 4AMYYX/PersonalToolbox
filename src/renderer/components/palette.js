@@ -73,7 +73,9 @@ export function createPalette({ onSelect }) {
           'aria-selected': 'false',
           onclick: () => choose(tool)
         },
-        h('span', { class: 'palette__item-icon' }, icon(tool.icon, 18)),
+        tool.id === 'jos-tester'
+          ? h('span', { class: 'palette__item-icon palette__item-icon--jd', 'aria-hidden': 'true', text: 'JD' })
+          : h('span', { class: 'palette__item-icon' }, icon(tool.icon, 18)),
         h(
           'span',
           { class: 'palette__item-main' },

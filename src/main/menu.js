@@ -3,7 +3,7 @@ import { getLogDir, logError } from './logger.js';
 
 const NAV_ITEMS = [
   { id: 'home', label: '首页', accelerator: 'CmdOrCtrl+1' },
-  { id: 'jos-tester', label: '京东无界接口', accelerator: 'CmdOrCtrl+2' },
+  { id: 'jos-tester', label: '京东 SP-API 平台', accelerator: 'CmdOrCtrl+2' },
   { id: 'json-tool', label: 'JSON 工具', accelerator: 'CmdOrCtrl+3' },
   { id: 'settings', label: '设置', accelerator: 'CmdOrCtrl+4' },
   { id: 'about', label: '关于', accelerator: 'CmdOrCtrl+5' }

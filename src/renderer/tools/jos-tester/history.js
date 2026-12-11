@@ -1,6 +1,13 @@
 import { h, clear } from '../../core/dom.js';
 import { icon } from '../../core/icons.js';
-import { formatBytes, formatMs, formatRelative, truncate } from '../../core/format.js';
+import { formatBytes, formatMs, truncate } from '../../core/format.js';
+
+function formatTimestamp(value) {
+  const date = new Date(Number(value));
+  if (!Number.isFinite(date.getTime())) return '时间未知';
+  const pad = (part) => String(part).padStart(2, '0');
+  return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())} ${pad(date.getHours())}:${pad(date.getMinutes())}:${pad(date.getSeconds())}`;
+}
 
 function statusClass(status) {
   if (status >= 200 && status < 300) return 'pill--ok';
@@ -84,7 +91,7 @@ export function createHistoryDialog({ onRestore, onClear }) {
           h(
             'span',
             { class: 'history-item__meta' },
-            h('span', { text: formatRelative(entry.at) }),
+            h('span', { text: formatTimestamp(entry.at) }),
             entry.ms ? h('span', { text: formatMs(entry.ms) }) : null,
             entry.size ? h('span', { text: formatBytes(entry.size) }) : null
           )

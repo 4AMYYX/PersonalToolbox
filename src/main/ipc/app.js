@@ -41,11 +41,17 @@ export function registerAppIpc() {
     return true;
   });
 
-  ipcMain.handle('clipboard:write', (_event, text) => {
+  ipcMain.handle('clipboard:write', async (_event, text) => {
     const value = String(text ?? '');
     if (Buffer.byteLength(value, 'utf8') > 16 * 1024 * 1024) throw new Error('复制内容过大');
-    clipboard.writeText(value);
+    await clipboard.writeText(value);
     return true;
+  });
+
+  ipcMain.handle('clipboard:read', async () => {
+    const value = await clipboard.readText();
+    if (Buffer.byteLength(value, 'utf8') > 16 * 1024 * 1024) throw new Error('剪贴板内容过大');
+    return value;
   });
 
   ipcMain.handle('shell:open-external', async (_event, url) => {

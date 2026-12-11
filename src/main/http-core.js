@@ -6,7 +6,7 @@ const MAX_REQUEST_BYTES = 8 * 1024 * 1024;
 const MAX_RESPONSE_BYTES = 64 * 1024 * 1024;
 const TIMEOUT_MS = 60_000;
 const MAX_REDIRECTS = 5;
-const ALLOWED_METHODS = new Set(['GET', 'HEAD', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS']);
+const ALLOWED_METHODS = new Set(['GET', 'HEAD', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS', 'TRACE']);
 
 const DROP_REQUEST_HEADERS = /^(host|content-length|connection|transfer-encoding|proxy-connection|upgrade)$/i;
 
@@ -88,7 +88,7 @@ function rawRequest(target, { method, headers, body }) {
     const client = url.protocol === 'https:' ? https : http;
     const requestHeaders = { ...headers };
     const payload = body == null ? null : Buffer.from(body, 'utf8');
-    const noBody = method === 'GET' || method === 'HEAD';
+    const noBody = method === 'GET' || method === 'HEAD' || method === 'TRACE';
     if (payload && !noBody) requestHeaders['Content-Length'] = String(payload.length);
     else removeHeader(requestHeaders, 'content-length');
 
@@ -169,7 +169,7 @@ export async function forward(payload) {
 
   let body = payload.body == null ? '' : String(payload.body);
   if (Buffer.byteLength(body, 'utf8') > MAX_REQUEST_BYTES) throw new Error('请求体超过 8 MB');
-  if (method === 'GET' || method === 'HEAD') body = '';
+  if (method === 'GET' || method === 'HEAD' || method === 'TRACE') body = '';
 
   const headers = normalizeHeaders(payload.headers);
   if (!hasHeader(headers, 'accept-encoding')) headers['Accept-Encoding'] = 'gzip, deflate, br';

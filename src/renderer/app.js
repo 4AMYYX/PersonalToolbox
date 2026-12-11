@@ -8,6 +8,7 @@ import { createPalette } from './components/palette.js';
 import { getToolGroups } from './core/registry.js';
 import { h } from './core/dom.js';
 import { logoMark } from './core/icons.js';
+import { initInputContextActions } from './core/input-context.js';
 
 const rendererErrors = [];
 
@@ -47,6 +48,7 @@ function renderFatal(error) {
 async function boot() {
   await store.init();
   initTheme();
+  initInputContextActions();
 
   let router = null;
   let palette = null;

@@ -148,7 +148,7 @@ export default {
     const shortcuts = [
       ['Ctrl K', '打开快速跳转'],
       ['Ctrl 1', '首页'],
-      ['Ctrl 2', '京东无界接口'],
+      ['Ctrl 2', '京东 SP-API 平台'],
       ['Ctrl 3', 'JSON 工具'],
       ['Ctrl 4', '设置'],
       ['Ctrl Enter', '在请求报文中发送'],

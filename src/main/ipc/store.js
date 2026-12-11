@@ -8,17 +8,58 @@ const STORE_VERSION = 1;
 const MAX_SETTINGS_BYTES = 4 * 1024 * 1024;
 const MAX_HISTORY_ITEMS = 20;
 const MAX_HISTORY_BODY_CHARS = 256 * 1024;
+export const MAX_CREDENTIAL_HISTORY_ITEMS = 100;
 
 const DEFAULTS = () => ({
   version: STORE_VERSION,
   settings: {},
   credentials: null,
+  credentialHistory: [],
   history: [],
   meta: { createdAt: Date.now() }
 });
 
 let cache = null;
 let writeChain = Promise.resolve();
+let credentialHistorySaveChain = Promise.resolve();
+let historyQueryMigrationNeeded = false;
+
+function credentialHistoryError(message, code) {
+  const error = new Error(message);
+  error.code = code;
+  return error;
+}
+
+export function normalizeCredentialHistoryEntry(input) {
+  const source = input && typeof input === 'object' ? input : {};
+  const entry = {
+    token: String(source.token ?? '').trim(),
+    appKey: String(source.appKey ?? '').trim(),
+    secret: String(source.secret ?? '').trim()
+  };
+  if (!entry.token || !entry.appKey || !entry.secret) {
+    throw credentialHistoryError('App-Key、Access-Token 和 App-Secret 均为必填项', 'INVALID_CREDENTIALS');
+  }
+  return entry;
+}
+
+export function planCredentialHistorySave(existing, input) {
+  const records = Array.isArray(existing) ? existing : [];
+  const candidate = normalizeCredentialHistoryEntry(input);
+  const duplicate = records.some((record) =>
+    String(record?.appKey ?? '').trim() === candidate.appKey &&
+    String(record?.token ?? '').trim() === candidate.token
+  );
+
+  if (duplicate) return { status: 'duplicate', records };
+  if (records.length >= MAX_CREDENTIAL_HISTORY_ITEMS) {
+    throw credentialHistoryError(
+      `授权历史已达到 ${MAX_CREDENTIAL_HISTORY_ITEMS} 条上限；未保存，也未删除旧记录`,
+      'CREDENTIAL_HISTORY_LIMIT'
+    );
+  }
+  return { status: 'saved', records, candidate };
+}
 
 export function getStorePath() {
   return path.join(app.getPath('userData'), 'settings.json');
@@ -36,6 +77,19 @@ function cloneJson(value, label) {
   }
 }
 
+function stripHistoryQuery(urlText) {
+  const source = String(urlText || '');
+  if (!source) return '';
+  try {
+    const url = new URL(source);
+    url.search = '';
+    url.hash = '';
+    return url.toString();
+  } catch {
+    return source.split(/[?#]/, 1)[0];
+  }
+}
+
 function sanitizeSettings(settings) {
   const clean = cloneJson(plainObject(settings), '设置');
   const size = Buffer.byteLength(JSON.stringify(clean), 'utf8');
@@ -47,13 +101,16 @@ function sanitizeHistory(history) {
   if (!Array.isArray(history)) return [];
   return history.slice(0, MAX_HISTORY_ITEMS).map((item) => {
     const entry = plainObject(item);
+    const rawUrl = String(entry.url || '').slice(0, 3000);
+    const url = stripHistoryQuery(rawUrl);
+    if (url !== rawUrl) historyQueryMigrationNeeded = true;
     return {
       id: String(entry.id || crypto.randomUUID()).slice(0, 80),
       at: Number(entry.at) || Date.now(),
       apiId: String(entry.apiId || '').slice(0, 80),
       apiName: String(entry.apiName || '').slice(0, 120),
       method: String(entry.method || 'POST').slice(0, 12),
-      url: String(entry.url || '').slice(0, 3000),
+      url,
       status: Number(entry.status) || 0,
       ok: Boolean(entry.ok),
       ms: Number(entry.ms) || 0,
@@ -72,6 +129,7 @@ function loadStore() {
     if (parsed && typeof parsed === 'object') {
       cache.settings = plainObject(parsed.settings);
       cache.credentials = parsed.credentials && typeof parsed.credentials === 'object' ? parsed.credentials : null;
+      cache.credentialHistory = Array.isArray(parsed.credentialHistory) ? parsed.credentialHistory : [];
       cache.history = sanitizeHistory(parsed.history);
       cache.meta = plainObject(parsed.meta);
     }
@@ -81,18 +139,30 @@ function loadStore() {
   return cache;
 }
 
-async function persist() {
-  const json = JSON.stringify(loadStore(), null, 2);
+function queuePersist(snapshot, onSuccess) {
   const file = getStorePath();
-  writeChain = writeChain
-    .then(async () => {
-      await fs.promises.mkdir(path.dirname(file), { recursive: true });
-      const tmp = `${file}.${process.pid}.tmp`;
-      await fs.promises.writeFile(tmp, json, 'utf8');
-      await fs.promises.rename(tmp, file);
-    })
-    .catch((error) => logError('保存配置失败', error));
-  return writeChain;
+  const operation = writeChain.then(async () => {
+    const value = typeof snapshot === 'function' ? snapshot() : snapshot;
+    const json = JSON.stringify(value, null, 2);
+    await fs.promises.mkdir(path.dirname(file), { recursive: true });
+    const tmp = `${file}.${process.pid}.tmp`;
+    await fs.promises.writeFile(tmp, json, 'utf8');
+    await fs.promises.rename(tmp, file);
+    onSuccess?.();
+  });
+  writeChain = operation.catch((error) => logError('保存配置失败', error));
+  return operation;
+}
+
+async function persist() {
+  await queuePersist(loadStore);
+  historyQueryMigrationNeeded = false;
+}
+
+function serializeCredentialHistorySave(task) {
+  const operation = credentialHistorySaveChain.then(task);
+  credentialHistorySaveChain = operation.catch(() => {});
+  return operation;
 }
 
 async function encryptionAvailable() {
@@ -112,7 +182,18 @@ async function encryptText(plain) {
 async function decryptText(encryptedBase64) {
   const buffer = Buffer.from(encryptedBase64, 'base64');
   if (typeof safeStorage.decryptStringAsync === 'function') {
-    return await safeStorage.decryptStringAsync(buffer);
+    // Electron 45+ resolves to { result, shouldReEncrypt }; older releases
+    // and compatible wrappers may still resolve directly to a string.
+    let decrypted = await safeStorage.decryptStringAsync(buffer);
+    for (let attempt = 0; attempt < 5; attempt += 1) {
+      if (typeof decrypted === 'string') return decrypted;
+      if (!decrypted || typeof decrypted.result !== 'string') {
+        throw new Error('系统加密接口返回了无效的解密结果');
+      }
+      if (!decrypted.shouldReEncrypt) return decrypted.result;
+      decrypted = await safeStorage.decryptStringAsync(buffer);
+    }
+    throw new Error('系统加密密钥轮换未能完成');
   }
   return safeStorage.decryptString(buffer);
 }
@@ -167,6 +248,60 @@ async function unpackCredentials(stored) {
   }
 }
 
+async function packCredentialHistoryEntry(input) {
+  let available = false;
+  try {
+    available = await encryptionAvailable();
+  } catch (error) {
+    throw credentialHistoryError(`系统加密状态检查失败，授权历史未保存：${error.message}`, 'ENCRYPTION_UNAVAILABLE');
+  }
+  if (!available) {
+    throw credentialHistoryError('系统加密不可用，已拒绝保存授权历史', 'ENCRYPTION_UNAVAILABLE');
+  }
+
+  const payload = JSON.stringify({
+    token: input.token,
+    appKey: input.appKey,
+    secret: input.secret
+  });
+  try {
+    return {
+      id: crypto.randomUUID(),
+      at: Date.now(),
+      v: 1,
+      enc: 'safeStorage',
+      data: await encryptText(payload)
+    };
+  } catch (error) {
+    throw credentialHistoryError(`授权历史加密失败，未保存：${error.message}`, 'ENCRYPTION_FAILED');
+  }
+}
+
+async function unpackCredentialHistory(records) {
+  if (!Array.isArray(records)) return [];
+  const result = [];
+  for (const record of records) {
+    if (!record || record.enc !== 'safeStorage' || typeof record.data !== 'string') {
+      throw credentialHistoryError('授权历史存储格式无效；为保护凭证，已拒绝读取', 'INVALID_CREDENTIAL_HISTORY');
+    }
+    try {
+      const payload = await decryptText(record.data);
+      const credentials = normalizeCredentialHistoryEntry(JSON.parse(payload));
+      result.push({
+        id: String(record.id || ''),
+        at: Number(record.at) || 0,
+        ...credentials
+      });
+    } catch (error) {
+      if (error?.code === 'INVALID_CREDENTIALS') {
+        throw credentialHistoryError('授权历史内容无效；为保护凭证，已拒绝读取', 'INVALID_CREDENTIAL_HISTORY');
+      }
+      throw credentialHistoryError(`授权历史解密失败：${error.message}`, 'CREDENTIAL_HISTORY_DECRYPT_FAILED');
+    }
+  }
+  return result;
+}
+
 async function dataInfo() {
   const file = getStorePath();
   let size = 0;
@@ -188,9 +323,14 @@ async function dataInfo() {
 export function registerStoreIpc() {
   ipcMain.handle('state:load', async () => {
     const store = loadStore();
+    if (historyQueryMigrationNeeded) {
+      await persist();
+      historyQueryMigrationNeeded = false;
+    }
     return {
       settings: store.settings,
       credentials: await unpackCredentials(store.credentials),
+      credentialHistory: await unpackCredentialHistory(store.credentialHistory),
       credentialsStored: Boolean(store.credentials),
       history: store.history,
       dataPath: getStorePath(),
@@ -214,6 +354,32 @@ export function registerStoreIpc() {
     loadStore().credentials = null;
     await persist();
     return true;
+  });
+
+  ipcMain.handle('credential-history:save', async (_event, credentials) => {
+    return serializeCredentialHistorySave(async () => {
+      const candidate = normalizeCredentialHistoryEntry(credentials);
+      const store = loadStore();
+      const existing = await unpackCredentialHistory(store.credentialHistory);
+      const plan = planCredentialHistorySave(existing, candidate);
+      if (plan.status === 'duplicate') {
+        return { status: 'duplicate', duplicate: true, message: '相同 App-Key 与 Access-Token 的授权记录已存在，旧记录未覆盖' };
+      }
+
+      const packed = await packCredentialHistoryEntry(plan.candidate);
+      const record = { id: packed.id, at: packed.at, ...plan.candidate };
+      const previous = store.credentialHistory;
+      const next = [...previous, packed];
+      try {
+        await queuePersist(
+          () => ({ ...loadStore(), credentialHistory: next }),
+          () => { store.credentialHistory = next; }
+        );
+      } catch (error) {
+        throw credentialHistoryError(`授权历史写入失败，未确认保存：${error.message}`, 'CREDENTIAL_HISTORY_WRITE_FAILED');
+      }
+      return { status: 'saved', duplicate: false, record };
+    });
   });
 
   ipcMain.handle('history:save', async (_event, history) => {

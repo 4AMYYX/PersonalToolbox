@@ -1,5 +1,5 @@
 /**
- * 京东无界（JOS / SP-API）接口目录。
+ * 京东 SP-API 平台（JOS）接口目录。
  * 新增接口只需在 APIS 里追加一项，页面下拉框与示例报文会自动出现。
  */
 
@@ -8,7 +8,7 @@ export const DOMAINS = {
   pre: { id: 'pre', label: '预发', url: 'https://api-cn-pre.jd.com/rest' }
 };
 
-export const METHODS = ['POST', 'GET', 'PUT', 'PATCH', 'DELETE'];
+export const METHODS = ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS', 'HEAD', 'PATCH', 'TRACE'];
 
 const WAYBILL_SAMPLE = `{
   "waybillDTO": {
@@ -68,24 +68,91 @@ const PRINT_SAMPLE = `{
 export const APIS = [
   {
     id: 'postWaybill',
+    apiName: 'postWaybill',
     name: '获取运单号',
     method: 'POST',
     suffix: 'sp-order/v0/waybills',
     sample: WAYBILL_SAMPLE,
     hint: 'postWaybill · 下运单取号',
-    description: '传入 waybillDTO，返回可用的运单号。'
+    description: '传入 waybillDTO，返回可用的运单号。',
+    docsUrl: 'https://open.jd.com/v2/#/doc/api?apiCateId=200356&apiId=100444&apiName=postWaybill&gwType=1',
+    requestBody: true,
+    requestBodyRequired: true,
+    requestBodyMode: 'json',
+    paramsLocation: 'body',
+    supportsCustomMethod: true,
+    supportsCustomSuffix: true
   },
   {
     id: 'batchPostWaybillPrintData',
+    apiName: 'batchPostWaybillPrintData',
     name: '获取运单打印数据',
     method: 'POST',
     suffix: 'sp-order/v0/waybill-print-datas/batch',
     sample: PRINT_SAMPLE,
     hint: 'batchPostWaybillPrintData · 批量取密文面单',
-    description: '批量获取运单的密文打印数据，响应体积可能较大。'
+    description: '批量获取运单的密文打印数据，响应体积可能较大。',
+    docsUrl: 'https://open.jd.com/v2/#/doc/api?apiCateId=200356&apiId=100462&apiName=batchPostWaybillPrintData&gwType=1',
+    requestBody: true,
+    requestBodyRequired: true,
+    requestBodyMode: 'json',
+    paramsLocation: 'body',
+    supportsCustomMethod: true,
+    supportsCustomSuffix: true
+  },
+  {
+    id: 'listContractCarrierOutlets',
+    apiName: 'listContractCarrierOutlets',
+    name: '获取签约网点信息',
+    method: 'GET',
+    suffix: 'sp-order/v0/contract-carrier-outlets',
+    sample: '{}',
+    hint: 'listContractCarrierOutlets · 查询签约承运商网点',
+    description: '按查询条件获取当前商家可用的签约承运商网点信息；GET 参数通过查询参数传递。',
+    docsUrl: 'https://open.jd.com/v2/#/doc/api?apiCateId=200356&apiId=100454&apiName=listContractCarrierOutlets&gwType=1',
+    requestBody: false,
+    requestBodyRequired: false,
+    requestBodyMode: 'none',
+    paramsLocation: 'query',
+    supportsCustomMethod: true,
+    supportsCustomSuffix: true
+  },
+  {
+    id: 'listCarriers',
+    apiName: 'listCarriers',
+    name: '获取全量承运商',
+    method: 'GET',
+    suffix: 'sp-order/v0/carriers',
+    sample: '{}',
+    hint: 'listCarriers · 查询承运商目录',
+    description: '获取京东 SP-API 平台支持的全量承运商信息；GET 参数通过查询参数传递。',
+    docsUrl: 'https://open.jd.com/v2/#/doc/api?apiCateId=200356&apiId=100455&apiName=listCarriers&gwType=1',
+    requestBody: false,
+    requestBodyRequired: false,
+    requestBodyMode: 'none',
+    paramsLocation: 'query',
+    supportsCustomMethod: true,
+    supportsCustomSuffix: true
+  },
+  {
+    id: 'listPrintTemplates',
+    apiName: 'listPrintTemplates',
+    name: '获取打印模板列表',
+    method: 'GET',
+    suffix: 'sp-order/v0/print-templates',
+    sample: '{}',
+    hint: 'listPrintTemplates · 查询打印模板',
+    description: '按承运商等查询条件获取可用打印模板列表；GET 参数通过查询参数传递。',
+    docsUrl: 'https://open.jd.com/v2/#/doc/api?apiCateId=200356&apiId=100463&apiName=listPrintTemplates&gwType=1',
+    requestBody: false,
+    requestBodyRequired: false,
+    requestBodyMode: 'none',
+    paramsLocation: 'query',
+    supportsCustomMethod: true,
+    supportsCustomSuffix: true
   }
 ];
 
 export function getApi(id) {
-  return APIS.find((api) => api.id === id) || APIS[0];
+  return APIS.find((api) => api.id === id);
 }

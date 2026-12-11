@@ -86,6 +86,113 @@ test('signRequest：GET 不签名 body，时间戳固定时结果可复现', () 
   assert.equal(get.sign, md5HexUpper(get.signString));
 });
 
+test('signRequest：无 Query 时保留旧签名向量和签名串', () => {
+  const params = {
+    token: 'tok',
+    appKey: 'key',
+    secret: 'sec',
+    method: 'POST',
+    body: '{"a":1}'
+  };
+  const legacy = signRequest(params, 1700000000000);
+  const withEmptyQuery = signRequest({ ...params, queryParams: [] }, 1700000000000);
+
+  assert.equal(legacy.signString, 'secX-JOS-Access-TokentokX-JOS-App-KeykeyX-JOS-Timestamp1700000000000body{"a":1}sec');
+  assert.equal(legacy.sign, '3E467F0FD7033076272DA58434A871BA');
+  assert.deepEqual(withEmptyQuery, legacy);
+  assert.deepEqual(legacy.sortedEntries, [
+    { key: 'X-JOS-Access-Token', value: 'tok', source: 'header' },
+    { key: 'X-JOS-App-Key', value: 'key', source: 'header' },
+    { key: 'X-JOS-Timestamp', value: '1700000000000', source: 'header' },
+    { key: 'body', value: '{"a":1}', source: 'body' }
+  ]);
+});
+
+test('signRequest：所有签名参数按 ASCII 名称排序，大写排在小写之前', () => {
+  const result = signRequest({
+    token: 'tok',
+    appKey: 'key',
+    secret: 'sec',
+    method: 'POST',
+    body: '{"ok":true}',
+    queryParams: [
+      { key: 'b', value: 'lower-b' },
+      { key: 'Z', value: 'upper-z' },
+      { key: 'a', value: 'lower-a' },
+      { key: 'A', value: 'upper-a' },
+      { key: 'B', value: 'upper-b' }
+    ],
+    headers: [{ key: 'X-Custom-Header', value: 'must-not-sign' }]
+  }, 1700000000000);
+
+  assert.deepEqual(result.sortedEntries.map(({ key }) => key), [
+    'A', 'B', 'X-JOS-Access-Token', 'X-JOS-App-Key', 'X-JOS-Timestamp', 'Z', 'a', 'b', 'body'
+  ]);
+  assert.ok(!result.signString.includes('X-Custom-Header'));
+  assert.ok(!result.signString.includes('must-not-sign'));
+  assert.equal(result.signString, 'secAupper-aBupper-bX-JOS-Access-TokentokX-JOS-App-KeykeyX-JOS-Timestamp1700000000000Zupper-zalower-ablower-bbody{"ok":true}sec');
+  assert.equal(result.sign, md5HexUpper(result.signString));
+});
+
+test('signRequest：空 Query 值仍包含参数名和值', () => {
+  const result = signRequest({
+    token: 't', appKey: 'k', secret: 's', method: 'GET',
+    queryParams: [{ key: 'scopeSet', value: '' }]
+  }, 1);
+
+  assert.deepEqual(result.sortedEntries.at(-1), { key: 'scopeSet', value: '', source: 'query' });
+  assert.ok(result.signString.includes('scopeSet'));
+  assert.equal(result.signString, 'sX-JOS-Access-TokentX-JOS-App-KeykX-JOS-Timestamp1scopeSets');
+});
+
+test('signRequest：Query 使用未编码的逻辑值，不加引号', () => {
+  const logicalValue = '中文 空格+加号';
+  const result = signRequest({
+    token: 't', appKey: 'k', secret: 's', method: 'GET',
+    queryParams: [{ key: 'q', value: logicalValue }]
+  }, 1);
+
+  assert.deepEqual(result.sortedEntries.at(-1), { key: 'q', value: logicalValue, source: 'query' });
+  assert.ok(result.signString.includes(`q${logicalValue}`));
+  assert.ok(!result.signString.includes('"中文'));
+  assert.ok(!result.signString.includes(encodeURIComponent(logicalValue)));
+  assert.equal(result.sign, md5HexUpper(result.signString));
+});
+
+test('忽略行由调用方过滤；signRequest 会签署调用方传入的全部 Query rows', () => {
+  const rows = [
+    { key: 'active', value: 'yes', ignored: false },
+    { key: 'skipped', value: 'no', ignored: true }
+  ];
+  const sentRows = rows.filter(({ ignored }) => !ignored).map(({ key, value }) => ({ key, value }));
+  const result = signRequest({ token: 't', appKey: 'k', secret: 's', method: 'GET', queryParams: sentRows }, 1);
+  const unfiltered = signRequest({ token: 't', appKey: 'k', secret: 's', method: 'GET', queryParams: rows }, 1);
+
+  assert.deepEqual(result.sortedEntries.filter(({ source }) => source === 'query'), [
+    { key: 'active', value: 'yes', source: 'query' }
+  ]);
+  assert.deepEqual(unfiltered.sortedEntries.filter(({ source }) => source === 'query'), [
+    { key: 'active', value: 'yes', source: 'query' },
+    { key: 'skipped', value: 'no', source: 'query' }
+  ]);
+});
+
+test('GET/HEAD/TRACE 不签名 body，但仍签名 Query', () => {
+  for (const method of ['GET', 'HEAD', 'TRACE']) {
+    const result = signRequest({
+      token: 't', appKey: 'k', secret: 's', method,
+      body: '{"must":"be omitted"}',
+      queryParams: [{ key: 'q', value: 'included' }]
+    }, 1);
+
+    assert.equal(result.body, '', `${method} body`);
+    assert.ok(!result.sortedEntries.some(({ source }) => source === 'body'), `${method} body entry`);
+    assert.ok(result.signString.includes('qincluded'), `${method} query`);
+    assert.ok(!result.signString.includes('must'), `${method} body text`);
+    assert.equal(result.sign, md5HexUpper(result.signString));
+  }
+});
+
 test('请求头：9 个、顺序稳定、GET 不带 Content-Type', () => {
   const timestamp = '1700000000000';
   const headers = buildHeaders(
