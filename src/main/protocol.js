@@ -2,9 +2,15 @@ import { protocol } from 'electron';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { resolveAppResourcePath } from './app-resource-path.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const RENDERER_ROOT = path.resolve(__dirname, '..', 'renderer');
+const RESOURCE_ROOTS = Object.freeze({
+  renderer: RENDERER_ROOT,
+  platforms: path.resolve(__dirname, '..', 'platforms'),
+  shared: path.resolve(__dirname, '..', 'shared')
+});
 
 const MIME = {
   '.html': 'text/html; charset=utf-8',
@@ -49,13 +55,10 @@ export function handleAppProtocol() {
       const url = new URL(request.url);
       if (url.host !== 'bundle') return new Response('Not Found', { status: 404 });
 
-      let pathname = decodeURIComponent(url.pathname);
+      let pathname = url.pathname;
       if (pathname === '/' || pathname === '') pathname = '/index.html';
-
-      const relative = path.normalize(pathname).replace(/^[\\/]+/, '');
-      const filePath = path.resolve(RENDERER_ROOT, relative);
-      const insideRoot = filePath === RENDERER_ROOT || filePath.startsWith(RENDERER_ROOT + path.sep);
-      if (!insideRoot) return new Response('Forbidden', { status: 403 });
+      const filePath = resolveAppResourcePath(pathname, RESOURCE_ROOTS);
+      if (!filePath) return new Response('Forbidden', { status: 403 });
 
       const data = await fs.promises.readFile(filePath);
       const ext = path.extname(filePath).toLowerCase();

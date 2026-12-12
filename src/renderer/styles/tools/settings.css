@@ -25,6 +25,50 @@
   line-height: 1.6;
 }
 
+.settings-config-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.settings-config-card .settings-card__head {
+  margin-bottom: 0;
+}
+
+.settings-json-editor {
+  width: 100%;
+  min-height: 360px;
+  resize: vertical;
+  padding: 12px 14px;
+  border: 1px solid var(--line-2);
+  border-radius: 10px;
+  background: var(--surface-2);
+  color: var(--ink-2);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  line-height: 1.55;
+  tab-size: 2;
+}
+
+.settings-json-editor:focus {
+  border-color: var(--brand);
+  outline: 3px solid var(--brand-soft);
+}
+
+.settings-json-error {
+  margin: 0;
+  color: var(--err);
+  font-size: 11px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.settings-config-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
 /* ============ 主题 ============ */
 .theme-options {
   display: grid;

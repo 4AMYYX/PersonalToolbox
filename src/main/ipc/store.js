@@ -3,12 +3,14 @@ import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
 import { logError, log } from '../logger.js';
+import { ADDRESS_CONFIG_MIGRATION_VERSION, planAddressConfigMigration } from '../../platforms/jd-sp-api/migration.js';
 
 const STORE_VERSION = 1;
 const MAX_SETTINGS_BYTES = 4 * 1024 * 1024;
 const MAX_HISTORY_ITEMS = 20;
 const MAX_HISTORY_BODY_CHARS = 256 * 1024;
 export const MAX_CREDENTIAL_HISTORY_ITEMS = 100;
+const DEFAULT_AUTHORIZATION_FIELD_IDS = Object.freeze(['appKey', 'token', 'secret']);
 
 const DEFAULTS = () => ({
   version: STORE_VERSION,
@@ -43,13 +45,28 @@ export function normalizeCredentialHistoryEntry(input) {
   return entry;
 }
 
-export function planCredentialHistorySave(existing, input) {
+export function normalizeCredentialHistoryFieldIds(fieldIds = DEFAULT_AUTHORIZATION_FIELD_IDS) {
+  if (!Array.isArray(fieldIds)) {
+    throw credentialHistoryError('授权字段配置必须是数组', 'INVALID_AUTHORIZATION_FIELDS');
+  }
+  const allowed = new Set(DEFAULT_AUTHORIZATION_FIELD_IDS);
+  if (
+    fieldIds.length !== DEFAULT_AUTHORIZATION_FIELD_IDS.length
+      || new Set(fieldIds).size !== fieldIds.length
+      || fieldIds.some((fieldId) => !allowed.has(fieldId))
+  ) {
+    throw credentialHistoryError('授权字段配置必须且只能包含 appKey、token、secret', 'INVALID_AUTHORIZATION_FIELDS');
+  }
+  return fieldIds.slice();
+}
+
+export function planCredentialHistorySave(existing, input, configuredFieldIds = DEFAULT_AUTHORIZATION_FIELD_IDS) {
   const records = Array.isArray(existing) ? existing : [];
   const candidate = normalizeCredentialHistoryEntry(input);
-  const duplicate = records.some((record) =>
-    String(record?.appKey ?? '').trim() === candidate.appKey &&
-    String(record?.token ?? '').trim() === candidate.token
-  );
+  const fieldIds = normalizeCredentialHistoryFieldIds(configuredFieldIds);
+  const duplicate = records.some((record) => fieldIds.every((fieldId) =>
+    String(record?.[fieldId] ?? '').trim() === candidate[fieldId]
+  ));
 
   if (duplicate) return { status: 'duplicate', records };
   if (records.length >= MAX_CREDENTIAL_HISTORY_ITEMS) {
@@ -163,6 +180,23 @@ function serializeCredentialHistorySave(task) {
   const operation = credentialHistorySaveChain.then(task);
   credentialHistorySaveChain = operation.catch(() => {});
   return operation;
+}
+
+async function migrateLegacyJosAddressData() {
+  return serializeCredentialHistorySave(async () => {
+    const current = loadStore();
+    const plan = planAddressConfigMigration(current, ADDRESS_CONFIG_MIGRATION_VERSION);
+    if (!plan.required) return false;
+    const next = plan.next;
+    await queuePersist(
+      () => next,
+      () => {
+        cache = next;
+        historyQueryMigrationNeeded = false;
+      }
+    );
+    return true;
+  });
 }
 
 async function encryptionAvailable() {
@@ -322,7 +356,9 @@ async function dataInfo() {
 
 export function registerStoreIpc() {
   ipcMain.handle('state:load', async () => {
-    const store = loadStore();
+    let store = loadStore();
+    await migrateLegacyJosAddressData();
+    store = loadStore();
     if (historyQueryMigrationNeeded) {
       await persist();
       historyQueryMigrationNeeded = false;
@@ -359,11 +395,12 @@ export function registerStoreIpc() {
   ipcMain.handle('credential-history:save', async (_event, credentials) => {
     return serializeCredentialHistorySave(async () => {
       const candidate = normalizeCredentialHistoryEntry(credentials);
+      const authorizationFieldIds = normalizeCredentialHistoryFieldIds(credentials?.authorizationFieldIds);
       const store = loadStore();
       const existing = await unpackCredentialHistory(store.credentialHistory);
-      const plan = planCredentialHistorySave(existing, candidate);
+      const plan = planCredentialHistorySave(existing, candidate, authorizationFieldIds);
       if (plan.status === 'duplicate') {
-        return { status: 'duplicate', duplicate: true, message: '相同 App-Key 与 Access-Token 的授权记录已存在，旧记录未覆盖' };
+        return { status: 'duplicate', duplicate: true, message: '相同授权参数组合已存在，旧记录未覆盖' };
       }
 
       const packed = await packCredentialHistoryEntry(plan.candidate);
@@ -379,6 +416,30 @@ export function registerStoreIpc() {
         throw credentialHistoryError(`授权历史写入失败，未确认保存：${error.message}`, 'CREDENTIAL_HISTORY_WRITE_FAILED');
       }
       return { status: 'saved', duplicate: false, record };
+    });
+  });
+
+  ipcMain.handle('credential-history:delete', async (_event, recordId) => {
+    return serializeCredentialHistorySave(async () => {
+      const id = String(recordId ?? '').trim().slice(0, 80);
+      if (!id) {
+        throw credentialHistoryError('授权历史记录 ID 不能为空', 'INVALID_CREDENTIAL_HISTORY_ID');
+      }
+
+      const store = loadStore();
+      const previous = Array.isArray(store.credentialHistory) ? store.credentialHistory : [];
+      const next = previous.filter((record) => String(record?.id ?? '') !== id);
+      if (next.length === previous.length) return { status: 'not-found' };
+
+      try {
+        await queuePersist(
+          () => ({ ...loadStore(), credentialHistory: next }),
+          () => { store.credentialHistory = next; }
+        );
+      } catch (error) {
+        throw credentialHistoryError(`授权历史删除失败：${error.message}`, 'CREDENTIAL_HISTORY_WRITE_FAILED');
+      }
+      return { status: 'deleted' };
     });
   });
 

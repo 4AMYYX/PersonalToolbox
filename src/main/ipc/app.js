@@ -3,6 +3,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { getAppInfo } from '../version.js';
 import { getLogDir } from '../logger.js';
+import { requestApplicationRestart } from '../restart.js';
 
 const MAX_SAVE_BYTES = 64 * 1024 * 1024;
 
@@ -20,6 +21,11 @@ function sanitizeFileName(name) {
 
 export function registerAppIpc() {
   ipcMain.handle('app:info', () => getAppInfo());
+
+  ipcMain.handle('app:restart', (event) => {
+    if (!parentWindow(event)) throw new Error('重启只能从客户端窗口发起');
+    return requestApplicationRestart(app);
+  });
 
   ipcMain.handle('app:set-theme', (_event, source) => {
     if (!['system', 'light', 'dark'].includes(source)) throw new Error('主题参数不合法');

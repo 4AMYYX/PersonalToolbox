@@ -65,13 +65,16 @@
   letter-spacing: -0.01em;
 }
 
-.jos-head__titles p {
-  margin-top: 2px;
-  overflow: hidden;
-  color: var(--muted);
-  font-size: 10.5px;
+.jos-head__authorization {
+  display: flex;
+  flex: 0 1 auto;
+  align-items: center;
+  gap: 6px;
+  margin-left: 14px;
+}
+
+.jos-head__authorization .btn {
   white-space: nowrap;
-  text-overflow: ellipsis;
 }
 
 .jos-head__actions {
@@ -85,19 +88,14 @@
   margin-left: 2px;
 }
 
-/* ============ 地址栏 ============ */
-.jos-row {
-  display: flex;
-  flex: 0 0 auto;
-  flex-direction: column;
-  gap: 5px;
-  min-width: 0;
+@media (max-width: 900px) {
+  .jos-head__authorization {
+    flex-wrap: wrap;
+    margin-left: 4px;
+  }
 }
 
-.jos-row__heading {
-  margin: 0;
-}
-
+/* ============ 请求地址卡片 ============ */
 .jos-urlbar {
   display: grid;
   flex: 0 0 auto;
@@ -303,6 +301,25 @@
   flex: 0 0 auto;
 }
 
+.jos-address-card {
+  display: flex;
+  flex: 0 0 auto;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+  box-shadow: var(--shadow-xs);
+}
+
+.jos-address-card__title {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 700;
+}
+
 .jos-urlcopy {
   display: grid;
   flex: 1 1 0;
@@ -368,33 +385,6 @@
 .jos-request-tool:focus-visible {
   outline: 2px solid var(--brand);
   outline-offset: 1px;
-}
-
-.modal-card--curl {
-  width: min(760px, 100%);
-}
-
-.jos-curl-dialog__command {
-  max-height: min(56vh, 460px);
-  min-height: 120px;
-  margin-top: 14px;
-  overflow: auto;
-  padding: 14px;
-  border: 1px solid var(--line);
-  border-radius: 10px;
-  background: var(--code-bg);
-  color: var(--code-ink);
-  font-family: var(--font-mono);
-  font-size: 12px;
-  line-height: 1.65;
-  tab-size: 2;
-  user-select: text;
-  white-space: pre;
-}
-
-.jos-curl-dialog__command:focus-visible {
-  outline: 2px solid var(--brand);
-  outline-offset: 2px;
 }
 
 /* ============ 分栏 ============ */
@@ -781,7 +771,20 @@
 /* ============ 请求头与 Query 参数 ============ */
 .jos-page {
   overflow-x: hidden;
+  overflow: hidden;
+  scrollbar-gutter: stable;
+}
+
+.jos-scroll-region {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  gap: 9px;
+  min-width: 0;
+  min-height: 0;
+  overflow-x: hidden;
   overflow-y: auto;
+  overscroll-behavior: contain;
   scrollbar-gutter: stable;
 }
 
@@ -818,13 +821,6 @@
   font-weight: 700;
 }
 
-.jos-params-section__description {
-  margin-top: 2px;
-  color: var(--muted);
-  font-size: 10.5px;
-  line-height: 1.4;
-}
-
 .jos-params-section__actions {
   display: flex;
   flex: 0 0 auto;
@@ -838,10 +834,68 @@
   font-size: 11px;
 }
 
+.jos-params-section__actions .jos-params-reset {
+  border-color: color-mix(in srgb, var(--brand) 18%, transparent);
+  background: var(--brand-soft);
+  color: var(--brand);
+}
+
+.jos-params-section__actions .jos-params-reset:hover {
+  border-color: color-mix(in srgb, var(--brand) 30%, transparent);
+  background: var(--brand-softer);
+  color: var(--brand-ink);
+}
+
+.jos-params-section__actions .jos-params-add {
+  border-color: color-mix(in srgb, var(--ok) 20%, transparent);
+  background: var(--ok-soft);
+  color: var(--ok);
+}
+
+.jos-params-section__actions .jos-params-add:hover {
+  border-color: color-mix(in srgb, var(--ok) 34%, transparent);
+  background: color-mix(in srgb, var(--ok-soft) 72%, var(--ok) 8%);
+  color: var(--ok);
+}
+
+.jos-params-section__actions .jos-params-remove:not(:disabled) {
+  border-color: color-mix(in srgb, var(--err) 20%, transparent);
+  background: var(--err-soft);
+  color: var(--err);
+}
+
+.jos-params-section__actions .jos-params-remove:not(:disabled):hover {
+  border-color: color-mix(in srgb, var(--err) 34%, transparent);
+  background: color-mix(in srgb, var(--err-soft) 72%, var(--err) 8%);
+  color: var(--err);
+}
+
+.jos-params-section__actions .jos-params-remove:disabled {
+  border-color: transparent;
+  background: transparent;
+  color: var(--muted-2);
+}
+
+.jos-params-section__footer {
+  display: flex;
+  justify-content: flex-end;
+  padding: 8px 12px 10px;
+  border-top: 1px solid var(--line);
+}
+
+.jos-params-section__footer .jos-params-section__actions {
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
 .jos-params-table-wrap {
   max-height: 292px;
   overflow: auto;
   border-top: 1px solid var(--line);
+}
+
+.jos-params-section--headers .jos-params-table-wrap {
+  max-height: 360px;
 }
 
 .jos-params-table {
@@ -870,7 +924,7 @@
 .jos-params-table th {
   color: var(--muted);
   font-size: 10.5px;
-  font-weight: 600;
+  font-weight: 700;
 }
 
 .jos-param__select-cell {
@@ -892,6 +946,74 @@
 .jos-param__ignore-cell {
   width: 88px;
   padding-right: 12px !important;
+}
+
+.jos-param__auto-cell {
+  width: 92px;
+  text-align: center !important;
+}
+
+.jos-params-table th + th,
+.jos-params-table td + td {
+  border-left: 1px solid var(--line);
+}
+
+.jos-params-table th {
+  position: relative;
+}
+
+.jos-param__resize {
+  position: absolute;
+  top: 0;
+  right: -3px;
+  z-index: 2;
+  width: 7px;
+  height: 100%;
+  cursor: col-resize;
+  touch-action: none;
+}
+
+.jos-param__resize::after {
+  position: absolute;
+  inset: 24% 3px;
+  border-left: 1px solid var(--line-2);
+  content: '';
+}
+
+.jos-param__resize:hover::after,
+.jos-param__resize:focus-visible::after {
+  border-color: var(--brand);
+  border-left-width: 2px;
+}
+
+.jos-param__system-key {
+  display: inline-block;
+  user-select: text;
+  cursor: text;
+}
+
+.jos-params-table-wrap {
+  overflow-x: auto;
+}
+
+.jos-content-type {
+  display: flex;
+  flex: 0 0 auto;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 8px;
+  width: 50%;
+  box-sizing: border-box;
+  min-width: 0;
+  padding: 10px 14px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+}
+
+.jos-content-type__select {
+  width: 100%;
+  min-width: 0;
 }
 
 .jos-param__row:last-child td {
@@ -956,6 +1078,7 @@
   background: transparent;
   color: var(--ink-2);
   font: inherit;
+  text-align: left;
 }
 
 .jos-param__key:focus,
@@ -963,6 +1086,56 @@
   border-color: var(--brand);
   background: var(--surface);
   box-shadow: 0 0 0 2px var(--brand-soft);
+}
+
+/* Table inputs add their own inset on top of the cell padding. Remove that
+   inset so editable values start under the “参数值” column heading. */
+.jos-param__value {
+  padding-left: 0;
+  text-align: left !important;
+  text-indent: 0;
+}
+
+select.jos-param__value {
+  appearance: none;
+  -webkit-appearance: none;
+  padding-right: 24px;
+  padding-left: 0;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%2394a3b8' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 7px center;
+  text-align: left !important;
+  text-align-last: left;
+}
+
+.jos-params-table .jos-param__key,
+.jos-params-table .jos-param__value,
+.jos-params-table .jos-param__system-key,
+.jos-params-table .jos-param__readonly {
+  font-family: Arial, "Microsoft YaHei UI", sans-serif;
+  font-weight: 700;
+}
+
+.jos-params-table .jos-param__key,
+.jos-params-table .jos-param__value {
+  font-size: 12.5px;
+}
+
+.jos-params-table .jos-param__system-key,
+.jos-params-table .jos-param__readonly {
+  font-size: 11.5px;
+}
+
+.jos-params-table .jos-param__readonly {
+  display: block;
+  overflow: hidden;
+  color: var(--ink-2);
+  font-family: Arial, "Microsoft YaHei UI", sans-serif;
+  font-size: 12.5px;
+  font-weight: 700;
+  text-align: left;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .jos-param__key[aria-invalid="true"] {
@@ -975,17 +1148,7 @@
   padding-top: 7px;
   color: var(--ink-2);
   font-family: var(--font-mono);
-  font-size: 10.5px;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.jos-param__readonly {
-  display: block;
-  overflow: hidden;
-  color: var(--muted);
-  font-family: var(--font-mono);
-  font-size: 10.5px;
+  font-size: 11.5px;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
@@ -1018,9 +1181,62 @@
 .jos-auth-actions {
   display: flex;
   flex: 0 0 auto;
-  justify-content: flex-end;
-  gap: 8px;
-  padding: 1px 2px 3px;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-start;
+  gap: 11px;
+  padding: 13px 15px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+  box-shadow: var(--shadow-xs);
+}
+
+.jos-auth-actions__title {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.jos-auth-actions__buttons {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.jos-auth-actions__buttons .btn {
+  height: 38px;
+  min-height: 38px;
+  padding: 0 14px;
+  border-radius: 9px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.jos-auth-save {
+  border-color: var(--brand);
+  background: var(--brand);
+  color: var(--on-brand, #fff);
+}
+
+.jos-auth-save:hover {
+  border-color: var(--brand-strong, var(--brand));
+  background: var(--brand-strong, var(--brand));
+  color: var(--on-brand, #fff);
+}
+
+.jos-auth-history {
+  border-color: color-mix(in srgb, var(--info) 28%, transparent);
+  background: var(--info-soft);
+  color: var(--info);
+}
+
+.jos-auth-history:hover {
+  border-color: color-mix(in srgb, var(--info) 42%, transparent);
+  background: color-mix(in srgb, var(--info-soft) 72%, var(--info) 8%);
+  color: var(--info);
 }
 
 .jos-split {
@@ -1041,33 +1257,180 @@
   overflow: hidden;
 }
 
-.request-details__tabs-wrap {
-  display: block;
-  flex: 0 0 auto;
-  padding: 0 16px;
-  border-bottom: 1px solid var(--line);
-}
-
-.request-details__tabs {
-  display: flex;
-  gap: 3px;
-}
-
 .request-details__content {
   flex: 1;
   min-height: 0;
   overflow: auto;
-  padding: 17px 18px 24px;
+  padding: 15px 16px 22px;
 }
 
-.request-details__section h3 {
-  margin-bottom: 5px;
-  font-size: 14px;
+.request-details__search {
+  position: sticky;
+  top: -15px;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin: -15px -16px 12px;
+  padding: 9px 16px;
+  border-bottom: 1px solid var(--line);
+  background: var(--surface);
+  box-shadow: 0 4px 12px rgba(30, 41, 59, 0.06);
+}
+
+.request-details__search[hidden] {
+  display: none !important;
+}
+
+.request-details__search-field {
+  display: flex;
+  flex: 1 1 auto;
+  min-width: 0;
+  align-items: center;
+  gap: 8px;
+  padding: 0 9px;
+  border: 1px solid var(--line-2);
+  border-radius: 8px;
+  background: var(--surface-2);
+  color: var(--muted);
+}
+
+.request-details__search-field:focus-within {
+  border-color: var(--brand);
+  box-shadow: 0 0 0 2px var(--brand-soft);
+}
+
+.request-details__search-field .icon {
+  flex: 0 0 auto;
+}
+
+.request-details__search-input {
+  width: 100%;
+  min-width: 0;
+  height: 32px;
+  padding: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: var(--ink-2);
+  font-size: 11.5px;
+}
+
+.request-details__search-count {
+  flex: 0 0 auto;
+  min-width: 42px;
+  color: var(--muted);
+  font-size: 10.5px;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.request-details__search-button {
+  flex: 0 0 auto;
+  min-height: 30px;
+  padding: 0 8px;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  background: var(--surface);
+  color: var(--ink-2);
+  font-size: 10.5px;
+}
+
+.request-details__search-button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.jos-page-search {
+  position: relative;
+  top: auto;
+  z-index: 2;
+  justify-content: flex-end;
+  margin: -7px 0 12px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.jos-page-search[hidden] {
+  display: none !important;
+}
+
+.jos-page-search .request-details__search-field {
+  flex: 0 1 380px;
+  min-height: 38px;
+  background: var(--surface);
+}
+
+.jos-page-search__control-match {
+  outline: 2px solid var(--brand-soft);
+  outline-offset: -2px;
+  border-radius: 6px;
+}
+
+.jos-page-search__control-match.is-current {
+  outline-color: var(--brand);
+  background-color: var(--brand-soft);
+}
+
+.request-details__section {
+  overflow: hidden;
+  margin-bottom: 9px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface);
+}
+
+.request-details__summary {
+  display: flex;
+  min-height: 42px;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px;
+  color: var(--ink-2);
+  cursor: pointer;
+  font-size: 12px;
   font-weight: 700;
+  list-style: none;
+  user-select: none;
+}
+
+.request-details__summary::-webkit-details-marker {
+  display: none;
+}
+
+.request-details__chevron {
+  display: inline-flex;
+  color: var(--muted);
+  transition: transform 0.16s var(--ease-out);
+}
+
+.request-details__section[open] .request-details__chevron {
+  transform: rotate(90deg);
+}
+
+.request-details__panel {
+  padding: 0 12px 12px;
+}
+
+.request-details__section[open] > .request-details__panel {
+  border-top: 1px solid var(--line);
+  padding-top: 11px;
+}
+
+.request-details__actions {
+  display: flex;
+  justify-content: flex-end;
+  margin: -2px 0 9px;
+}
+
+.request-details__copy {
+  gap: 5px;
 }
 
 .request-details__section h4 {
-  margin: 16px 0 7px;
+  margin: 15px 0 7px;
   color: var(--ink-2);
   font-size: 11.5px;
   font-weight: 700;
@@ -1079,6 +1442,28 @@
   color: var(--muted);
   font-size: 10.5px;
   line-height: 1.55;
+}
+
+.request-details__url {
+  overflow-wrap: anywhere;
+  margin: 0;
+  color: var(--ink-2);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  line-height: 1.6;
+  user-select: text;
+}
+
+.request-details__match {
+  border-radius: 3px;
+  background: var(--warn-soft, #fff0b3);
+  color: inherit;
+}
+
+.request-details__match.is-current {
+  outline: 2px solid var(--brand);
+  background: var(--warn, #ffd166);
+  color: var(--ink, #182230);
 }
 
 .request-details__table {
@@ -1133,8 +1518,8 @@
   font-weight: 700;
 }
 
-.request-details__canonical {
-  max-height: 190px;
+.request-details__code {
+  max-height: 240px;
   overflow: auto;
   padding: 11px;
   border: 1px solid var(--line);
@@ -1147,6 +1532,14 @@
   user-select: text;
   white-space: pre-wrap;
   word-break: break-all;
+}
+
+.request-details__canonical {
+  max-height: 190px;
+}
+
+.request-details__curl {
+  min-height: 44px;
 }
 
 .request-details__empty,
@@ -1256,17 +1649,12 @@
   background: var(--surface);
 }
 
-.auth-history__apply {
+.auth-history__info {
   display: grid;
-  width: 100%;
   gap: 7px;
-  padding: 12px;
+  padding: 12px 12px 9px;
   color: var(--ink-2);
   text-align: left;
-}
-
-.auth-history__apply:hover {
-  background: var(--surface-2);
 }
 
 .auth-history__record-title {
@@ -1308,6 +1696,26 @@
   font-weight: 600;
 }
 
+.auth-history__actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 7px;
+  padding: 0 12px 11px;
+}
+
+.auth-history__delete {
+  color: var(--err, #c43e42);
+}
+
+.auth-history__delete:hover {
+  border-color: color-mix(in srgb, var(--err, #c43e42) 36%, var(--line));
+  background: color-mix(in srgb, var(--err, #c43e42) 8%, var(--surface));
+}
+
+.auth-history__fill-action {
+  gap: 5px;
+}
+
 .auth-history__empty {
   display: grid;
   justify-items: center;
@@ -1333,8 +1741,12 @@
     min-width: 720px;
   }
 
-  .jos-auth-actions {
+  .jos-auth-actions__buttons {
     flex-wrap: wrap;
+  }
+
+  .jos-content-type {
+    width: 100%;
   }
 
   .jos-split {
@@ -1352,9 +1764,6 @@
     width: 160px;
   }
 
-  .jos-head__titles p {
-    max-width: 360px;
-  }
 }
 
 @media (max-width: 760px) {

@@ -1,5 +1,8 @@
 import { h, clear } from '../../core/dom.js';
 import { icon } from '../../core/icons.js';
+import { confirmDialog } from '../../core/modal.js';
+import { store } from '../../core/store.js';
+import { toast } from '../../core/toast.js';
 
 function mask(value) {
   const text = String(value ?? '');
@@ -17,7 +20,7 @@ function formatTime(value) {
   }).format(date);
 }
 
-export function createAuthorizationHistoryDialog({ onSelect } = {}) {
+export function createAuthorizationHistoryDialog({ onSelect, platformName, authorizationFields = [] } = {}) {
   const list = h('div', { class: 'auth-history__list', 'data-testid': 'jos-auth-history-list' });
   const count = h('span', { class: 'badge badge--outline', text: '0 条' });
   const overlay = h('div', { class: 'modal-overlay auth-history-overlay', hidden: true });
@@ -33,7 +36,7 @@ export function createAuthorizationHistoryDialog({ onSelect } = {}) {
       h('button', { class: 'icon-btn', type: 'button', title: '关闭', 'aria-label': '关闭', onclick: () => close() }, icon('close', 16))
     ),
     h('div', { class: 'auth-history__tree' },
-      h('div', { class: 'auth-history__level auth-history__platform' }, icon('database', 16), h('strong', { text: '京东 SP-API 平台' })),
+      h('div', { class: 'auth-history__level auth-history__platform' }, icon('database', 16), h('strong', { text: platformName || '平台' })),
       h('div', { class: 'auth-history__branch' },
         h('div', { class: 'auth-history__level auth-history__section' }, icon('code', 15), h('strong', { text: '请求头' })),
         list
@@ -59,31 +62,57 @@ export function createAuthorizationHistoryDialog({ onSelect } = {}) {
     }
 
     [...records].reverse().forEach((record, index) => {
-      const apply = h('button', {
+      const credentialRows = authorizationFields.map((field) => h('span', { class: 'auth-history__credential' },
+        h('code', { text: field.key }),
+        h('span', { text: field.id === 'secret' ? '••••••••' : mask(record[field.id]) })
+      ));
+      const fill = h('div', { class: 'auth-history__info' },
+        h('span', { class: 'auth-history__record-title' },
+          h('strong', { text: `授权参数 ${records.length - index}` }),
+          h('span', { class: 'auth-history__time', text: formatTime(record.at) })
+        ),
+        ...credentialRows
+      );
+      const remove = h('button', {
         type: 'button',
-        class: 'auth-history__apply',
+        class: 'btn btn--sm auth-history__delete',
+        'data-testid': 'jos-auth-history-delete',
+        onclick: async () => {
+          const label = `授权参数 ${records.length - index}`;
+          const confirmed = await confirmDialog({
+            title: '删除这条授权参数？',
+            description: `将删除${label}及其已加密保存的凭证。此操作不可撤销。`,
+            confirmText: '删除',
+            cancelText: '保留',
+            danger: true
+          });
+          if (!confirmed) return;
+          try {
+            const result = await store.deleteCredentialHistory(record.id);
+            if (result?.status === 'deleted') {
+              toast('授权历史已删除', { tone: 'success' });
+            } else {
+              toast('该授权记录已不存在', { tone: 'warning' });
+            }
+            render(store.credentialHistory);
+          } catch (error) {
+            toast(`删除授权参数失败：${error?.message || error}`, { tone: 'error' });
+          }
+        }
+      }, icon('trash', 13), h('span', { text: '删除' }));
+      const fillButton = h('button', {
+        type: 'button',
+        class: 'btn btn--sm btn--primary auth-history__fill-action',
         'data-testid': 'jos-auth-history-item',
         onclick: () => {
           close();
           onSelect?.(record);
         }
-      },
-        h('span', { class: 'auth-history__record-title' },
-          h('strong', { text: `授权参数 ${records.length - index}` }),
-          h('span', { class: 'auth-history__time', text: formatTime(record.at) })
-        ),
-        h('span', { class: 'auth-history__credential' },
-          h('code', { text: 'X-JOS-App-Key' }), h('span', { text: mask(record.appKey) })
-        ),
-        h('span', { class: 'auth-history__credential' },
-          h('code', { text: 'X-JOS-Access-Token' }), h('span', { text: mask(record.token) })
-        ),
-        h('span', { class: 'auth-history__credential' },
-          h('code', { text: 'X-JOS-App-Secret' }), h('span', { text: '••••••••' })
-        ),
-        h('span', { class: 'auth-history__select' }, '填入当前请求头', icon('chevron-right', 14))
-      );
-      list.appendChild(h('div', { class: 'auth-history__record' }, apply));
+      }, h('span', { text: '填入' }), icon('chevron-right', 13));
+      list.appendChild(h('div', { class: 'auth-history__record', 'data-testid': 'jos-auth-history-record' },
+        fill,
+        h('div', { class: 'auth-history__actions' }, remove, fillButton)
+      ));
     });
   }
 

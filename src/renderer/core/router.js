@@ -103,6 +103,19 @@ export function createRouter({ view, context, onChange }) {
     mount(target);
   }
 
+  async function prepareForRestart() {
+    const active = current;
+    current = null;
+    if (active?.cleanup) {
+      try {
+        await active.cleanup();
+      } catch (error) {
+        console.error(`[router] 重启前卸载 ${active.id} 失败`, error);
+      }
+    }
+    return true;
+  }
+
   window.addEventListener('hashchange', () => {
     const id = parseHash();
     if (!id) {
@@ -115,6 +128,7 @@ export function createRouter({ view, context, onChange }) {
   const api = {
     start,
     go,
+    prepareForRestart,
     refresh: () => (current ? mount(current.id) : undefined),
     currentId: () => current?.id || null
   };

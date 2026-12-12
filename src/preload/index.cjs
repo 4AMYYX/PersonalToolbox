@@ -11,6 +11,7 @@ const api = {
   },
   app: {
     info: () => invoke('app:info'),
+    restart: () => invoke('app:restart'),
     openDataDir: () => invoke('app:open-data-dir'),
     openLogDir: () => invoke('app:open-log-dir'),
     setTheme: (source) => invoke('app:set-theme', source)
@@ -21,6 +22,7 @@ const api = {
     saveCredentials: (credentials) => invoke('credentials:save', credentials),
     clearCredentials: () => invoke('credentials:clear'),
     saveCredentialHistory: (credentials) => invoke('credential-history:save', credentials),
+    deleteCredentialHistory: (recordId) => invoke('credential-history:delete', recordId),
     saveHistory: (history) => invoke('history:save', history),
     clearAll: () => invoke('data:clear'),
     dataInfo: () => invoke('data:info')

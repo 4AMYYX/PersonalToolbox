@@ -1,0 +1,97 @@
+{
+  "schemaVersion": 1,
+  "platforms": {
+    "jd-sp-api": {
+      "name": "京东 SP-API 平台",
+      "baseUrls": {
+        "prod": {
+          "label": "正式",
+          "url": "https://api-cn.jd.com/rest",
+          "production": true
+        },
+        "pre": {
+          "label": "预发",
+          "url": "https://api-cn-pre.jd.com/rest",
+          "production": false
+        }
+      },
+      "apis": {
+        "postWaybill": {
+          "name": "获取运单号",
+          "method": "POST",
+          "suffix": "sp-order/v0/waybills",
+          "sample": "{\n  \"waybillDTO\": {\n    \"providerCode\": \"ZTO\",\n    \"branchCode\": \"872081\",\n    \"waybillCount\": 1,\n    \"needGuarantee\": false,\n    \"guaranteeMoney\": 0,\n    \"receiveTimeType\": 0,\n    \"shouldPayMoney\": 0,\n    \"expressPayMethod\": \"1\",\n    \"payType\": 0,\n    \"orderType\": 1,\n    \"salePlatform\": \"0010001\",\n    \"venderOrderNo\": \"SOYN26111300011\",\n    \"platformOrderNo\": \"3681478008672937\",\n    \"orderFulfillmentMode\": 1,\n    \"shipmentOrigin\": 0,\n    \"goodsName\": \"快递\",\n    \"weight\": 1,\n    \"volume\": 1,\n    \"fromAddress\": {\n      \"address\": \"云南省昆明市官渡区昆明经济技术开发区示例地址\",\n      \"provinceName\": \"云南省\",\n      \"cityName\": \"昆明市\",\n      \"countyName\": \"官渡区\",\n      \"townName\": \"昆明经济技术开发区\",\n      \"contact\": \"示例联系人\",\n      \"phone\": \"4000000000\",\n      \"mobile\": \"4000000000\"\n    },\n    \"toAddress\": {\n      \"provinceName\": \"云南省\",\n      \"cityName\": \"昆明市\",\n      \"countyName\": \"盘龙区\",\n      \"oaid\": \"请替换为真实的加密收件人信息\"\n    }\n  }\n}",
+          "hint": "postWaybill · 下运单取号",
+          "description": "传入 waybillDTO，返回可用的运单号。",
+          "docsUrl": "https://open.jd.com/v2/#/doc/api?apiCateId=200356&apiId=100444&apiName=postWaybill&gwType=1",
+          "requestBody": true,
+          "requestBodyRequired": true,
+          "requestBodyMode": "json",
+          "paramsLocation": "body",
+          "supportsCustomMethod": true,
+          "supportsCustomSuffix": true
+        },
+        "batchPostWaybillPrintData": {
+          "name": "获取运单打印数据",
+          "method": "POST",
+          "suffix": "sp-order/v0/waybill-print-datas/batch",
+          "sample": "{\n  \"providerCode\": \"JD\",\n  \"requestId\": \"d553f7a1-a0f2-4b00-92b4-1975f3b5a45e\",\n  \"parameters\": {\n    \"key\": \"ewCustomerCode\",\n    \"value\": \"010K123456\"\n  },\n  \"waybillPrintDataList\": [\n    {\n      \"popFlag\": 1,\n      \"orderId\": 3681478008672937,\n      \"jdWaybillCode\": \"JDV009104311208\"\n    }\n  ]\n}",
+          "hint": "batchPostWaybillPrintData · 批量取密文面单",
+          "description": "批量获取运单的密文打印数据，响应体积可能较大。",
+          "docsUrl": "https://open.jd.com/v2/#/doc/api?apiCateId=200356&apiId=100462&apiName=batchPostWaybillPrintData&gwType=1",
+          "requestBody": true,
+          "requestBodyRequired": true,
+          "requestBodyMode": "json",
+          "paramsLocation": "body",
+          "supportsCustomMethod": true,
+          "supportsCustomSuffix": true
+        },
+        "listContractCarrierOutlets": {
+          "name": "获取签约网点信息",
+          "method": "GET",
+          "suffix": "sp-order/v0/contract-carrier-outlets",
+          "sample": "{}",
+          "hint": "listContractCarrierOutlets · 查询签约承运商网点",
+          "description": "按查询条件获取当前商家可用的签约承运商网点信息；GET 参数通过查询参数传递。",
+          "docsUrl": "https://open.jd.com/v2/#/doc/api?apiCateId=200356&apiId=100454&apiName=listContractCarrierOutlets&gwType=1",
+          "requestBody": false,
+          "requestBodyRequired": false,
+          "requestBodyMode": "none",
+          "paramsLocation": "query",
+          "supportsCustomMethod": true,
+          "supportsCustomSuffix": true
+        },
+        "listCarriers": {
+          "name": "获取全量承运商",
+          "method": "GET",
+          "suffix": "sp-order/v0/carriers",
+          "sample": "{}",
+          "hint": "listCarriers · 查询承运商目录",
+          "description": "获取京东 SP-API 平台支持的全量承运商信息；GET 参数通过查询参数传递。",
+          "docsUrl": "https://open.jd.com/v2/#/doc/api?apiCateId=200356&apiId=100455&apiName=listCarriers&gwType=1",
+          "requestBody": false,
+          "requestBodyRequired": false,
+          "requestBodyMode": "none",
+          "paramsLocation": "query",
+          "supportsCustomMethod": true,
+          "supportsCustomSuffix": true
+        },
+        "listPrintTemplates": {
+          "name": "获取打印模板列表",
+          "method": "GET",
+          "suffix": "sp-order/v0/print-templates",
+          "sample": "{}",
+          "hint": "listPrintTemplates · 查询打印模板",
+          "description": "按承运商等查询条件获取可用打印模板列表；GET 参数通过查询参数传递。",
+          "docsUrl": "https://open.jd.com/v2/#/doc/api?apiCateId=200356&apiId=100463&apiName=listPrintTemplates&gwType=1",
+          "requestBody": false,
+          "requestBodyRequired": false,
+          "requestBodyMode": "none",
+          "paramsLocation": "query",
+          "supportsCustomMethod": true,
+          "supportsCustomSuffix": true
+        }
+      }
+    }
+  }
+}

@@ -1,223 +1,149 @@
-# 个人工具箱 · Personal Toolbox
+# PersonalToolbox · 个人工具箱
 
-一个可扩展的 Windows 桌面工具箱。首个工具是**京东无界（JOS / SP-API）接口调试台**，并内置 JSON 工具；左侧菜单可持续加入新的个人小工具。
+一个面向 Windows 的本地桌面工具箱。当前内置 **京东 SP-API 通用请求调试台** 和 **JSON 工具**，并采用模块化结构，便于继续扩展工具和平台。
 
-- 本地优先：凭据、草稿、请求历史只保存在本机
-- 菜单化：工具注册表驱动侧栏、首页卡片、路由与快捷键
-- 版本化：每次构建的安装包、exe 文件属性、应用内「关于」页都带 SemVer 版本
-- 无需浏览器：主进程直连网关，没有本地代理服务、没有 CORS 问题
+## 功能一览
 
-![首页](docs/screenshots/home.png)
+- **京东 SP-API 调试**：可配置接口、环境、请求头、Query、请求报文和签名。
+- **请求详情与搜索**：查看最近一次发送快照；主界面和详情面板均支持 `Ctrl+F`。
+- **JSON 工具**：格式化、压缩、校验及复制。
+- **本地优先**：授权信息加密后保存在本机；自定义请求头和 Query 仅在当前运行期间保留。
+- **桌面体验**：命令面板 `Ctrl+K`、浅色/深色主题、请求历史、重启客户端按钮。
 
-![京东无界接口调试](docs/screenshots/jos-response.png)
+## 界面预览
 
-<details>
-<summary>更多界面截图</summary>
+![京东 SP-API 请求调试（冒烟测试示例数据）](docs/screenshots/jos-tester-default.png)
 
-**凭据与签名抽屉**
-
-![凭据与签名](docs/screenshots/jos-drawer.png)
-
-**JSON 工具**
+![请求详情与搜索（冒烟测试示例数据）](docs/screenshots/jos-request-details-search.png)
 
 ![JSON 工具](docs/screenshots/json-tool.png)
 
-**命令面板（Ctrl+K）**
+<details>
+<summary>更多截图</summary>
 
-![命令面板](docs/screenshots/palette.png)
+![首页](docs/screenshots/home.png)
 
-**请求历史**
+![响应报文与结构折叠](docs/screenshots/jos-response-expanded.png)
 
 ![请求历史](docs/screenshots/jos-history.png)
 
-**首页最近请求**
+![设置](docs/screenshots/settings.png)
 
-![首页最近请求](docs/screenshots/home-recent.png)
-
-**深色主题**
+![命令面板](docs/screenshots/palette.png)
 
 ![深色主题](docs/screenshots/jos-tester-dark.png)
 
-**设置**
-
-![设置](docs/screenshots/settings.png)
-
-**关于（版本与构建信息）**
-
-![关于](docs/screenshots/about.png)
-
 </details>
 
-## 功能
+## 京东 SP-API 调试台
 
-### 京东无界接口调试
+### 内置接口
 
-- 接口目录：获取运单号 `postWaybill`、获取运单打印数据 `batchPostWaybillPrintData`
-- 正式 / 预发域名切换，方法、后缀可改，按接口记住草稿
-- Token / AppKey / AppSecret + 请求身份（`vender` / `supplier` / `userPin`）
-- 自动生成 13 位时间戳与 MD5 签名，实时展示 9 个请求头与签名拼接原文
-- 自动按网关口径剥离报文中的 `\r\n`（空格、缩进保留）
-- 响应：状态码、耗时、体积、`requestId`、错误码条、JSON 高亮、大响应折叠、复制 / 保存
-- 请求历史（最近 20 条，可回填报文）
-- 生成 cURL、`Ctrl+Enter` 发送
+| 接口名称 | 英文标识 | 默认方法 |
+| --- | --- | --- |
+| 获取运单号 | `postWaybill` | POST |
+| 获取运单打印数据 | `batchPostWaybillPrintData` | POST |
+| 获取签约网点信息 | `listContractCarrierOutlets` | GET |
+| 获取全量承运商 | `listCarriers` | GET |
+| 获取打印模板列表 | `listPrintTemplates` | GET |
 
-> ⚠️ **真实环境**：填入完整且合法的报文后点击发送，就是真实下单 / 取号，会产生真实运单与费用。请先用示例 / 空报文验证流程。
+接口选项会同时显示中文名和英文标识。选择接口后，“API 链接”会打开对应的京东官方文档。接口目录、环境地址、请求方法、后缀、示例报文和接口说明由地址配置驱动。
 
-### JSON 工具
+### 请求与签名
 
-格式化、压缩、校验 JSON，输出可复制或另存为文件；支持 `Ctrl+Enter`。
+- 默认使用预发环境；接口和请求后缀初始为空。已登记环境之外的地址不能发送。
+- 方法、后缀和请求报文可按接口调整；需要时可以恢复接口配置默认值。
+- 请求头和 Query 以参数表编辑。Query 会拼入请求地址，并按京东签名规则参与签名；忽略传参的行不会发送或签名。
+- 京东系统请求头和默认 Query 由平台参数配置生成；`Content-Type` 可单独选择。
+- 时间戳、MD5 签名和验签流程由京东平台模块处理。`X-JOS-App-Secret` 默认忽略传参，但仍用于签名；取消忽略后会作为请求头发送。
+- 请求详情记录最近一次发送的实际地址、请求头、Query、签名过程、cURL 和压缩报文。该快照只保留在当前运行内存。
+- 请求报文和响应报文支持 JSON/XML 格式化、压缩；JSON 结构可展开或手动折叠。显示折叠状态不会改动原报文，复制内容遵循当前格式化/压缩显示模式。
+- 请求历史最多保留 20 条；历史记录不保存 URL 查询参数，恢复时也不会回填 Query。
 
-### 通用
+> **正式环境提示：** 正式接口请求可能产生真实业务影响，例如创建运单或产生费用。发送前请核对环境、地址和报文。
 
-- 浅色 / 深色 / 跟随系统主题，同步系统标题栏
-- 命令面板 `Ctrl+K` 快速跳转
-- 原生菜单（`Alt`）+ 应用内菜单
-- 设置页查看数据位置、加密状态、清除本机数据
-- 关于页显示版本、构建时间、commit、Electron / Chromium / Node 版本
+## 本地运行
 
-## 下载与安装
+环境要求：Windows 10/11、Node.js 20 或更高版本。
 
-当前交付版本：**v1.0.1**（安装包 / 便携版 / 安装包验收均已通过）。
-
-构建产物在 `release/` 目录（该目录不提交到 Git，发布时上传到 GitHub Releases），文件名遵循：
-
-```text
-PersonalToolbox-Setup-<version>.exe        # NSIS 安装包
-PersonalToolbox-<version>-Portable.exe     # 免安装便携版
-```
-
-例如当前版本 `v1.0.1`：
-
-```text
-PersonalToolbox-Setup-1.0.1.exe
-PersonalToolbox-1.0.1-Portable.exe
-```
-
-安装说明：
-
-1. 双击 `PersonalToolbox-Setup-<version>.exe`，按向导安装。默认安装到当前用户目录（`%LOCALAPPDATA%\Programs`），**不需要管理员权限**。
-2. 或直接运行便携版（启动时会解压到临时目录，稍慢）。
-3. 安装包未做代码签名，SmartScreen 可能提示「Windows 已保护你的电脑」；点击「更多信息 → 仍要运行」即可。若企业环境禁止未知发布者，需要自行签名。
-4. 卸载：设置 → 应用 → 个人工具箱，或开始菜单中的卸载项。
-
-## 版本规则
-
-- 版本唯一来源：`package.json` 的 `version`（SemVer）
-- 构建时写入 `src/build-info.json`（版本、commit、构建时间、发布通道）
-- 安装包 / 便携版文件名包含版本号
-- exe 文件属性、窗口标题、侧栏版本徽标、设置 / 关于页都显示同一版本
-- 每次发版产出 `release/RELEASE-<version>.md` 与 `SHA256SUMS.txt`
-- 不同版本不会互相覆盖：`PersonalToolbox-Setup-1.0.0.exe` 与 `PersonalToolbox-Setup-1.0.1.exe` 可以同时留在 `release/` 中
-
-发版：
-
-```bash
-npm run release -- patch          # 1.0.0 → 1.0.1，跑测试 + 冒烟 + 构建 + 发布说明
-npm run release -- minor          # 1.0.0 → 1.1.0
-npm run release -- 2.0.0          # 指定版本
-npm run release -- patch --skip-smoke
-```
-
-提交并打 tag 后推送到 GitHub，`.github/workflows/build.yml` 会按 tag 再构建一次并上传带版本的安装包。
-
-## 开发
-
-环境：Windows 10/11、Node.js 20+（开发使用 Node 25 / Electron 45）。
-
-```bash
+```powershell
+git clone https://github.com/4AMYYX/PersonalToolbox.git
+cd PersonalToolbox
 npm install
-npm run dev          # 启动客户端
-npm test             # 签名 / HTTP 转发 / 版本 / 接口目录 共 20 项单测
-npm run smoke        # 真实 Electron 冒烟测试：28 项断言 + 截图，失败退出码非 0
-npm run test:live    # 真实访问京东网关（假凭据，预期 400/503，不产生运单）
-npm run dist         # 构建带版本的安装包与便携版
-npm run verify:dist  # 静默安装 → 校验版本 → 启动 → 卸载
+npm run dev
 ```
 
-> 受限网络下 Electron 二进制可能无法从 GitHub 下载：
-> `ELECTRON_MIRROR=https://npmmirror.com/mirrors/electron/ npm install`
-> 构建安装器时如需镜像：
-> `ELECTRON_BUILDER_BINARIES_MIRROR=https://npmmirror.com/mirrors/electron-builder-binaries/ npm run dist`
+常用命令：
 
-### 测试说明
+```powershell
+npm test             # Node.js 单元测试
+npm run smoke        # Electron 界面冒烟检查并生成截图
+npm run test:live    # 使用测试数据访问京东网关
+npm run dist         # 构建 Windows 安装包和便携版
+npm run verify:dist  # 安装、启动和卸载验收
+```
 
-- `npm test`：MD5 已知向量 + Node crypto 对拍、签名串顺序、换行剥离、请求头、HTTP 转发（本地服务器：重定向 / gzip / 状态码 / 参数校验）、版本递增、接口目录
-- `npm run smoke`：启动真实窗口，依次访问首页 / 命令面板 / 京东工具 / 凭据抽屉 / 模拟响应 / 请求历史 / JSON 工具 / 设置 / 关于 / 深色主题，断言 DOM 并生成 `docs/screenshots/*.png`；失败退出码非 0
-- `npm run test:live`：只使用假凭据与空报文，网关返回 400/503 即视为连通；**不要**在自动化里填真实凭据
+`npm run test:live` 会连接真实京东网关。不要在自动化或测试流程中使用正式凭据或可能产生真实业务的请求报文。
 
-完整验收记录见 [docs/TEST-REPORT.md](docs/TEST-REPORT.md)。
+测试范围和最近一次验收记录见[测试报告](docs/TEST-REPORT.md)。
 
 ## 项目结构
 
 ```text
-.
-├─ electron-builder.yml        # 打包 / NSIS / 版本化文件名
-├─ CHANGELOG.md                # 版本变更记录
-├─ build/icon.svg|png|ico      # 应用图标
-├─ scripts/
-│  ├─ build-info.mjs           # 版本 + commit + 构建时间
-│  ├─ release.mjs              # 一键发版
-│  ├─ verify-dist.ps1          # 安装包验收
-│  └─ make-icon.mjs            # 由 SVG 生成 png/ico（需临时安装 sharp）
-├─ src/main/                   # 主进程：窗口、协议、安全、IPC、HTTP
-│  ├─ http-core.js             # 可单测的 HTTP 转发核心
-│  └─ ipc/{http,store,app}.js
-├─ src/preload/index.cjs       # contextBridge 白名单 API
-├─ src/renderer/
-│  ├─ app.js                   # 启动、路由、主题、侧栏
-│  ├─ core/                    # 注册表 / 路由 / 状态 / DOM / JSON / 图标
-│  ├─ components/              # 侧栏、顶栏、命令面板
-│  ├─ styles/                  # 设计令牌 + 布局 + 组件 + 工具样式
-│  ├─ tools/                   # 每个工具一个目录 + manifest
-│  │  ├─ home/  jos-tester/  json-tool/  settings/  about/
-│  └─ dev/smoke.js             # 仅 ?smoke=1 加载
-└─ tests/                      # node:test 单测 + live 连通性脚本
+src/
+├─ main/                   # Electron 主进程、IPC、HTTP 传输和安全边界
+│  ├─ signers/             # 按平台注册的签名器入口
+│  └─ ipc/                 # 应用、请求和本机数据处理
+├─ platforms/              # 平台隔离目录
+│  └─ jd-sp-api/
+│     ├─ address-config.json
+│     ├─ main/              # 京东主进程逻辑
+│     └─ renderer/          # 京东接口、参数、校验和签名逻辑
+├─ preload/                 # 渲染进程可用的白名单 API
+├─ renderer/                # 页面、通用组件、样式和工具
+└─ shared/                  # 主进程与渲染进程共用模块
+tests/                      # Node.js 自动化测试
+docs/                       # 设计、验收报告、扩展指南和截图
 ```
 
-## 新增一个工具
+京东地址配置和参数配置可在 **设置 → 本地数据** 中查看、编辑并保存；配置校验通过后立即生效。新增平台时，将平台规则放入独立目录，并通过平台注册入口接入公共请求流程。
 
-三步：
+新增普通工具的步骤和代码约定见[新增工具指南](docs/ADD_A_TOOL.md)；平台边界与请求流程见[技术设计](docs/DESIGN.md)。
 
-1. 新建 `src/renderer/tools/my-tool/index.js`，导出一个 manifest（`id/title/group/icon/mount`）。
-2. 在 `src/renderer/tools/index.js` 里 import 并加入 `TOOLS` 数组。
-3. （可选）在 `src/main/menu.js` 加原生菜单项；在 `src/renderer/index.html` 加样式文件。
+## 本机数据与安全
 
-详细模板与约定见 [docs/ADD_A_TOOL.md](docs/ADD_A_TOOL.md)，整体设计见 [docs/DESIGN.md](docs/DESIGN.md)。
+应用数据位于 `%APPDATA%\PersonalToolbox\`，主要包括：
 
-## 数据与安全
+- `settings.json`：主题和应用设置、地址/参数配置、接口方法/后缀/报文草稿、请求历史及授权数据。
+- `window-state.json`：窗口位置和大小。
+- `logs/main.log`：应用运行日志。
 
-- 所有数据保存在 `%APPDATA%\PersonalToolbox\`：
-  - `settings.json`：主题、草稿、请求历史；AppSecret 使用 Windows DPAPI（Electron `safeStorage`）加密
-  - `window-state.json`：窗口位置与大小
-  - `logs/main.log`：运行日志（不含凭据）
-- AppSecret 只在本地参与签名，不会出现在任何请求头或日志中
-- 渲染进程启用 `contextIsolation` + `sandbox`，无 Node 权限；所有系统能力走白名单 IPC
-- 严格 CSP，禁止页面导航 / 新窗口 / 权限申请
-- 无遥测、无统计上报；仅在点击「发送」时访问接口域名（`api-cn.jd.com` / `api-cn-pre.jd.com`）
-- 构建产物未做代码签名
+授权凭据和授权历史使用 Electron `safeStorage` 加密后保存。自定义请求头和 Query 草稿不会写入本机文件；请求历史会移除 URL Query，但会保存请求报文及请求结果。设置页可以清除本机数据。
 
-## 提交到 GitHub
+首次加载新版地址配置时会进行一次数据迁移：清理旧请求历史、接口草稿、授权历史和已保存凭据；迁移标记会阻止后续启动重复清理。其他设置保留。
 
-仓库已在本地初始化并提交。创建远程仓库后：
+`X-JOS-App-Secret` 默认不作为请求头发送，但可在参数表中取消忽略。请求详情显示实际发送快照且不遮罩敏感值；分享截图、cURL 或请求详情前请检查其中是否包含凭据。
 
-```bash
-git remote add origin https://github.com/<你的账号>/personal-toolbox.git
-git push -u origin main
+渲染进程启用 `contextIsolation` 和 sandbox，通过白名单 IPC 调用系统能力；应用限制页面导航、外部窗口和权限申请。应用不发送遥测数据，仅在用户发起请求时连接目标网关。
 
-# 发版（可选）
-npm run release -- patch
-git add -A
-git commit -m "release: v1.0.1"
-git tag -a v1.0.1 -m "个人工具箱 v1.0.1"
-git push origin main --tags
+## 版本与构建
+
+版本号以 `package.json` 为准。当前项目版本为 **v1.0.1**；构建产物默认写入 `release/`，该目录不纳入 Git。
+
+```powershell
+npm run release -- patch          # 升级补丁版本并构建
+npm run release -- minor          # 升级次版本
+npm run release -- 2.0.0          # 指定版本
 ```
 
-推送 tag 后 Actions 会构建并上传 `PersonalToolbox-Setup-<version>.exe` 等产物，可直接创建 GitHub Release。
+构建包含 Windows NSIS 安装包和便携版。安装包尚未进行代码签名，Windows SmartScreen 可能显示未知发布者提示。
 
-## 技术栈
+## GitHub
 
-Electron 45 · 原生 ES Modules · 自研轻量组件 · electron-builder（NSIS / Portable）· Node `node:test` · GitHub Actions。无前端框架、无打包器，改完代码重启即可生效。
+仓库：[4AMYYX/PersonalToolbox](https://github.com/4AMYYX/PersonalToolbox)。主界面“关于”旁的 GitHub 图标也会打开此仓库。
 
-## License
+## 技术栈与许可证
 
-[MIT](LICENSE) © 2026 YYYYX
+Electron 45、原生 ES Modules、Node.js `node:test`、electron-builder。界面不依赖前端框架或打包器。
+
+项目采用 [MIT License](LICENSE)，版权归 YYYYX 所有（2026）。

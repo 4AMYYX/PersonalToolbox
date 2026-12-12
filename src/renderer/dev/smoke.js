@@ -18,6 +18,12 @@ export async function runSmoke({ store, router, errors, version, appInfo }) {
   const results = [];
   const initialSettings = structuredClone(store.settings);
   const initialHistory = structuredClone(store.history);
+  const initialCredentials = store.credentials ? structuredClone(store.credentials) : null;
+  const staleSmokeCredentialIds = store.credentialHistory
+    .filter((record) => record?.appKey === 'smoke-app-key' && record?.token === 'smoke-token')
+    .map((record) => record.id);
+  for (const id of staleSmokeCredentialIds) await store.deleteCredentialHistory(id);
+  const initialCredentialHistoryIds = new Set(store.credentialHistory.map((record) => String(record.id)));
   const record = (name, ok, detail = '') => {
     results.push({ name, ok: Boolean(ok), detail: String(detail) });
     console.log(`[smoke] ${ok ? 'PASS' : 'FAIL'} ${name}${detail ? ' — ' + detail : ''}`);
@@ -50,10 +56,102 @@ export async function runSmoke({ store, router, errors, version, appInfo }) {
     record('首页路由', Boolean(document.querySelector('.home-page')));
     record('首页工具卡片', document.querySelectorAll('.tool-card').length >= 3, `${document.querySelectorAll('.tool-card').length} 张`);
     await capture('home');
+    const restartButton = document.querySelector('[data-testid="restart-client"]');
+    record('首页顶部显示重启客户端按钮', Boolean(restartButton?.closest('.topbar__actions')));
+    restartButton?.click();
+    await sleep(80);
+    record('点击重启按钮先请求确认', document.querySelector('.modal-overlay .modal-card[aria-label="重启客户端"]')?.textContent.includes('未保存的临时报文'));
+    document.querySelector('.modal-overlay .modal-card__actions .btn--ghost')?.click();
+    await sleep(210);
+    record('取消确认后客户端保持运行', !document.querySelector('.modal-overlay .modal-card[aria-label="重启客户端"]') && Boolean(document.querySelector('.home-page')));
 
     await clickTool('jos-tester');
     record('京东 SP-API 平台挂载', Boolean(document.querySelector('.jos-page')));
+    record('京东 SP-API 主界面保留重启按钮', Boolean(document.querySelector('[data-testid="restart-client"]')));
     const josPage = document.querySelector('.jos-page');
+    josPage?.__setDemoCredentials?.();
+    const authActions = document.querySelector('.jos-auth-actions');
+    const contentTypeCard = document.querySelector('[data-testid="jos-content-type-section"]');
+    const contentTypeWidth = contentTypeCard?.getBoundingClientRect().width || 0;
+    const parametersWidth = document.querySelector('.jos-parameters')?.getBoundingClientRect().width || 0;
+    record('授权按钮位于请求参数与报文之间并左对齐', authActions?.previousElementSibling?.classList.contains('jos-parameters') && authActions?.nextElementSibling?.classList.contains('jos-split') && getComputedStyle(authActions).justifyContent === 'flex-start');
+    record('Content-Type 卡片纵向排列并占一半宽度', getComputedStyle(contentTypeCard).flexDirection === 'column' && parametersWidth > 0 && Math.abs(contentTypeWidth / parametersWidth - 0.5) < 0.02 && contentTypeCard.querySelector('option[value=""]')?.textContent === '');
+    const addressCard = document.querySelector('.jos-address-card');
+    const scrollRegion = document.querySelector('[data-testid="jos-scroll-region"]');
+    record('请求地址卡片统一包含接口行和实际地址行', addressCard?.contains(document.querySelector('[data-testid="jos-api"]')) && addressCard?.contains(document.querySelector('[data-testid="jos-request-url"]')) && addressCard.querySelector('.section-heading')?.textContent === '请求地址' && !document.querySelector('.jos-row__heading'));
+    record('请求地址卡片固定在滚动区外', addressCard?.parentElement === josPage && scrollRegion?.parentElement === josPage && getComputedStyle(josPage).overflowY === 'hidden' && getComputedStyle(scrollRegion).overflowY === 'auto' && scrollRegion.scrollHeight > scrollRegion.clientHeight);
+    record('地址栏不显示独立 cURL 按钮', !document.querySelector('[data-testid="jos-curl"]'));
+    record('cURL 查看和复制入口位于请求详情', Boolean(document.querySelector('.request-details__section[data-section="curl"] .request-details__copy')));
+    const paramHeader = document.querySelector('.jos-params-table thead th:nth-child(3)');
+    const paramName = document.querySelector('.jos-params-table tbody .jos-param__system-key');
+    const paramValue = document.querySelector('.jos-params-table tbody .jos-param__value');
+    const readOnlySignMethod = getComputedStyle(document.querySelector('[data-row-id="system-signMethod"] .jos-param__readonly'));
+    const readOnlyJosContentType = getComputedStyle(document.querySelector('[data-row-id="system-josContentType"] .jos-param__readonly'));
+    const parameterValueFont = getComputedStyle(paramValue);
+    const parameterNameFont = getComputedStyle(paramName);
+    const queryKeyFont = getComputedStyle(document.querySelector('.jos-params-section--query .jos-param__key'));
+    const queryValueFont = getComputedStyle(document.querySelector('.jos-params-section--query .jos-param__value'));
+    const parameterFontMetrics = {
+      headerWeight: getComputedStyle(paramHeader).fontWeight,
+      name: { family: parameterNameFont.fontFamily, size: parameterNameFont.fontSize, weight: parameterNameFont.fontWeight },
+      value: { family: parameterValueFont.fontFamily, size: parameterValueFont.fontSize, weight: parameterValueFont.fontWeight },
+      readOnlySignMethod: { family: readOnlySignMethod.fontFamily, size: readOnlySignMethod.fontSize, weight: readOnlySignMethod.fontWeight },
+      readOnlyJosContentType: { family: readOnlyJosContentType.fontFamily, size: readOnlyJosContentType.fontSize, weight: readOnlyJosContentType.fontWeight },
+      queryKey: { family: queryKeyFont.fontFamily, size: queryKeyFont.fontSize, weight: queryKeyFont.fontWeight },
+      queryValue: { family: queryValueFont.fontFamily, size: queryValueFont.fontSize, weight: queryValueFont.fontWeight }
+    };
+    record('参数表标题加粗，参数名和值统一使用 Arial 并加大加粗', getComputedStyle(paramHeader).fontWeight === '700'
+      && parameterNameFont.fontFamily.toLowerCase().includes('arial')
+      && parameterValueFont.fontFamily.toLowerCase().includes('arial')
+      && parameterNameFont.fontSize === '11.5px'
+      && parameterValueFont.fontSize === '12.5px'
+      && parameterNameFont.fontWeight === '700'
+      && parameterValueFont.fontWeight === '700'
+      && readOnlySignMethod.fontFamily.toLowerCase().includes('arial')
+      && readOnlySignMethod.fontSize === '12.5px'
+      && readOnlySignMethod.fontWeight === '700'
+      && readOnlyJosContentType.fontFamily.toLowerCase().includes('arial')
+      && readOnlyJosContentType.fontSize === '12.5px'
+      && readOnlyJosContentType.fontWeight === '700'
+      && queryKeyFont.fontFamily.toLowerCase().includes('arial')
+      && queryValueFont.fontFamily.toLowerCase().includes('arial')
+      && queryKeyFont.fontWeight === '700'
+      && queryValueFont.fontWeight === '700', JSON.stringify(parameterFontMetrics));
+    record('字体样例入口和预览弹框已移除', !document.querySelector('[data-testid="jos-font-picker"]') && !document.querySelector('.parameter-font-dialog'));
+    const configuredHeaderRows = Array.from(document.querySelectorAll('.jos-params-section--headers tbody tr'));
+    const headerTableWrap = document.querySelector('.jos-params-section--headers .jos-params-table-wrap');
+    const headerVisibleHeight = document.querySelector('.jos-params-section--headers thead').getBoundingClientRect().height
+      + configuredHeaderRows.slice(0, 8).reduce((height, row) => height + row.getBoundingClientRect().height, 0);
+    record('请求头默认完整显示8行', configuredHeaderRows.length === 8 && headerTableWrap.clientHeight >= headerVisibleHeight - 1, `${configuredHeaderRows.length} 行 / ${headerTableWrap.clientHeight}px 可视高度`);
+    const headerFooter = document.querySelector('[data-testid="jos-headers-footer"]');
+    const headerFooterRect = headerFooter?.getBoundingClientRect();
+    const headerSectionRect = document.querySelector('[data-testid="jos-headers-section"]')?.getBoundingClientRect();
+    record('请求头操作按钮位于卡片底部右侧', headerFooter?.previousElementSibling?.classList.contains('jos-params-table-wrap') && getComputedStyle(headerFooter).justifyContent === 'flex-end' && headerFooterRect?.right >= headerSectionRect?.right - 2);
+    const queryFooter = document.querySelector('[data-testid="jos-query-footer"]');
+    const queryFooterRect = queryFooter?.getBoundingClientRect();
+    const querySectionRect = document.querySelector('[data-testid="jos-query-section"]')?.getBoundingClientRect();
+    record('请求参数操作按钮位于卡片底部右侧', queryFooter?.previousElementSibling?.classList.contains('jos-params-table-wrap') && getComputedStyle(queryFooter).justifyContent === 'flex-end' && queryFooterRect?.right >= querySectionRect?.right - 2);
+    const guidanceText = [
+      '京东 SP-API 平台通用请求调试 · 平台签名由主进程处理，请求直连已登记网关',
+      '系统请求头按配置生成；App-Secret 用于签名，默认忽略发送。',
+      '这些参数会拼接到 URL；是否参与签名由当前平台规则决定。',
+      '通用请求模式：手动填写 JSON/XML 请求报文',
+      '选择接口后可载入示例，也可以直接填写通用请求报文。',
+      '填好凭据与报文后点击发送，响应会显示在这里。'
+    ];
+    record('已移除指定的辅助提示文案', guidanceText.every((text) => !josPage.textContent.includes(text))
+      && document.querySelector('[data-testid="jos-body"]')?.placeholder === '');
+    const valueControls = Array.from(document.querySelectorAll('.jos-param__value-cell .jos-param__value'));
+    const valueControlsAligned = valueControls.length > 0 && valueControls.every((control) => {
+      const cell = control.closest('td');
+      const cellStyle = getComputedStyle(cell);
+      const controlStyle = getComputedStyle(control);
+      const cellStart = cell.getBoundingClientRect().left + parseFloat(cellStyle.borderLeftWidth) + parseFloat(cellStyle.paddingLeft);
+      const valueStart = control.getBoundingClientRect().left + parseFloat(controlStyle.borderLeftWidth) + parseFloat(controlStyle.paddingLeft);
+      return controlStyle.textAlign === 'left' && Math.abs(valueStart - cellStart) <= 2;
+    });
+    record('请求头和参数输入框/下拉框从参数值列左边界对齐', valueControlsAligned);
+    record('请求报文模板包含下载按钮', Boolean(document.querySelector('[data-testid="jos-request-download"]')));
 
     const apiSelect = document.querySelector('[data-testid="jos-api"]');
     const apiOptions = Array.from(apiSelect?.options || []);
@@ -81,6 +179,8 @@ export async function runSmoke({ store, router, errors, version, appInfo }) {
       document.querySelector('[data-testid="jos-request-url"]')?.value || '未找到请求地址'
     );
     await capture('jos-tester-default');
+    record('Accept 不显示为可编辑参数', !Array.from(document.querySelectorAll('.jos-params-section--headers .jos-param__key')).some((node) => (node.value || node.textContent).trim() === 'Accept'));
+    record('Accept 仍用于实际请求且不进入签名字段', Boolean(josPage?.__getConfiguredHeaderRows?.().some((row) => row.key === 'Accept' && row.signable === false)));
 
     // 空选择是回归检查；后续交互需要先显式选择一个接口。
     if (apiSelect && apiIds.has('postWaybill')) {
@@ -99,11 +199,39 @@ export async function runSmoke({ store, router, errors, version, appInfo }) {
       ? `${DOMAINS[domainSelect.value].url}/${selectedApi.suffix}`
       : '';
     record('接口路径填写后地址精确匹配', Boolean(expectedUrl && suffix?.value === selectedApi?.suffix && document.querySelector('[data-testid="jos-request-url"]')?.value === expectedUrl));
+    const blankQueryRow = document.querySelector('.jos-params-section--query tbody tr');
+    record('空 Query 默认显示无提示文字的空白 Key-Value 行', document.querySelectorAll('.jos-params-section--query tbody tr').length === 1 && blankQueryRow?.classList.contains('is-placeholder') && blankQueryRow?.querySelector('.jos-param__key')?.value === '' && blankQueryRow?.querySelector('.jos-param__value')?.value === '' && blankQueryRow?.querySelector('.jos-param__key')?.getAttribute('placeholder') === '' && blankQueryRow?.querySelector('.jos-param__value')?.getAttribute('placeholder') === '' && blankQueryRow?.querySelector('.jos-param__ignore')?.disabled === true);
     const sampleButton = document.querySelector('.jos-request-tools button[title="示例"]');
     if (sampleButton) sampleButton.click();
     await sleep(160);
     const bodyValue = document.querySelector('[data-testid="jos-body"]')?.value || '';
     record('填充示例报文', bodyValue.includes('waybillDTO'), `${bodyValue.length} 字符`);
+    const pageSearch = document.querySelector('[data-testid="jos-page-search"]');
+    const pageSearchInput = document.querySelector('[data-testid="jos-page-search-input"]');
+    const searchBodyControl = document.querySelector('[data-testid="jos-body"]');
+    const searchAddressControl = document.querySelector('[data-testid="jos-request-url"]');
+    let bodyFocusAttempts = 0;
+    let addressFocusAttempts = 0;
+    const originalBodyFocus = searchBodyControl?.focus?.bind(searchBodyControl);
+    const originalAddressFocus = searchAddressControl?.focus?.bind(searchAddressControl);
+    if (searchBodyControl) searchBodyControl.focus = (...args) => { bodyFocusAttempts += 1; return originalBodyFocus?.(...args); };
+    if (searchAddressControl) searchAddressControl.focus = (...args) => { addressFocusAttempts += 1; return originalAddressFocus?.(...args); };
+    record('主界面搜索默认隐藏', pageSearch?.hidden === true);
+    document.dispatchEvent(new KeyboardEvent('keydown', { key: 'f', ctrlKey: true, bubbles: true, cancelable: true }));
+    await sleep(30);
+    record('主界面 Ctrl+F 打开搜索栏', pageSearch?.hidden === false);
+    if (pageSearchInput) {
+      pageSearchInput.value = 'waybillDTO';
+      pageSearchInput.dispatchEvent(new Event('input', { bubbles: true }));
+    }
+    record('主界面搜索可定位请求报文且不抢搜索焦点', document.querySelector('[data-testid="jos-page-search-count"]')?.textContent === '1 / 1' && document.querySelector('[data-testid="jos-body"]')?.classList.contains('jos-page-search__control-match') && bodyFocusAttempts === 0);
+    if (pageSearchInput) {
+      pageSearchInput.value = 'https';
+      pageSearchInput.dispatchEvent(new Event('input', { bubbles: true }));
+    }
+    record('命中请求地址后仍可继续输入搜索词', pageSearchInput?.value === 'https' && Boolean(document.querySelector('[data-testid="jos-request-url"].jos-page-search__control-match')) && addressFocusAttempts === 0);
+    pageSearchInput?.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true, cancelable: true }));
+    record('Esc 关闭主界面搜索并清除选中标记', pageSearch?.hidden === true && !document.querySelector('.jos-page mark.request-details__match'));
     record('请求报文标题与编辑区', document.querySelector('.jos-page .panel__title')?.textContent === '请求报文' && bodyValue.length > 0);
     const requestFormatButton = document.querySelector('.jos-request-tools [aria-label="格式化报文"]');
     const requestCompressButton = document.querySelector('.jos-request-tools [aria-label="压缩报文"]');
@@ -118,24 +246,27 @@ export async function runSmoke({ store, router, errors, version, appInfo }) {
     document.querySelector('[data-testid="jos-open-credentials"]')?.click();
     await sleep(320);
     record('请求详情抽屉打开', document.querySelector('[data-testid="jos-request-details"]')?.classList.contains('is-open'));
-    record('发送前不预览签名', document.querySelector('[data-row-id="system-sign"] .jos-param__readonly')?.textContent === '发送后生成');
+    record('发送前签名提示为验签发送后生成', document.querySelector('[data-row-id="system-sign"] .jos-param__readonly')?.textContent === '验签发送后生成');
     record('系统请求头参数行', document.querySelectorAll('.jos-params-section--headers tbody tr.is-system').length >= 7);
     record('App-Secret 默认忽略发送', document.querySelector('.jos-params-section--headers [aria-label="忽略传参：X-JOS-App-Secret"]')?.checked === true);
     record('自动时间戳行可见', Boolean(document.querySelector('[data-testid="jos-header-timestamp"]')?.readOnly && document.querySelector('[data-testid="jos-timestamp-auto"]')?.checked));
-    record('发送前详情为空', document.querySelector('.request-details__empty-state')?.textContent.includes('还没有已发送的请求'));
+    record('发送前详情为空', document.querySelector('.request-details__section[data-section="headers"] .request-details__empty')?.textContent.includes('发送请求后'));
+    const emptyCurlSection = document.querySelector('.request-details__section[data-section="curl"]');
+    emptyCurlSection?.querySelector('summary')?.click();
+    await sleep(60);
+    record('发送前详情中的 cURL 无命令', emptyCurlSection?.open === true && !emptyCurlSection.querySelector('.request-details__curl')?.textContent.trim());
     await capture('jos-details-empty');
     document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
     await sleep(300);
     record('请求详情抽屉关闭', !document.querySelector('[data-testid="jos-request-details"]')?.classList.contains('is-open'));
-    document.querySelector('[data-testid="jos-curl"]')?.click();
-    await sleep(80);
-    record('发送前查看 cURL 不计算签名', !document.querySelector('.jos-curl-dialog__command') && document.querySelector('[data-row-id="system-sign"] .jos-param__readonly')?.textContent === '发送后生成');
+    record('发送前详情不生成签名', document.querySelector('[data-row-id="system-sign"] .jos-param__readonly')?.textContent === '验签发送后生成');
 
     const addHeader = document.querySelector('[data-testid="jos-headers-add"]');
     addHeader?.click();
     const customHeaderRow = document.querySelector('.jos-params-section--headers tbody tr:last-child');
     const customHeaderKey = customHeaderRow?.querySelector('.jos-param__key');
     const customHeaderValue = customHeaderRow?.querySelector('.jos-param__value');
+    record('新增请求头名称和值输入框不显示占位提示', customHeaderKey?.getAttribute('placeholder') === '' && customHeaderValue?.getAttribute('placeholder') === '');
     if (customHeaderKey) {
       customHeaderKey.value = 'X-Smoke-Header';
       customHeaderKey.dispatchEvent(new Event('input', { bubbles: true }));
@@ -145,14 +276,8 @@ export async function runSmoke({ store, router, errors, version, appInfo }) {
       customHeaderValue.dispatchEvent(new Event('input', { bubbles: true }));
     }
     record('自定义请求头新增与编辑', customHeaderKey?.value === 'X-Smoke-Header' && customHeaderValue?.value === 'memory-only');
-    const customHeaderId = customHeaderRow?.dataset.rowId;
-    const headerRowsBeforeMove = Array.from(document.querySelectorAll('.jos-params-section--headers tbody tr'));
-    const headerIndexBeforeMove = headerRowsBeforeMove.findIndex((row) => row.dataset.rowId === customHeaderId);
-    customHeaderRow?.querySelector('.jos-param__drag')?.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowUp', bubbles: true }));
-    const headerRowsAfterMove = Array.from(document.querySelectorAll('.jos-params-section--headers tbody tr'));
-    const headerIndexAfterMove = headerRowsAfterMove.findIndex((row) => row.dataset.rowId === customHeaderId);
-    record('请求头可调整顺序', headerIndexAfterMove === headerIndexBeforeMove - 1);
-
+    const headerWrapAfterNinthRow = document.querySelector('.jos-params-section--headers .jos-params-table-wrap');
+    record('超过8行后请求头列表出现内部滚动', document.querySelectorAll('.jos-params-section--headers tbody tr').length === 9 && headerWrapAfterNinthRow.scrollHeight > headerWrapAfterNinthRow.clientHeight);
     document.querySelector('[data-testid="jos-headers-add"]')?.click();
     const deleteHeaderRow = document.querySelector('.jos-params-section--headers tbody tr:last-child');
     const deleteHeaderName = deleteHeaderRow?.querySelector('.jos-param__key');
@@ -160,13 +285,37 @@ export async function runSmoke({ store, router, errors, version, appInfo }) {
       deleteHeaderName.value = 'X-Smoke-Delete';
       deleteHeaderName.dispatchEvent(new Event('input', { bubbles: true }));
     }
-    const deleteHeaderCheckbox = deleteHeaderRow?.querySelector('.jos-param__select');
+    const deleteHeaderId = deleteHeaderRow?.dataset.rowId;
+    const headerRowsBeforeMove = Array.from(document.querySelectorAll('.jos-params-section--headers tbody tr'));
+    const headerIndexBeforeMove = headerRowsBeforeMove.findIndex((row) => row.dataset.rowId === deleteHeaderId);
+    deleteHeaderRow?.querySelector('.jos-param__drag')?.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowUp', bubbles: true }));
+    const headerRowsAfterMove = Array.from(document.querySelectorAll('.jos-params-section--headers tbody tr'));
+    const headerIndexAfterMove = headerRowsAfterMove.findIndex((row) => row.dataset.rowId === deleteHeaderId);
+    record('自定义请求头可调整顺序且系统头固定', headerIndexAfterMove === headerIndexBeforeMove - 1 && headerRowsAfterMove.slice(0, 8).every((row) => row.classList.contains('is-system')));
+    const deleteHeaderCheckbox = document.querySelector(`.jos-params-section--headers tbody tr[data-row-id="${CSS.escape(deleteHeaderId || '')}"] .jos-param__select`);
     if (deleteHeaderCheckbox) {
       deleteHeaderCheckbox.checked = true;
       deleteHeaderCheckbox.dispatchEvent(new Event('change', { bubbles: true }));
     }
     document.querySelector('[data-testid="jos-headers-remove"]')?.click();
     record('请求头可删除选中行', !Array.from(document.querySelectorAll('.jos-params-section--headers tbody tr')).some((row) => row.querySelector('.jos-param__key')?.value === 'X-Smoke-Delete'));
+
+    document.querySelector('[data-testid="jos-headers-reset"]')?.click();
+    await sleep(100);
+    const configuredAuthorizationFields = store.settings.jos?.parameterConfig?.platforms?.['jd-sp-api']?.authorizationFieldIds || ['appKey', 'token', 'secret'];
+    const resetCustomHeader = Array.from(document.querySelectorAll('.jos-params-section--headers tbody tr')).find((row) => row.querySelector('.jos-param__key')?.value === 'X-Smoke-Header');
+    const resetIdentity = document.querySelector('[data-row-id="system-identity"] .jos-param__value')?.value;
+    const resetTimestamp = document.querySelector('[data-testid="jos-header-timestamp"]')?.value || '';
+    record(
+      '请求头重置只清空授权字段和自定义头值',
+      configuredAuthorizationFields.every((fieldId) => document.querySelector(`[data-row-id="system-${CSS.escape(fieldId)}"] .jos-param__value`)?.value === '')
+        && resetCustomHeader?.querySelector('.jos-param__key')?.value === 'X-Smoke-Header'
+        && resetCustomHeader?.querySelector('.jos-param__value')?.value === ''
+        && resetIdentity === 'vender'
+        && /^\d{13}$/.test(resetTimestamp)
+        && document.querySelector('[data-testid="jos-timestamp-auto"]')?.checked
+    );
+    josPage?.__setDemoCredentials?.();
 
     document.querySelector('[data-testid="jos-query-add"]')?.click();
     let queryRow = document.querySelector('.jos-params-section--query tbody tr:last-child');
@@ -181,20 +330,45 @@ export async function runSmoke({ store, router, errors, version, appInfo }) {
       queryValue.dispatchEvent(new Event('input', { bubbles: true }));
     }
     await sleep(140);
-    record('Query 参数拼接并编码', document.querySelector('[data-testid="jos-request-url"]')?.value.includes('scopeSet=consignee+info'));
+    const encodedQueryUrl = document.querySelector('[data-testid="jos-request-url"]')?.value || '';
+    record('Query 参数拼接并编码', encodedQueryUrl.includes('scopeSet=consignee+info'), encodedQueryUrl);
 
     const originalApiId = apiSelect.value;
-    const secondApiId = APIS.find((api) => api.id !== originalApiId)?.id;
-    if (secondApiId) {
-      apiSelect.value = secondApiId;
+    if (originalApiId !== 'listCarriers') {
+      apiSelect.value = 'listCarriers';
       apiSelect.dispatchEvent(new Event('change', { bubbles: true }));
       await sleep(110);
       record('请求头跨接口共享', Array.from(document.querySelectorAll('.jos-params-section--headers .jos-param__key')).some((node) => (node.value || node.textContent) === 'X-Smoke-Header'));
-      record('Query 参数按接口隔离', document.querySelectorAll('.jos-params-section--query tbody tr').length === 0);
+      record('切换接口按配置重建默认 Query', document.querySelectorAll('.jos-params-section--query tbody tr').length === 1 && document.querySelector('.jos-params-section--query .jos-param__key')?.value === 'scopeSet' && document.querySelector('.jos-params-section--query .jos-param__value')?.value === 'all');
+      document.querySelector('[data-testid="jos-query-add"]')?.click();
+      const extraQueryRow = document.querySelector('.jos-params-section--query tbody tr:last-child');
+      const extraQueryKey = extraQueryRow?.querySelector('.jos-param__key');
+      const extraQueryValue = extraQueryRow?.querySelector('.jos-param__value');
+      if (extraQueryKey) {
+        extraQueryKey.value = 'smokeExtra';
+        extraQueryKey.dispatchEvent(new Event('input', { bubbles: true }));
+      }
+      if (extraQueryValue) {
+        extraQueryValue.value = 'discard-me';
+        extraQueryValue.dispatchEvent(new Event('input', { bubbles: true }));
+      }
+      document.querySelector('[data-testid="jos-query-reset"]')?.click();
+      await sleep(100);
+      const queryAfterReset = document.querySelector('.jos-params-section--query tbody tr');
+      record(
+        'Query 重置移除自定义行并恢复接口默认参数',
+        document.querySelectorAll('.jos-params-section--query tbody tr').length === 1
+          && queryAfterReset?.querySelector('.jos-param__key')?.value === 'scopeSet'
+          && queryAfterReset?.querySelector('.jos-param__value')?.value === 'all'
+      );
       apiSelect.value = originalApiId;
       apiSelect.dispatchEvent(new Event('change', { bubbles: true }));
       await sleep(110);
-      record('切回接口恢复会话内 Query', document.querySelector('.jos-params-section--query .jos-param__key')?.value === 'scopeSet');
+      const blankAfterSwitch = document.querySelector('.jos-params-section--query tbody tr');
+      record('切回无默认参数接口显示空白占位行', document.querySelectorAll('.jos-params-section--query tbody tr').length === 1 && blankAfterSwitch?.classList.contains('is-placeholder') && blankAfterSwitch?.querySelector('.jos-param__key')?.value === '');
+      document.querySelector('[data-testid="jos-query-reset"]')?.click();
+      const blankAfterReset = document.querySelector('.jos-params-section--query tbody tr');
+      record('无默认 Query 的接口重置后保留空白占位行', document.querySelectorAll('.jos-params-section--query tbody tr').length === 1 && blankAfterReset?.classList.contains('is-placeholder') && blankAfterReset?.querySelector('.jos-param__key')?.value === '');
     }
 
     const currentRequestUrl = document.querySelector('[data-testid="jos-request-url"]')?.value || '';
@@ -224,29 +398,61 @@ export async function runSmoke({ store, router, errors, version, appInfo }) {
     });
     document.querySelector('[data-testid="jos-query-remove"]')?.click();
     await sleep(100);
+    const blankAfterDelete = document.querySelector('.jos-params-section--query tbody tr');
+    record('删除全部 Query 后保留不发送占位行', document.querySelectorAll('.jos-params-section--query tbody tr').length === 1 && blankAfterDelete?.classList.contains('is-placeholder') && !document.querySelector('[data-testid="jos-request-url"]')?.value.includes('?'));
 
     const pageForDemo = document.querySelector('.jos-page');
     const sentDemo = pageForDemo?.__renderDemoRequest?.();
-    record('发送快照包含完整签名', /^[0-9A-F]{32}$/.test(sentDemo?.sign || '') && sentDemo?.headers?.['X-JOS-Sign'] === sentDemo?.sign);
-    document.querySelector('[data-testid="jos-curl"]')?.click();
+    record('发送快照包含验签结果与 Accept', sentDemo?.sign === 'SMOKE-SIGN' && sentDemo?.headers?.['X-JOS-Sign'] === sentDemo?.sign && sentDemo?.headers?.Accept === 'application/json' && !sentDemo?.sortedEntries?.some((entry) => entry.key === 'Accept'));
+    document.querySelector('[data-testid="jos-open-credentials"]')?.click();
     await sleep(90);
-    const curlCommand = document.querySelector('.jos-curl-dialog__command')?.textContent || '';
-    record('cURL 复用最近一次发送快照', curlCommand.includes(sentDemo?.url || '\u0000') && curlCommand.includes(`X-JOS-Sign: ${sentDemo?.sign || ''}`));
+    const curlSection = document.querySelector('.request-details__section[data-section="curl"]');
+    curlSection?.querySelector('summary')?.click();
+    await sleep(70);
+    const curlCommand = curlSection?.querySelector('.request-details__curl')?.textContent || '';
+    record('请求详情 cURL 复用最近一次发送快照且提供复制', curlCommand.includes(sentDemo?.url || '\u0000') && curlCommand.includes(`X-JOS-Sign: ${sentDemo?.sign || ''}`) && Boolean(curlSection?.querySelector('.request-details__copy')));
     document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
     await sleep(170);
     document.querySelector('[data-testid="jos-open-credentials"]')?.click();
     await sleep(140);
-    document.querySelector('.request-details__tabs button:nth-child(3)')?.click();
-    await sleep(70);
+    record('请求详情显示实际请求地址且位于请求头之前', document.querySelector('.request-details__section[data-section="url"]')?.nextElementSibling?.dataset.section === 'headers' && document.querySelector('[data-testid="jos-request-details-url"]')?.textContent === sentDemo?.url);
     record('请求详情展示发送头、参数和签名', document.querySelector('.request-details__sign-value')?.textContent === sentDemo?.sign && document.querySelector('.request-details__canonical')?.textContent.includes('App-Secret'));
-    record('请求详情遮罩 App-Secret', document.querySelector('.request-details__canonical')?.textContent.includes('smoke-secret') === false);
+    record('请求详情按要求显示明文 App-Secret', document.querySelector('.request-details__canonical')?.textContent.includes('smoke-secret') === true);
     await capture('jos-request-details');
+    const canonicalBeforeSearch = document.querySelector('.request-details__canonical')?.textContent;
+    document.dispatchEvent(new KeyboardEvent('keydown', { key: 'f', ctrlKey: true, bubbles: true, cancelable: true }));
+    await sleep(50);
+    const detailSearch = document.querySelector('[data-testid="request-details-search-input"]');
+    record('请求详情打开时 Ctrl+F 显示搜索栏', !document.querySelector('[data-testid="request-details-search"]')?.hidden);
+    if (detailSearch) {
+      detailSearch.value = 'X-JOS-Sign';
+      detailSearch.dispatchEvent(new Event('input', { bubbles: true }));
+    }
+    await sleep(40);
+    const firstSearchCount = document.querySelector('[data-testid="request-details-search-count"]')?.textContent || '';
+    const firstSearchTotal = Number(firstSearchCount.split('/')[1]?.trim() || 0);
+    record('搜索跨区域高亮并显示命中总数', firstSearchTotal >= 2 && document.querySelector('.request-details__match.is-current')?.textContent.toLowerCase().includes('x-jos-sign'));
+    detailSearch?.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true, cancelable: true }));
+    const nextSearchCount = document.querySelector('[data-testid="request-details-search-count"]')?.textContent || '';
+    record('Enter 定位下一个命中', nextSearchCount.startsWith('2 / ') && nextSearchCount.endsWith(`/ ${firstSearchTotal}`));
+    detailSearch?.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', shiftKey: true, bubbles: true, cancelable: true }));
+    record('Shift+Enter 返回上一个命中且不改签名原文', document.querySelector('[data-testid="request-details-search-count"]')?.textContent === firstSearchCount && document.querySelector('.request-details__canonical')?.textContent === canonicalBeforeSearch);
+    if (detailSearch) {
+      detailSearch.value = 'curl --location';
+      detailSearch.dispatchEvent(new Event('input', { bubbles: true }));
+    }
+    record('搜索可命中并自动展开原先折叠的 cURL 区域', document.querySelector('.request-details__section[data-section="curl"]')?.open === true && document.querySelector('.request-details__section[data-section="curl"] .request-details__match.is-current')?.textContent === 'curl --location');
+    await capture('jos-request-details-search');
+    detailSearch?.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true, cancelable: true }));
+    record('Escape 先关闭搜索而保留详情抽屉', document.querySelector('[data-testid="request-details-search"]')?.hidden === true && document.querySelector('[data-testid="jos-request-details"]')?.classList.contains('is-open'));
     document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
     await sleep(180);
 
     document.querySelector('[data-testid="jos-save-auth"]')?.click();
     await sleep(260);
-    record('授权历史保存完整三项凭证', store.credentialHistory.length === 1 && store.credentialHistory[0]?.appKey === 'smoke-app-key' && store.credentialHistory[0]?.token === 'smoke-token' && store.credentialHistory[0]?.secret === 'smoke-secret');
+    const smokeCredential = store.credentialHistory.find((record) => record.appKey === 'smoke-app-key' && record.token === 'smoke-token');
+    const historyCountAfterSave = store.credentialHistory.length;
+    record('授权历史保存完整三项凭证', Boolean(smokeCredential?.secret === 'smoke-secret'));
     const secretField = document.querySelector('[data-row-id="system-secret"] .jos-param__value');
     if (secretField) {
       secretField.value = 'replacement-secret';
@@ -254,11 +460,15 @@ export async function runSmoke({ store, router, errors, version, appInfo }) {
     }
     document.querySelector('[data-testid="jos-save-auth"]')?.click();
     await sleep(180);
-    record('相同 App-Key 与 Token 不覆盖历史 Secret', store.credentialHistory.length === 1 && store.credentialHistory[0]?.secret === 'smoke-secret');
+    const changedSecretCount = store.credentialHistory.length;
+    record('配置授权字段变化后保存为新组合', changedSecretCount === historyCountAfterSave + 1 && store.credentialHistory.some((record) => record.appKey === 'smoke-app-key' && record.token === 'smoke-token' && record.secret === 'replacement-secret'));
+    document.querySelector('[data-testid="jos-save-auth"]')?.click();
+    await sleep(180);
+    record('配置授权字段完全相同时不重复保存', store.credentialHistory.length === changedSecretCount);
     document.querySelector('[data-testid="jos-show-auth-history"]')?.click();
     await sleep(180);
     record('历史授权树展示平台与请求头', document.querySelector('.auth-history__platform')?.textContent.includes('京东 SP-API 平台') && document.querySelector('.auth-history__section')?.textContent.includes('请求头'));
-    document.querySelector('[data-testid="jos-auth-history-item"]')?.click();
+    document.querySelectorAll('.auth-history__record [data-testid="jos-auth-history-item"]')[1]?.click();
     await sleep(160);
     record('选择历史授权回填原始三项', document.querySelector('[data-row-id="system-secret"] .jos-param__value')?.value === 'smoke-secret' && document.querySelector('[data-row-id="system-token"] .jos-param__value')?.value === 'smoke-token');
 
@@ -295,6 +505,15 @@ export async function runSmoke({ store, router, errors, version, appInfo }) {
       const formattedResponseText = JSON.stringify(JSON.parse(originalResponseSource), null, 2);
       const responseTreeHost = document.querySelector('.jos-response-tree');
       const initialResponseRoot = responseTreeHost?.querySelector('.json-tree__node[data-json-depth="0"]');
+      document.dispatchEvent(new KeyboardEvent('keydown', { key: 'f', ctrlKey: true, bubbles: true, cancelable: true }));
+      await sleep(20);
+      const mainSearchInput = document.querySelector('[data-testid="jos-page-search-input"]');
+      if (mainSearchInput) {
+        mainSearchInput.value = '验签失败';
+        mainSearchInput.dispatchEvent(new Event('input', { bubbles: true }));
+      }
+      record('主界面搜索可定位响应 JSON 结构内容', Number.parseInt(document.querySelector('[data-testid="jos-page-search-count"]')?.textContent, 10) > 0 && Boolean(responseTreeHost?.querySelector('mark.request-details__match')));
+      mainSearchInput?.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true, cancelable: true }));
       record('JSON 响应默认显示结构且全部展开', !responseTreeHost?.hidden && initialResponseRoot?.getAttribute('aria-expanded') === 'true');
       record('响应复制默认输出完整格式化文本', page.__getDemoCopyTexts?.().response === formattedResponseText);
       await capture('jos-response');
@@ -386,6 +605,7 @@ export async function runSmoke({ store, router, errors, version, appInfo }) {
 
     await clickTool('json-tool');
     record('JSON 工具挂载', Boolean(document.querySelector('.json-editor')));
+    record('JSON 工具主界面保留重启按钮', Boolean(document.querySelector('[data-testid="restart-client"]')));
     const editor = document.querySelector('.json-editor');
     if (editor) {
       editor.value = '{"name":"toolbox","count":2,"ok":true,"items":[null,false,{"empty":[]}]}'
@@ -426,7 +646,7 @@ export async function runSmoke({ store, router, errors, version, appInfo }) {
     await sleep(280);
     document.dispatchEvent(new KeyboardEvent('keydown', { key: 'k', ctrlKey: true, bubbles: true }));
     await sleep(260);
-    record('命令面板打开', document.querySelector('.palette-overlay')?.classList.contains('is-open'));
+    record('命令面板打开', document.querySelector('.palette-overlay')?.hidden === false);
     const paletteInput = document.querySelector('.palette__input');
     if (paletteInput) {
       paletteInput.value = 'JSON';
@@ -452,7 +672,7 @@ export async function runSmoke({ store, router, errors, version, appInfo }) {
       body: '{}',
       error: '验签失败'
     });
-    findButton('历史')?.click();
+    document.querySelector('.jos-head__actions button')?.click();
     await sleep(280);
     record('请求历史抽屉', document.querySelectorAll('.history-item').length >= 1);
     await capture('jos-history');
@@ -469,11 +689,18 @@ export async function runSmoke({ store, router, errors, version, appInfo }) {
     record('冒烟测试异常', false, error?.stack || String(error));
   }
 
-  // Smoke runs use real UI state and persistence, so restore the user's settings/history before exit.
+  // Smoke runs use UI state and persistence; restore user data and discard only this test's auth record.
   store.replaceSettings(initialSettings);
   await store.flush();
   store.history = initialHistory;
   await window.toolbox.state.saveHistory(initialHistory);
+  for (const record of [...store.credentialHistory]) {
+    if (!initialCredentialHistoryIds.has(String(record.id)) || (record.appKey === 'smoke-app-key' && record.token === 'smoke-token')) {
+      await store.deleteCredentialHistory(record.id);
+    }
+  }
+  if (initialCredentials) await store.saveCredentials(initialCredentials);
+  else await store.clearCredentials();
 
   const passed = results.filter((item) => item.ok).length;
   const failed = results.filter((item) => !item.ok).length;

@@ -1,6 +1,7 @@
 import http from 'node:http';
 import https from 'node:https';
 import zlib from 'node:zlib';
+import { preparePlatformRequest } from './signers/index.js';
 
 const MAX_REQUEST_BYTES = 8 * 1024 * 1024;
 const MAX_RESPONSE_BYTES = 64 * 1024 * 1024;
@@ -160,32 +161,53 @@ function rawRequest(target, { method, headers, body }) {
 
 export async function forward(payload) {
   if (!payload || typeof payload !== 'object') throw new Error('请求参数不合法');
-  if (typeof payload.url !== 'string' || !payload.url || payload.url.length > 4096) {
+  const requestSnapshot = payload.platformId ? preparePlatformRequest(payload) : null;
+  const request = requestSnapshot || payload;
+  if (typeof request.url !== 'string' || !request.url || request.url.length > 4096) {
     throw new Error('缺少合法的请求地址');
   }
 
-  const method = String(payload.method || 'POST').toUpperCase();
+  const method = String(request.method || 'POST').toUpperCase();
   if (!ALLOWED_METHODS.has(method)) throw new Error('不支持的请求方法：' + method);
 
-  let body = payload.body == null ? '' : String(payload.body);
+  let body = request.body == null ? '' : String(request.body);
   if (Buffer.byteLength(body, 'utf8') > MAX_REQUEST_BYTES) throw new Error('请求体超过 8 MB');
   if (method === 'GET' || method === 'HEAD' || method === 'TRACE') body = '';
 
-  const headers = normalizeHeaders(payload.headers);
+  const headers = normalizeHeaders(request.headers);
   if (!hasHeader(headers, 'accept-encoding')) headers['Accept-Encoding'] = 'gzip, deflate, br';
 
   const startedAt = Date.now();
-  let currentUrl = payload.url;
+  let currentUrl = request.url;
   let currentMethod = method;
   let currentBody = body;
   let redirects = 0;
 
   for (;;) {
-    const response = await rawRequest(currentUrl, {
-      method: currentMethod,
-      headers,
-      body: currentBody
-    });
+    let response;
+    try {
+      response = await rawRequest(currentUrl, {
+        method: currentMethod,
+        headers,
+        body: currentBody
+      });
+    } catch (error) {
+      if (!requestSnapshot) throw error;
+      return {
+        ok: false,
+        status: 0,
+        statusText: '',
+        headers: {},
+        body: '',
+        size: 0,
+        receivedBytes: 0,
+        ms: Date.now() - startedAt,
+        finalUrl: currentUrl,
+        redirected: redirects > 0,
+        error: { message: friendlyNetworkError(error) },
+        requestSnapshot
+      };
+    }
 
     const location = response.headers.location;
     const redirectStatus = [301, 302, 303, 307, 308].includes(response.status);
@@ -225,7 +247,8 @@ export async function forward(payload) {
       receivedBytes: response.receivedBytes,
       ms: Date.now() - startedAt,
       finalUrl: currentUrl,
-      redirected: redirects > 0
+      redirected: redirects > 0,
+      ...(requestSnapshot ? { requestSnapshot } : {})
     };
   }
 }

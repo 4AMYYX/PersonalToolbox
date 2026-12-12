@@ -136,6 +136,101 @@ test('业务错误状态（503）正常返回而不是抛异常', async () => {
   assert.equal(JSON.parse(result.body).code, '10206001001');
 });
 
+function jdPayload(overrides = {}) {
+  return {
+    platformId: 'jd-sp-api',
+    apiId: 'testApi',
+    method: 'POST',
+    urlBase: `${base}/echo`,
+    headerRows: [
+      { kind: 'token', key: 'X-JOS-Access-Token', value: 'tok', enabled: true },
+      { kind: 'appKey', key: 'X-JOS-App-Key', value: 'key', enabled: true },
+      { kind: 'timestamp', key: 'X-JOS-Timestamp', value: '1700000000000', controlType: 'timestamp13', enabled: true },
+      { kind: 'secret', key: 'X-JOS-App-Secret', value: 'sec', enabled: false },
+      { kind: 'sign', key: 'X-JOS-Sign', value: '', enabled: true },
+      { kind: 'signMethod', key: 'X-JOS-Sign-Method', value: 'md5', enabled: true }
+    ],
+    queryRows: [
+      { key: 'z', value: '中文 空格', enabled: true },
+      { key: 'a', value: 'first', enabled: true }
+    ],
+    contentType: 'application/custom',
+    body: '{"ok":true}',
+    sentAt: 1700000000000,
+    ...overrides
+  };
+}
+
+test('JD 平台 IPC 请求返回常规响应与实际签名快照', async () => {
+  const result = await forward(jdPayload());
+  assert.equal(result.status, 200);
+  assert.equal(result.requestSnapshot.method, 'POST');
+  assert.equal(result.requestSnapshot.url, `${base}/echo?z=%E4%B8%AD%E6%96%87+%E7%A9%BA%E6%A0%BC&a=first`);
+  assert.deepEqual(result.requestSnapshot.queryParams, [
+    { key: 'z', value: '中文 空格' },
+    { key: 'a', value: 'first' }
+  ]);
+  assert.equal(result.requestSnapshot.headers['Content-Type'], 'application/custom');
+  assert.equal(result.requestSnapshot.headers['X-JOS-App-Secret'], undefined);
+  assert.equal(result.requestSnapshot.headers['X-JOS-Sign'], result.requestSnapshot.sign);
+  assert.equal(result.requestSnapshot.headers.Accept, 'application/json');
+  assert.equal(result.requestSnapshot.headers['X-JOS-Content-Type'], 'application/json; charset=utf-8');
+  assert.ok(!result.requestSnapshot.sortedEntries.some(({ key }) => /^(accept|content-type)$/i.test(key)));
+  assert.equal(result.requestSnapshot.sentAt, 1700000000000);
+  assert.ok(result.requestSnapshot.curl.includes(result.requestSnapshot.sign));
+
+  const echoed = JSON.parse(result.body);
+  assert.equal(echoed.body, '{"ok":true}');
+  assert.equal(echoed.headers['content-type'], 'application/custom');
+  assert.equal(echoed.headers['x-jos-content-type'], 'application/json; charset=utf-8');
+  assert.equal(echoed.headers.accept, 'application/json');
+});
+
+test('JD GET 即使空 Content-Type 也发送 Accept 和固定 JOS 内容类型，忽略自定义 Content-Type', async () => {
+  const result = await forward(jdPayload({
+    method: 'GET',
+    contentType: '',
+    body: '{"mustNotSend":true}',
+    headerRows: [...jdPayload().headerRows, {
+      kind: 'custom', key: 'Content-Type', value: 'text/plain', enabled: true
+    }]
+  }));
+  const echoed = JSON.parse(result.body);
+  assert.equal(echoed.method, 'GET');
+  assert.equal(echoed.body, '');
+  assert.equal(echoed.headers.accept, 'application/json');
+  assert.equal(echoed.headers['x-jos-content-type'], 'application/json; charset=utf-8');
+  assert.equal(echoed.headers['content-type'], undefined);
+  assert.equal(result.requestSnapshot.headers['Content-Type'], undefined);
+  assert.equal(result.requestSnapshot.headers['X-JOS-Content-Type'], 'application/json; charset=utf-8');
+  assert.ok(!result.requestSnapshot.signString.includes('mustNotSend'));
+});
+
+test('JD POST 的空 Content-Type 不会从非空 body 推导，也不能由自定义行覆盖', async () => {
+  const result = await forward(jdPayload({
+    contentType: '',
+    body: '{"stillSent":true}',
+    headerRows: [...jdPayload().headerRows, {
+      kind: 'custom', key: 'Content-Type', value: 'text/plain', enabled: true
+    }]
+  }));
+  const echoed = JSON.parse(result.body);
+  assert.equal(echoed.body, '{"stillSent":true}');
+  assert.equal(echoed.headers['content-type'], undefined);
+  assert.equal(echoed.headers['x-jos-content-type'], 'application/json; charset=utf-8');
+  assert.equal(result.requestSnapshot.headers['Content-Type'], undefined);
+  assert.ok(!result.requestSnapshot.sortedEntries.some(({ key }) => /content-type/i.test(key)));
+});
+
+test('JD 平台网络失败以 status 0 返回并保留签名请求快照', async () => {
+  const result = await forward(jdPayload({ urlBase: 'http://127.0.0.1:1/fail' }));
+  assert.equal(result.status, 0);
+  assert.equal(result.ok, false);
+  assert.match(result.error.message, /拒绝连接|ECONNREFUSED/);
+  assert.equal(result.requestSnapshot.url, 'http://127.0.0.1:1/fail?z=%E4%B8%AD%E6%96%87+%E7%A9%BA%E6%A0%BC&a=first');
+  assert.equal(result.requestSnapshot.sign.length, 32);
+});
+
 test('非法输入被拒绝', async () => {
   await assert.rejects(() => forward({ url: 'ftp://example.com', method: 'GET' }), /只支持 http/);
   await assert.rejects(() => forward({ url: 'not-a-url', method: 'GET' }), /请求地址不合法/);

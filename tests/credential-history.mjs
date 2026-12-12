@@ -54,7 +54,8 @@ test('IPC 仅持久化加密历史、可解密回读，并在加密不可用时 
 
   const invoke = (channel, ...args) => handlers.get(channel)({}, ...args);
   const first = await invoke('credential-history:save', {
-    appKey: 'app-key', token: 'token-1', secret: 'secret-1'
+    appKey: 'app-key', token: 'token-1', secret: 'secret-1',
+    authorizationFieldIds: ['appKey', 'token', 'secret']
   });
   assert.equal(first.status, 'saved');
   await invoke('credentials:save', {
@@ -92,20 +93,28 @@ test('IPC 仅持久化加密历史、可解密回读，并在加密不可用时 
   assert.equal(asyncDecryptCalls - beforeRotationRead, 3, '当前凭据解密一次，历史凭据遇到密钥轮换提示后再解密一次');
 
   const duplicate = await invoke('credential-history:save', {
-    appKey: 'app-key', token: 'token-1', secret: 'replacement-secret'
+    appKey: 'app-key', token: 'token-1', secret: 'secret-1',
+    authorizationFieldIds: ['secret', 'token', 'appKey']
   });
   assert.equal(duplicate.status, 'duplicate');
   assert.equal(duplicate.duplicate, true);
   assert.equal((await invoke('state:load')).credentialHistory[0].secret, 'secret-1');
 
+  const changedSecret = await invoke('credential-history:save', {
+    appKey: 'app-key', token: 'token-1', secret: 'replacement-secret',
+    authorizationFieldIds: ['appKey', 'token', 'secret']
+  });
+  assert.equal(changedSecret.status, 'saved', '授权字段配置包含 Secret 时，Secret 不同时作为另一组授权保存');
+
   const secondToken = await invoke('credential-history:save', {
-    appKey: 'app-key', token: 'token-2', secret: 'secret-2'
+    appKey: 'app-key', token: 'token-2', secret: 'secret-2',
+    authorizationFieldIds: ['appKey', 'token', 'secret']
   });
   assert.equal(secondToken.status, 'saved');
-  assert.equal((await invoke('state:load')).credentialHistory.length, 2);
+  assert.equal((await invoke('state:load')).credentialHistory.length, 3);
 
   legacyAsyncStringResult = true;
-  assert.equal((await invoke('state:load')).credentialHistory.length, 2, '兼容异步 API 直接返回字符串的实现');
+  assert.equal((await invoke('state:load')).credentialHistory.length, 3, '兼容异步 API 直接返回字符串的实现');
   legacyAsyncStringResult = false;
 
   await assert.rejects(
@@ -137,19 +146,29 @@ test('授权历史要求三项凭证且会 trim 空白', () => {
   );
 });
 
-test('App-Key + Access-Token 命中时不覆盖旧记录，Secret 不参与去重', () => {
+test('按配置列出的授权字段整体去重，并保留已存在的记录', () => {
   const original = { id: 'old', appKey: 'key', token: 'token', secret: 'old-secret', at: 10 };
   const records = [original];
   const plan = planCredentialHistorySave(records, {
     appKey: ' key ',
     token: ' token ',
-    secret: 'new-secret'
-  });
+    secret: ' old-secret '
+  }, ['secret', 'token', 'appKey']);
 
   assert.equal(plan.status, 'duplicate');
   assert.equal(plan.records, records);
   assert.deepEqual(records, [original]);
   assert.equal(records[0].secret, 'old-secret');
+});
+
+test('配置授权字段中的任一值变化时，保存为新的授权组合', () => {
+  const original = { id: 'old', appKey: 'key', token: 'token', secret: 'old-secret' };
+  const plan = planCredentialHistorySave([original], {
+    appKey: 'key', token: 'token', secret: 'new-secret'
+  }, ['appKey', 'token', 'secret']);
+
+  assert.equal(plan.status, 'saved');
+  assert.deepEqual(plan.candidate, { appKey: 'key', token: 'token', secret: 'new-secret' });
 });
 
 test('相同 App-Key 的不同 Access-Token 可以分别保存', () => {

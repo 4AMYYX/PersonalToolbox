@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { buildRequestSnapshot } from '../src/renderer/tools/jos-tester/request-builder.js';
+import { buildRequestPayload } from '../src/renderer/tools/jos-tester/request-builder.js';
 
 function headers(overrides = {}) {
   return [
@@ -17,93 +17,84 @@ function headers(overrides = {}) {
 }
 
 const base = {
+  apiId: 'postWaybill',
   method: 'POST',
-  url: 'https://api-cn-pre.jd.com/rest/sp-order/v0/carriers',
+  urlBase: 'https://api-cn-pre.jd.com/rest/sp-order/v0/carriers',
   headerRows: headers(),
   queryRows: [],
-  body: '{"ok":true}',
+  contentType: 'application/json',
+  body: '{\n  "ok": true\n}',
   sentAt: 1700000000000
 };
 
-test('请求快照使用固定时间戳生成签名，默认不发送 App-Secret', () => {
-  const first = buildRequestSnapshot(base);
-  const second = buildRequestSnapshot(base);
-
-  assert.equal(first.timestamp, '1700000000000');
-  assert.equal(first.sign, second.sign);
-  assert.equal(first.headers['X-JOS-App-Secret'], undefined);
-  assert.equal(first.headers['X-JOS-Sign'], first.sign);
-  assert.equal(first.headers['X-JOS-Request-Identity'], 'vender');
-  assert.equal(first.headers['X-Trace'], 'trace-value');
-  assert.equal(first.headers.Accept, 'application/json');
-  assert.equal(first.headers['Content-Type'], 'application/json');
-});
-
-test('忽略的自定义请求头不发送，Secret 只在用户取消忽略后发送且不参与签名参数排序', () => {
-  const ignored = buildRequestSnapshot({
-    ...base,
-    headerRows: headers({ rows: [{ id: 'skip', kind: 'custom', key: 'X-Skip', value: 'no', enabled: false }] })
-  });
-  assert.equal(ignored.headers['X-Skip'], undefined);
-  assert.ok(!ignored.signString.includes('X-Skip'));
-
-  const includeSecret = headers({ id: 'secret', patch: { enabled: true } });
-  const sent = buildRequestSnapshot({ ...base, headerRows: includeSecret });
-  assert.equal(sent.headers['X-JOS-App-Secret'], 'secret-1');
-  assert.ok(!sent.sortedEntries.some(({ key }) => key === 'X-JOS-App-Secret'));
-});
-
-test('Query 只发送和签名启用项，保留空值並按原逻辑值签名', () => {
-  const snapshot = buildRequestSnapshot({
-    ...base,
-    queryRows: [
-      { key: 'scopeSet', value: '中文 空格+加号', enabled: true },
-      { key: 'empty', value: '', enabled: true },
-      { key: 'ignored', value: 'omit', enabled: false }
-    ]
-  });
-
-  assert.equal(snapshot.url, 'https://api-cn-pre.jd.com/rest/sp-order/v0/carriers?scopeSet=%E4%B8%AD%E6%96%87+%E7%A9%BA%E6%A0%BC%2B%E5%8A%A0%E5%8F%B7&empty=');
-  assert.deepEqual(snapshot.queryParams, [
-    { key: 'scopeSet', value: '中文 空格+加号' },
-    { key: 'empty', value: '' }
+test('构建发往主进程的原始载荷，不在渲染进程签名或编码', () => {
+  const payload = buildRequestPayload(base);
+  assert.deepEqual(Object.keys(payload), [
+    'platformId', 'apiId', 'method', 'urlBase', 'headerRows', 'queryRows', 'contentType', 'body', 'sentAt'
   ]);
-  assert.ok(snapshot.signString.includes('scopeSet中文 空格+加号'));
-  assert.ok(snapshot.signString.includes('empty'));
-  assert.ok(!snapshot.signString.includes('ignored'));
+  assert.equal(payload.platformId, 'jd-sp-api');
+  assert.equal(payload.apiId, 'postWaybill');
+  assert.equal(payload.urlBase, base.urlBase);
+  assert.equal(payload.headerRows[0].value, 'token-1');
+  assert.equal(payload.body, base.body);
+  assert.deepEqual(payload.queryRows, []);
+  assert.equal(payload.sign, undefined);
+  assert.equal(payload.url, undefined);
+});
+test('复制而不重排或修改请求头和 Query 行', () => {
+  const headerRows = headers();
+  const queryRows = [
+    { id: 'last', key: 'z', value: '中文 空格+加号', enabled: true },
+    { id: 'first', key: 'A', value: '', enabled: true },
+    { id: 'ignored', key: 'skip', value: 'no', enabled: false }
+  ];
+  const originalHeaders = structuredClone(headerRows);
+  const originalQuery = structuredClone(queryRows);
+  const payload = buildRequestPayload({ ...base, headerRows, queryRows });
+
+  assert.deepEqual(payload.headerRows, originalHeaders);
+  assert.deepEqual(payload.queryRows, originalQuery);
+  assert.notEqual(payload.headerRows, headerRows);
+  assert.notEqual(payload.queryRows, queryRows);
+  assert.deepEqual(headerRows, originalHeaders);
+  assert.deepEqual(queryRows, originalQuery);
 });
 
-test('GET 请求不发送 Body 或 Content-Type，但 Query 参与签名', () => {
-  const snapshot = buildRequestSnapshot({
-    ...base,
-    method: 'GET',
-    queryRows: [{ key: 'id', value: '9', enabled: true }]
-  });
-  assert.equal(snapshot.body, '');
-  assert.equal(snapshot.headers['Content-Type'], undefined);
-  assert.equal(snapshot.headers['X-JOS-Content-Type'], undefined);
-  assert.ok(snapshot.signString.includes('id9'));
-  assert.ok(!snapshot.signString.includes('body'));
+test('空 Query 占位行可进入请求载荷，但不会被误认为缺名的启用参数', () => {
+  const placeholder = {
+    id: 'query-placeholder', kind: 'custom', key: '', value: '', enabled: false,
+    deletable: false, isPlaceholder: true
+  };
+  const payload = buildRequestPayload({ ...base, queryRows: [placeholder] });
+  assert.deepEqual(payload.queryRows, [placeholder]);
 });
 
-test('快照不会修改表格行或原始报文', () => {
-  const rowCopy = structuredClone(base.headerRows);
-  const queryCopy = [{ key: 'q', value: 'before', enabled: true }];
-  const querySnapshot = structuredClone(queryCopy);
-  buildRequestSnapshot({ ...base, queryRows: queryCopy });
-  assert.deepEqual(base.headerRows, rowCopy);
-  assert.deepEqual(queryCopy, querySnapshot);
-  assert.equal(base.body, '{"ok":true}');
-});
-
-test('阻止凭证缺失、错误时间戳、重复请求头和重复 Query Key', () => {
+test('验证凭据、时间戳、重复请求头和 Query 名称', () => {
   for (const [input, pattern] of [
     [{ ...base, headerRows: headers({ id: 'token', patch: { value: '' } }) }, /X-JOS-Access-Token/],
-    [{ ...base, headerRows: headers({ id: 'timestamp', patch: { value: '123' } }) }, /13 位/],
+    [{ ...base, headerRows: headers({ id: 'timestamp', patch: { value: '123' } }) }, /Timestamp 格式无效/],
     [{ ...base, headerRows: headers({ rows: [{ id: 'duplicate', kind: 'custom', key: 'x-trace', value: 'dup', enabled: true }] }) }, /重复名称/],
     [{ ...base, queryRows: [{ key: 'id', value: '1', enabled: true }, { key: 'id', value: '2', enabled: false }] }, /重复.*id/],
     [{ ...base, queryRows: [{ key: '', value: '1', enabled: true }] }, /缺少名称/]
   ]) {
-    assert.throws(() => buildRequestSnapshot(input), pattern);
+    assert.throws(() => buildRequestPayload(input), pattern);
   }
+});
+
+test('时间戳格式跟随 timestamp 行的 controlType，且 contentType 空值原样传递', () => {
+  for (const [controlType, value] of [
+    ['timestamp13', '1700000000000'],
+    ['timestamp10', '1700000000'],
+    ['standardTimestamp', '2024-02-29 12:30:45']
+  ]) {
+    const rows = headers({ id: 'timestamp', patch: { controlType, value } });
+    assert.equal(buildRequestPayload({ ...base, headerRows: rows }).headerRows.find((row) => row.kind === 'timestamp').controlType, controlType);
+  }
+  assert.throws(() => buildRequestPayload({
+    ...base,
+    headerRows: headers({ id: 'timestamp', patch: { controlType: 'standardTimestamp', value: '2023-02-29 12:30:45' } })
+  }), /Timestamp 格式无效/);
+
+  assert.equal(buildRequestPayload({ ...base, contentType: '' }).contentType, '');
+  assert.equal(buildRequestPayload({ ...base, contentType: undefined }).contentType, '');
 });

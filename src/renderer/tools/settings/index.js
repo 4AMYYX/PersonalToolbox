@@ -5,6 +5,13 @@ import { setTheme } from '../../core/theme.js';
 import { toast } from '../../core/toast.js';
 import { confirmDialog } from '../../core/modal.js';
 import { formatBytes } from '../../core/format.js';
+import { getDefaultRendererPlatform, getRegisteredRendererPlatformIds } from '../../../platforms/renderer-registry.js';
+
+const activePlatform = getDefaultRendererPlatform();
+const DEFAULT_JOS_PARAMETER_CONFIG = activePlatform.parameterConfig.default;
+const validateJosParameterConfig = activePlatform.parameterConfig.validate;
+const DEFAULT_ADDRESS_CONFIG = activePlatform.addressConfig.default;
+const validateAddressConfig = activePlatform.addressConfig.validate;
 
 function infoRow(label, value, action) {
   return h(
@@ -144,6 +151,123 @@ export default {
       )
     );
 
+    /* ---------- SP-API 参数生成配置 ---------- */
+    const initialParameterConfig = structuredClone(store.settings.jos?.parameterConfig || DEFAULT_JOS_PARAMETER_CONFIG);
+    const activePlatformConfig = initialParameterConfig.platforms?.[activePlatform.id];
+    if (activePlatformConfig && !Array.isArray(activePlatformConfig.authorizationFieldIds)) {
+      activePlatformConfig.authorizationFieldIds = [
+        ...DEFAULT_JOS_PARAMETER_CONFIG.platforms[activePlatform.id].authorizationFieldIds
+      ];
+    }
+    const parameterConfigEditor = h('textarea', {
+      class: 'settings-json-editor',
+      spellcheck: 'false',
+      autocomplete: 'off',
+      'aria-label': '京东 SP-API 参数生成配置 JSON',
+      'data-testid': 'jos-parameter-config-editor',
+      value: JSON.stringify(initialParameterConfig, null, 2)
+    });
+    const parameterConfigError = h('p', { class: 'settings-json-error', hidden: true, role: 'alert' });
+    const parameterConfigCard = h(
+      'section',
+      { class: 'card card--pad settings-card settings-config-card' },
+      h('div', { class: 'settings-card__head' },
+        h('h2', { text: 'SP-API 参数生成配置' }),
+        h('p', { text: '编辑平台授权字段、请求头、接口默认 Query 与 Content-Type。保存前会校验结构；保存后立即作为接口参数生成规则使用。' })
+      ),
+      parameterConfigEditor,
+      parameterConfigError,
+      h('div', { class: 'settings-config-actions' },
+        h('button', {
+          class: 'btn btn--sm',
+          type: 'button',
+          'data-testid': 'jos-parameter-config-reset',
+          onclick: () => {
+            parameterConfigEditor.value = JSON.stringify(DEFAULT_JOS_PARAMETER_CONFIG, null, 2);
+            parameterConfigError.hidden = true;
+          }
+        }, icon('refresh', 14), h('span', { text: '恢复默认 JSON' })),
+        h('button', {
+          class: 'btn btn--primary btn--sm',
+          type: 'button',
+          'data-testid': 'jos-parameter-config-save',
+          onclick: () => {
+            try {
+              const parsed = JSON.parse(parameterConfigEditor.value);
+              validateJosParameterConfig(parsed);
+              store.setSettings({ jos: { parameterConfig: parsed } });
+              parameterConfigEditor.value = JSON.stringify(parsed, null, 2);
+              parameterConfigError.hidden = true;
+              toast('参数生成配置已保存并立即生效', { tone: 'success' });
+            } catch (error) {
+              parameterConfigError.textContent = error instanceof SyntaxError
+                ? `JSON 格式错误：${error.message}`
+                : `配置校验失败：${error.message || error}`;
+              parameterConfigError.hidden = false;
+              toast('参数生成配置未保存，请检查提示', { tone: 'error' });
+            }
+          }
+        }, icon('save', 14), h('span', { text: '保存配置' }))
+      )
+    );
+
+    /* ---------- 平台地址与接口目录配置 ---------- */
+    const initialAddressConfig = structuredClone(store.settings.jos?.addressConfig || DEFAULT_ADDRESS_CONFIG);
+    const addressConfigEditor = h('textarea', {
+      class: 'settings-json-editor',
+      spellcheck: 'false',
+      autocomplete: 'off',
+      'aria-label': '平台地址与接口目录 JSON',
+      'data-testid': 'platform-address-config-editor',
+      value: JSON.stringify(initialAddressConfig, null, 2)
+    });
+    const addressConfigError = h('p', { class: 'settings-json-error', hidden: true, role: 'alert' });
+    const addressConfigCard = h(
+      'section',
+      { class: 'card card--pad settings-card settings-config-card' },
+      h('div', { class: 'settings-card__head' },
+        h('h2', { text: '平台地址与接口目录配置' }),
+        h('p', { text: '配置平台环境网关与接口目录。接口以英文名称为键；保存后立即驱动接口下拉框、请求地址和 API 链接。' })
+      ),
+      addressConfigEditor,
+      addressConfigError,
+      h('div', { class: 'settings-config-actions' },
+        h('button', {
+          class: 'btn btn--sm',
+          type: 'button',
+          'data-testid': 'platform-address-config-reset',
+          onclick: () => {
+            addressConfigEditor.value = JSON.stringify(DEFAULT_ADDRESS_CONFIG, null, 2);
+            addressConfigError.hidden = true;
+          }
+        }, icon('refresh', 14), h('span', { text: '恢复默认 JSON' })),
+        h('button', {
+          class: 'btn btn--primary btn--sm',
+          type: 'button',
+          'data-testid': 'platform-address-config-save',
+          onclick: () => {
+            try {
+              const parsed = JSON.parse(addressConfigEditor.value);
+              validateAddressConfig(parsed);
+              for (const platformId of getRegisteredRendererPlatformIds()) {
+                if (!parsed.platforms[platformId]) throw new Error(`缺少已启用平台配置：${platformId}`);
+              }
+              store.setSettings({ jos: { addressConfig: parsed } });
+              addressConfigEditor.value = JSON.stringify(parsed, null, 2);
+              addressConfigError.hidden = true;
+              toast('平台地址与接口配置已保存并立即生效', { tone: 'success' });
+            } catch (error) {
+              addressConfigError.textContent = error instanceof SyntaxError
+                ? `JSON 格式错误：${error.message}`
+                : `配置校验失败：${error.message || error}`;
+              addressConfigError.hidden = false;
+              toast('地址配置未保存，请检查提示', { tone: 'error' });
+            }
+          }
+        }, icon('save', 14), h('span', { text: '保存配置' }))
+      )
+    );
+
     /* ---------- 快捷键 ---------- */
     const shortcuts = [
       ['Ctrl K', '打开快速跳转'],
@@ -188,6 +312,8 @@ export default {
         themeGrid
       ),
       dataCard,
+      addressConfigCard,
+      parameterConfigCard,
       shortcutCard,
       h(
         'p',

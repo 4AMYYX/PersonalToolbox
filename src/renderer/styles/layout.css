@@ -274,6 +274,49 @@
   margin-left: auto;
 }
 
+.topbar__github {
+  color: var(--ink-2);
+}
+
+.topbar__github:focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: 2px;
+}
+
+.btn.topbar__restart {
+  height: 30px;
+  padding: 0 10px;
+  border-color: transparent;
+  background: linear-gradient(135deg, var(--brand), var(--brand-2));
+  box-shadow: 0 5px 14px -9px var(--brand);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.btn.topbar__restart:hover {
+  border-color: transparent;
+  background: linear-gradient(135deg, var(--brand), var(--brand-2));
+  color: #fff;
+  filter: brightness(1.08);
+}
+
+.btn.topbar__restart:focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: 2px;
+}
+
+@media (max-width: 620px) {
+  .btn.topbar__restart {
+    width: 32px;
+    padding: 0;
+  }
+
+  .topbar__restart span {
+    display: none;
+  }
+}
+
 .view {
   position: relative;
   flex: 1;

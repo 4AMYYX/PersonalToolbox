@@ -11,7 +11,7 @@ export async function sendRequest(payload) {
     const response = await window.toolbox.http.request(payload);
     return {
       ...response,
-      ms: Number(response.ms) || Math.round(performance.now() - startedAt)
+      ms: Number(response?.ms) || Math.round(performance.now() - startedAt)
     };
   } catch (error) {
     throw new Error(cleanIpcError(error));

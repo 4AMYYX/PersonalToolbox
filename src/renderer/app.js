@@ -9,6 +9,8 @@ import { getToolGroups } from './core/registry.js';
 import { h } from './core/dom.js';
 import { logoMark } from './core/icons.js';
 import { initInputContextActions } from './core/input-context.js';
+import { confirmDialog } from './core/modal.js';
+import { toast } from './core/toast.js';
 
 const rendererErrors = [];
 
@@ -47,12 +49,20 @@ function renderFatal(error) {
 
 async function boot() {
   await store.init();
+  if (store.credentials || store.credentialsStored) {
+    try {
+      await store.clearCredentials();
+    } catch (error) {
+      console.error('[app] 清理旧版自动回填凭据失败', error);
+    }
+  }
   initTheme();
   initInputContextActions();
 
   let router = null;
   let palette = null;
   let topbar = null;
+  let restartPending = false;
 
   const sidebar = createSidebar({
     container: document.getElementById('sidebar'),
@@ -64,7 +74,30 @@ async function boot() {
   topbar = createTopbar({
     container: document.getElementById('topbar'),
     onToggleTheme: () => toggleTheme(),
-    onOpenAbout: () => router?.go('about')
+    onOpenAbout: () => router?.go('about'),
+    onRestart: async () => {
+      if (restartPending) return;
+      restartPending = true;
+      const confirmed = await confirmDialog({
+        title: '重启客户端',
+        description: '客户端将关闭并重新启动。当前未保存的临时报文可能会丢失。',
+        confirmText: '立即重启',
+        cancelText: '取消'
+      });
+      if (!confirmed) {
+        restartPending = false;
+        return;
+      }
+
+      try {
+        await router?.prepareForRestart();
+        await store.flush();
+        await window.toolbox.app.restart();
+      } catch (error) {
+        restartPending = false;
+        toast(`重启客户端失败：${error?.message || error}`, { tone: 'error' });
+      }
+    }
   });
 
   const context = { store, version: store.version };
