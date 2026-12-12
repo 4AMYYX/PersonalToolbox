@@ -128,7 +128,7 @@ docs/                       # 设计、验收报告、扩展指南和截图
 
 ## 版本与构建
 
-版本号以 `package.json` 为准。当前项目版本为 **v1.0.1**；构建产物默认写入 `release/`，该目录不纳入 Git。
+版本号以 `package.json` 为准。当前项目版本为 **v1.0.2**；构建产物默认写入 `release/`，该目录不纳入 Git。
 
 ```powershell
 npm run release -- patch          # 升级补丁版本并构建
