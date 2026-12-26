@@ -29,7 +29,7 @@ export default {
   group: '系统',
   icon: 'settings',
   order: 900,
-  shortcut: 4,
+  shortcut: 5,
   description: '外观、本地数据与快捷键',
   keywords: ['设置', '主题', '数据', '清除'],
 
@@ -273,8 +273,8 @@ export default {
       ['Ctrl K', '打开快速跳转'],
       ['Ctrl 1', '首页'],
       ['Ctrl 2', '京东 SP-API 平台'],
-      ['Ctrl 3', 'JSON 工具'],
-      ['Ctrl 4', '设置'],
+      ['Ctrl 3', 'JSON格式化'],
+      ['Ctrl 5', '设置'],
       ['Ctrl Enter', '在请求报文中发送'],
       ['Esc', '关闭抽屉 / 弹窗']
     ];

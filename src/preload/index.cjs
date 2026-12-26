@@ -24,6 +24,7 @@ const api = {
     saveCredentialHistory: (credentials) => invoke('credential-history:save', credentials),
     deleteCredentialHistory: (recordId) => invoke('credential-history:delete', recordId),
     saveHistory: (history) => invoke('history:save', history),
+    getHistorySnapshot: (id) => invoke('history:get', id),
     clearAll: () => invoke('data:clear'),
     dataInfo: () => invoke('data:info')
   },
@@ -48,6 +49,8 @@ const api = {
     }
   },
   smoke: {
+    record: (results) => invoke('smoke:record', results),
+    httpFixture: (fixture) => invoke('smoke:http-fixture', fixture),
     capture: (name) => invoke('smoke:capture', name),
     done: (result) => invoke('smoke:done', result)
   }

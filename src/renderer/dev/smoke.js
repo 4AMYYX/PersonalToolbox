@@ -151,7 +151,7 @@ export async function runSmoke({ store, router, errors, version, appInfo }) {
       return controlStyle.textAlign === 'left' && Math.abs(valueStart - cellStart) <= 2;
     });
     record('请求头和参数输入框/下拉框从参数值列左边界对齐', valueControlsAligned);
-    record('请求报文模板包含下载按钮', Boolean(document.querySelector('[data-testid="jos-request-download"]')));
+    record('请求报文标题下载入口已替换为展开按钮', Boolean(document.querySelector('[data-testid="jos-request-expand"]')) && !document.querySelector('[data-testid="jos-request-download"]'));
 
     const apiSelect = document.querySelector('[data-testid="jos-api"]');
     const apiOptions = Array.from(apiSelect?.options || []);
@@ -605,24 +605,210 @@ export async function runSmoke({ store, router, errors, version, appInfo }) {
 
     await clickTool('json-tool');
     record('JSON 工具挂载', Boolean(document.querySelector('.json-editor')));
+    record('工具标题为 JSON格式化', document.querySelector('.json-page h1')?.textContent === 'JSON格式化');
     record('JSON 工具主界面保留重启按钮', Boolean(document.querySelector('[data-testid="restart-client"]')));
+    record('JSON 工具副标题正确且无冗余工具条和本地处理标记', document.querySelector('.json-page .page-head__main p')?.textContent.startsWith('输入对象或数组 JSON') && !document.querySelector('.json-toolbar') && !Array.from(document.querySelectorAll('.badge')).some((badge) => badge.textContent.trim() === '本地处理'));
+    const jsonIconActions = Array.from(document.querySelectorAll('.json-panel-action, .json-output-expand'));
+    record('输入输出操作统一为带悬停说明的图标', jsonIconActions.length === 6 && jsonIconActions.every((button) => !button.textContent.trim() && button.title === button.getAttribute('aria-label')));
     const editor = document.querySelector('.json-editor');
     if (editor) {
       editor.value = '{"name":"toolbox","count":2,"ok":true,"items":[null,false,{"empty":[]}]}'
       editor.dispatchEvent(new Event('input', { bubbles: true }));
-      await sleep(120);
-      findButton('格式化')?.click();
     }
-    await sleep(180);
     record('JSON 格式化输出', document.querySelector('.json-output-tree')?.querySelector('.json-tree') && !document.querySelector('.json-output-tree')?.hidden);
+    editor.value = '{"integer":3,"float":3.14,"string":"calm"}';
+    editor.dispatchEvent(new Event('input', { bubbles: true }));
+    const outputSurface = document.querySelector('.json-output-tree');
+    const numberPrimitives = Array.from(document.querySelectorAll('.json-output-tree .json-tree__value--number .json-tree__primitive'));
+    const stringPrimitive = document.querySelector('.json-output-tree .json-tree__value--string .json-tree__primitive');
+    record('JSON 输出改用浅色高对比底色', getComputedStyle(outputSurface).backgroundColor === 'rgb(238, 243, 249)' && getComputedStyle(outputSurface).backgroundColor !== 'rgb(11, 18, 32)');
+    record('整数和浮点数同色，字符串使用低调色', numberPrimitives.length === 2 && getComputedStyle(numberPrimitives[0]).color === getComputedStyle(numberPrimitives[1]).color && getComputedStyle(numberPrimitives[0]).color !== getComputedStyle(stringPrimitive).color);
+    editor.value = '{"name":"toolbox","count":2,"ok":true,"items":[null,false,{"empty":[]}]}';
+    editor.dispatchEvent(new Event('input', { bubbles: true }));
     const jsonTreeRoot = document.querySelector('.json-output-tree .json-tree__node[data-json-depth="0"]');
       record('JSON 工具格式化默认展开全部层级', jsonTreeRoot?.getAttribute('aria-expanded') === 'true' && document.querySelectorAll('.json-output-tree .json-tree__node[aria-expanded="false"]').length === 0);
     jsonTreeRoot?.querySelector('.json-tree__toggle')?.click();
     record('JSON 工具输出可折叠', jsonTreeRoot?.getAttribute('aria-expanded') === 'false' && jsonTreeRoot.querySelector('.json-tree__summary')?.textContent === 'Object · 4 项');
-    findButton('压缩')?.click();
-    await sleep(100);
-    record('压缩输出恢复纯文本模板', document.querySelector('.json-output-tree')?.hidden === true && document.querySelector('.json-output')?.textContent.includes('"name":"toolbox"'));
+    record('JSON 自动输出无需格式化按钮', !document.querySelector('.json-toolbar') && document.querySelector('.json-output-tree')?.textContent.includes('toolbox'));
+
+    const jsonPanelsTopBeforeError = document.querySelector('.json-split')?.getBoundingClientRect().top;
+    editor.value = '1';
+    editor.dispatchEvent(new Event('input', { bubbles: true }));
+    const validationDescription = document.querySelector('.json-validation-card .modal-card__desc');
+    record('标量 JSON 立即显示紧凑浮层且不遮挡报文', document.querySelector('.json-output-tree')?.hidden && document.querySelector('.json-validation-warning .modal-card--warning[role="alertdialog"]')?.textContent.includes('根节点必须是 JSON 对象或数组') && getComputedStyle(document.querySelector('.json-validation-warning')).position === 'absolute' && !document.querySelector('.modal-overlay') && !editor.hidden);
+    record('错误提示不推动输入输出面板且说明长度受限', document.querySelector('.json-split')?.getBoundingClientRect().top === jsonPanelsTopBeforeError && getComputedStyle(validationDescription).webkitLineClamp === '2');
+    document.querySelector('.json-validation-card .btn--primary')?.click();
+    record('确认标量错误后光标定位到报文首位', document.activeElement === editor && editor.selectionStart === 0);
+    editor.value = '12';
+    editor.dispatchEvent(new Event('input', { bubbles: true }));
+    record('连续输入仍无效时再次显示警告', Boolean(document.querySelector('.json-validation-warning .json-validation-card')) && document.querySelector('.json-validation-warning .json-validation-card')?.textContent.includes('根节点必须是 JSON 对象或数组'));
+    document.querySelector('.json-validation-card .btn--primary')?.click();
+    editor.value = '{"valid":true}';
+    editor.dispatchEvent(new Event('input', { bubbles: true }));
+    record('修正为有效对象后隐藏警告并立即格式化', document.querySelector('.json-validation-warning')?.hidden && !document.querySelector('.json-output-tree')?.hidden && document.querySelector('.json-output-tree')?.textContent.includes('valid'));
+    editor.value = '{bad json';
+    editor.dispatchEvent(new Event('input', { bubbles: true }));
+    record('语法错误即时显示首个解析错误', Boolean(document.querySelector('.json-validation-warning .modal-card--warning[role="alertdialog"]')) && document.querySelector('.json-validation-warning')?.textContent.includes('第 1 行，第 2 列') && document.querySelector('.json-output-tree')?.hidden && !document.querySelector('.modal-overlay'));
+    document.querySelector('.json-validation-card .btn--primary')?.click();
+    record('确认语法错误后光标定位到第一个错误位置', document.activeElement === editor && editor.selectionStart === 1);
+    editor.value = '{"name":"toolbox","count":2,"ok":true,"items":[null,false,{"empty":[]}]}';
+    editor.dispatchEvent(new Event('input', { bubbles: true }));
+
+    document.querySelector('.json-report-add')?.click();
+    record('新增直接创建空报文并切换输入', document.querySelectorAll('.json-report-tab').length === 2 && editor?.value === '' && document.querySelector('.json-output-tree')?.hidden && !document.querySelector('.modal-overlay'));
+    editor.value = '{"second":{"ok":true}}';
+    editor.dispatchEvent(new Event('input', { bubbles: true }));
+    record('第二个报文输入后自动格式化', !document.querySelector('.json-output-tree')?.hidden && document.querySelector('.json-output-tree')?.textContent.includes('second'));
+    document.querySelector('.json-report-add')?.click();
+    record('连续新增报文按当前数量编号', Array.from(document.querySelectorAll('.json-report-tab')).map((tab) => tab.textContent.trim()).join(',') === '报文 1,报文 2,报文 3' && editor?.value === '');
+    document.querySelector('.json-report-remove[aria-label="删除报文 2"]')?.click();
+    record('删除中间报文后后续编号连续重排', Array.from(document.querySelectorAll('.json-report-tab')).map((tab) => tab.textContent.trim()).join(',') === '报文 1,报文 2');
+    document.querySelector('.json-report-remove[aria-label="删除报文 2"]')?.click();
+    record('删除最后新增报文后只保留默认报文', document.querySelectorAll('.json-report-tab').length === 1 && editor?.value.includes('toolbox'));
+    document.querySelector('.json-report-add')?.click();
+    record('删除后新增复用连续编号', document.querySelectorAll('.json-report-tab')[1]?.textContent.trim() === '报文 2');
+    editor.value = '{"second":{"ok":true}}';
+    editor.dispatchEvent(new Event('input', { bubbles: true }));
+    document.querySelector('.json-report-tab')?.click();
+    record('报文切换保留各自内容', editor?.value.includes('toolbox') && document.querySelectorAll('.json-report-tab').length === 2);
+    document.querySelectorAll('.json-report-tab')[1]?.click();
+    record('切回第二个报文恢复输入和输出', editor?.value.includes('second') && document.querySelector('.json-output-tree')?.textContent.includes('second'));
+    document.querySelector('.json-report-remove[aria-label="删除报文 2"]')?.click();
+    record('新增报文可删除且默认报文保留', document.querySelectorAll('.json-report-tab').length === 1 && editor?.value.includes('toolbox'));
+    document.querySelector('.json-report-add')?.click();
+    const retainedDraft = JSON.stringify({ draft: '保留内容', sequence: 2, entries: Array.from({ length: 80 }, (_, index) => ({ index, value: `行 ${index}` })) }, null, 2);
+    editor.value = retainedDraft;
+    editor.dispatchEvent(new Event('input', { bubbles: true }));
+    editor.setSelectionRange(42, 42);
+    editor.scrollTop = 180;
+    document.querySelector('.json-output-tree').scrollTop = 180;
+    await clickTool('settings');
+    await clickTool('json-tool');
+    const resumedEditor = document.querySelector('.json-editor');
+    const resumedTabs = document.querySelectorAll('.json-report-tab').length;
+    record('切换到其他工具再回来保留全部报文与当前输入', resumedTabs === 2 && resumedEditor?.value === retainedDraft, `报文数 ${resumedTabs}，当前内容 ${resumedEditor?.value?.slice(0, 50) || '(空)'}`);
+    record('切换回来后输入输出滚动位置和光标不变', resumedEditor?.scrollTop === 180 && resumedEditor?.selectionStart === 42 && document.querySelector('.json-output-tree')?.scrollTop === 180);
+    document.querySelector('.json-report-tab')?.click();
+    record('工具切换期间未丢失其他报文草稿', document.querySelector('.json-editor')?.value.includes('toolbox'));
+    document.querySelectorAll('.json-report-tab')[1]?.click();
+    document.querySelector('.json-output-expand')?.click();
+    record('输出展开覆盖标题与报文标签', document.querySelector('.json-page')?.classList.contains('is-output-expanded') && getComputedStyle(document.querySelector('.json-panel--input')).display === 'none' && getComputedStyle(document.querySelector('.json-page .page-head')).display === 'none' && getComputedStyle(document.querySelector('.json-reports')).display === 'none');
+    document.querySelector('.json-output-collapse')?.click();
+    record('输出展开可返回并排视图', !document.querySelector('.json-page')?.classList.contains('is-output-expanded') && getComputedStyle(document.querySelector('.json-panel--input')).display !== 'none');
+    const contextSample = {
+      data: [
+        {
+          branchCode: '650005',
+          address: {
+            provinceId: 530000,
+            districts: [{ name: '盘龙区', streets: [{ name: '联盟街道', codes: ['A', 'B'] }] }]
+          }
+        },
+        { branchCode: '650006', address: { provinceId: 530100 } }
+      ],
+      metadata: { paging: { page: 1, pageSize: 20 } }
+    };
+    const activeJsonEditor = document.querySelector('.json-editor');
+    activeJsonEditor.value = JSON.stringify(contextSample);
+    activeJsonEditor.dispatchEvent(new Event('input', { bubbles: true }));
+    let menuDebug = {};
+    const openFieldMenu = (keyName, select = true) => {
+      const keyNode = Array.from(document.querySelectorAll('.json-output-tree .json-tree__key')).find((node) => node.textContent.includes(keyName));
+      if (!keyNode) { menuDebug = { keyFound: false, keyName }; return false; }
+      if (select) {
+        const range = document.createRange();
+        range.selectNodeContents(keyNode);
+        window.getSelection()?.removeAllRanges();
+        window.getSelection()?.addRange(range);
+      } else window.getSelection()?.removeAllRanges();
+      keyNode.dispatchEvent(new MouseEvent('contextmenu', { bubbles: true, cancelable: true, button: 2, clientX: 360, clientY: 240 }));
+      menuDebug = { keyFound: true, menuHidden: document.querySelector('.json-key-menu')?.hidden, itemCount: document.querySelectorAll('.json-key-menu [role="menuitem"]').length, path: keyNode.jsonPath };
+      return !document.querySelector('.json-key-menu')?.hidden;
+    };
+    const clickFieldMenuItem = async (index) => {
+      document.querySelectorAll('.json-key-menu [role="menuitem"]')[index]?.click();
+      await sleep(60);
+      return window.toolbox.clipboard.read();
+    };
+    const menuOpenedForSelectedField = openFieldMenu('provinceId');
+    record('选中字段名后右键可打开复制菜单', menuOpenedForSelectedField && Array.from(document.querySelectorAll('.json-key-menu [role="menuitem"]')).map((item) => item.textContent).join(',') === '复制值,复制路径');
+    const menuOpenedWithoutSelection = openFieldMenu('provinceId', false);
+    document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
+    record('未选中字段名时悬停并右键也可打开菜单', menuOpenedWithoutSelection && document.querySelector('.json-key-menu')?.hidden);
+    openFieldMenu('provinceId');
+    const provincePathCopied = await clickFieldMenuItem(1);
+    record('深层数组对象字段路径使用斜杠与数组序号', provincePathCopied === './data[0]/address/provinceId', `复制结果：${provincePathCopied}`);
+    openFieldMenu('codes');
+    record('嵌套数组字段路径按层级追加数组序号', await clickFieldMenuItem(1) === './data[0]/address/districts[0]/streets[0]/codes');
+    openFieldMenu('address');
+    record('对象字段复制为紧凑 JSON 且不带字段名', await clickFieldMenuItem(0) === '{"provinceId":530000,"districts":[{"name":"盘龙区","streets":[{"name":"联盟街道","codes":["A","B"]}]}]}');
+    openFieldMenu('codes');
+    record('数组字段复制为紧凑 JSON 方括号内容', await clickFieldMenuItem(0) === '["A","B"]');
+    openFieldMenu('branchCode');
+    record('字符串字段复制原始文本且不带 JSON 引号', await clickFieldMenuItem(0) === '650005');
     await capture('json-tool');
+
+    await clickTool('xml-tool');
+    const xmlEditor = document.querySelector('.xml-page .json-editor');
+    record('XML 格式化工具挂载在文本工具下', Boolean(xmlEditor) && document.querySelector('.xml-page h1')?.textContent === 'XML格式化' && document.querySelector('.nav-item[data-tool="xml-tool"]'));
+    record('XML 工具复用 JSON 双面板和图标操作布局', Boolean(document.querySelector('.xml-page .json-panel--input')) && Boolean(document.querySelector('.xml-page .json-panel--output')) && document.querySelectorAll('.xml-page .json-panel-action, .xml-page .json-output-expand').length === 6);
+    const xmlPanelHeights = ['.xml-page .json-split', '.xml-page .json-panel--input', '.xml-page .json-panel--output'].map((selector) => document.querySelector(selector)?.getBoundingClientRect().height || 0);
+    record('XML 输入输出面板撑满工作区高度', xmlPanelHeights.every((height) => height > 400), xmlPanelHeights.join(', '));
+    const xmlInputActions = Array.from(document.querySelectorAll('.xml-page .json-panel--input .json-panel-action'));
+    xmlInputActions[0]?.click();
+    record('XML 示例按钮填入可格式化示例', xmlEditor?.value.includes('<?xml version="1.0"') && document.querySelector('.xml-output')?.textContent.includes('<order id="A-1001">'));
+    xmlInputActions[1]?.click();
+    record('XML 清空按钮清除输入、结果和校验提示', xmlEditor?.value === '' && document.querySelector('.xml-output')?.hidden && document.querySelector('.xml-page .json-validation-card') === null);
+    if (xmlEditor) {
+      xmlEditor.value = '<root><item id="1">first</item><item id="2">second</item></root>';
+      xmlEditor.dispatchEvent(new Event('input', { bubbles: true }));
+    }
+    record('XML 输入后即时缩进格式化', document.querySelector('.xml-output')?.textContent.includes('\n  <item id="1">first</item>') && !document.querySelector('.xml-output')?.hidden);
+    xmlEditor.value = '<p>Hello <b>world</b>!</p>';
+    xmlEditor.dispatchEvent(new Event('input', { bubbles: true }));
+    record('XML 混合文本格式化时保留文本内容', document.querySelector('.xml-output')?.textContent === '<p>Hello <b>world</b>!</p>');
+    xmlEditor.value = '<root><item></root>';
+    xmlEditor.dispatchEvent(new Event('input', { bubbles: true }));
+    record('XML 非法输入立即显示错误且保留原报文', Boolean(document.querySelector('.xml-page .json-validation-card')) && document.querySelector('.xml-output')?.hidden && xmlEditor.value === '<root><item></root>' && !document.querySelector('.modal-overlay'));
+    xmlEditor.value = '<root><item></root> ';
+    xmlEditor.dispatchEvent(new Event('input', { bubbles: true }));
+    record('XML 每次非法修改都会重新校验并更新提示', Boolean(document.querySelector('.xml-page .json-validation-card')) && document.querySelector('.xml-output')?.hidden);
+    const xmlInvalidError = document.querySelector('.xml-page .json-validation-card .modal-card__desc')?.textContent || '';
+    record('XML 错误提示截断长度受限', xmlInvalidError.length > 0 && xmlInvalidError.length <= 220, `提示长度 ${xmlInvalidError.length}`);
+    document.querySelector('.xml-page .json-validation-card .btn--primary')?.click();
+    record('确认 XML 错误后输入框重新获得焦点', document.activeElement === xmlEditor);
+    document.querySelector('.xml-page .json-report-add')?.click();
+    xmlEditor.value = '<second><value>2</value></second>';
+    xmlEditor.dispatchEvent(new Event('input', { bubbles: true }));
+    document.querySelector('.xml-page .json-report-tab')?.click();
+    record('XML 多报文切换保留独立输入', xmlEditor.value === '<root><item></root> ' && document.querySelectorAll('.xml-page .json-report-tab').length === 2);
+    document.querySelectorAll('.xml-page .json-report-tab')[1]?.click();
+    record('XML 第二个报文格式化结果恢复', xmlEditor.value === '<second><value>2</value></second>' && document.querySelector('.xml-output')?.textContent.includes('<second>'));
+    document.querySelector('.xml-page .json-report-add')?.click();
+    xmlEditor.value = '<third />';
+    xmlEditor.dispatchEvent(new Event('input', { bubbles: true }));
+    document.querySelector('.xml-page .json-report-remove[aria-label="删除报文 2"]')?.click();
+    record('XML 删除中间报文后按当前顺序重编号', Array.from(document.querySelectorAll('.xml-page .json-report-tab')).map((tab) => tab.textContent.trim()).join(',') === '报文 1,报文 2' && document.querySelector('.xml-page .json-report-remove[aria-label="删除报文 2"]'));
+    let copiedXml = '';
+    document.querySelector('.xml-page [aria-label="复制输出"]')?.click();
+    await sleep(80);
+    copiedXml = await window.toolbox.clipboard.read();
+    record('XML 复制按钮复制当前格式化结果', copiedXml === document.querySelector('.xml-output')?.textContent);
+    const xmlSaveButton = document.querySelector('.xml-page [aria-label="保存输出"]');
+    record('XML 保存按钮提供 XML 文件名和保存提示', xmlSaveButton?.title === '保存输出' && xmlSaveButton?.getAttribute('aria-label') === '保存输出');
+    xmlInputActions[1]?.click();
+    xmlSaveButton?.click();
+    await sleep(80);
+    record('XML 空结果点击保存会提示且不会打开保存对话框', Boolean(document.querySelector('.toast')) && !document.querySelector('.modal-overlay'));
+    document.querySelector('.xml-page .json-output-expand')?.click();
+    record('XML 输出可展开并覆盖工具标题', document.querySelector('.xml-page')?.classList.contains('is-output-expanded') && getComputedStyle(document.querySelector('.xml-page .page-head')).display === 'none');
+    document.querySelector('.xml-page .json-output-collapse')?.click();
+    record('XML 输出可返回并排视图', !document.querySelector('.xml-page')?.classList.contains('is-output-expanded'));
+    xmlEditor.value = '<catalog><book id="B-01"><title>Example XML</title><price>19.95</price></book></catalog>';
+    xmlEditor.dispatchEvent(new Event('input', { bubbles: true }));
+    record('XML 截图前路由与标题一致', router.currentId() === 'xml-tool' && document.querySelector('.xml-page h1')?.textContent === 'XML格式化', `route=${router.currentId()} title=${document.querySelector('.page-head h1')?.textContent}`);
+    await sleep(700);
+    await capture('xml-tool');
 
     await clickTool('settings');
     record('设置页挂载', Boolean(document.querySelector('.settings-page')));

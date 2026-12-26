@@ -387,6 +387,27 @@
   outline-offset: 1px;
 }
 
+.jos-page [data-testid="jos-request-expand"],
+.jos-page [data-testid="jos-response-expand"] {
+  flex: 0 0 30px;
+  width: 30px;
+  min-width: 30px;
+  height: 30px;
+  padding: 0;
+}
+
+.jos-page [data-testid="jos-request-expand"] > .icon,
+.jos-page [data-testid="jos-response-expand"] > .icon {
+  width: 15px;
+  height: 15px;
+}
+
+.jos-page [data-testid="jos-request-expand"] svg,
+.jos-page [data-testid="jos-response-expand"] svg {
+  width: 15px;
+  height: 15px;
+}
+
 /* ============ 分栏 ============ */
 .jos-split {
   display: grid;
@@ -480,34 +501,34 @@
   color: var(--code-ink);
   font-family: var(--font-mono);
   font-size: 12px;
-  line-height: 1.66;
+  line-height: 1.65;
   white-space: pre-wrap;
   word-break: break-all;
   tab-size: 2;
 }
 
 .jos-response.is-error {
-  color: #fca5a5;
+  color: var(--err);
 }
 
-.response-error {
-  color: #fca5a5;
+.jos-response .response-error {
+  color: var(--err);
 }
 
 .jos-response-empty {
   position: absolute;
   inset: 0;
-  background: var(--code-bg);
-  color: #8b9bb4;
+  background: var(--surface-2);
+  color: var(--muted);
 }
 
 .jos-response-empty .empty__icon {
-  background: rgba(148, 163, 184, 0.08);
-  color: #93a4bd;
+  background: var(--surface-3);
+  color: var(--muted);
 }
 
 .jos-response-empty strong {
-  color: #dbe7f5;
+  color: var(--ink-2);
 }
 
 .jos-response-empty span:last-child {
@@ -559,7 +580,7 @@
   gap: 8px;
   padding: 24px;
   background: var(--code-bg);
-  color: #93a4bd;
+  color: var(--muted);
   text-align: center;
 }
 
@@ -570,12 +591,12 @@
   height: 46px;
   margin-bottom: 2px;
   border-radius: 13px;
-  background: rgba(148, 163, 184, 0.09);
-  color: #93a4bd;
+  background: var(--surface-3);
+  color: var(--muted);
 }
 
 .big-response strong {
-  color: #dbe7f5;
+  color: var(--code-ink);
   font-size: 13.5px;
 }
 
@@ -1246,7 +1267,7 @@ select.jos-param__value {
 
 /* ============ 最近一次请求详情 ============ */
 .request-details {
-  width: min(620px, 96vw);
+  width: 75vw;
 }
 
 .request-details__body {
@@ -1798,4 +1819,90 @@ select.jos-param__value {
   .jos-urlcopy {
     flex: 1 1 100%;
   }
+}
+.jos-path-dialog__card {
+  width: min(600px, 100%);
+}
+
+.jos-path-dialog__fields {
+  display: grid;
+  gap: 12px;
+}
+
+.jos-path-dialog__row {
+  display: grid;
+  grid-template-columns: minmax(140px, 0.8fr) minmax(0, 1.6fr);
+  align-items: center;
+  gap: 16px;
+}
+
+.jos-path-dialog__name {
+  overflow-wrap: anywhere;
+  font-weight: 600;
+}
+
+.jos-path-dialog__row .input {
+  width: 100%;
+  min-width: 0;
+}
+
+.jos-path-dialog__error {
+  margin: 12px 0 0;
+  color: var(--err);
+}
+
+/* Payload expansion matches the JSON tool's page-wide output view. */
+.jos-page.is-payload-expanded {
+  max-width: none;
+  gap: 0;
+  padding: 0;
+  scrollbar-gutter: auto;
+}
+
+.jos-page.is-payload-expanded > .jos-head,
+.jos-page.is-payload-expanded > .jos-address-card,
+.jos-page.is-payload-expanded .jos-scroll-region > :not(.jos-split) {
+  display: none;
+}
+
+.jos-page.is-payload-expanded .jos-scroll-region {
+  gap: 0;
+  overflow: hidden;
+  scrollbar-gutter: auto;
+}
+
+.jos-page.is-payload-expanded .jos-split {
+  display: flex;
+  flex: 1 1 auto;
+  min-height: 0;
+  height: 100%;
+  gap: 0;
+}
+
+.jos-page[data-expanded-panel="request"] .jos-response-panel,
+.jos-page[data-expanded-panel="response"] .jos-request-panel {
+  display: none;
+}
+
+.jos-page.is-payload-expanded .jos-panel {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.jos-page.is-payload-expanded .jos-panel > .panel__head {
+  height: 48px;
+  padding-inline: 16px;
+}
+
+.jos-page.is-payload-expanded .jos-editor,
+.jos-page.is-payload-expanded .jos-response,
+.jos-page.is-payload-expanded .json-tree-host,
+.jos-page.is-payload-expanded .jos-request-empty,
+.jos-page.is-payload-expanded .jos-response-empty {
+  padding: 20px 24px;
+  font-size: 13px;
+  line-height: 1.75;
 }

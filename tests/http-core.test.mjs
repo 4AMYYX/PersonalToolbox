@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import http from 'node:http';
 import zlib from 'node:zlib';
 import { forward } from '../src/main/http-core.js';
+import { APIS } from '../src/renderer/tools/jos-tester/apis.js';
 
 let server;
 let base;
@@ -239,4 +240,32 @@ test('非法输入被拒绝', async () => {
     () => forward({ url: `${base}/echo`, method: 'POST', body: 'x'.repeat(8 * 1024 * 1024 + 1) }),
     /请求体超过 8 MB/
   );
+});
+
+for (const api of APIS) {
+  test(`本地真实HTTP兼容：${api.id} 的方法、报文、头和签名`, async () => {
+    const dynamic = api.suffix.includes('{');
+    const suffix = api.suffix.replace('{waybillCode}', 'JD-COMPAT-123');
+    const result = await forward(jdPayload({
+      apiId: api.id, method: api.method,
+      urlBase: `${base}/${suffix}`,
+      ...(dynamic ? { urlTemplate: `${base}/${api.suffix}` } : {}),
+      body: api.requestBody ? api.sample : '{"ignored":true}'
+    }));
+    const echoed = JSON.parse(result.body);
+    assert.equal(result.status, 200);
+    assert.equal(echoed.method, api.method);
+    assert.equal(echoed.body, api.requestBody ? api.sample.replace(/[\r\n]/g, '') : '');
+    assert.equal(echoed.headers['x-jos-sign'], result.requestSnapshot.sign);
+    assert.equal(echoed.headers['x-jos-app-secret'], undefined);
+    assert.equal(echoed.headers['x-jos-access-token'], 'tok');
+    if (dynamic) {
+      assert.deepEqual(result.requestSnapshot.pathParams, [{ key: 'waybillCode', value: 'JD-COMPAT-123' }]);
+      assert.ok(result.requestSnapshot.signString.includes('waybillCodeJD-COMPAT-123'));
+    }
+  });
+}
+
+test('HTTP转发在联网前拒绝尚未替换的动态路径', async () => {
+  await assert.rejects(() => forward(jdPayload({ method: 'PATCH', urlBase: `${base}/waybills/{waybillCode}`, urlTemplate: `${base}/waybills/{waybillCode}` })), /替换/);
 });

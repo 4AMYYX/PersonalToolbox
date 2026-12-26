@@ -30,6 +30,7 @@ export function createMainWindow({ smoke = false } = {}) {
       webSecurity: true,
       spellcheck: false,
       devTools: !app.isPackaged,
+      backgroundThrottling: !smoke,
       additionalArguments: smoke ? ['--toolbox-smoke'] : []
     }
   });
@@ -38,7 +39,7 @@ export function createMainWindow({ smoke = false } = {}) {
 
   win.loadURL('app://bundle/index.html' + (smoke ? '?smoke=1' : ''));
   if (saved.maximized && !smoke) win.maximize();
-  win.once('ready-to-show', () => win.show());
+  win.once('ready-to-show', () => { if (!smoke) win.show(); });
   if (!smoke) trackWindowState(win);
 
   return win;

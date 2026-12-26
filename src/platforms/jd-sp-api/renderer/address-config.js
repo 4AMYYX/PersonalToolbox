@@ -54,7 +54,7 @@ function validateApi(api, apiName, where) {
   for (const field of ['hint', 'description']) {
     if (api[field] !== undefined) assert(typeof api[field] === 'string', `${where}.${field} 必须是字符串`);
   }
-  for (const field of ['requestBody', 'requestBodyRequired', 'supportsCustomMethod', 'supportsCustomSuffix']) {
+  for (const field of ['requestBody', 'requestBodyRequired', 'supportsCustomMethod', 'supportsCustomSuffix', 'resetBodyOnSelect']) {
     if (api[field] !== undefined) assert(typeof api[field] === 'boolean', `${where}.${field} 必须是布尔值`);
   }
   if (api.requestBodyMode !== undefined) {
@@ -110,7 +110,11 @@ export function getAddressPlatform(config = DEFAULT_ADDRESS_CONFIG, platformId =
 
 export function getConfiguredApis(config = DEFAULT_ADDRESS_CONFIG, platformId = JD_SP_API_ID) {
   const platform = getAddressPlatform(config, platformId);
-  return Object.entries(platform.apis).map(([id, api]) => ({ id, apiName: id, ...api }));
+  return Object.entries(platform.apis).map(([id, api]) => ({
+    id, apiName: id, ...api,
+    resetBodyOnSelect: api.resetBodyOnSelect
+      ?? DEFAULT_ADDRESS_CONFIG.platforms[platformId]?.apis?.[id]?.resetBodyOnSelect ?? false
+  }));
 }
 
 export function getConfiguredEnvironments(config = DEFAULT_ADDRESS_CONFIG, platformId = JD_SP_API_ID) {

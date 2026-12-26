@@ -135,6 +135,7 @@ function customRowDefaults() {
 const API_IDS = [
   'postWaybill',
   'batchPostWaybillPrintData',
+  'patchWaybill',
   'listContractCarrierOutlets',
   'listCarriers',
   'listPrintTemplates'

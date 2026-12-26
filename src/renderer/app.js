@@ -138,6 +138,8 @@ async function boot() {
   });
 
   if (new URLSearchParams(location.search).has('smoke')) {
+    const { runJdRegressionSmoke } = await import('./dev/jd-regression-smoke.js');
+    await runJdRegressionSmoke(window.__toolboxDebug);
     const { runSmoke } = await import('./dev/smoke.js');
     await runSmoke(window.__toolboxDebug);
   }

@@ -1,4 +1,7 @@
 import { app, BrowserWindow } from 'electron';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
 import { registerAppScheme, handleAppProtocol } from './protocol.js';
 import { createMainWindow } from './window.js';
 import { registerIpc } from './ipc/index.js';
@@ -10,6 +13,13 @@ import { log, logError } from './logger.js';
 const isSmoke = process.argv.includes('--smoke');
 
 app.setName('PersonalToolbox');
+if (isSmoke) {
+  // Never run UI tests against the user's real settings, credentials or cache.
+  const isolatedData = fs.mkdtempSync(path.join(os.tmpdir(), 'personal-toolbox-smoke-'));
+  app.setPath('userData', isolatedData);
+  app.setPath('sessionData', isolatedData);
+  console.log(`[smoke] 独立数据目录 ${isolatedData}`);
+}
 registerAppScheme();
 applySecurityPolicy();
 

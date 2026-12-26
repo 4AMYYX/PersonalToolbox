@@ -89,6 +89,7 @@ class AppStore {
   #listeners = new Set();
   #saveTimer = null;
   #dirty = false;
+  #historySaveChain = Promise.resolve();
 
   async init() {
     const [state, appInfo] = await Promise.all([
@@ -224,26 +225,46 @@ class AppStore {
     const record = {
       id: crypto.randomUUID(),
       at: Date.now(),
-      ...entry,
+      ...structuredClone(entry),
       url: historyPathOnly(entry?.url)
     };
     this.history = [record, ...this.history].slice(0, 20);
     try {
-      await window.toolbox.state.saveHistory(this.history);
+      const operation = this.#historySaveChain.then(async () => {
+        const submitted = this.history.slice();
+        const persisted = await window.toolbox.state.saveHistory(submitted);
+        if (Array.isArray(persisted)) {
+          const submittedIds = new Set(submitted.map((item) => item.id));
+          const concurrent = this.history.filter((item) => !submittedIds.has(item.id));
+          const byId = new Map(this.history.map((item) => [item.id, item]));
+          this.history = [...concurrent, ...persisted.map((item) => ({ ...byId.get(item.id), ...item }))].slice(0, 20);
+        }
+      });
+      this.#historySaveChain = operation.catch(() => {});
+      await operation;
     } catch (error) {
+      record.persistenceError = error?.message || String(error);
       console.error('[store] 保存请求历史失败', error);
     }
     this.emit();
     return record;
   }
 
+  async getHistorySnapshot(entry) {
+    if (entry?.snapshot) return structuredClone(entry.snapshot);
+    if (!entry?.snapshotAvailable && !entry?.snapshotRef) return null;
+    return window.toolbox.state.getHistorySnapshot(entry.id);
+  }
+
   async clearHistory() {
-    this.history = [];
+    await this.#historySaveChain;
     await window.toolbox.state.saveHistory([]);
+    this.history = [];
     this.emit();
   }
 
   async clearAll() {
+    await this.#historySaveChain;
     await window.toolbox.state.clearAll();
     this.settings = structuredClone(DEFAULT_SETTINGS);
     this.credentials = null;

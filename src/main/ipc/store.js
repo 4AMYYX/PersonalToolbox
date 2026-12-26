@@ -4,6 +4,8 @@ import path from 'node:path';
 import crypto from 'node:crypto';
 import { logError, log } from '../logger.js';
 import { ADDRESS_CONFIG_MIGRATION_VERSION, planAddressConfigMigration } from '../../platforms/jd-sp-api/migration.js';
+import { upgradeJdCatalog } from '../../platforms/jd-sp-api/catalog-upgrade.js';
+import { RequestHistoryStore, validSnapshotRef, MAX_HISTORY_DISK_BYTES } from '../request-history-store.js';
 
 const STORE_VERSION = 1;
 const MAX_SETTINGS_BYTES = 4 * 1024 * 1024;
@@ -133,7 +135,8 @@ function sanitizeHistory(history) {
       ms: Number(entry.ms) || 0,
       size: Number(entry.size) || 0,
       body: String(entry.body || '').slice(0, MAX_HISTORY_BODY_CHARS),
-      error: String(entry.error || '').slice(0, 500)
+      error: String(entry.error || '').slice(0, 500),
+      ...(validSnapshotRef(entry.snapshotRef) ? { snapshotRef: entry.snapshotRef, snapshotAvailable: true } : {})
     };
   });
 }
@@ -230,6 +233,55 @@ async function decryptText(encryptedBase64) {
     throw new Error('系统加密密钥轮换未能完成');
   }
   return safeStorage.decryptString(buffer);
+}
+
+const requestHistoryStore = new RequestHistoryStore({
+  directory: () => path.join(app.getPath('userData'), 'request-history'),
+  available: encryptionAvailable,
+  encrypt: encryptText,
+  decrypt: decryptText
+});
+
+async function saveRequestHistory(history) {
+  const previous = loadStore().history;
+  const incoming = Array.isArray(history) ? history.slice(0, MAX_HISTORY_ITEMS) : [];
+  const created = [];
+  const records = [];
+  let diskBytes = 0;
+  try {
+    for (const entry of incoming) {
+      const record = sanitizeHistory([entry])[0];
+      // Only trust refs already associated with this record by main.
+      delete record.snapshotRef;
+      delete record.snapshotAvailable;
+      const old = previous.find((item) => item.id === record.id);
+      if (old?.snapshotRef) record.snapshotRef = old.snapshotRef;
+      else if (entry?.snapshot) {
+        record.snapshotRef = await requestHistoryStore.write(entry.snapshot);
+        created.push(record.snapshotRef);
+      }
+      if (record.snapshotRef) {
+        let size = 0;
+        try { size = await requestHistoryStore.size(record.snapshotRef); } catch { /* Keep unavailable history visible. */ }
+        if (diskBytes + size > MAX_HISTORY_DISK_BYTES) continue;
+        diskBytes += size;
+        record.snapshotAvailable = true;
+        record.body = ''; // Request body and credentials belong only in the encrypted snapshot.
+      }
+      records.push(record);
+    }
+    await queuePersist(() => ({ ...loadStore(), history: records }), () => { loadStore().history = records; });
+  } catch (error) {
+    for (const ref of created) await requestHistoryStore.remove(ref).catch(() => {});
+    throw error;
+  }
+  const retained = new Set(records.map((entry) => entry.snapshotRef).filter(Boolean));
+  for (const ref of new Set([...previous.map((entry) => entry.snapshotRef), ...created])) {
+    if (validSnapshotRef(ref) && !retained.has(ref)) {
+      await requestHistoryStore.remove(ref).catch((error) => logError('删除过期请求快照失败', error));
+    }
+  }
+  return records;
 }
 
 async function packCredentials(input) {
@@ -345,6 +397,9 @@ async function dataInfo() {
     /* 尚未创建 */
   }
   const store = loadStore();
+  for (const entry of store.history) {
+    if (entry.snapshotRef) size += await requestHistoryStore.size(entry.snapshotRef).catch(() => 0);
+  }
   return {
     path: file,
     size,
@@ -359,6 +414,10 @@ export function registerStoreIpc() {
     let store = loadStore();
     await migrateLegacyJosAddressData();
     store = loadStore();
+    const upgradedSettings = upgradeJdCatalog(store.settings);
+    if (upgradedSettings !== store.settings) {
+      await queuePersist(() => ({ ...loadStore(), settings: upgradedSettings }), () => { store.settings = upgradedSettings; });
+    }
     if (historyQueryMigrationNeeded) {
       await persist();
       historyQueryMigrationNeeded = false;
@@ -444,14 +503,22 @@ export function registerStoreIpc() {
   });
 
   ipcMain.handle('history:save', async (_event, history) => {
-    loadStore().history = sanitizeHistory(history);
-    await persist();
-    return true;
+    return serializeCredentialHistorySave(() => saveRequestHistory(history));
+  });
+
+  ipcMain.handle('history:get', async (_event, recordId) => {
+    const record = loadStore().history.find((entry) => entry.id === String(recordId));
+    if (!record) throw new Error('请求历史记录不存在');
+    if (!record.snapshotRef) return null;
+    return requestHistoryStore.read(record.snapshotRef);
   });
 
   ipcMain.handle('data:clear', async () => {
-    cache = DEFAULTS();
-    await persist();
+    await serializeCredentialHistorySave(async () => {
+      await saveRequestHistory([]);
+      cache = DEFAULTS();
+      await persist();
+    });
     log('本机数据已清除');
     return true;
   });

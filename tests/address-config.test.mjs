@@ -8,11 +8,11 @@ import {
   validateAddressConfig
 } from '../src/platforms/jd-sp-api/renderer/address-config.js';
 
-test('默认地址配置保留现有五个京东接口、正式/预发网关和 API 文档链接', () => {
+test('默认地址配置在打印数据后新增更新运单，并保留原有五个接口与网关', () => {
   assert.equal(validateAddressConfig(DEFAULT_ADDRESS_CONFIG), true);
   const apis = getConfiguredApis(DEFAULT_ADDRESS_CONFIG, 'jd-sp-api');
   assert.deepEqual(apis.map(({ id }) => id), [
-    'postWaybill', 'batchPostWaybillPrintData', 'listContractCarrierOutlets', 'listCarriers', 'listPrintTemplates'
+    'postWaybill', 'batchPostWaybillPrintData', 'patchWaybill', 'listContractCarrierOutlets', 'listCarriers', 'listPrintTemplates'
   ]);
   assert.equal(apis.find(({ id }) => id === 'listCarriers').method, 'GET');
   assert.equal(apis.find(({ id }) => id === 'postWaybill').method, 'POST');
@@ -31,6 +31,20 @@ test('环境地址解析能匹配正式/预发、子路径和 Query，并拒绝�
   assert.equal(pre.suffix, 'custom/path');
 
   assert.equal(resolveAddressEnvironment(DEFAULT_ADDRESS_CONFIG, 'jd-sp-api', 'https://unknown.example/rest/api'), null);
+});
+
+test('更新运单重选清空报文，旧本地配置继承新默认，其他接口保留草稿行为', () => {
+  const oldConfig = structuredClone(DEFAULT_ADDRESS_CONFIG);
+  delete oldConfig.platforms['jd-sp-api'].apis.patchWaybill.resetBodyOnSelect;
+  const apis = getConfiguredApis(oldConfig, 'jd-sp-api');
+  assert.equal(apis.find(({ id }) => id === 'patchWaybill').resetBodyOnSelect, true);
+  for (const id of ['postWaybill', 'batchPostWaybillPrintData', 'listContractCarrierOutlets', 'listCarriers', 'listPrintTemplates']) {
+    assert.equal(apis.find((api) => api.id === id).resetBodyOnSelect, false);
+  }
+  oldConfig.platforms['jd-sp-api'].apis.patchWaybill.resetBodyOnSelect = false;
+  assert.equal(getConfiguredApis(oldConfig, 'jd-sp-api').find(({ id }) => id === 'patchWaybill').resetBodyOnSelect, false);
+  oldConfig.platforms['jd-sp-api'].apis.patchWaybill.resetBodyOnSelect = 'true';
+  assert.throws(() => validateAddressConfig(oldConfig), /resetBodyOnSelect 必须是布尔值/);
 });
 
 test('地址配置允许新增平台和接口元数据，配置项直接驱动接口目录', () => {

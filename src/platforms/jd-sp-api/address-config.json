@@ -46,6 +46,22 @@
           "supportsCustomMethod": true,
           "supportsCustomSuffix": true
         },
+        "patchWaybill": {
+          "name": "更新运单",
+          "resetBodyOnSelect": true,
+          "method": "PATCH",
+          "suffix": "sp-order/v0/waybills/{waybillCode}",
+          "sample": "{}",
+          "hint": "patchWaybill · 更新运单",
+          "description": "取消运单、修改包裹数或追加子单；请将地址中的 {waybillCode} 替换为实际运单号，并按官方文档填写请求体。",
+          "docsUrl": "https://open.jd.com/v2/#/doc/api?apiCateId=200356&apiId=100459&apiName=patchWaybill&gwType=1",
+          "requestBody": true,
+          "requestBodyRequired": true,
+          "requestBodyMode": "json",
+          "paramsLocation": "body",
+          "supportsCustomMethod": true,
+          "supportsCustomSuffix": true
+        },
         "listContractCarrierOutlets": {
           "name": "获取签约网点信息",
           "method": "GET",

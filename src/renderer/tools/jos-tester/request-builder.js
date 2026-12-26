@@ -1,4 +1,5 @@
 import { getDefaultRendererPlatform, getRendererPlatform } from '../../../platforms/renderer-registry.js';
+import { extractPathParameters } from '../../../shared/path-parameters.js';
 
 function validateRows(headerRows, queryRows) {
   if (!Array.isArray(headerRows)) throw new Error('请求头参数必须是列表');
@@ -35,6 +36,7 @@ export function buildRequestPayload({
   apiId = '',
   method = 'POST',
   urlBase = '',
+  urlTemplate = '',
   headerRows = [],
   queryRows = [],
   contentType = '',
@@ -46,6 +48,7 @@ export function buildRequestPayload({
 
   const normalizedMethod = String(method || 'POST').toUpperCase();
   if (!String(urlBase || '').trim()) throw new Error('请求地址无效，请输入有效的绝对 HTTP/HTTPS 地址。');
+  extractPathParameters(urlTemplate, urlBase);
   platform.validateRequestPayload?.({ headerRows, queryRows, method: normalizedMethod, apiId, urlBase, contentType, body });
 
   return {
@@ -53,6 +56,7 @@ export function buildRequestPayload({
     apiId: String(apiId ?? ''),
     method: normalizedMethod,
     urlBase: String(urlBase),
+    ...(urlTemplate ? { urlTemplate: String(urlTemplate) } : {}),
     headerRows: cloneRows(headerRows),
     queryRows: cloneRows(queryRows),
     contentType: String(contentType ?? ''),

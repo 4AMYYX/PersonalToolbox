@@ -5,6 +5,7 @@ import { icon } from '../../core/icons.js';
 const SOURCE_LABELS = {
   header: '请求头',
   query: 'Query 参数',
+  path: '路径参数',
   body: '请求报文'
 };
 
@@ -54,7 +55,7 @@ function isRecord(value) {
   return Boolean(value) && typeof value === 'object' && !Array.isArray(value);
 }
 
-export function createRequestDetailsDrawer({ signatureInfo = {} } = {}) {
+export function createRequestDetailsDrawer({ signatureInfo = {}, historyMode = false } = {}) {
   const signatureAlgorithm = String(signatureInfo.algorithm || '平台签名规则');
   const signatureHeader = String(signatureInfo.header || '签名值');
   const mask = h('div', { class: 'drawer-mask' });
@@ -102,7 +103,7 @@ export function createRequestDetailsDrawer({ signatureInfo = {} } = {}) {
   sections.set('curl', curlPanel);
   content.appendChild(curlDetails);
 
-  createSection('url', '实际请求地址模板', true);
+  createSection('url', '实际请求地址', true);
   createSection('headers', '实际请求头', true);
   createSection('params', '请求参数', true);
   createSection('signature', '签名逻辑', true);
@@ -113,6 +114,7 @@ export function createRequestDetailsDrawer({ signatureInfo = {} } = {}) {
   content.insertBefore(sections.get('signature').parentElement, curlDetails);
   createSection('request-body', '压缩版请求报文');
   createSection('response-body', '压缩版响应报文');
+  createSection('response-info', '响应状态与响应头', true);
 
   const searchInput = h('input', {
     class: 'request-details__search-input',
@@ -171,13 +173,13 @@ export function createRequestDetailsDrawer({ signatureInfo = {} } = {}) {
 
   const drawer = h(
     'aside',
-    { class: 'drawer request-details', 'aria-hidden': 'true', 'aria-label': '请求详情', 'data-testid': 'jos-request-details' },
+    { class: 'drawer request-details', 'aria-hidden': 'true', 'aria-label': historyMode ? '历史请求详情' : '请求详情', 'data-testid': historyMode ? 'jos-history-details' : 'jos-request-details' },
     h(
       'div',
       { class: 'drawer__head' },
       h('div', {},
-        h('h2', { text: '请求详情' }),
-        h('p', { text: '查看最近一次发送请求的快照。快照仅保留在当前内存中。' })
+        h('h2', { text: historyMode ? '历史请求详情' : '请求详情' }),
+        h('p', { text: historyMode ? '只读查看当次请求与响应，不会回填当前编辑界面。旧记录缺失的内容显示为未记录。' : '查看最近一次发送请求的快照。快照仅保留在当前内存中。' })
       ),
       h('button', { class: 'icon-btn', type: 'button', 'aria-label': '关闭', onclick: () => close() }, icon('close', 17))
     ),
@@ -334,6 +336,8 @@ export function createRequestDetailsDrawer({ signatureInfo = {} } = {}) {
     const requestBodyPanel = sections.get('request-body');
     const responseBodyPanel = sections.get('response-body');
     const curlPanel = sections.get('curl');
+    const responseInfoPanel = sections.get('response-info');
+    clear(responseInfoPanel);
 
     for (const panel of [urlPanel, headersPanel, paramsPanel, signaturePanel, requestBodyPanel, responseBodyPanel]) clear(panel);
     curlPanel.querySelector('.request-details__curl').textContent = currentSnapshot?.curl || '';
@@ -349,6 +353,10 @@ export function createRequestDetailsDrawer({ signatureInfo = {} } = {}) {
       return;
     }
 
+    const missing = (field) => currentSnapshot.history && !currentSnapshot.recordedFields?.includes(field);
+    const unavailable = (panel) => panel.appendChild(h('p', { class: 'request-details__empty', text: '未记录' }));
+    if (currentSnapshot.urlTemplate) urlPanel.appendChild(h('p', { class: 'request-details__note', text: `地址模板：${currentSnapshot.urlTemplate}` }));
+
     urlPanel.appendChild(h('pre', {
       class: 'request-details__code request-details__url',
       'data-testid': 'jos-request-details-url',
@@ -359,11 +367,17 @@ export function createRequestDetailsDrawer({ signatureInfo = {} } = {}) {
         class: 'request-details__note',
         text: `${currentSnapshot.method || '请求'} · ${formatTime(currentSnapshot.sentAt)}`
       }),
-      renderTable(Object.entries(currentSnapshot.headers || {}))
+      ...(missing('headers') ? [] : [renderTable(Object.entries(currentSnapshot.headers || {}))])
     );
+    if (missing('headers')) unavailable(headersPanel);
     paramsPanel.append(
-      renderTable(currentSnapshot.queryParams.map(({ key, value }) => [key, value]))
+      h('h4', { text: '路径参数' })
     );
+    if (missing('pathParams')) unavailable(paramsPanel);
+    else paramsPanel.appendChild(renderTable(currentSnapshot.pathParams.map(({ key, value }) => [key, value])));
+    paramsPanel.appendChild(h('h4', { text: 'Query 参数' }));
+    if (missing('queryParams')) unavailable(paramsPanel);
+    else paramsPanel.appendChild(renderTable(currentSnapshot.queryParams.map(({ key, value }) => [key, value])));
 
     const entries = currentSnapshot.sortedEntries;
     signaturePanel.append(
@@ -379,6 +393,22 @@ export function createRequestDetailsDrawer({ signatureInfo = {} } = {}) {
 
     renderBody(requestBodyPanel, currentSnapshot.body, '（空请求体）');
     renderBody(responseBodyPanel, currentSnapshot.responseBody, '（尚无响应体）');
+    if (missing('body')) { clear(requestBodyPanel); unavailable(requestBodyPanel); }
+    if (currentSnapshot.history && !Object.hasOwn(currentSnapshot.response || {}, 'body')) { clear(responseBodyPanel); unavailable(responseBodyPanel); }
+    if (missing('sortedEntries')) { clear(signaturePanel); unavailable(signaturePanel); }
+    const response = currentSnapshot.response;
+    if (response) {
+      responseInfoPanel.appendChild(renderTable([
+        ['状态码', response.status === 0 ? '0 · 网络失败' : response.status ?? '未记录'],
+        ['耗时', response.ms === undefined ? '未记录' : `${response.ms} ms`],
+        ...(response.finalUrl ? [['最终地址', response.finalUrl]] : []),
+        ...(response.error ? [['错误信息', response.error]] : [])
+      ]));
+      responseInfoPanel.appendChild(h('h4', { text: '响应头' }));
+      if (response.headers) responseInfoPanel.appendChild(renderTable(Object.entries(response.headers)));
+      else unavailable(responseInfoPanel);
+    } else unavailable(responseInfoPanel);
+    if (currentSnapshot.history && !currentSnapshot.curl) curlCode.textContent = '未记录';
     updateSearch(searchInput.value);
   }
 
@@ -391,7 +421,9 @@ export function createRequestDetailsDrawer({ signatureInfo = {} } = {}) {
           .some((key) => Object.hasOwn(snapshot, key));
       const source = responseOnly ? { ...currentSnapshot, ...snapshot } : snapshot;
       currentSnapshot = {
+        ...structuredClone(source),
         headers: isRecord(source.headers) ? { ...source.headers } : {},
+        pathParams: Array.isArray(source.pathParams) ? source.pathParams.map((entry) => ({ ...entry })) : [],
         queryParams: Array.isArray(source.queryParams) ? source.queryParams.map((entry) => ({ ...entry })) : [],
         sign: source.sign ?? '',
         signString: source.signString ?? '',
@@ -400,7 +432,7 @@ export function createRequestDetailsDrawer({ signatureInfo = {} } = {}) {
         url: source.url ?? '',
         method: source.method ?? '',
         sentAt: source.sentAt,
-        curl: source.curl == null ? buildCurl(source) : String(source.curl),
+        curl: source.curl == null ? (source.history ? '' : buildCurl(source)) : String(source.curl),
         responseBody: source.responseBody ?? ''
       };
     }

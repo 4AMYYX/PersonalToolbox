@@ -46,6 +46,7 @@ test('IPC 仅持久化加密历史、可解密回读，并在加密不可用时 
   userDataDirectory = await fs.mkdtemp(path.join(os.tmpdir(), 'credential-history-'));
   t.after(async () => fs.rm(userDataDirectory, { recursive: true, force: true }));
   await fs.writeFile(path.join(userDataDirectory, 'settings.json'), JSON.stringify({
+    settings: { jos: { addressConfigMigrationVersion: 1 } },
     history: [{ id: 'old-query', url: 'https://api-cn-pre.jd.com/rest/sp-order/v0/carriers?scopeSet=private-value' }]
   }));
   handlers.clear();

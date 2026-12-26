@@ -1,4 +1,5 @@
 import crypto from 'node:crypto';
+import { extractPathParameters } from '../../../shared/path-parameters.js';
 
 const NO_BODY_METHODS = new Set(['GET', 'HEAD', 'TRACE']);
 const REQUIRED_CREDENTIALS = [
@@ -102,7 +103,7 @@ function compareParameterNames(left, right) {
   return 0;
 }
 
-function buildSortedEntries({ token, appKey, timestamp, body, queryParams }) {
+function buildSortedEntries({ token, appKey, timestamp, body, queryParams, pathParams = [] }) {
   const entries = [
     { key: 'X-JOS-Access-Token', value: token, source: 'header' },
     { key: 'X-JOS-App-Key', value: appKey, source: 'header' },
@@ -110,6 +111,13 @@ function buildSortedEntries({ token, appKey, timestamp, body, queryParams }) {
   ];
   if (body) entries.push({ key: 'body', value: body, source: 'body' });
   for (const { key, value } of queryParams) entries.push({ key, value, source: 'query' });
+  for (const { key, value } of pathParams) entries.push({ key, value, source: 'path' });
+
+  const names = new Set();
+  for (const { key } of entries) {
+    if (names.has(key)) throw new Error(`签名参数存在重复名称：${key}`);
+    names.add(key);
+  }
 
   // Sort a signing-only copy. The display and transport parameter order stays intact.
   return entries
@@ -209,6 +217,7 @@ export function prepareJdRequest(payload = {}) {
   validateTimestamp(getSystemRow(headerRows, 'timestamp'), credentials.timestamp);
 
   const queryParams = activeQueryEntries(queryRows);
+  const pathParams = extractPathParameters(payload.urlTemplate || '', payload.urlBase);
   const body = NO_BODY_METHODS.has(method) ? '' : effectiveBody(payload.body);
   const identity = systemValue(headerRows, 'identity');
   const sortedEntries = buildSortedEntries({
@@ -216,7 +225,8 @@ export function prepareJdRequest(payload = {}) {
     appKey: credentials.appKey,
     timestamp: credentials.timestamp,
     body,
-    queryParams
+    queryParams,
+    pathParams
   });
   const secret = credentials.secret;
   const signString = secret + sortedEntries.map(({ key, value }) => key + value).join('') + secret;
@@ -251,6 +261,10 @@ export function prepareJdRequest(payload = {}) {
     secret,
     sentAt
   };
+  if (payload.urlTemplate) {
+    snapshot.urlTemplate = String(payload.urlTemplate);
+    snapshot.pathParams = pathParams;
+  }
   snapshot.curl = toCurl(snapshot);
   return snapshot;
 }

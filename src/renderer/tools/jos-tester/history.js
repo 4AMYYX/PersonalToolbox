@@ -15,7 +15,7 @@ function statusClass(status) {
   return 'pill--warn';
 }
 
-export function createHistoryDialog({ onRestore, onClear }) {
+export function createHistoryDialog({ onSelect, onClear }) {
   const listNode = h('div', { class: 'history-list' });
   const countNode = h('span', { class: 'badge badge--outline', text: '0 条' });
 
@@ -70,10 +70,11 @@ export function createHistoryDialog({ onRestore, onClear }) {
           'button',
           {
             class: 'history-item',
+            'data-history-id': entry.id,
             type: 'button',
             onclick: () => {
               close();
-              onRestore?.(entry);
+              onSelect?.(entry);
             }
           },
           h('span', { class: `pill ${statusClass(Number(entry.status))}`, text: entry.status ? String(entry.status) : '失败' }),

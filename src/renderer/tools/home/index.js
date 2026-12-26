@@ -100,7 +100,7 @@ export default {
             'button',
             { class: 'btn btn--lg', type: 'button', onclick: () => ctx.router.go('json-tool') },
             icon('braces', 16),
-            h('span', { text: 'JSON 工具' })
+            h('span', { text: 'JSON格式化' })
           )
         ),
         h(

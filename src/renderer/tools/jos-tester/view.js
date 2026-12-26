@@ -13,12 +13,14 @@ import { parseQueryRows, buildUrlWithQuery, stripUrlQuery } from './query-params
 import { buildRequestPayload } from './request-builder.js';
 import { sendRequest, parseErrorList, headerEntries, statusTone } from './transport.js';
 import { createRequestDetailsDrawer } from './drawer.js';
-import { createRequestDownloadOptions } from './request-download.js';
 import { createRequestParametersPanel } from './request-parameters.js';
 import { createPageSearchBar, createPageSearchController } from './page-search.js';
 import { createAuthorizationHistoryDialog } from './authorization-history.js';
 import { createHistoryDialog } from './history.js';
 import { getParameterSession, saveHeaderSession } from './session.js';
+import { resolvePathTemplate, extractPathParameters, displayPathPlaceholders, getPathParameterFields, hasPathParameters } from '../../../shared/path-parameters.js';
+import { createHistorySnapshot, historyDetailSnapshot } from '../../../shared/request-history.js';
+import { createPathParametersDialog } from './path-parameters-dialog.js';
 
 const BIG_RESPONSE = 200 * 1024;
 function isValidConfiguredTimestamp(row, value) {
@@ -66,7 +68,7 @@ function currentUrlBase(state) {
 
 function currentUrl(state) {
   try {
-    return buildUrlWithQuery(currentUrlBase(state), state.queryRows || []);
+    return displayPathPlaceholders(buildUrlWithQuery(currentUrlBase(state), state.queryRows || []));
   } catch {
     return currentUrlBase(state);
   }
@@ -91,7 +93,7 @@ function parseRequestAddress(value, environments, resolveEnvironment) {
   return {
     registered: true,
     domain: match.environmentId,
-    suffix: match.suffix,
+    suffix: displayPathPlaceholders(match.suffix),
     queryRows: parseQueryRows(match.query)
   };
 }
@@ -211,6 +213,7 @@ export function mountJosTester(container, ctx) {
       ? saved.domain
       : (environmentCatalog.find((item) => item.production !== true) || environmentCatalog[0]).id,
     requestUrl: '',
+    manualPathTemplate: '',
     identity: identityOptions.includes(sessionIdentity) ? sessionIdentity : String(identityDefinition?.defaultValue ?? ''),
     drafts: savedDrafts,
     headerPreferences: parameterSession.headers || [],
@@ -307,7 +310,6 @@ export function mountJosTester(container, ctx) {
     requestEmptyTitle
   );
   const statusPill = h('span', { class: 'pill pill--muted', text: '未发送', 'data-testid': 'jos-status' });
-  const staleTag = h('span', { class: 'pill pill--muted', text: '上一条请求的响应', hidden: true });
   const responseMeta = h('span', { class: 'panel__meta' });
   const bodyTab = h('button', { class: 'tabs__btn is-active', type: 'button', text: '响应体' });
   const headersTab = h('button', { class: 'tabs__btn', type: 'button', text: '响应头' });
@@ -322,10 +324,20 @@ export function mountJosTester(container, ctx) {
     h('span', { class: 'empty__icon' }, icon('terminal', 20)),
     h('strong', { text: '还没有发送过请求' })
   );
+  const requestExpandButton = h('button', {
+    class: 'icon-btn jos-request-tool', type: 'button', title: '展开请求报文',
+    'aria-label': '展开请求报文', 'aria-expanded': 'false', 'data-testid': 'jos-request-expand',
+    onclick: () => togglePayloadExpanded('request')
+  }, icon('expand', 15));
+  const responseExpandButton = h('button', {
+    class: 'icon-btn jos-request-tool', type: 'button', title: '展开响应报文',
+    'aria-label': '展开响应报文', 'aria-expanded': 'false', 'data-testid': 'jos-response-expand',
+    onclick: () => togglePayloadExpanded('response')
+  }, icon('expand', 15));
 
   const requestPanel = h(
     'section',
-    { class: 'panel jos-panel' },
+    { class: 'panel jos-panel jos-request-panel' },
     h(
       'header',
       { class: 'panel__head' },
@@ -340,7 +352,7 @@ export function mountJosTester(container, ctx) {
         h('button', { class: 'icon-btn jos-request-tool', type: 'button', title: '压缩 JSON/XML 报文', 'aria-label': '压缩报文', onclick: handleCompress }, icon('compress', 15)),
         h('button', { class: 'icon-btn jos-request-tool', type: 'button', title: '清空', 'aria-label': '清空', onclick: handleClear }, icon('trash', 14)),
         h('button', { class: 'icon-btn jos-request-tool', type: 'button', title: '复制', 'aria-label': '复制', onclick: () => copyText(requestCopyText(), '请求报文已复制') }, icon('copy', 14)),
-        h('button', { class: 'icon-btn jos-request-tool', type: 'button', title: '下载请求报文', 'aria-label': '下载请求报文', 'data-testid': 'jos-request-download', onclick: downloadRequest }, icon('download', 14))
+        requestExpandButton
       )
     ),
     h('div', { class: 'panel__body' }, bodyInput, requestEmpty)
@@ -348,13 +360,12 @@ export function mountJosTester(container, ctx) {
 
   const responsePanel = h(
     'section',
-    { class: 'panel jos-panel' },
+    { class: 'panel jos-panel jos-response-panel' },
     h(
       'header',
       { class: 'panel__head jos-response__head' },
       h('span', { class: 'panel__title section-heading', text: '响应报文' }),
       statusPill,
-      staleTag,
       responseMeta,
       h('span', { class: 'panel__spacer' }),
       h('div', { class: 'tabs' }, bodyTab, headersTab),
@@ -375,20 +386,10 @@ export function mountJosTester(container, ctx) {
         },
         icon('copy', 14)
       ),
-      h(
-        'button',
-        {
-          class: 'btn btn--sm btn--ghost',
-          type: 'button',
-          title: '保存响应',
-          'aria-label': '保存响应',
-          onclick: downloadResponse
-        },
-        icon('download', 14)
-      )
+      responseExpandButton
     ),
     errorStrip,
-    h('div', { class: 'panel__body' }, responseBody, responseTree, responseHeadersPre, responseEmpty, bigResponse)
+    h('div', { class: 'panel__body json-output-tree jos-response-surface' }, responseBody, responseTree, responseHeadersPre, responseEmpty, bigResponse)
   );
 
   const parametersPanel = createRequestParametersPanel({
@@ -517,9 +518,43 @@ export function mountJosTester(container, ctx) {
 
   container.appendChild(page);
   const pageSearchController = createPageSearchController(page, pageSearchBar);
+  let expandedPayload = null;
+  let previousScrollTop = 0;
+
+  function togglePayloadExpanded(kind) {
+    const next = expandedPayload === kind ? null : kind;
+    if (!expandedPayload && next) previousScrollTop = scrollRegion.scrollTop;
+    expandedPayload = next;
+    page.classList.toggle('is-payload-expanded', Boolean(next));
+    if (next) page.dataset.expandedPanel = next;
+    else delete page.dataset.expandedPanel;
+    for (const [side, button] of [['request', requestExpandButton], ['response', responseExpandButton]]) {
+      const expanded = next === side;
+      const label = `${expanded ? '还原' : '展开'}${side === 'request' ? '请求' : '响应'}报文`;
+      button.title = label;
+      button.setAttribute('aria-label', label);
+      button.setAttribute('aria-expanded', String(expanded));
+      button.replaceChildren(icon(expanded ? 'collapse' : 'expand', 15));
+    }
+    if (!next) scrollRegion.scrollTop = previousScrollTop;
+    (kind === 'request' ? requestExpandButton : responseExpandButton).focus({ preventScroll: true });
+  }
+
+  function onPayloadKeyDown(event) {
+    if (event.key !== 'Escape' || event.defaultPrevented || !expandedPayload || !pageSearchBar.hidden) return;
+    if (document.querySelector('.modal-overlay:not([hidden]), .drawer.is-open')) return;
+    event.preventDefault();
+    togglePayloadExpanded(expandedPayload);
+  }
+  document.addEventListener('keydown', onPayloadKeyDown);
 
   /* ---------------- 请求详情 / 历史 ---------------- */
   const requestDetailsDrawer = createRequestDetailsDrawer({ signatureInfo: platform.signature });
+  const historyDetailsDrawer = createRequestDetailsDrawer({ signatureInfo: platform.signature, historyMode: true });
+  const pathParametersDialog = createPathParametersDialog();
+  let pathPromptPending = false;
+  let historyViewToken = 0;
+  let disposed = false;
   const authorizationHistoryDialog = createAuthorizationHistoryDialog({
     onSelect: restoreAuthorization,
     platformName: platformAddress.name,
@@ -527,7 +562,7 @@ export function mountJosTester(container, ctx) {
   });
 
   const historyDialog = createHistoryDialog({
-    onRestore: restoreHistory,
+    onSelect: showHistory,
     onClear: clearHistory
   });
 
@@ -541,6 +576,18 @@ export function mountJosTester(container, ctx) {
     return !hasNoRequestBody(state.method) && api?.requestBody !== false;
   }
 
+  function currentPathTemplate(allowUnresolved = false) {
+    const base = state.environments.find((environment) => environment.id === state.domain)?.url || '';
+    const absolute = (suffix) => `${base.replace(/\/+$/, '')}/${String(suffix).replace(/^\/+/, '')}`;
+    const selectedTemplate = selectedApi() ? absolute(selectedApi().suffix) : '';
+    return resolvePathTemplate({
+      template: hasPathParameters(selectedTemplate) ? selectedTemplate : state.manualPathTemplate,
+      url: currentUrlBase(state),
+      candidates: state.apis.map((api) => absolute(api.suffix)),
+      allowUnresolved
+    });
+  }
+
   function createRequestPayload() {
     if (!parametersPanel.validateKeys('headers', true) || !parametersPanel.validateKeys('query', true)) return null;
     parametersPanel.refreshAutomaticValues?.();
@@ -550,6 +597,7 @@ export function mountJosTester(container, ctx) {
         apiId: state.apiId,
         method: state.method,
         urlBase: currentUrlBase(state),
+        urlTemplate: currentPathTemplate(),
         headerRows: parametersPanel.getHeaderRows(),
         queryRows: parametersPanel.getQueryRows(),
         contentType: parametersPanel.getContentType?.() ?? 'application/json',
@@ -564,10 +612,9 @@ export function mountJosTester(container, ctx) {
 
   function recordLastSent(snapshot) {
     if (!snapshot) return null;
-    state.lastSent = { ...snapshot, draftFingerprint: requestDraftFingerprint() };
+    state.lastSent = { ...snapshot };
     parametersPanel.setSystemValue('sign', snapshot.sign || '');
     requestDetailsDrawer.setSnapshot(state.lastSent);
-    staleTag.hidden = true;
     return state.lastSent;
   }
 
@@ -581,7 +628,6 @@ export function mountJosTester(container, ctx) {
       ? `打开「${api.name}」的 ${state.platformName} API 文档`
       : '请选择接口后打开对应的 API 文档';
     syncEnvironmentTheme();
-    updateStale();
   }
 
   function updateAddressFromInput(showError = false) {
@@ -601,6 +647,10 @@ export function mountJosTester(container, ctx) {
       delete requestAddressInput.dataset.unregistered;
       state.domain = parsed.domain;
       state.suffix = parsed.suffix;
+      if (state.manualPathTemplate) {
+        try { getPathParameterFields(state.manualPathTemplate, value); }
+        catch { state.manualPathTemplate = ''; }
+      }
       const currentRows = parametersPanel.getQueryRows();
       const currentSignature = JSON.stringify(currentRows.map(({ key, value: rowValue, enabled }) => ({ key, value: rowValue, enabled })));
       const importedSignature = JSON.stringify(parsed.queryRows.map(({ key, value: rowValue, enabled }) => ({ key, value: rowValue, enabled })));
@@ -637,7 +687,6 @@ export function mountJosTester(container, ctx) {
     if (!parametersPanel.refreshAutomaticValues?.()) return;
     state.headerRows = parametersPanel.getHeaderRows();
     saveHeaderSession(state.headerRows);
-    updateStale();
   }, 1000);
 
   function updateRequestEmpty() {
@@ -656,33 +705,6 @@ export function mountJosTester(container, ctx) {
     }
   }
 
-  function updateStale() {
-    if (!state.lastSent) {
-      staleTag.hidden = true;
-      return;
-    }
-    const changed = state.lastSent.draftFingerprint !== requestDraftFingerprint();
-    staleTag.hidden = !changed;
-  }
-
-  function requestDraftFingerprint() {
-    const headers = parametersPanel.getHeaderRows().map(({ kind, key, value, enabled, automatic, autoEnabled, auto }) => ({
-      kind,
-      key,
-      value: (automatic === true || autoEnabled === true || auto === true) ? '<auto>' : value,
-      enabled,
-      automatic: automatic === true || autoEnabled === true || auto === true
-    }));
-    return JSON.stringify({
-      url: currentUrl(state),
-      method: state.method,
-      contentType: parametersPanel.getContentType?.() ?? '',
-      body: requestBodyEnabled() ? platform.effectiveBody(state.body) : '',
-      headers,
-      query: parametersPanel.getQueryRows().map(({ key, value, enabled }) => ({ key, value, enabled }))
-    });
-  }
-
   function syncMethodUi() {
     const noBody = hasNoRequestBody(state.method);
     const api = selectedApi();
@@ -693,13 +715,16 @@ export function mountJosTester(container, ctx) {
     updateRequestEmpty();
   }
 
-  function loadDraftIntoFields() {
+  function loadDraftIntoFields({ resetPathParameters = false } = {}) {
     const api = selectedApi();
     const draft = state.drafts[state.apiId || '__general__'] || null;
     const overrides = draft?.overrides || draft || {};
     state.method = api?.supportsCustomMethod === false ? api.method : (overrides.method ?? api?.method ?? 'POST');
-    state.suffix = api?.supportsCustomSuffix === false ? api.suffix : (overrides.suffix ?? api?.suffix ?? '');
-    state.body = api?.requestBody === false ? '' : (overrides.body ?? '');
+    const resetDynamicAddress = resetPathParameters && api && hasPathParameters(api.suffix);
+    state.suffix = displayPathPlaceholders(resetDynamicAddress || api?.supportsCustomSuffix === false
+      ? api.suffix : (overrides.suffix ?? api?.suffix ?? ''));
+    state.body = api?.requestBody === false || (resetPathParameters && api?.resetBodyOnSelect === true)
+      ? '' : (overrides.body ?? '');
     parametersPanel.setConfiguration?.(state.apiId, true);
     state.headerRows = parametersPanel.getHeaderRows();
     state.queryRows = parametersPanel.getQueryRows();
@@ -795,10 +820,26 @@ export function mountJosTester(container, ctx) {
   }
 
   /* ---------------- 交互 ---------------- */
+  function clearResetBodyDraft(api) {
+    if (api?.resetBodyOnSelect !== true) return;
+    state.drafts[api.id] ||= { overrides: {} };
+    // An explicit empty string replaces the old body during nested settings merges.
+    state.drafts[api.id].overrides.body = '';
+  }
+
   apiSelect.addEventListener('change', () => {
     saveDraft();
+    state.manualPathTemplate = '';
     state.apiId = apiSelect.value;
-    loadDraftIntoFields();
+    loadDraftIntoFields({ resetPathParameters: true });
+    saveDraft();
+    const api = selectedApi();
+    if (api && hasPathParameters(api.suffix)) {
+      // Settings patches merge nested drafts, so explicitly replace any previous concrete suffix.
+      state.drafts[api.id] ||= { overrides: {} };
+      state.drafts[api.id].overrides.suffix = state.suffix;
+    }
+    clearResetBodyDraft(api);
     refreshAddressFromParts();
     persistJos();
     preview();
@@ -820,7 +861,8 @@ export function mountJosTester(container, ctx) {
   });
 
   suffixInput.addEventListener('input', () => {
-    state.suffix = suffixInput.value;
+    state.suffix = displayPathPlaceholders(suffixInput.value);
+    if (suffixInput.value !== state.suffix) suffixInput.value = state.suffix;
     refreshAddressFromParts();
     saveDraft();
     persistJosSoon();
@@ -912,8 +954,10 @@ export function mountJosTester(container, ctx) {
       return;
     }
     delete state.drafts[api.id];
+    clearResetBodyDraft(api);
     state.method = api.method;
-    state.suffix = api.suffix;
+    state.suffix = displayPathPlaceholders(api.suffix);
+    state.manualPathTemplate = '';
     state.body = '';
     state.requestUrl = '';
     state.addressRegistered = true;
@@ -1114,13 +1158,42 @@ export function mountJosTester(container, ctx) {
 
   /* ---------------- 发送 ---------------- */
   async function send() {
-    if (state.sending) return;
+    if (state.sending || pathPromptPending) return;
     if (!updateAddressFromInput(false)) {
       toast('请求地址无效，请输入完整的 HTTPS 地址。', { tone: 'error' });
       return;
     }
     if (!state.addressRegistered) {
       toast('该 host 未登记到平台环境配置，当前请求已阻止发送。', { tone: 'error' });
+      return;
+    }
+    try {
+      extractPathParameters(currentPathTemplate(), currentUrlBase(state));
+    } catch (error) {
+      try {
+        const template = currentPathTemplate(true);
+        if (getPathParameterFields(template, currentUrl(state)).length) {
+          pathPromptPending = true;
+          const address = await pathParametersDialog.open({ template, url: currentUrl(state) });
+          if (disposed) return;
+          if (address) {
+            state.manualPathTemplate = template;
+            requestAddressInput.value = displayPathPlaceholders(address);
+            updateAddressFromInput(false);
+            preview();
+          }
+          return;
+        }
+      } catch {
+        // A malformed or ambiguous template still needs the existing address error.
+      } finally {
+        pathPromptPending = false;
+      }
+      await confirmDialog({
+        title: '路径参数未填写或地址不匹配', description: error.message,
+        confirmText: '返回修改', cancelText: '关闭'
+      });
+      requestAddressInput.focus();
       return;
     }
     saveDraft();
@@ -1149,6 +1222,7 @@ export function mountJosTester(container, ctx) {
     const requestPayload = createRequestPayload();
     if (!requestPayload) return;
     const { method, body } = requestPayload;
+    const requestContext = { apiId: state.apiId, apiName: api?.name || '通用请求' };
     const url = currentUrl(state);
     closeBigResponse();
 
@@ -1179,7 +1253,7 @@ export function mountJosTester(container, ctx) {
 
       const text = response.body || '';
       if (sentSnapshot) {
-        state.lastSent = { ...sentSnapshot, responseBody: text, draftFingerprint: requestDraftFingerprint() };
+        state.lastSent = { ...sentSnapshot, responseBody: text, response: createHistorySnapshot(sentSnapshot, response).response };
         requestDetailsDrawer.setSnapshot(state.lastSent);
       }
       const actualUrl = sentSnapshot?.url || url;
@@ -1225,8 +1299,7 @@ export function mountJosTester(container, ctx) {
       }
 
       void store.addHistory({
-        apiId: state.apiId,
-        apiName: api?.name || '通用请求',
+        ...requestContext,
         method,
         url: stripUrlQuery(actualUrl),
         status: response.status,
@@ -1234,8 +1307,9 @@ export function mountJosTester(container, ctx) {
         ms: response.ms,
         size,
         body: actualBody,
-        error: response.error?.message || errors[0]?.message || ''
-      });
+        error: response.error?.message || errors[0]?.message || '',
+        snapshot: createHistorySnapshot(sentSnapshot, response)
+      }).then(reportHistorySave);
     } catch (error) {
       const message = error?.message || String(error);
       state.rawResponse = '';
@@ -1257,8 +1331,7 @@ export function mountJosTester(container, ctx) {
       toast('请求失败：' + message, { tone: 'error', duration: 3600 });
 
       void store.addHistory({
-        apiId: state.apiId,
-        apiName: api?.name || '通用请求',
+        ...requestContext,
         method,
         url: stripUrlQuery(url),
         status: 0,
@@ -1267,7 +1340,7 @@ export function mountJosTester(container, ctx) {
         size: 0,
         body,
         error: message
-      });
+      }).then(reportHistorySave);
     } finally {
       state.sending = false;
       setSendingUi(false);
@@ -1302,56 +1375,26 @@ export function mountJosTester(container, ctx) {
     }
   }
 
-  async function downloadRequest() {
-    const options = createRequestDownloadOptions({ apiId: state.apiId, body: state.body });
-    if (!options) {
-      toast('请求报文为空，无法下载', { tone: 'warning' });
-      return;
-    }
-    try {
-      const result = await window.toolbox.file.saveText(options);
-      if (result.saved) toast('请求报文已保存', { tone: 'success' });
-    } catch (error) {
-      toast('保存失败：' + error.message, { tone: 'error' });
-    }
+  function reportHistorySave(record) {
+    if (record.persistenceError) toast(`完整请求历史未保存：${record.persistenceError}`, { tone: 'warning', duration: 6000 });
   }
 
-  function restoreHistory(entry) {
-    const api = state.apis.find((item) => item.id === entry.apiId);
-    if (!api) {
-      toast('该接口已不在接口列表中', { tone: 'warning' });
-      return;
+  async function showHistory(entry) {
+    const token = ++historyViewToken;
+    try {
+      const snapshot = await store.getHistorySnapshot(entry);
+      if (!disposed && token === historyViewToken) historyDetailsDrawer.open(historyDetailSnapshot(entry, snapshot));
+    } catch (error) {
+      if (disposed || token !== historyViewToken) return;
+      historyDetailsDrawer.open(historyDetailSnapshot(entry, null));
+      toast(`完整历史读取失败：${error.message}，当前展示已保存的摘要`, { tone: 'warning' });
     }
-    saveDraft();
-    state.apiId = api.id;
-    apiSelect.value = api.id;
-    state.method = entry.method || api.method;
-    state.body = entry.body ?? '';
-    const historyPath = stripUrlQuery(entry.url || '');
-    const matchedAddress = addressAdapter.resolveEnvironment(state.environments, historyPath);
-    if (matchedAddress) {
-      state.domain = matchedAddress.environmentId;
-      domainSelect.value = matchedAddress.environmentId;
-      state.suffix = matchedAddress.suffix;
-    }
-    parametersPanel.setConfiguration?.(state.apiId, true);
-    state.headerRows = parametersPanel.getHeaderRows();
-    state.queryRows = parametersPanel.getQueryRows();
-    refreshAddressFromParts();
-    saveDraft();
-    methodSelect.value = state.method;
-    suffixInput.value = state.suffix;
-    bodyInput.value = state.body;
-    syncMethodUi();
-    preview();
-    persistJos();
-    toast('已回填历史请求', { tone: 'success' });
   }
 
   async function clearHistory() {
     const confirmed = await confirmDialog({
       title: '清空请求历史？',
-      description: '会删除本机保存的最近 20 条请求记录（含报文草稿）。此操作不可撤销。',
+      description: '会删除本机保存的请求历史和对应快照，不影响当前编辑的报文草稿。此操作不可撤销。',
       confirmText: '清空',
       danger: true
     });
@@ -1448,6 +1491,9 @@ export function mountJosTester(container, ctx) {
   }
 
   return () => {
+    disposed = true;
+    document.removeEventListener('keydown', onPayloadKeyDown);
+    historyViewToken += 1;
     clearInterval(timestampTimer);
     previewSoon.cancel();
     persistJosSoon.cancel();
@@ -1457,6 +1503,8 @@ export function mountJosTester(container, ctx) {
     pageSearchController.destroy();
     parametersPanel.destroy();
     requestDetailsDrawer.destroy();
+    historyDetailsDrawer.destroy();
+    pathParametersDialog.destroy();
     authorizationHistoryDialog.destroy();
     historyDialog.destroy();
   };

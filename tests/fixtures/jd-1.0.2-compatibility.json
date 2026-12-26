@@ -1,0 +1,3132 @@
+[
+  {
+    "name": "postWaybill:正式:default",
+    "payload": {
+      "platformId": "jd-sp-api",
+      "apiId": "postWaybill",
+      "method": "POST",
+      "urlBase": "https://api-cn.jd.com/rest/sp-order/v0/waybills",
+      "headerRows": [
+        {
+          "kind": "token",
+          "key": "X-JOS-Access-Token",
+          "value": "compat-token",
+          "enabled": true
+        },
+        {
+          "kind": "appKey",
+          "key": "X-JOS-App-Key",
+          "value": "compat-key",
+          "enabled": true
+        },
+        {
+          "kind": "timestamp",
+          "key": "X-JOS-Timestamp",
+          "value": "1700000000000",
+          "enabled": true
+        },
+        {
+          "kind": "secret",
+          "key": "X-JOS-App-Secret",
+          "value": "compat-secret",
+          "enabled": false
+        },
+        {
+          "kind": "identity",
+          "key": "X-JOS-Request-Identity",
+          "value": "vender",
+          "enabled": true
+        },
+        {
+          "kind": "custom",
+          "key": "X-Custom",
+          "value": "unchanged",
+          "enabled": true
+        }
+      ],
+      "queryRows": [],
+      "body": "{\n  \"waybillDTO\": {\n    \"providerCode\": \"ZTO\",\n    \"branchCode\": \"872081\",\n    \"waybillCount\": 1,\n    \"needGuarantee\": false,\n    \"guaranteeMoney\": 0,\n    \"receiveTimeType\": 0,\n    \"shouldPayMoney\": 0,\n    \"expressPayMethod\": \"1\",\n    \"payType\": 0,\n    \"orderType\": 1,\n    \"salePlatform\": \"0010001\",\n    \"venderOrderNo\": \"SOYN26111300011\",\n    \"platformOrderNo\": \"3681478008672937\",\n    \"orderFulfillmentMode\": 1,\n    \"shipmentOrigin\": 0,\n    \"goodsName\": \"快递\",\n    \"weight\": 1,\n    \"volume\": 1,\n    \"fromAddress\": {\n      \"address\": \"云南省昆明市官渡区昆明经济技术开发区示例地址\",\n      \"provinceName\": \"云南省\",\n      \"cityName\": \"昆明市\",\n      \"countyName\": \"官渡区\",\n      \"townName\": \"昆明经济技术开发区\",\n      \"contact\": \"示例联系人\",\n      \"phone\": \"4000000000\",\n      \"mobile\": \"4000000000\"\n    },\n    \"toAddress\": {\n      \"provinceName\": \"云南省\",\n      \"cityName\": \"昆明市\",\n      \"countyName\": \"盘龙区\",\n      \"oaid\": \"请替换为真实的加密收件人信息\"\n    }\n  }\n}",
+      "contentType": "application/json",
+      "sentAt": 1700000000000
+    },
+    "expected": {
+      "url": "https://api-cn.jd.com/rest/sp-order/v0/waybills",
+      "method": "POST",
+      "headers": {
+        "X-JOS-Access-Token": "compat-token",
+        "X-JOS-App-Key": "compat-key",
+        "X-JOS-Timestamp": "1700000000000",
+        "X-JOS-Request-Identity": "vender",
+        "X-Custom": "unchanged",
+        "X-JOS-Sign": "4E0D39FF734DEBD0C43C46FAB08F2FD9",
+        "X-JOS-Sign-Method": "md5",
+        "X-JOS-Content-Type": "application/json; charset=utf-8",
+        "Accept": "application/json",
+        "Content-Type": "application/json"
+      },
+      "queryParams": [],
+      "body": "{  \"waybillDTO\": {    \"providerCode\": \"ZTO\",    \"branchCode\": \"872081\",    \"waybillCount\": 1,    \"needGuarantee\": false,    \"guaranteeMoney\": 0,    \"receiveTimeType\": 0,    \"shouldPayMoney\": 0,    \"expressPayMethod\": \"1\",    \"payType\": 0,    \"orderType\": 1,    \"salePlatform\": \"0010001\",    \"venderOrderNo\": \"SOYN26111300011\",    \"platformOrderNo\": \"3681478008672937\",    \"orderFulfillmentMode\": 1,    \"shipmentOrigin\": 0,    \"goodsName\": \"快递\",    \"weight\": 1,    \"volume\": 1,    \"fromAddress\": {      \"address\": \"云南省昆明市官渡区昆明经济技术开发区示例地址\",      \"provinceName\": \"云南省\",      \"cityName\": \"昆明市\",      \"countyName\": \"官渡区\",      \"townName\": \"昆明经济技术开发区\",      \"contact\": \"示例联系人\",      \"phone\": \"4000000000\",      \"mobile\": \"4000000000\"    },    \"toAddress\": {      \"provinceName\": \"云南省\",      \"cityName\": \"昆明市\",      \"countyName\": \"盘龙区\",      \"oaid\": \"请替换为真实的加密收件人信息\"    }  }}",
+      "sign": "4E0D39FF734DEBD0C43C46FAB08F2FD9",
+      "signString": "compat-secretX-JOS-Access-Tokencompat-tokenX-JOS-App-Keycompat-keyX-JOS-Timestamp1700000000000body{  \"waybillDTO\": {    \"providerCode\": \"ZTO\",    \"branchCode\": \"872081\",    \"waybillCount\": 1,    \"needGuarantee\": false,    \"guaranteeMoney\": 0,    \"receiveTimeType\": 0,    \"shouldPayMoney\": 0,    \"expressPayMethod\": \"1\",    \"payType\": 0,    \"orderType\": 1,    \"salePlatform\": \"0010001\",    \"venderOrderNo\": \"SOYN26111300011\",    \"platformOrderNo\": \"3681478008672937\",    \"orderFulfillmentMode\": 1,    \"shipmentOrigin\": 0,    \"goodsName\": \"快递\",    \"weight\": 1,    \"volume\": 1,    \"fromAddress\": {      \"address\": \"云南省昆明市官渡区昆明经济技术开发区示例地址\",      \"provinceName\": \"云南省\",      \"cityName\": \"昆明市\",      \"countyName\": \"官渡区\",      \"townName\": \"昆明经济技术开发区\",      \"contact\": \"示例联系人\",      \"phone\": \"4000000000\",      \"mobile\": \"4000000000\"    },    \"toAddress\": {      \"provinceName\": \"云南省\",      \"cityName\": \"昆明市\",      \"countyName\": \"盘龙区\",      \"oaid\": \"请替换为真实的加密收件人信息\"    }  }}compat-secret",
+      "sortedEntries": [
+        {
+          "key": "X-JOS-Access-Token",
+          "value": "compat-token",
+          "source": "header"
+        },
+        {
+          "key": "X-JOS-App-Key",
+          "value": "compat-key",
+          "source": "header"
+        },
+        {
+          "key": "X-JOS-Timestamp",
+          "value": "1700000000000",
+          "source": "header"
+        },
+        {
+          "key": "body",
+          "value": "{  \"waybillDTO\": {    \"providerCode\": \"ZTO\",    \"branchCode\": \"872081\",    \"waybillCount\": 1,    \"needGuarantee\": false,    \"guaranteeMoney\": 0,    \"receiveTimeType\": 0,    \"shouldPayMoney\": 0,    \"expressPayMethod\": \"1\",    \"payType\": 0,    \"orderType\": 1,    \"salePlatform\": \"0010001\",    \"venderOrderNo\": \"SOYN26111300011\",    \"platformOrderNo\": \"3681478008672937\",    \"orderFulfillmentMode\": 1,    \"shipmentOrigin\": 0,    \"goodsName\": \"快递\",    \"weight\": 1,    \"volume\": 1,    \"fromAddress\": {      \"address\": \"云南省昆明市官渡区昆明经济技术开发区示例地址\",      \"provinceName\": \"云南省\",      \"cityName\": \"昆明市\",      \"countyName\": \"官渡区\",      \"townName\": \"昆明经济技术开发区\",      \"contact\": \"示例联系人\",      \"phone\": \"4000000000\",      \"mobile\": \"4000000000\"    },    \"toAddress\": {      \"provinceName\": \"云南省\",      \"cityName\": \"昆明市\",      \"countyName\": \"盘龙区\",      \"oaid\": \"请替换为真实的加密收件人信息\"    }  }}",
+          "source": "body"
+        }
+      ],
+      "secret": "compat-secret",
+      "sentAt": 1700000000000,
+      "curl": "curl --location --request POST 'https://api-cn.jd.com/rest/sp-order/v0/waybills' \\\n  --header 'X-JOS-Access-Token: compat-token' \\\n  --header 'X-JOS-App-Key: compat-key' \\\n  --header 'X-JOS-Timestamp: 1700000000000' \\\n  --header 'X-JOS-Request-Identity: vender' \\\n  --header 'X-Custom: unchanged' \\\n  --header 'X-JOS-Sign: 4E0D39FF734DEBD0C43C46FAB08F2FD9' \\\n  --header 'X-JOS-Sign-Method: md5' \\\n  --header 'X-JOS-Content-Type: application/json; charset=utf-8' \\\n  --header 'Accept: application/json' \\\n  --header 'Content-Type: application/json' \\\n  --data '{  \"waybillDTO\": {    \"providerCode\": \"ZTO\",    \"branchCode\": \"872081\",    \"waybillCount\": 1,    \"needGuarantee\": false,    \"guaranteeMoney\": 0,    \"receiveTimeType\": 0,    \"shouldPayMoney\": 0,    \"expressPayMethod\": \"1\",    \"payType\": 0,    \"orderType\": 1,    \"salePlatform\": \"0010001\",    \"venderOrderNo\": \"SOYN26111300011\",    \"platformOrderNo\": \"3681478008672937\",    \"orderFulfillmentMode\": 1,    \"shipmentOrigin\": 0,    \"goodsName\": \"快递\",    \"weight\": 1,    \"volume\": 1,    \"fromAddress\": {      \"address\": \"云南省昆明市官渡区昆明经济技术开发区示例地址\",      \"provinceName\": \"云南省\",      \"cityName\": \"昆明市\",      \"countyName\": \"官渡区\",      \"townName\": \"昆明经济技术开发区\",      \"contact\": \"示例联系人\",      \"phone\": \"4000000000\",      \"mobile\": \"4000000000\"    },    \"toAddress\": {      \"provinceName\": \"云南省\",      \"cityName\": \"昆明市\",      \"countyName\": \"盘龙区\",      \"oaid\": \"请替换为真实的加密收件人信息\"    }  }}'"
+    }
+  },
+  {
+    "name": "postWaybill:正式:query",
+    "payload": {
+      "platformId": "jd-sp-api",
+      "apiId": "postWaybill",
+      "method": "POST",
+      "urlBase": "https://api-cn.jd.com/rest/sp-order/v0/waybills",
+      "headerRows": [
+        {
+          "kind": "token",
+          "key": "X-JOS-Access-Token",
+          "value": "compat-token",
+          "enabled": true
+        },
+        {
+          "kind": "appKey",
+          "key": "X-JOS-App-Key",
+          "value": "compat-key",
+          "enabled": true
+        },
+        {
+          "kind": "timestamp",
+          "key": "X-JOS-Timestamp",
+          "value": "1700000000000",
+          "enabled": true
+        },
+        {
+          "kind": "secret",
+          "key": "X-JOS-App-Secret",
+          "value": "compat-secret",
+          "enabled": false
+        },
+        {
+          "kind": "identity",
+          "key": "X-JOS-Request-Identity",
+          "value": "vender",
+          "enabled": true
+        },
+        {
+          "kind": "custom",
+          "key": "X-Custom",
+          "value": "unchanged",
+          "enabled": true
+        }
+      ],
+      "queryRows": [
+        {
+          "key": "z",
+          "value": "中文+空 格",
+          "enabled": true
+        },
+        {
+          "key": "A",
+          "value": "",
+          "enabled": true
+        },
+        {
+          "key": "skip",
+          "value": "no",
+          "enabled": false
+        }
+      ],
+      "body": "{\n  \"waybillDTO\": {\n    \"providerCode\": \"ZTO\",\n    \"branchCode\": \"872081\",\n    \"waybillCount\": 1,\n    \"needGuarantee\": false,\n    \"guaranteeMoney\": 0,\n    \"receiveTimeType\": 0,\n    \"shouldPayMoney\": 0,\n    \"expressPayMethod\": \"1\",\n    \"payType\": 0,\n    \"orderType\": 1,\n    \"salePlatform\": \"0010001\",\n    \"venderOrderNo\": \"SOYN26111300011\",\n    \"platformOrderNo\": \"3681478008672937\",\n    \"orderFulfillmentMode\": 1,\n    \"shipmentOrigin\": 0,\n    \"goodsName\": \"快递\",\n    \"weight\": 1,\n    \"volume\": 1,\n    \"fromAddress\": {\n      \"address\": \"云南省昆明市官渡区昆明经济技术开发区示例地址\",\n      \"provinceName\": \"云南省\",\n      \"cityName\": \"昆明市\",\n      \"countyName\": \"官渡区\",\n      \"townName\": \"昆明经济技术开发区\",\n      \"contact\": \"示例联系人\",\n      \"phone\": \"4000000000\",\n      \"mobile\": \"4000000000\"\n    },\n    \"toAddress\": {\n      \"provinceName\": \"云南省\",\n      \"cityName\": \"昆明市\",\n      \"countyName\": \"盘龙区\",\n      \"oaid\": \"请替换为真实的加密收件人信息\"\n    }\n  }\n}",
+      "contentType": "application/json",
+      "sentAt": 1700000000000
+    },
+    "expected": {
+      "url": "https://api-cn.jd.com/rest/sp-order/v0/waybills?z=%E4%B8%AD%E6%96%87%2B%E7%A9%BA+%E6%A0%BC&A=",
+      "method": "POST",
+      "headers": {
+        "X-JOS-Access-Token": "compat-token",
+        "X-JOS-App-Key": "compat-key",
+        "X-JOS-Timestamp": "1700000000000",
+        "X-JOS-Request-Identity": "vender",
+        "X-Custom": "unchanged",
+        "X-JOS-Sign": "78ECBD96E18DD0EDB1305F0FAC0272B5",
+        "X-JOS-Sign-Method": "md5",
+        "X-JOS-Content-Type": "application/json; charset=utf-8",
+        "Accept": "application/json",
+        "Content-Type": "application/json"
+      },
+      "queryParams": [
+        {
+          "key": "z",
+          "value": "中文+空 格"
+        },
+        {
+          "key": "A",
+          "value": ""
+        }
+      ],
+      "body": "{  \"waybillDTO\": {    \"providerCode\": \"ZTO\",    \"branchCode\": \"872081\",    \"waybillCount\": 1,    \"needGuarantee\": false,    \"guaranteeMoney\": 0,    \"receiveTimeType\": 0,    \"shouldPayMoney\": 0,    \"expressPayMethod\": \"1\",    \"payType\": 0,    \"orderType\": 1,    \"salePlatform\": \"0010001\",    \"venderOrderNo\": \"SOYN26111300011\",    \"platformOrderNo\": \"3681478008672937\",    \"orderFulfillmentMode\": 1,    \"shipmentOrigin\": 0,    \"goodsName\": \"快递\",    \"weight\": 1,    \"volume\": 1,    \"fromAddress\": {      \"address\": \"云南省昆明市官渡区昆明经济技术开发区示例地址\",      \"provinceName\": \"云南省\",      \"cityName\": \"昆明市\",      \"countyName\": \"官渡区\",      \"townName\": \"昆明经济技术开发区\",      \"contact\": \"示例联系人\",      \"phone\": \"4000000000\",      \"mobile\": \"4000000000\"    },    \"toAddress\": {      \"provinceName\": \"云南省\",      \"cityName\": \"昆明市\",      \"countyName\": \"盘龙区\",      \"oaid\": \"请替换为真实的加密收件人信息\"    }  }}",
+      "sign": "78ECBD96E18DD0EDB1305F0FAC0272B5",
+      "signString": "compat-secretAX-JOS-Access-Tokencompat-tokenX-JOS-App-Keycompat-keyX-JOS-Timestamp1700000000000body{  \"waybillDTO\": {    \"providerCode\": \"ZTO\",    \"branchCode\": \"872081\",    \"waybillCount\": 1,    \"needGuarantee\": false,    \"guaranteeMoney\": 0,    \"receiveTimeType\": 0,    \"shouldPayMoney\": 0,    \"expressPayMethod\": \"1\",    \"payType\": 0,    \"orderType\": 1,    \"salePlatform\": \"0010001\",    \"venderOrderNo\": \"SOYN26111300011\",    \"platformOrderNo\": \"3681478008672937\",    \"orderFulfillmentMode\": 1,    \"shipmentOrigin\": 0,    \"goodsName\": \"快递\",    \"weight\": 1,    \"volume\": 1,    \"fromAddress\": {      \"address\": \"云南省昆明市官渡区昆明经济技术开发区示例地址\",      \"provinceName\": \"云南省\",      \"cityName\": \"昆明市\",      \"countyName\": \"官渡区\",      \"townName\": \"昆明经济技术开发区\",      \"contact\": \"示例联系人\",      \"phone\": \"4000000000\",      \"mobile\": \"4000000000\"    },    \"toAddress\": {      \"provinceName\": \"云南省\",      \"cityName\": \"昆明市\",      \"countyName\": \"盘龙区\",      \"oaid\": \"请替换为真实的加密收件人信息\"    }  }}z中文+空 格compat-secret",
+      "sortedEntries": [
+        {
+          "key": "A",
+          "value": "",
+          "source": "query"
+        },
+        {
+          "key": "X-JOS-Access-Token",
+          "value": "compat-token",
+          "source": "header"
+        },
+        {
+          "key": "X-JOS-App-Key",
+          "value": "compat-key",
+          "source": "header"
+        },
+        {
+          "key": "X-JOS-Timestamp",
+          "value": "1700000000000",
+          "source": "header"
+        },
+        {
+          "key": "body",
+          "value": "{  \"waybillDTO\": {    \"providerCode\": \"ZTO\",    \"branchCode\": \"872081\",    \"waybillCount\": 1,    \"needGuarantee\": false,    \"guaranteeMoney\": 0,    \"receiveTimeType\": 0,    \"shouldPayMoney\": 0,    \"expressPayMethod\": \"1\",    \"payType\": 0,    \"orderType\": 1,    \"salePlatform\": \"0010001\",    \"venderOrderNo\": \"SOYN26111300011\",    \"platformOrderNo\": \"3681478008672937\",    \"orderFulfillmentMode\": 1,    \"shipmentOrigin\": 0,    \"goodsName\": \"快递\",    \"weight\": 1,    \"volume\": 1,    \"fromAddress\": {      \"address\": \"云南省昆明市官渡区昆明经济技术开发区示例地址\",      \"provinceName\": \"云南省\",      \"cityName\": \"昆明市\",      \"countyName\": \"官渡区\",      \"townName\": \"昆明经济技术开发区\",      \"contact\": \"示例联系人\",      \"phone\": \"4000000000\",      \"mobile\": \"4000000000\"    },    \"toAddress\": {      \"provinceName\": \"云南省\",      \"cityName\": \"昆明市\",      \"countyName\": \"盘龙区\",      \"oaid\": \"请替换为真实的加密收件人信息\"    }  }}",
+          "source": "body"
+        },
+        {
+          "key": "z",
+          "value": "中文+空 格",
+          "source": "query"
+        }
+      ],
+      "secret": "compat-secret",
+      "sentAt": 1700000000000,
+      "curl": "curl --location --request POST 'https://api-cn.jd.com/rest/sp-order/v0/waybills?z=%E4%B8%AD%E6%96%87%2B%E7%A9%BA+%E6%A0%BC&A=' \\\n  --header 'X-JOS-Access-Token: compat-token' \\\n  --header 'X-JOS-App-Key: compat-key' \\\n  --header 'X-JOS-Timestamp: 1700000000000' \\\n  --header 'X-JOS-Request-Identity: vender' \\\n  --header 'X-Custom: unchanged' \\\n  --header 'X-JOS-Sign: 78ECBD96E18DD0EDB1305F0FAC0272B5' \\\n  --header 'X-JOS-Sign-Method: md5' \\\n  --header 'X-JOS-Content-Type: application/json; charset=utf-8' \\\n  --header 'Accept: application/json' \\\n  --header 'Content-Type: application/json' \\\n  --data '{  \"waybillDTO\": {    \"providerCode\": \"ZTO\",    \"branchCode\": \"872081\",    \"waybillCount\": 1,    \"needGuarantee\": false,    \"guaranteeMoney\": 0,    \"receiveTimeType\": 0,    \"shouldPayMoney\": 0,    \"expressPayMethod\": \"1\",    \"payType\": 0,    \"orderType\": 1,    \"salePlatform\": \"0010001\",    \"venderOrderNo\": \"SOYN26111300011\",    \"platformOrderNo\": \"3681478008672937\",    \"orderFulfillmentMode\": 1,    \"shipmentOrigin\": 0,    \"goodsName\": \"快递\",    \"weight\": 1,    \"volume\": 1,    \"fromAddress\": {      \"address\": \"云南省昆明市官渡区昆明经济技术开发区示例地址\",      \"provinceName\": \"云南省\",      \"cityName\": \"昆明市\",      \"countyName\": \"官渡区\",      \"townName\": \"昆明经济技术开发区\",      \"contact\": \"示例联系人\",      \"phone\": \"4000000000\",      \"mobile\": \"4000000000\"    },    \"toAddress\": {      \"provinceName\": \"云南省\",      \"cityName\": \"昆明市\",      \"countyName\": \"盘龙区\",      \"oaid\": \"请替换为真实的加密收件人信息\"    }  }}'"
+    }
+  },
+  {
+    "name": "postWaybill:正式:custom-type",
+    "payload": {
+      "platformId": "jd-sp-api",
+      "apiId": "postWaybill",
+      "method": "POST",
+      "urlBase": "https://api-cn.jd.com/rest/sp-order/v0/waybills",
+      "headerRows": [
+        {
+          "kind": "token",
+          "key": "X-JOS-Access-Token",
+          "value": "compat-token",
+          "enabled": true
+        },
+        {
+          "kind": "appKey",
+          "key": "X-JOS-App-Key",
+          "value": "compat-key",
+          "enabled": true
+        },
+        {
+          "kind": "timestamp",
+          "key": "X-JOS-Timestamp",
+          "value": "1700000000000",
+          "enabled": true
+        },
+        {
+          "kind": "secret",
+          "key": "X-JOS-App-Secret",
+          "value": "compat-secret",
+          "enabled": false
+        },
+        {
+          "kind": "identity",
+          "key": "X-JOS-Request-Identity",
+          "value": "vender",
+          "enabled": true
+        },
+        {
+          "kind": "custom",
+          "key": "X-Custom",
+          "value": "unchanged",
+          "enabled": true
+        }
+      ],
+      "queryRows": [],
+      "body": "{\n  \"waybillDTO\": {\n    \"providerCode\": \"ZTO\",\n    \"branchCode\": \"872081\",\n    \"waybillCount\": 1,\n    \"needGuarantee\": false,\n    \"guaranteeMoney\": 0,\n    \"receiveTimeType\": 0,\n    \"shouldPayMoney\": 0,\n    \"expressPayMethod\": \"1\",\n    \"payType\": 0,\n    \"orderType\": 1,\n    \"salePlatform\": \"0010001\",\n    \"venderOrderNo\": \"SOYN26111300011\",\n    \"platformOrderNo\": \"3681478008672937\",\n    \"orderFulfillmentMode\": 1,\n    \"shipmentOrigin\": 0,\n    \"goodsName\": \"快递\",\n    \"weight\": 1,\n    \"volume\": 1,\n    \"fromAddress\": {\n      \"address\": \"云南省昆明市官渡区昆明经济技术开发区示例地址\",\n      \"provinceName\": \"云南省\",\n      \"cityName\": \"昆明市\",\n      \"countyName\": \"官渡区\",\n      \"townName\": \"昆明经济技术开发区\",\n      \"contact\": \"示例联系人\",\n      \"phone\": \"4000000000\",\n      \"mobile\": \"4000000000\"\n    },\n    \"toAddress\": {\n      \"provinceName\": \"云南省\",\n      \"cityName\": \"昆明市\",\n      \"countyName\": \"盘龙区\",\n      \"oaid\": \"请替换为真实的加密收件人信息\"\n    }\n  }\n}",
+      "contentType": "",
+      "sentAt": 1700000000000
+    },
+    "expected": {
+      "url": "https://api-cn.jd.com/rest/sp-order/v0/waybills",
+      "method": "POST",
+      "headers": {
+        "X-JOS-Access-Token": "compat-token",
+        "X-JOS-App-Key": "compat-key",
+        "X-JOS-Timestamp": "1700000000000",
+        "X-JOS-Request-Identity": "vender",
+        "X-Custom": "unchanged",
+        "X-JOS-Sign": "4E0D39FF734DEBD0C43C46FAB08F2FD9",
+        "X-JOS-Sign-Method": "md5",
+        "X-JOS-Content-Type": "application/json; charset=utf-8",
+        "Accept": "application/json"
+      },
+      "queryParams": [],
+      "body": "{  \"waybillDTO\": {    \"providerCode\": \"ZTO\",    \"branchCode\": \"872081\",    \"waybillCount\": 1,    \"needGuarantee\": false,    \"guaranteeMoney\": 0,    \"receiveTimeType\": 0,    \"shouldPayMoney\": 0,    \"expressPayMethod\": \"1\",    \"payType\": 0,    \"orderType\": 1,    \"salePlatform\": \"0010001\",    \"venderOrderNo\": \"SOYN26111300011\",    \"platformOrderNo\": \"3681478008672937\",    \"orderFulfillmentMode\": 1,    \"shipmentOrigin\": 0,    \"goodsName\": \"快递\",    \"weight\": 1,    \"volume\": 1,    \"fromAddress\": {      \"address\": \"云南省昆明市官渡区昆明经济技术开发区示例地址\",      \"provinceName\": \"云南省\",      \"cityName\": \"昆明市\",      \"countyName\": \"官渡区\",      \"townName\": \"昆明经济技术开发区\",      \"contact\": \"示例联系人\",      \"phone\": \"4000000000\",      \"mobile\": \"4000000000\"    },    \"toAddress\": {      \"provinceName\": \"云南省\",      \"cityName\": \"昆明市\",      \"countyName\": \"盘龙区\",      \"oaid\": \"请替换为真实的加密收件人信息\"    }  }}",
+      "sign": "4E0D39FF734DEBD0C43C46FAB08F2FD9",
+      "signString": "compat-secretX-JOS-Access-Tokencompat-tokenX-JOS-App-Keycompat-keyX-JOS-Timestamp1700000000000body{  \"waybillDTO\": {    \"providerCode\": \"ZTO\",    \"branchCode\": \"872081\",    \"waybillCount\": 1,    \"needGuarantee\": false,    \"guaranteeMoney\": 0,    \"receiveTimeType\": 0,    \"shouldPayMoney\": 0,    \"expressPayMethod\": \"1\",    \"payType\": 0,    \"orderType\": 1,    \"salePlatform\": \"0010001\",    \"venderOrderNo\": \"SOYN26111300011\",    \"platformOrderNo\": \"3681478008672937\",    \"orderFulfillmentMode\": 1,    \"shipmentOrigin\": 0,    \"goodsName\": \"快递\",    \"weight\": 1,    \"volume\": 1,    \"fromAddress\": {      \"address\": \"云南省昆明市官渡区昆明经济技术开发区示例地址\",      \"provinceName\": \"云南省\",      \"cityName\": \"昆明市\",      \"countyName\": \"官渡区\",      \"townName\": \"昆明经济技术开发区\",      \"contact\": \"示例联系人\",      \"phone\": \"4000000000\",      \"mobile\": \"4000000000\"    },    \"toAddress\": {      \"provinceName\": \"云南省\",      \"cityName\": \"昆明市\",      \"countyName\": \"盘龙区\",      \"oaid\": \"请替换为真实的加密收件人信息\"    }  }}compat-secret",
+      "sortedEntries": [
+        {
+          "key": "X-JOS-Access-Token",
+          "value": "compat-token",
+          "source": "header"
+        },
+        {
+          "key": "X-JOS-App-Key",
+          "value": "compat-key",
+          "source": "header"
+        },
+        {
+          "key": "X-JOS-Timestamp",
+          "value": "1700000000000",
+          "source": "header"
+        },
+        {
+          "key": "body",
+          "value": "{  \"waybillDTO\": {    \"providerCode\": \"ZTO\",    \"branchCode\": \"872081\",    \"waybillCount\": 1,    \"needGuarantee\": false,    \"guaranteeMoney\": 0,    \"receiveTimeType\": 0,    \"shouldPayMoney\": 0,    \"expressPayMethod\": \"1\",    \"payType\": 0,    \"orderType\": 1,    \"salePlatform\": \"0010001\",    \"venderOrderNo\": \"SOYN26111300011\",    \"platformOrderNo\": \"3681478008672937\",    \"orderFulfillmentMode\": 1,    \"shipmentOrigin\": 0,    \"goodsName\": \"快递\",    \"weight\": 1,    \"volume\": 1,    \"fromAddress\": {      \"address\": \"云南省昆明市官渡区昆明经济技术开发区示例地址\",      \"provinceName\": \"云南省\",      \"cityName\": \"昆明市\",      \"countyName\": \"官渡区\",      \"townName\": \"昆明经济技术开发区\",      \"contact\": \"示例联系人\",      \"phone\": \"4000000000\",      \"mobile\": \"4000000000\"    },    \"toAddress\": {      \"provinceName\": \"云南省\",      \"cityName\": \"昆明市\",      \"countyName\": \"盘龙区\",      \"oaid\": \"请替换为真实的加密收件人信息\"    }  }}",
+          "source": "body"
+        }
+      ],
+      "secret": "compat-secret",
+      "sentAt": 1700000000000,
+      "curl": "curl --location --request POST 'https://api-cn.jd.com/rest/sp-order/v0/waybills' \\\n  --header 'X-JOS-Access-Token: compat-token' \\\n  --header 'X-JOS-App-Key: compat-key' \\\n  --header 'X-JOS-Timestamp: 1700000000000' \\\n  --header 'X-JOS-Request-Identity: vender' \\\n  --header 'X-Custom: unchanged' \\\n  --header 'X-JOS-Sign: 4E0D39FF734DEBD0C43C46FAB08F2FD9' \\\n  --header 'X-JOS-Sign-Method: md5' \\\n  --header 'X-JOS-Content-Type: application/json; charset=utf-8' \\\n  --header 'Accept: application/json' \\\n  --data '{  \"waybillDTO\": {    \"providerCode\": \"ZTO\",    \"branchCode\": \"872081\",    \"waybillCount\": 1,    \"needGuarantee\": false,    \"guaranteeMoney\": 0,    \"receiveTimeType\": 0,    \"shouldPayMoney\": 0,    \"expressPayMethod\": \"1\",    \"payType\": 0,    \"orderType\": 1,    \"salePlatform\": \"0010001\",    \"venderOrderNo\": \"SOYN26111300011\",    \"platformOrderNo\": \"3681478008672937\",    \"orderFulfillmentMode\": 1,    \"shipmentOrigin\": 0,    \"goodsName\": \"快递\",    \"weight\": 1,    \"volume\": 1,    \"fromAddress\": {      \"address\": \"云南省昆明市官渡区昆明经济技术开发区示例地址\",      \"provinceName\": \"云南省\",      \"cityName\": \"昆明市\",      \"countyName\": \"官渡区\",      \"townName\": \"昆明经济技术开发区\",      \"contact\": \"示例联系人\",      \"phone\": \"4000000000\",      \"mobile\": \"4000000000\"    },    \"toAddress\": {      \"provinceName\": \"云南省\",      \"cityName\": \"昆明市\",      \"countyName\": \"盘龙区\",      \"oaid\": \"请替换为真实的加密收件人信息\"    }  }}'"
+    }
+  },
+  {
+    "name": "postWaybill:预发:default",
+    "payload": {
+      "platformId": "jd-sp-api",
+      "apiId": "postWaybill",
+      "method": "POST",
+      "urlBase": "https://api-cn-pre.jd.com/rest/sp-order/v0/waybills",
+      "headerRows": [
+        {
+          "kind": "token",
+          "key": "X-JOS-Access-Token",
+          "value": "compat-token",
+          "enabled": true
+        },
+        {
+          "kind": "appKey",
+          "key": "X-JOS-App-Key",
+          "value": "compat-key",
+          "enabled": true
+        },
+        {
+          "kind": "timestamp",
+          "key": "X-JOS-Timestamp",
+          "value": "1700000000000",
+          "enabled": true
+        },
+        {
+          "kind": "secret",
+          "key": "X-JOS-App-Secret",
+          "value": "compat-secret",
+          "enabled": false
+        },
+        {
+          "kind": "identity",
+          "key": "X-JOS-Request-Identity",
+          "value": "vender",
+          "enabled": true
+        },
+        {
+          "kind": "custom",
+          "key": "X-Custom",
+          "value": "unchanged",
+          "enabled": true
+        }
+      ],
+      "queryRows": [],
+      "body": "{\n  \"waybillDTO\": {\n    \"providerCode\": \"ZTO\",\n    \"branchCode\": \"872081\",\n    \"waybillCount\": 1,\n    \"needGuarantee\": false,\n    \"guaranteeMoney\": 0,\n    \"receiveTimeType\": 0,\n    \"shouldPayMoney\": 0,\n    \"expressPayMethod\": \"1\",\n    \"payType\": 0,\n    \"orderType\": 1,\n    \"salePlatform\": \"0010001\",\n    \"venderOrderNo\": \"SOYN26111300011\",\n    \"platformOrderNo\": \"3681478008672937\",\n    \"orderFulfillmentMode\": 1,\n    \"shipmentOrigin\": 0,\n    \"goodsName\": \"快递\",\n    \"weight\": 1,\n    \"volume\": 1,\n    \"fromAddress\": {\n      \"address\": \"云南省昆明市官渡区昆明经济技术开发区示例地址\",\n      \"provinceName\": \"云南省\",\n      \"cityName\": \"昆明市\",\n      \"countyName\": \"官渡区\",\n      \"townName\": \"昆明经济技术开发区\",\n      \"contact\": \"示例联系人\",\n      \"phone\": \"4000000000\",\n      \"mobile\": \"4000000000\"\n    },\n    \"toAddress\": {\n      \"provinceName\": \"云南省\",\n      \"cityName\": \"昆明市\",\n      \"countyName\": \"盘龙区\",\n      \"oaid\": \"请替换为真实的加密收件人信息\"\n    }\n  }\n}",
+      "contentType": "application/json",
+      "sentAt": 1700000000000
+    },
+    "expected": {
+      "url": "https://api-cn-pre.jd.com/rest/sp-order/v0/waybills",
+      "method": "POST",
+      "headers": {
+        "X-JOS-Access-Token": "compat-token",
+        "X-JOS-App-Key": "compat-key",
+        "X-JOS-Timestamp": "1700000000000",
+        "X-JOS-Request-Identity": "vender",
+        "X-Custom": "unchanged",
+        "X-JOS-Sign": "4E0D39FF734DEBD0C43C46FAB08F2FD9",
+        "X-JOS-Sign-Method": "md5",
+        "X-JOS-Content-Type": "application/json; charset=utf-8",
+        "Accept": "application/json",
+        "Content-Type": "application/json"
+      },
+      "queryParams": [],
+      "body": "{  \"waybillDTO\": {    \"providerCode\": \"ZTO\",    \"branchCode\": \"872081\",    \"waybillCount\": 1,    \"needGuarantee\": false,    \"guaranteeMoney\": 0,    \"receiveTimeType\": 0,    \"shouldPayMoney\": 0,    \"expressPayMethod\": \"1\",    \"payType\": 0,    \"orderType\": 1,    \"salePlatform\": \"0010001\",    \"venderOrderNo\": \"SOYN26111300011\",    \"platformOrderNo\": \"3681478008672937\",    \"orderFulfillmentMode\": 1,    \"shipmentOrigin\": 0,    \"goodsName\": \"快递\",    \"weight\": 1,    \"volume\": 1,    \"fromAddress\": {      \"address\": \"云南省昆明市官渡区昆明经济技术开发区示例地址\",      \"provinceName\": \"云南省\",      \"cityName\": \"昆明市\",      \"countyName\": \"官渡区\",      \"townName\": \"昆明经济技术开发区\",      \"contact\": \"示例联系人\",      \"phone\": \"4000000000\",      \"mobile\": \"4000000000\"    },    \"toAddress\": {      \"provinceName\": \"云南省\",      \"cityName\": \"昆明市\",      \"countyName\": \"盘龙区\",      \"oaid\": \"请替换为真实的加密收件人信息\"    }  }}",
+      "sign": "4E0D39FF734DEBD0C43C46FAB08F2FD9",
+      "signString": "compat-secretX-JOS-Access-Tokencompat-tokenX-JOS-App-Keycompat-keyX-JOS-Timestamp1700000000000body{  \"waybillDTO\": {    \"providerCode\": \"ZTO\",    \"branchCode\": \"872081\",    \"waybillCount\": 1,    \"needGuarantee\": false,    \"guaranteeMoney\": 0,    \"receiveTimeType\": 0,    \"shouldPayMoney\": 0,    \"expressPayMethod\": \"1\",    \"payType\": 0,    \"orderType\": 1,    \"salePlatform\": \"0010001\",    \"venderOrderNo\": \"SOYN26111300011\",    \"platformOrderNo\": \"3681478008672937\",    \"orderFulfillmentMode\": 1,    \"shipmentOrigin\": 0,    \"goodsName\": \"快递\",    \"weight\": 1,    \"volume\": 1,    \"fromAddress\": {      \"address\": \"云南省昆明市官渡区昆明经济技术开发区示例地址\",      \"provinceName\": \"云南省\",      \"cityName\": \"昆明市\",      \"countyName\": \"官渡区\",      \"townName\": \"昆明经济技术开发区\",      \"contact\": \"示例联系人\",      \"phone\": \"4000000000\",      \"mobile\": \"4000000000\"    },    \"toAddress\": {      \"provinceName\": \"云南省\",      \"cityName\": \"昆明市\",      \"countyName\": \"盘龙区\",      \"oaid\": \"请替换为真实的加密收件人信息\"    }  }}compat-secret",
+      "sortedEntries": [
+        {
+          "key": "X-JOS-Access-Token",
+          "value": "compat-token",
+          "source": "header"
+        },
+        {
+          "key": "X-JOS-App-Key",
+          "value": "compat-key",
+          "source": "header"
+        },
+        {
+          "key": "X-JOS-Timestamp",
+          "value": "1700000000000",
+          "source": "header"
+        },
+        {
+          "key": "body",
+          "value": "{  \"waybillDTO\": {    \"providerCode\": \"ZTO\",    \"branchCode\": \"872081\",    \"waybillCount\": 1,    \"needGuarantee\": false,    \"guaranteeMoney\": 0,    \"receiveTimeType\": 0,    \"shouldPayMoney\": 0,    \"expressPayMethod\": \"1\",    \"payType\": 0,    \"orderType\": 1,    \"salePlatform\": \"0010001\",    \"venderOrderNo\": \"SOYN26111300011\",    \"platformOrderNo\": \"3681478008672937\",    \"orderFulfillmentMode\": 1,    \"shipmentOrigin\": 0,    \"goodsName\": \"快递\",    \"weight\": 1,    \"volume\": 1,    \"fromAddress\": {      \"address\": \"云南省昆明市官渡区昆明经济技术开发区示例地址\",      \"provinceName\": \"云南省\",      \"cityName\": \"昆明市\",      \"countyName\": \"官渡区\",      \"townName\": \"昆明经济技术开发区\",      \"contact\": \"示例联系人\",      \"phone\": \"4000000000\",      \"mobile\": \"4000000000\"    },    \"toAddress\": {      \"provinceName\": \"云南省\",      \"cityName\": \"昆明市\",      \"countyName\": \"盘龙区\",      \"oaid\": \"请替换为真实的加密收件人信息\"    }  }}",
+          "source": "body"
+        }
+      ],
+      "secret": "compat-secret",
+      "sentAt": 1700000000000,
+      "curl": "curl --location --request POST 'https://api-cn-pre.jd.com/rest/sp-order/v0/waybills' \\\n  --header 'X-JOS-Access-Token: compat-token' \\\n  --header 'X-JOS-App-Key: compat-key' \\\n  --header 'X-JOS-Timestamp: 1700000000000' \\\n  --header 'X-JOS-Request-Identity: vender' \\\n  --header 'X-Custom: unchanged' \\\n  --header 'X-JOS-Sign: 4E0D39FF734DEBD0C43C46FAB08F2FD9' \\\n  --header 'X-JOS-Sign-Method: md5' \\\n  --header 'X-JOS-Content-Type: application/json; charset=utf-8' \\\n  --header 'Accept: application/json' \\\n  --header 'Content-Type: application/json' \\\n  --data '{  \"waybillDTO\": {    \"providerCode\": \"ZTO\",    \"branchCode\": \"872081\",    \"waybillCount\": 1,    \"needGuarantee\": false,    \"guaranteeMoney\": 0,    \"receiveTimeType\": 0,    \"shouldPayMoney\": 0,    \"expressPayMethod\": \"1\",    \"payType\": 0,    \"orderType\": 1,    \"salePlatform\": \"0010001\",    \"venderOrderNo\": \"SOYN26111300011\",    \"platformOrderNo\": \"3681478008672937\",    \"orderFulfillmentMode\": 1,    \"shipmentOrigin\": 0,    \"goodsName\": \"快递\",    \"weight\": 1,    \"volume\": 1,    \"fromAddress\": {      \"address\": \"云南省昆明市官渡区昆明经济技术开发区示例地址\",      \"provinceName\": \"云南省\",      \"cityName\": \"昆明市\",      \"countyName\": \"官渡区\",      \"townName\": \"昆明经济技术开发区\",      \"contact\": \"示例联系人\",      \"phone\": \"4000000000\",      \"mobile\": \"4000000000\"    },    \"toAddress\": {      \"provinceName\": \"云南省\",      \"cityName\": \"昆明市\",      \"countyName\": \"盘龙区\",      \"oaid\": \"请替换为真实的加密收件人信息\"    }  }}'"
+    }
+  },
+  {
+    "name": "postWaybill:预发:query",
+    "payload": {
+      "platformId": "jd-sp-api",
+      "apiId": "postWaybill",
+      "method": "POST",
+      "urlBase": "https://api-cn-pre.jd.com/rest/sp-order/v0/waybills",
+      "headerRows": [
+        {
+          "kind": "token",
+          "key": "X-JOS-Access-Token",
+          "value": "compat-token",
+          "enabled": true
+        },
+        {
+          "kind": "appKey",
+          "key": "X-JOS-App-Key",
+          "value": "compat-key",
+          "enabled": true
+        },
+        {
+          "kind": "timestamp",
+          "key": "X-JOS-Timestamp",
+          "value": "1700000000000",
+          "enabled": true
+        },
+        {
+          "kind": "secret",
+          "key": "X-JOS-App-Secret",
+          "value": "compat-secret",
+          "enabled": false
+        },
+        {
+          "kind": "identity",
+          "key": "X-JOS-Request-Identity",
+          "value": "vender",
+          "enabled": true
+        },
+        {
+          "kind": "custom",
+          "key": "X-Custom",
+          "value": "unchanged",
+          "enabled": true
+        }
+      ],
+      "queryRows": [
+        {
+          "key": "z",
+          "value": "中文+空 格",
+          "enabled": true
+        },
+        {
+          "key": "A",
+          "value": "",
+          "enabled": true
+        },
+        {
+          "key": "skip",
+          "value": "no",
+          "enabled": false
+        }
+      ],
+      "body": "{\n  \"waybillDTO\": {\n    \"providerCode\": \"ZTO\",\n    \"branchCode\": \"872081\",\n    \"waybillCount\": 1,\n    \"needGuarantee\": false,\n    \"guaranteeMoney\": 0,\n    \"receiveTimeType\": 0,\n    \"shouldPayMoney\": 0,\n    \"expressPayMethod\": \"1\",\n    \"payType\": 0,\n    \"orderType\": 1,\n    \"salePlatform\": \"0010001\",\n    \"venderOrderNo\": \"SOYN26111300011\",\n    \"platformOrderNo\": \"3681478008672937\",\n    \"orderFulfillmentMode\": 1,\n    \"shipmentOrigin\": 0,\n    \"goodsName\": \"快递\",\n    \"weight\": 1,\n    \"volume\": 1,\n    \"fromAddress\": {\n      \"address\": \"云南省昆明市官渡区昆明经济技术开发区示例地址\",\n      \"provinceName\": \"云南省\",\n      \"cityName\": \"昆明市\",\n      \"countyName\": \"官渡区\",\n      \"townName\": \"昆明经济技术开发区\",\n      \"contact\": \"示例联系人\",\n      \"phone\": \"4000000000\",\n      \"mobile\": \"4000000000\"\n    },\n    \"toAddress\": {\n      \"provinceName\": \"云南省\",\n      \"cityName\": \"昆明市\",\n      \"countyName\": \"盘龙区\",\n      \"oaid\": \"请替换为真实的加密收件人信息\"\n    }\n  }\n}",
+      "contentType": "application/json",
+      "sentAt": 1700000000000
+    },
+    "expected": {
+      "url": "https://api-cn-pre.jd.com/rest/sp-order/v0/waybills?z=%E4%B8%AD%E6%96%87%2B%E7%A9%BA+%E6%A0%BC&A=",
+      "method": "POST",
+      "headers": {
+        "X-JOS-Access-Token": "compat-token",
+        "X-JOS-App-Key": "compat-key",
+        "X-JOS-Timestamp": "1700000000000",
+        "X-JOS-Request-Identity": "vender",
+        "X-Custom": "unchanged",
+        "X-JOS-Sign": "78ECBD96E18DD0EDB1305F0FAC0272B5",
+        "X-JOS-Sign-Method": "md5",
+        "X-JOS-Content-Type": "application/json; charset=utf-8",
+        "Accept": "application/json",
+        "Content-Type": "application/json"
+      },
+      "queryParams": [
+        {
+          "key": "z",
+          "value": "中文+空 格"
+        },
+        {
+          "key": "A",
+          "value": ""
+        }
+      ],
+      "body": "{  \"waybillDTO\": {    \"providerCode\": \"ZTO\",    \"branchCode\": \"872081\",    \"waybillCount\": 1,    \"needGuarantee\": false,    \"guaranteeMoney\": 0,    \"receiveTimeType\": 0,    \"shouldPayMoney\": 0,    \"expressPayMethod\": \"1\",    \"payType\": 0,    \"orderType\": 1,    \"salePlatform\": \"0010001\",    \"venderOrderNo\": \"SOYN26111300011\",    \"platformOrderNo\": \"3681478008672937\",    \"orderFulfillmentMode\": 1,    \"shipmentOrigin\": 0,    \"goodsName\": \"快递\",    \"weight\": 1,    \"volume\": 1,    \"fromAddress\": {      \"address\": \"云南省昆明市官渡区昆明经济技术开发区示例地址\",      \"provinceName\": \"云南省\",      \"cityName\": \"昆明市\",      \"countyName\": \"官渡区\",      \"townName\": \"昆明经济技术开发区\",      \"contact\": \"示例联系人\",      \"phone\": \"4000000000\",      \"mobile\": \"4000000000\"    },    \"toAddress\": {      \"provinceName\": \"云南省\",      \"cityName\": \"昆明市\",      \"countyName\": \"盘龙区\",      \"oaid\": \"请替换为真实的加密收件人信息\"    }  }}",
+      "sign": "78ECBD96E18DD0EDB1305F0FAC0272B5",
+      "signString": "compat-secretAX-JOS-Access-Tokencompat-tokenX-JOS-App-Keycompat-keyX-JOS-Timestamp1700000000000body{  \"waybillDTO\": {    \"providerCode\": \"ZTO\",    \"branchCode\": \"872081\",    \"waybillCount\": 1,    \"needGuarantee\": false,    \"guaranteeMoney\": 0,    \"receiveTimeType\": 0,    \"shouldPayMoney\": 0,    \"expressPayMethod\": \"1\",    \"payType\": 0,    \"orderType\": 1,    \"salePlatform\": \"0010001\",    \"venderOrderNo\": \"SOYN26111300011\",    \"platformOrderNo\": \"3681478008672937\",    \"orderFulfillmentMode\": 1,    \"shipmentOrigin\": 0,    \"goodsName\": \"快递\",    \"weight\": 1,    \"volume\": 1,    \"fromAddress\": {      \"address\": \"云南省昆明市官渡区昆明经济技术开发区示例地址\",      \"provinceName\": \"云南省\",      \"cityName\": \"昆明市\",      \"countyName\": \"官渡区\",      \"townName\": \"昆明经济技术开发区\",      \"contact\": \"示例联系人\",      \"phone\": \"4000000000\",      \"mobile\": \"4000000000\"    },    \"toAddress\": {      \"provinceName\": \"云南省\",      \"cityName\": \"昆明市\",      \"countyName\": \"盘龙区\",      \"oaid\": \"请替换为真实的加密收件人信息\"    }  }}z中文+空 格compat-secret",
+      "sortedEntries": [
+        {
+          "key": "A",
+          "value": "",
+          "source": "query"
+        },
+        {
+          "key": "X-JOS-Access-Token",
+          "value": "compat-token",
+          "source": "header"
+        },
+        {
+          "key": "X-JOS-App-Key",
+          "value": "compat-key",
+          "source": "header"
+        },
+        {
+          "key": "X-JOS-Timestamp",
+          "value": "1700000000000",
+          "source": "header"
+        },
+        {
+          "key": "body",
+          "value": "{  \"waybillDTO\": {    \"providerCode\": \"ZTO\",    \"branchCode\": \"872081\",    \"waybillCount\": 1,    \"needGuarantee\": false,    \"guaranteeMoney\": 0,    \"receiveTimeType\": 0,    \"shouldPayMoney\": 0,    \"expressPayMethod\": \"1\",    \"payType\": 0,    \"orderType\": 1,    \"salePlatform\": \"0010001\",    \"venderOrderNo\": \"SOYN26111300011\",    \"platformOrderNo\": \"3681478008672937\",    \"orderFulfillmentMode\": 1,    \"shipmentOrigin\": 0,    \"goodsName\": \"快递\",    \"weight\": 1,    \"volume\": 1,    \"fromAddress\": {      \"address\": \"云南省昆明市官渡区昆明经济技术开发区示例地址\",      \"provinceName\": \"云南省\",      \"cityName\": \"昆明市\",      \"countyName\": \"官渡区\",      \"townName\": \"昆明经济技术开发区\",      \"contact\": \"示例联系人\",      \"phone\": \"4000000000\",      \"mobile\": \"4000000000\"    },    \"toAddress\": {      \"provinceName\": \"云南省\",      \"cityName\": \"昆明市\",      \"countyName\": \"盘龙区\",      \"oaid\": \"请替换为真实的加密收件人信息\"    }  }}",
+          "source": "body"
+        },
+        {
+          "key": "z",
+          "value": "中文+空 格",
+          "source": "query"
+        }
+      ],
+      "secret": "compat-secret",
+      "sentAt": 1700000000000,
+      "curl": "curl --location --request POST 'https://api-cn-pre.jd.com/rest/sp-order/v0/waybills?z=%E4%B8%AD%E6%96%87%2B%E7%A9%BA+%E6%A0%BC&A=' \\\n  --header 'X-JOS-Access-Token: compat-token' \\\n  --header 'X-JOS-App-Key: compat-key' \\\n  --header 'X-JOS-Timestamp: 1700000000000' \\\n  --header 'X-JOS-Request-Identity: vender' \\\n  --header 'X-Custom: unchanged' \\\n  --header 'X-JOS-Sign: 78ECBD96E18DD0EDB1305F0FAC0272B5' \\\n  --header 'X-JOS-Sign-Method: md5' \\\n  --header 'X-JOS-Content-Type: application/json; charset=utf-8' \\\n  --header 'Accept: application/json' \\\n  --header 'Content-Type: application/json' \\\n  --data '{  \"waybillDTO\": {    \"providerCode\": \"ZTO\",    \"branchCode\": \"872081\",    \"waybillCount\": 1,    \"needGuarantee\": false,    \"guaranteeMoney\": 0,    \"receiveTimeType\": 0,    \"shouldPayMoney\": 0,    \"expressPayMethod\": \"1\",    \"payType\": 0,    \"orderType\": 1,    \"salePlatform\": \"0010001\",    \"venderOrderNo\": \"SOYN26111300011\",    \"platformOrderNo\": \"3681478008672937\",    \"orderFulfillmentMode\": 1,    \"shipmentOrigin\": 0,    \"goodsName\": \"快递\",    \"weight\": 1,    \"volume\": 1,    \"fromAddress\": {      \"address\": \"云南省昆明市官渡区昆明经济技术开发区示例地址\",      \"provinceName\": \"云南省\",      \"cityName\": \"昆明市\",      \"countyName\": \"官渡区\",      \"townName\": \"昆明经济技术开发区\",      \"contact\": \"示例联系人\",      \"phone\": \"4000000000\",      \"mobile\": \"4000000000\"    },    \"toAddress\": {      \"provinceName\": \"云南省\",      \"cityName\": \"昆明市\",      \"countyName\": \"盘龙区\",      \"oaid\": \"请替换为真实的加密收件人信息\"    }  }}'"
+    }
+  },
+  {
+    "name": "postWaybill:预发:custom-type",
+    "payload": {
+      "platformId": "jd-sp-api",
+      "apiId": "postWaybill",
+      "method": "POST",
+      "urlBase": "https://api-cn-pre.jd.com/rest/sp-order/v0/waybills",
+      "headerRows": [
+        {
+          "kind": "token",
+          "key": "X-JOS-Access-Token",
+          "value": "compat-token",
+          "enabled": true
+        },
+        {
+          "kind": "appKey",
+          "key": "X-JOS-App-Key",
+          "value": "compat-key",
+          "enabled": true
+        },
+        {
+          "kind": "timestamp",
+          "key": "X-JOS-Timestamp",
+          "value": "1700000000000",
+          "enabled": true
+        },
+        {
+          "kind": "secret",
+          "key": "X-JOS-App-Secret",
+          "value": "compat-secret",
+          "enabled": false
+        },
+        {
+          "kind": "identity",
+          "key": "X-JOS-Request-Identity",
+          "value": "vender",
+          "enabled": true
+        },
+        {
+          "kind": "custom",
+          "key": "X-Custom",
+          "value": "unchanged",
+          "enabled": true
+        }
+      ],
+      "queryRows": [],
+      "body": "{\n  \"waybillDTO\": {\n    \"providerCode\": \"ZTO\",\n    \"branchCode\": \"872081\",\n    \"waybillCount\": 1,\n    \"needGuarantee\": false,\n    \"guaranteeMoney\": 0,\n    \"receiveTimeType\": 0,\n    \"shouldPayMoney\": 0,\n    \"expressPayMethod\": \"1\",\n    \"payType\": 0,\n    \"orderType\": 1,\n    \"salePlatform\": \"0010001\",\n    \"venderOrderNo\": \"SOYN26111300011\",\n    \"platformOrderNo\": \"3681478008672937\",\n    \"orderFulfillmentMode\": 1,\n    \"shipmentOrigin\": 0,\n    \"goodsName\": \"快递\",\n    \"weight\": 1,\n    \"volume\": 1,\n    \"fromAddress\": {\n      \"address\": \"云南省昆明市官渡区昆明经济技术开发区示例地址\",\n      \"provinceName\": \"云南省\",\n      \"cityName\": \"昆明市\",\n      \"countyName\": \"官渡区\",\n      \"townName\": \"昆明经济技术开发区\",\n      \"contact\": \"示例联系人\",\n      \"phone\": \"4000000000\",\n      \"mobile\": \"4000000000\"\n    },\n    \"toAddress\": {\n      \"provinceName\": \"云南省\",\n      \"cityName\": \"昆明市\",\n      \"countyName\": \"盘龙区\",\n      \"oaid\": \"请替换为真实的加密收件人信息\"\n    }\n  }\n}",
+      "contentType": "",
+      "sentAt": 1700000000000
+    },
+    "expected": {
+      "url": "https://api-cn-pre.jd.com/rest/sp-order/v0/waybills",
+      "method": "POST",
+      "headers": {
+        "X-JOS-Access-Token": "compat-token",
+        "X-JOS-App-Key": "compat-key",
+        "X-JOS-Timestamp": "1700000000000",
+        "X-JOS-Request-Identity": "vender",
+        "X-Custom": "unchanged",
+        "X-JOS-Sign": "4E0D39FF734DEBD0C43C46FAB08F2FD9",
+        "X-JOS-Sign-Method": "md5",
+        "X-JOS-Content-Type": "application/json; charset=utf-8",
+        "Accept": "application/json"
+      },
+      "queryParams": [],
+      "body": "{  \"waybillDTO\": {    \"providerCode\": \"ZTO\",    \"branchCode\": \"872081\",    \"waybillCount\": 1,    \"needGuarantee\": false,    \"guaranteeMoney\": 0,    \"receiveTimeType\": 0,    \"shouldPayMoney\": 0,    \"expressPayMethod\": \"1\",    \"payType\": 0,    \"orderType\": 1,    \"salePlatform\": \"0010001\",    \"venderOrderNo\": \"SOYN26111300011\",    \"platformOrderNo\": \"3681478008672937\",    \"orderFulfillmentMode\": 1,    \"shipmentOrigin\": 0,    \"goodsName\": \"快递\",    \"weight\": 1,    \"volume\": 1,    \"fromAddress\": {      \"address\": \"云南省昆明市官渡区昆明经济技术开发区示例地址\",      \"provinceName\": \"云南省\",      \"cityName\": \"昆明市\",      \"countyName\": \"官渡区\",      \"townName\": \"昆明经济技术开发区\",      \"contact\": \"示例联系人\",      \"phone\": \"4000000000\",      \"mobile\": \"4000000000\"    },    \"toAddress\": {      \"provinceName\": \"云南省\",      \"cityName\": \"昆明市\",      \"countyName\": \"盘龙区\",      \"oaid\": \"请替换为真实的加密收件人信息\"    }  }}",
+      "sign": "4E0D39FF734DEBD0C43C46FAB08F2FD9",
+      "signString": "compat-secretX-JOS-Access-Tokencompat-tokenX-JOS-App-Keycompat-keyX-JOS-Timestamp1700000000000body{  \"waybillDTO\": {    \"providerCode\": \"ZTO\",    \"branchCode\": \"872081\",    \"waybillCount\": 1,    \"needGuarantee\": false,    \"guaranteeMoney\": 0,    \"receiveTimeType\": 0,    \"shouldPayMoney\": 0,    \"expressPayMethod\": \"1\",    \"payType\": 0,    \"orderType\": 1,    \"salePlatform\": \"0010001\",    \"venderOrderNo\": \"SOYN26111300011\",    \"platformOrderNo\": \"3681478008672937\",    \"orderFulfillmentMode\": 1,    \"shipmentOrigin\": 0,    \"goodsName\": \"快递\",    \"weight\": 1,    \"volume\": 1,    \"fromAddress\": {      \"address\": \"云南省昆明市官渡区昆明经济技术开发区示例地址\",      \"provinceName\": \"云南省\",      \"cityName\": \"昆明市\",      \"countyName\": \"官渡区\",      \"townName\": \"昆明经济技术开发区\",      \"contact\": \"示例联系人\",      \"phone\": \"4000000000\",      \"mobile\": \"4000000000\"    },    \"toAddress\": {      \"provinceName\": \"云南省\",      \"cityName\": \"昆明市\",      \"countyName\": \"盘龙区\",      \"oaid\": \"请替换为真实的加密收件人信息\"    }  }}compat-secret",
+      "sortedEntries": [
+        {
+          "key": "X-JOS-Access-Token",
+          "value": "compat-token",
+          "source": "header"
+        },
+        {
+          "key": "X-JOS-App-Key",
+          "value": "compat-key",
+          "source": "header"
+        },
+        {
+          "key": "X-JOS-Timestamp",
+          "value": "1700000000000",
+          "source": "header"
+        },
+        {
+          "key": "body",
+          "value": "{  \"waybillDTO\": {    \"providerCode\": \"ZTO\",    \"branchCode\": \"872081\",    \"waybillCount\": 1,    \"needGuarantee\": false,    \"guaranteeMoney\": 0,    \"receiveTimeType\": 0,    \"shouldPayMoney\": 0,    \"expressPayMethod\": \"1\",    \"payType\": 0,    \"orderType\": 1,    \"salePlatform\": \"0010001\",    \"venderOrderNo\": \"SOYN26111300011\",    \"platformOrderNo\": \"3681478008672937\",    \"orderFulfillmentMode\": 1,    \"shipmentOrigin\": 0,    \"goodsName\": \"快递\",    \"weight\": 1,    \"volume\": 1,    \"fromAddress\": {      \"address\": \"云南省昆明市官渡区昆明经济技术开发区示例地址\",      \"provinceName\": \"云南省\",      \"cityName\": \"昆明市\",      \"countyName\": \"官渡区\",      \"townName\": \"昆明经济技术开发区\",      \"contact\": \"示例联系人\",      \"phone\": \"4000000000\",      \"mobile\": \"4000000000\"    },    \"toAddress\": {      \"provinceName\": \"云南省\",      \"cityName\": \"昆明市\",      \"countyName\": \"盘龙区\",      \"oaid\": \"请替换为真实的加密收件人信息\"    }  }}",
+          "source": "body"
+        }
+      ],
+      "secret": "compat-secret",
+      "sentAt": 1700000000000,
+      "curl": "curl --location --request POST 'https://api-cn-pre.jd.com/rest/sp-order/v0/waybills' \\\n  --header 'X-JOS-Access-Token: compat-token' \\\n  --header 'X-JOS-App-Key: compat-key' \\\n  --header 'X-JOS-Timestamp: 1700000000000' \\\n  --header 'X-JOS-Request-Identity: vender' \\\n  --header 'X-Custom: unchanged' \\\n  --header 'X-JOS-Sign: 4E0D39FF734DEBD0C43C46FAB08F2FD9' \\\n  --header 'X-JOS-Sign-Method: md5' \\\n  --header 'X-JOS-Content-Type: application/json; charset=utf-8' \\\n  --header 'Accept: application/json' \\\n  --data '{  \"waybillDTO\": {    \"providerCode\": \"ZTO\",    \"branchCode\": \"872081\",    \"waybillCount\": 1,    \"needGuarantee\": false,    \"guaranteeMoney\": 0,    \"receiveTimeType\": 0,    \"shouldPayMoney\": 0,    \"expressPayMethod\": \"1\",    \"payType\": 0,    \"orderType\": 1,    \"salePlatform\": \"0010001\",    \"venderOrderNo\": \"SOYN26111300011\",    \"platformOrderNo\": \"3681478008672937\",    \"orderFulfillmentMode\": 1,    \"shipmentOrigin\": 0,    \"goodsName\": \"快递\",    \"weight\": 1,    \"volume\": 1,    \"fromAddress\": {      \"address\": \"云南省昆明市官渡区昆明经济技术开发区示例地址\",      \"provinceName\": \"云南省\",      \"cityName\": \"昆明市\",      \"countyName\": \"官渡区\",      \"townName\": \"昆明经济技术开发区\",      \"contact\": \"示例联系人\",      \"phone\": \"4000000000\",      \"mobile\": \"4000000000\"    },    \"toAddress\": {      \"provinceName\": \"云南省\",      \"cityName\": \"昆明市\",      \"countyName\": \"盘龙区\",      \"oaid\": \"请替换为真实的加密收件人信息\"    }  }}'"
+    }
+  },
+  {
+    "name": "batchPostWaybillPrintData:正式:default",
+    "payload": {
+      "platformId": "jd-sp-api",
+      "apiId": "batchPostWaybillPrintData",
+      "method": "POST",
+      "urlBase": "https://api-cn.jd.com/rest/sp-order/v0/waybill-print-datas/batch",
+      "headerRows": [
+        {
+          "kind": "token",
+          "key": "X-JOS-Access-Token",
+          "value": "compat-token",
+          "enabled": true
+        },
+        {
+          "kind": "appKey",
+          "key": "X-JOS-App-Key",
+          "value": "compat-key",
+          "enabled": true
+        },
+        {
+          "kind": "timestamp",
+          "key": "X-JOS-Timestamp",
+          "value": "1700000000000",
+          "enabled": true
+        },
+        {
+          "kind": "secret",
+          "key": "X-JOS-App-Secret",
+          "value": "compat-secret",
+          "enabled": false
+        },
+        {
+          "kind": "identity",
+          "key": "X-JOS-Request-Identity",
+          "value": "vender",
+          "enabled": true
+        },
+        {
+          "kind": "custom",
+          "key": "X-Custom",
+          "value": "unchanged",
+          "enabled": true
+        }
+      ],
+      "queryRows": [],
+      "body": "{\n  \"providerCode\": \"JD\",\n  \"requestId\": \"d553f7a1-a0f2-4b00-92b4-1975f3b5a45e\",\n  \"parameters\": {\n    \"key\": \"ewCustomerCode\",\n    \"value\": \"010K123456\"\n  },\n  \"waybillPrintDataList\": [\n    {\n      \"popFlag\": 1,\n      \"orderId\": 3681478008672937,\n      \"jdWaybillCode\": \"JDV009104311208\"\n    }\n  ]\n}",
+      "contentType": "application/json",
+      "sentAt": 1700000000000
+    },
+    "expected": {
+      "url": "https://api-cn.jd.com/rest/sp-order/v0/waybill-print-datas/batch",
+      "method": "POST",
+      "headers": {
+        "X-JOS-Access-Token": "compat-token",
+        "X-JOS-App-Key": "compat-key",
+        "X-JOS-Timestamp": "1700000000000",
+        "X-JOS-Request-Identity": "vender",
+        "X-Custom": "unchanged",
+        "X-JOS-Sign": "A41455B0791F7C903E12D8B8918804D4",
+        "X-JOS-Sign-Method": "md5",
+        "X-JOS-Content-Type": "application/json; charset=utf-8",
+        "Accept": "application/json",
+        "Content-Type": "application/json"
+      },
+      "queryParams": [],
+      "body": "{  \"providerCode\": \"JD\",  \"requestId\": \"d553f7a1-a0f2-4b00-92b4-1975f3b5a45e\",  \"parameters\": {    \"key\": \"ewCustomerCode\",    \"value\": \"010K123456\"  },  \"waybillPrintDataList\": [    {      \"popFlag\": 1,      \"orderId\": 3681478008672937,      \"jdWaybillCode\": \"JDV009104311208\"    }  ]}",
+      "sign": "A41455B0791F7C903E12D8B8918804D4",
+      "signString": "compat-secretX-JOS-Access-Tokencompat-tokenX-JOS-App-Keycompat-keyX-JOS-Timestamp1700000000000body{  \"providerCode\": \"JD\",  \"requestId\": \"d553f7a1-a0f2-4b00-92b4-1975f3b5a45e\",  \"parameters\": {    \"key\": \"ewCustomerCode\",    \"value\": \"010K123456\"  },  \"waybillPrintDataList\": [    {      \"popFlag\": 1,      \"orderId\": 3681478008672937,      \"jdWaybillCode\": \"JDV009104311208\"    }  ]}compat-secret",
+      "sortedEntries": [
+        {
+          "key": "X-JOS-Access-Token",
+          "value": "compat-token",
+          "source": "header"
+        },
+        {
+          "key": "X-JOS-App-Key",
+          "value": "compat-key",
+          "source": "header"
+        },
+        {
+          "key": "X-JOS-Timestamp",
+          "value": "1700000000000",
+          "source": "header"
+        },
+        {
+          "key": "body",
+          "value": "{  \"providerCode\": \"JD\",  \"requestId\": \"d553f7a1-a0f2-4b00-92b4-1975f3b5a45e\",  \"parameters\": {    \"key\": \"ewCustomerCode\",    \"value\": \"010K123456\"  },  \"waybillPrintDataList\": [    {      \"popFlag\": 1,      \"orderId\": 3681478008672937,      \"jdWaybillCode\": \"JDV009104311208\"    }  ]}",
+          "source": "body"
+        }
+      ],
+      "secret": "compat-secret",
+      "sentAt": 1700000000000,
+      "curl": "curl --location --request POST 'https://api-cn.jd.com/rest/sp-order/v0/waybill-print-datas/batch' \\\n  --header 'X-JOS-Access-Token: compat-token' \\\n  --header 'X-JOS-App-Key: compat-key' \\\n  --header 'X-JOS-Timestamp: 1700000000000' \\\n  --header 'X-JOS-Request-Identity: vender' \\\n  --header 'X-Custom: unchanged' \\\n  --header 'X-JOS-Sign: A41455B0791F7C903E12D8B8918804D4' \\\n  --header 'X-JOS-Sign-Method: md5' \\\n  --header 'X-JOS-Content-Type: application/json; charset=utf-8' \\\n  --header 'Accept: application/json' \\\n  --header 'Content-Type: application/json' \\\n  --data '{  \"providerCode\": \"JD\",  \"requestId\": \"d553f7a1-a0f2-4b00-92b4-1975f3b5a45e\",  \"parameters\": {    \"key\": \"ewCustomerCode\",    \"value\": \"010K123456\"  },  \"waybillPrintDataList\": [    {      \"popFlag\": 1,      \"orderId\": 3681478008672937,      \"jdWaybillCode\": \"JDV009104311208\"    }  ]}'"
+    }
+  },
+  {
+    "name": "batchPostWaybillPrintData:正式:query",
+    "payload": {
+      "platformId": "jd-sp-api",
+      "apiId": "batchPostWaybillPrintData",
+      "method": "POST",
+      "urlBase": "https://api-cn.jd.com/rest/sp-order/v0/waybill-print-datas/batch",
+      "headerRows": [
+        {
+          "kind": "token",
+          "key": "X-JOS-Access-Token",
+          "value": "compat-token",
+          "enabled": true
+        },
+        {
+          "kind": "appKey",
+          "key": "X-JOS-App-Key",
+          "value": "compat-key",
+          "enabled": true
+        },
+        {
+          "kind": "timestamp",
+          "key": "X-JOS-Timestamp",
+          "value": "1700000000000",
+          "enabled": true
+        },
+        {
+          "kind": "secret",
+          "key": "X-JOS-App-Secret",
+          "value": "compat-secret",
+          "enabled": false
+        },
+        {
+          "kind": "identity",
+          "key": "X-JOS-Request-Identity",
+          "value": "vender",
+          "enabled": true
+        },
+        {
+          "kind": "custom",
+          "key": "X-Custom",
+          "value": "unchanged",
+          "enabled": true
+        }
+      ],
+      "queryRows": [
+        {
+          "key": "z",
+          "value": "中文+空 格",
+          "enabled": true
+        },
+        {
+          "key": "A",
+          "value": "",
+          "enabled": true
+        },
+        {
+          "key": "skip",
+          "value": "no",
+          "enabled": false
+        }
+      ],
+      "body": "{\n  \"providerCode\": \"JD\",\n  \"requestId\": \"d553f7a1-a0f2-4b00-92b4-1975f3b5a45e\",\n  \"parameters\": {\n    \"key\": \"ewCustomerCode\",\n    \"value\": \"010K123456\"\n  },\n  \"waybillPrintDataList\": [\n    {\n      \"popFlag\": 1,\n      \"orderId\": 3681478008672937,\n      \"jdWaybillCode\": \"JDV009104311208\"\n    }\n  ]\n}",
+      "contentType": "application/json",
+      "sentAt": 1700000000000
+    },
+    "expected": {
+      "url": "https://api-cn.jd.com/rest/sp-order/v0/waybill-print-datas/batch?z=%E4%B8%AD%E6%96%87%2B%E7%A9%BA+%E6%A0%BC&A=",
+      "method": "POST",
+      "headers": {
+        "X-JOS-Access-Token": "compat-token",
+        "X-JOS-App-Key": "compat-key",
+        "X-JOS-Timestamp": "1700000000000",
+        "X-JOS-Request-Identity": "vender",
+        "X-Custom": "unchanged",
+        "X-JOS-Sign": "7B56ABE1C128CB9BF0B8CF02A52C7CB6",
+        "X-JOS-Sign-Method": "md5",
+        "X-JOS-Content-Type": "application/json; charset=utf-8",
+        "Accept": "application/json",
+        "Content-Type": "application/json"
+      },
+      "queryParams": [
+        {
+          "key": "z",
+          "value": "中文+空 格"
+        },
+        {
+          "key": "A",
+          "value": ""
+        }
+      ],
+      "body": "{  \"providerCode\": \"JD\",  \"requestId\": \"d553f7a1-a0f2-4b00-92b4-1975f3b5a45e\",  \"parameters\": {    \"key\": \"ewCustomerCode\",    \"value\": \"010K123456\"  },  \"waybillPrintDataList\": [    {      \"popFlag\": 1,      \"orderId\": 3681478008672937,      \"jdWaybillCode\": \"JDV009104311208\"    }  ]}",
+      "sign": "7B56ABE1C128CB9BF0B8CF02A52C7CB6",
+      "signString": "compat-secretAX-JOS-Access-Tokencompat-tokenX-JOS-App-Keycompat-keyX-JOS-Timestamp1700000000000body{  \"providerCode\": \"JD\",  \"requestId\": \"d553f7a1-a0f2-4b00-92b4-1975f3b5a45e\",  \"parameters\": {    \"key\": \"ewCustomerCode\",    \"value\": \"010K123456\"  },  \"waybillPrintDataList\": [    {      \"popFlag\": 1,      \"orderId\": 3681478008672937,      \"jdWaybillCode\": \"JDV009104311208\"    }  ]}z中文+空 格compat-secret",
+      "sortedEntries": [
+        {
+          "key": "A",
+          "value": "",
+          "source": "query"
+        },
+        {
+          "key": "X-JOS-Access-Token",
+          "value": "compat-token",
+          "source": "header"
+        },
+        {
+          "key": "X-JOS-App-Key",
+          "value": "compat-key",
+          "source": "header"
+        },
+        {
+          "key": "X-JOS-Timestamp",
+          "value": "1700000000000",
+          "source": "header"
+        },
+        {
+          "key": "body",
+          "value": "{  \"providerCode\": \"JD\",  \"requestId\": \"d553f7a1-a0f2-4b00-92b4-1975f3b5a45e\",  \"parameters\": {    \"key\": \"ewCustomerCode\",    \"value\": \"010K123456\"  },  \"waybillPrintDataList\": [    {      \"popFlag\": 1,      \"orderId\": 3681478008672937,      \"jdWaybillCode\": \"JDV009104311208\"    }  ]}",
+          "source": "body"
+        },
+        {
+          "key": "z",
+          "value": "中文+空 格",
+          "source": "query"
+        }
+      ],
+      "secret": "compat-secret",
+      "sentAt": 1700000000000,
+      "curl": "curl --location --request POST 'https://api-cn.jd.com/rest/sp-order/v0/waybill-print-datas/batch?z=%E4%B8%AD%E6%96%87%2B%E7%A9%BA+%E6%A0%BC&A=' \\\n  --header 'X-JOS-Access-Token: compat-token' \\\n  --header 'X-JOS-App-Key: compat-key' \\\n  --header 'X-JOS-Timestamp: 1700000000000' \\\n  --header 'X-JOS-Request-Identity: vender' \\\n  --header 'X-Custom: unchanged' \\\n  --header 'X-JOS-Sign: 7B56ABE1C128CB9BF0B8CF02A52C7CB6' \\\n  --header 'X-JOS-Sign-Method: md5' \\\n  --header 'X-JOS-Content-Type: application/json; charset=utf-8' \\\n  --header 'Accept: application/json' \\\n  --header 'Content-Type: application/json' \\\n  --data '{  \"providerCode\": \"JD\",  \"requestId\": \"d553f7a1-a0f2-4b00-92b4-1975f3b5a45e\",  \"parameters\": {    \"key\": \"ewCustomerCode\",    \"value\": \"010K123456\"  },  \"waybillPrintDataList\": [    {      \"popFlag\": 1,      \"orderId\": 3681478008672937,      \"jdWaybillCode\": \"JDV009104311208\"    }  ]}'"
+    }
+  },
+  {
+    "name": "batchPostWaybillPrintData:正式:custom-type",
+    "payload": {
+      "platformId": "jd-sp-api",
+      "apiId": "batchPostWaybillPrintData",
+      "method": "POST",
+      "urlBase": "https://api-cn.jd.com/rest/sp-order/v0/waybill-print-datas/batch",
+      "headerRows": [
+        {
+          "kind": "token",
+          "key": "X-JOS-Access-Token",
+          "value": "compat-token",
+          "enabled": true
+        },
+        {
+          "kind": "appKey",
+          "key": "X-JOS-App-Key",
+          "value": "compat-key",
+          "enabled": true
+        },
+        {
+          "kind": "timestamp",
+          "key": "X-JOS-Timestamp",
+          "value": "1700000000000",
+          "enabled": true
+        },
+        {
+          "kind": "secret",
+          "key": "X-JOS-App-Secret",
+          "value": "compat-secret",
+          "enabled": false
+        },
+        {
+          "kind": "identity",
+          "key": "X-JOS-Request-Identity",
+          "value": "vender",
+          "enabled": true
+        },
+        {
+          "kind": "custom",
+          "key": "X-Custom",
+          "value": "unchanged",
+          "enabled": true
+        }
+      ],
+      "queryRows": [],
+      "body": "{\n  \"providerCode\": \"JD\",\n  \"requestId\": \"d553f7a1-a0f2-4b00-92b4-1975f3b5a45e\",\n  \"parameters\": {\n    \"key\": \"ewCustomerCode\",\n    \"value\": \"010K123456\"\n  },\n  \"waybillPrintDataList\": [\n    {\n      \"popFlag\": 1,\n      \"orderId\": 3681478008672937,\n      \"jdWaybillCode\": \"JDV009104311208\"\n    }\n  ]\n}",
+      "contentType": "",
+      "sentAt": 1700000000000
+    },
+    "expected": {
+      "url": "https://api-cn.jd.com/rest/sp-order/v0/waybill-print-datas/batch",
+      "method": "POST",
+      "headers": {
+        "X-JOS-Access-Token": "compat-token",
+        "X-JOS-App-Key": "compat-key",
+        "X-JOS-Timestamp": "1700000000000",
+        "X-JOS-Request-Identity": "vender",
+        "X-Custom": "unchanged",
+        "X-JOS-Sign": "A41455B0791F7C903E12D8B8918804D4",
+        "X-JOS-Sign-Method": "md5",
+        "X-JOS-Content-Type": "application/json; charset=utf-8",
+        "Accept": "application/json"
+      },
+      "queryParams": [],
+      "body": "{  \"providerCode\": \"JD\",  \"requestId\": \"d553f7a1-a0f2-4b00-92b4-1975f3b5a45e\",  \"parameters\": {    \"key\": \"ewCustomerCode\",    \"value\": \"010K123456\"  },  \"waybillPrintDataList\": [    {      \"popFlag\": 1,      \"orderId\": 3681478008672937,      \"jdWaybillCode\": \"JDV009104311208\"    }  ]}",
+      "sign": "A41455B0791F7C903E12D8B8918804D4",
+      "signString": "compat-secretX-JOS-Access-Tokencompat-tokenX-JOS-App-Keycompat-keyX-JOS-Timestamp1700000000000body{  \"providerCode\": \"JD\",  \"requestId\": \"d553f7a1-a0f2-4b00-92b4-1975f3b5a45e\",  \"parameters\": {    \"key\": \"ewCustomerCode\",    \"value\": \"010K123456\"  },  \"waybillPrintDataList\": [    {      \"popFlag\": 1,      \"orderId\": 3681478008672937,      \"jdWaybillCode\": \"JDV009104311208\"    }  ]}compat-secret",
+      "sortedEntries": [
+        {
+          "key": "X-JOS-Access-Token",
+          "value": "compat-token",
+          "source": "header"
+        },
+        {
+          "key": "X-JOS-App-Key",
+          "value": "compat-key",
+          "source": "header"
+        },
+        {
+          "key": "X-JOS-Timestamp",
+          "value": "1700000000000",
+          "source": "header"
+        },
+        {
+          "key": "body",
+          "value": "{  \"providerCode\": \"JD\",  \"requestId\": \"d553f7a1-a0f2-4b00-92b4-1975f3b5a45e\",  \"parameters\": {    \"key\": \"ewCustomerCode\",    \"value\": \"010K123456\"  },  \"waybillPrintDataList\": [    {      \"popFlag\": 1,      \"orderId\": 3681478008672937,      \"jdWaybillCode\": \"JDV009104311208\"    }  ]}",
+          "source": "body"
+        }
+      ],
+      "secret": "compat-secret",
+      "sentAt": 1700000000000,
+      "curl": "curl --location --request POST 'https://api-cn.jd.com/rest/sp-order/v0/waybill-print-datas/batch' \\\n  --header 'X-JOS-Access-Token: compat-token' \\\n  --header 'X-JOS-App-Key: compat-key' \\\n  --header 'X-JOS-Timestamp: 1700000000000' \\\n  --header 'X-JOS-Request-Identity: vender' \\\n  --header 'X-Custom: unchanged' \\\n  --header 'X-JOS-Sign: A41455B0791F7C903E12D8B8918804D4' \\\n  --header 'X-JOS-Sign-Method: md5' \\\n  --header 'X-JOS-Content-Type: application/json; charset=utf-8' \\\n  --header 'Accept: application/json' \\\n  --data '{  \"providerCode\": \"JD\",  \"requestId\": \"d553f7a1-a0f2-4b00-92b4-1975f3b5a45e\",  \"parameters\": {    \"key\": \"ewCustomerCode\",    \"value\": \"010K123456\"  },  \"waybillPrintDataList\": [    {      \"popFlag\": 1,      \"orderId\": 3681478008672937,      \"jdWaybillCode\": \"JDV009104311208\"    }  ]}'"
+    }
+  },
+  {
+    "name": "batchPostWaybillPrintData:预发:default",
+    "payload": {
+      "platformId": "jd-sp-api",
+      "apiId": "batchPostWaybillPrintData",
+      "method": "POST",
+      "urlBase": "https://api-cn-pre.jd.com/rest/sp-order/v0/waybill-print-datas/batch",
+      "headerRows": [
+        {
+          "kind": "token",
+          "key": "X-JOS-Access-Token",
+          "value": "compat-token",
+          "enabled": true
+        },
+        {
+          "kind": "appKey",
+          "key": "X-JOS-App-Key",
+          "value": "compat-key",
+          "enabled": true
+        },
+        {
+          "kind": "timestamp",
+          "key": "X-JOS-Timestamp",
+          "value": "1700000000000",
+          "enabled": true
+        },
+        {
+          "kind": "secret",
+          "key": "X-JOS-App-Secret",
+          "value": "compat-secret",
+          "enabled": false
+        },
+        {
+          "kind": "identity",
+          "key": "X-JOS-Request-Identity",
+          "value": "vender",
+          "enabled": true
+        },
+        {
+          "kind": "custom",
+          "key": "X-Custom",
+          "value": "unchanged",
+          "enabled": true
+        }
+      ],
+      "queryRows": [],
+      "body": "{\n  \"providerCode\": \"JD\",\n  \"requestId\": \"d553f7a1-a0f2-4b00-92b4-1975f3b5a45e\",\n  \"parameters\": {\n    \"key\": \"ewCustomerCode\",\n    \"value\": \"010K123456\"\n  },\n  \"waybillPrintDataList\": [\n    {\n      \"popFlag\": 1,\n      \"orderId\": 3681478008672937,\n      \"jdWaybillCode\": \"JDV009104311208\"\n    }\n  ]\n}",
+      "contentType": "application/json",
+      "sentAt": 1700000000000
+    },
+    "expected": {
+      "url": "https://api-cn-pre.jd.com/rest/sp-order/v0/waybill-print-datas/batch",
+      "method": "POST",
+      "headers": {
+        "X-JOS-Access-Token": "compat-token",
+        "X-JOS-App-Key": "compat-key",
+        "X-JOS-Timestamp": "1700000000000",
+        "X-JOS-Request-Identity": "vender",
+        "X-Custom": "unchanged",
+        "X-JOS-Sign": "A41455B0791F7C903E12D8B8918804D4",
+        "X-JOS-Sign-Method": "md5",
+        "X-JOS-Content-Type": "application/json; charset=utf-8",
+        "Accept": "application/json",
+        "Content-Type": "application/json"
+      },
+      "queryParams": [],
+      "body": "{  \"providerCode\": \"JD\",  \"requestId\": \"d553f7a1-a0f2-4b00-92b4-1975f3b5a45e\",  \"parameters\": {    \"key\": \"ewCustomerCode\",    \"value\": \"010K123456\"  },  \"waybillPrintDataList\": [    {      \"popFlag\": 1,      \"orderId\": 3681478008672937,      \"jdWaybillCode\": \"JDV009104311208\"    }  ]}",
+      "sign": "A41455B0791F7C903E12D8B8918804D4",
+      "signString": "compat-secretX-JOS-Access-Tokencompat-tokenX-JOS-App-Keycompat-keyX-JOS-Timestamp1700000000000body{  \"providerCode\": \"JD\",  \"requestId\": \"d553f7a1-a0f2-4b00-92b4-1975f3b5a45e\",  \"parameters\": {    \"key\": \"ewCustomerCode\",    \"value\": \"010K123456\"  },  \"waybillPrintDataList\": [    {      \"popFlag\": 1,      \"orderId\": 3681478008672937,      \"jdWaybillCode\": \"JDV009104311208\"    }  ]}compat-secret",
+      "sortedEntries": [
+        {
+          "key": "X-JOS-Access-Token",
+          "value": "compat-token",
+          "source": "header"
+        },
+        {
+          "key": "X-JOS-App-Key",
+          "value": "compat-key",
+          "source": "header"
+        },
+        {
+          "key": "X-JOS-Timestamp",
+          "value": "1700000000000",
+          "source": "header"
+        },
+        {
+          "key": "body",
+          "value": "{  \"providerCode\": \"JD\",  \"requestId\": \"d553f7a1-a0f2-4b00-92b4-1975f3b5a45e\",  \"parameters\": {    \"key\": \"ewCustomerCode\",    \"value\": \"010K123456\"  },  \"waybillPrintDataList\": [    {      \"popFlag\": 1,      \"orderId\": 3681478008672937,      \"jdWaybillCode\": \"JDV009104311208\"    }  ]}",
+          "source": "body"
+        }
+      ],
+      "secret": "compat-secret",
+      "sentAt": 1700000000000,
+      "curl": "curl --location --request POST 'https://api-cn-pre.jd.com/rest/sp-order/v0/waybill-print-datas/batch' \\\n  --header 'X-JOS-Access-Token: compat-token' \\\n  --header 'X-JOS-App-Key: compat-key' \\\n  --header 'X-JOS-Timestamp: 1700000000000' \\\n  --header 'X-JOS-Request-Identity: vender' \\\n  --header 'X-Custom: unchanged' \\\n  --header 'X-JOS-Sign: A41455B0791F7C903E12D8B8918804D4' \\\n  --header 'X-JOS-Sign-Method: md5' \\\n  --header 'X-JOS-Content-Type: application/json; charset=utf-8' \\\n  --header 'Accept: application/json' \\\n  --header 'Content-Type: application/json' \\\n  --data '{  \"providerCode\": \"JD\",  \"requestId\": \"d553f7a1-a0f2-4b00-92b4-1975f3b5a45e\",  \"parameters\": {    \"key\": \"ewCustomerCode\",    \"value\": \"010K123456\"  },  \"waybillPrintDataList\": [    {      \"popFlag\": 1,      \"orderId\": 3681478008672937,      \"jdWaybillCode\": \"JDV009104311208\"    }  ]}'"
+    }
+  },
+  {
+    "name": "batchPostWaybillPrintData:预发:query",
+    "payload": {
+      "platformId": "jd-sp-api",
+      "apiId": "batchPostWaybillPrintData",
+      "method": "POST",
+      "urlBase": "https://api-cn-pre.jd.com/rest/sp-order/v0/waybill-print-datas/batch",
+      "headerRows": [
+        {
+          "kind": "token",
+          "key": "X-JOS-Access-Token",
+          "value": "compat-token",
+          "enabled": true
+        },
+        {
+          "kind": "appKey",
+          "key": "X-JOS-App-Key",
+          "value": "compat-key",
+          "enabled": true
+        },
+        {
+          "kind": "timestamp",
+          "key": "X-JOS-Timestamp",
+          "value": "1700000000000",
+          "enabled": true
+        },
+        {
+          "kind": "secret",
+          "key": "X-JOS-App-Secret",
+          "value": "compat-secret",
+          "enabled": false
+        },
+        {
+          "kind": "identity",
+          "key": "X-JOS-Request-Identity",
+          "value": "vender",
+          "enabled": true
+        },
+        {
+          "kind": "custom",
+          "key": "X-Custom",
+          "value": "unchanged",
+          "enabled": true
+        }
+      ],
+      "queryRows": [
+        {
+          "key": "z",
+          "value": "中文+空 格",
+          "enabled": true
+        },
+        {
+          "key": "A",
+          "value": "",
+          "enabled": true
+        },
+        {
+          "key": "skip",
+          "value": "no",
+          "enabled": false
+        }
+      ],
+      "body": "{\n  \"providerCode\": \"JD\",\n  \"requestId\": \"d553f7a1-a0f2-4b00-92b4-1975f3b5a45e\",\n  \"parameters\": {\n    \"key\": \"ewCustomerCode\",\n    \"value\": \"010K123456\"\n  },\n  \"waybillPrintDataList\": [\n    {\n      \"popFlag\": 1,\n      \"orderId\": 3681478008672937,\n      \"jdWaybillCode\": \"JDV009104311208\"\n    }\n  ]\n}",
+      "contentType": "application/json",
+      "sentAt": 1700000000000
+    },
+    "expected": {
+      "url": "https://api-cn-pre.jd.com/rest/sp-order/v0/waybill-print-datas/batch?z=%E4%B8%AD%E6%96%87%2B%E7%A9%BA+%E6%A0%BC&A=",
+      "method": "POST",
+      "headers": {
+        "X-JOS-Access-Token": "compat-token",
+        "X-JOS-App-Key": "compat-key",
+        "X-JOS-Timestamp": "1700000000000",
+        "X-JOS-Request-Identity": "vender",
+        "X-Custom": "unchanged",
+        "X-JOS-Sign": "7B56ABE1C128CB9BF0B8CF02A52C7CB6",
+        "X-JOS-Sign-Method": "md5",
+        "X-JOS-Content-Type": "application/json; charset=utf-8",
+        "Accept": "application/json",
+        "Content-Type": "application/json"
+      },
+      "queryParams": [
+        {
+          "key": "z",
+          "value": "中文+空 格"
+        },
+        {
+          "key": "A",
+          "value": ""
+        }
+      ],
+      "body": "{  \"providerCode\": \"JD\",  \"requestId\": \"d553f7a1-a0f2-4b00-92b4-1975f3b5a45e\",  \"parameters\": {    \"key\": \"ewCustomerCode\",    \"value\": \"010K123456\"  },  \"waybillPrintDataList\": [    {      \"popFlag\": 1,      \"orderId\": 3681478008672937,      \"jdWaybillCode\": \"JDV009104311208\"    }  ]}",
+      "sign": "7B56ABE1C128CB9BF0B8CF02A52C7CB6",
+      "signString": "compat-secretAX-JOS-Access-Tokencompat-tokenX-JOS-App-Keycompat-keyX-JOS-Timestamp1700000000000body{  \"providerCode\": \"JD\",  \"requestId\": \"d553f7a1-a0f2-4b00-92b4-1975f3b5a45e\",  \"parameters\": {    \"key\": \"ewCustomerCode\",    \"value\": \"010K123456\"  },  \"waybillPrintDataList\": [    {      \"popFlag\": 1,      \"orderId\": 3681478008672937,      \"jdWaybillCode\": \"JDV009104311208\"    }  ]}z中文+空 格compat-secret",
+      "sortedEntries": [
+        {
+          "key": "A",
+          "value": "",
+          "source": "query"
+        },
+        {
+          "key": "X-JOS-Access-Token",
+          "value": "compat-token",
+          "source": "header"
+        },
+        {
+          "key": "X-JOS-App-Key",
+          "value": "compat-key",
+          "source": "header"
+        },
+        {
+          "key": "X-JOS-Timestamp",
+          "value": "1700000000000",
+          "source": "header"
+        },
+        {
+          "key": "body",
+          "value": "{  \"providerCode\": \"JD\",  \"requestId\": \"d553f7a1-a0f2-4b00-92b4-1975f3b5a45e\",  \"parameters\": {    \"key\": \"ewCustomerCode\",    \"value\": \"010K123456\"  },  \"waybillPrintDataList\": [    {      \"popFlag\": 1,      \"orderId\": 3681478008672937,      \"jdWaybillCode\": \"JDV009104311208\"    }  ]}",
+          "source": "body"
+        },
+        {
+          "key": "z",
+          "value": "中文+空 格",
+          "source": "query"
+        }
+      ],
+      "secret": "compat-secret",
+      "sentAt": 1700000000000,
+      "curl": "curl --location --request POST 'https://api-cn-pre.jd.com/rest/sp-order/v0/waybill-print-datas/batch?z=%E4%B8%AD%E6%96%87%2B%E7%A9%BA+%E6%A0%BC&A=' \\\n  --header 'X-JOS-Access-Token: compat-token' \\\n  --header 'X-JOS-App-Key: compat-key' \\\n  --header 'X-JOS-Timestamp: 1700000000000' \\\n  --header 'X-JOS-Request-Identity: vender' \\\n  --header 'X-Custom: unchanged' \\\n  --header 'X-JOS-Sign: 7B56ABE1C128CB9BF0B8CF02A52C7CB6' \\\n  --header 'X-JOS-Sign-Method: md5' \\\n  --header 'X-JOS-Content-Type: application/json; charset=utf-8' \\\n  --header 'Accept: application/json' \\\n  --header 'Content-Type: application/json' \\\n  --data '{  \"providerCode\": \"JD\",  \"requestId\": \"d553f7a1-a0f2-4b00-92b4-1975f3b5a45e\",  \"parameters\": {    \"key\": \"ewCustomerCode\",    \"value\": \"010K123456\"  },  \"waybillPrintDataList\": [    {      \"popFlag\": 1,      \"orderId\": 3681478008672937,      \"jdWaybillCode\": \"JDV009104311208\"    }  ]}'"
+    }
+  },
+  {
+    "name": "batchPostWaybillPrintData:预发:custom-type",
+    "payload": {
+      "platformId": "jd-sp-api",
+      "apiId": "batchPostWaybillPrintData",
+      "method": "POST",
+      "urlBase": "https://api-cn-pre.jd.com/rest/sp-order/v0/waybill-print-datas/batch",
+      "headerRows": [
+        {
+          "kind": "token",
+          "key": "X-JOS-Access-Token",
+          "value": "compat-token",
+          "enabled": true
+        },
+        {
+          "kind": "appKey",
+          "key": "X-JOS-App-Key",
+          "value": "compat-key",
+          "enabled": true
+        },
+        {
+          "kind": "timestamp",
+          "key": "X-JOS-Timestamp",
+          "value": "1700000000000",
+          "enabled": true
+        },
+        {
+          "kind": "secret",
+          "key": "X-JOS-App-Secret",
+          "value": "compat-secret",
+          "enabled": false
+        },
+        {
+          "kind": "identity",
+          "key": "X-JOS-Request-Identity",
+          "value": "vender",
+          "enabled": true
+        },
+        {
+          "kind": "custom",
+          "key": "X-Custom",
+          "value": "unchanged",
+          "enabled": true
+        }
+      ],
+      "queryRows": [],
+      "body": "{\n  \"providerCode\": \"JD\",\n  \"requestId\": \"d553f7a1-a0f2-4b00-92b4-1975f3b5a45e\",\n  \"parameters\": {\n    \"key\": \"ewCustomerCode\",\n    \"value\": \"010K123456\"\n  },\n  \"waybillPrintDataList\": [\n    {\n      \"popFlag\": 1,\n      \"orderId\": 3681478008672937,\n      \"jdWaybillCode\": \"JDV009104311208\"\n    }\n  ]\n}",
+      "contentType": "",
+      "sentAt": 1700000000000
+    },
+    "expected": {
+      "url": "https://api-cn-pre.jd.com/rest/sp-order/v0/waybill-print-datas/batch",
+      "method": "POST",
+      "headers": {
+        "X-JOS-Access-Token": "compat-token",
+        "X-JOS-App-Key": "compat-key",
+        "X-JOS-Timestamp": "1700000000000",
+        "X-JOS-Request-Identity": "vender",
+        "X-Custom": "unchanged",
+        "X-JOS-Sign": "A41455B0791F7C903E12D8B8918804D4",
+        "X-JOS-Sign-Method": "md5",
+        "X-JOS-Content-Type": "application/json; charset=utf-8",
+        "Accept": "application/json"
+      },
+      "queryParams": [],
+      "body": "{  \"providerCode\": \"JD\",  \"requestId\": \"d553f7a1-a0f2-4b00-92b4-1975f3b5a45e\",  \"parameters\": {    \"key\": \"ewCustomerCode\",    \"value\": \"010K123456\"  },  \"waybillPrintDataList\": [    {      \"popFlag\": 1,      \"orderId\": 3681478008672937,      \"jdWaybillCode\": \"JDV009104311208\"    }  ]}",
+      "sign": "A41455B0791F7C903E12D8B8918804D4",
+      "signString": "compat-secretX-JOS-Access-Tokencompat-tokenX-JOS-App-Keycompat-keyX-JOS-Timestamp1700000000000body{  \"providerCode\": \"JD\",  \"requestId\": \"d553f7a1-a0f2-4b00-92b4-1975f3b5a45e\",  \"parameters\": {    \"key\": \"ewCustomerCode\",    \"value\": \"010K123456\"  },  \"waybillPrintDataList\": [    {      \"popFlag\": 1,      \"orderId\": 3681478008672937,      \"jdWaybillCode\": \"JDV009104311208\"    }  ]}compat-secret",
+      "sortedEntries": [
+        {
+          "key": "X-JOS-Access-Token",
+          "value": "compat-token",
+          "source": "header"
+        },
+        {
+          "key": "X-JOS-App-Key",
+          "value": "compat-key",
+          "source": "header"
+        },
+        {
+          "key": "X-JOS-Timestamp",
+          "value": "1700000000000",
+          "source": "header"
+        },
+        {
+          "key": "body",
+          "value": "{  \"providerCode\": \"JD\",  \"requestId\": \"d553f7a1-a0f2-4b00-92b4-1975f3b5a45e\",  \"parameters\": {    \"key\": \"ewCustomerCode\",    \"value\": \"010K123456\"  },  \"waybillPrintDataList\": [    {      \"popFlag\": 1,      \"orderId\": 3681478008672937,      \"jdWaybillCode\": \"JDV009104311208\"    }  ]}",
+          "source": "body"
+        }
+      ],
+      "secret": "compat-secret",
+      "sentAt": 1700000000000,
+      "curl": "curl --location --request POST 'https://api-cn-pre.jd.com/rest/sp-order/v0/waybill-print-datas/batch' \\\n  --header 'X-JOS-Access-Token: compat-token' \\\n  --header 'X-JOS-App-Key: compat-key' \\\n  --header 'X-JOS-Timestamp: 1700000000000' \\\n  --header 'X-JOS-Request-Identity: vender' \\\n  --header 'X-Custom: unchanged' \\\n  --header 'X-JOS-Sign: A41455B0791F7C903E12D8B8918804D4' \\\n  --header 'X-JOS-Sign-Method: md5' \\\n  --header 'X-JOS-Content-Type: application/json; charset=utf-8' \\\n  --header 'Accept: application/json' \\\n  --data '{  \"providerCode\": \"JD\",  \"requestId\": \"d553f7a1-a0f2-4b00-92b4-1975f3b5a45e\",  \"parameters\": {    \"key\": \"ewCustomerCode\",    \"value\": \"010K123456\"  },  \"waybillPrintDataList\": [    {      \"popFlag\": 1,      \"orderId\": 3681478008672937,      \"jdWaybillCode\": \"JDV009104311208\"    }  ]}'"
+    }
+  },
+  {
+    "name": "listContractCarrierOutlets:正式:default",
+    "payload": {
+      "platformId": "jd-sp-api",
+      "apiId": "listContractCarrierOutlets",
+      "method": "GET",
+      "urlBase": "https://api-cn.jd.com/rest/sp-order/v0/contract-carrier-outlets",
+      "headerRows": [
+        {
+          "kind": "token",
+          "key": "X-JOS-Access-Token",
+          "value": "compat-token",
+          "enabled": true
+        },
+        {
+          "kind": "appKey",
+          "key": "X-JOS-App-Key",
+          "value": "compat-key",
+          "enabled": true
+        },
+        {
+          "kind": "timestamp",
+          "key": "X-JOS-Timestamp",
+          "value": "1700000000000",
+          "enabled": true
+        },
+        {
+          "kind": "secret",
+          "key": "X-JOS-App-Secret",
+          "value": "compat-secret",
+          "enabled": false
+        },
+        {
+          "kind": "identity",
+          "key": "X-JOS-Request-Identity",
+          "value": "vender",
+          "enabled": true
+        },
+        {
+          "kind": "custom",
+          "key": "X-Custom",
+          "value": "unchanged",
+          "enabled": true
+        }
+      ],
+      "queryRows": [],
+      "body": "{\"notSent\":true}",
+      "contentType": "application/json",
+      "sentAt": 1700000000000
+    },
+    "expected": {
+      "url": "https://api-cn.jd.com/rest/sp-order/v0/contract-carrier-outlets",
+      "method": "GET",
+      "headers": {
+        "X-JOS-Access-Token": "compat-token",
+        "X-JOS-App-Key": "compat-key",
+        "X-JOS-Timestamp": "1700000000000",
+        "X-JOS-Request-Identity": "vender",
+        "X-Custom": "unchanged",
+        "X-JOS-Sign": "1DFDE4A3AC76EC682B7996140F17E9E9",
+        "X-JOS-Sign-Method": "md5",
+        "X-JOS-Content-Type": "application/json; charset=utf-8",
+        "Accept": "application/json",
+        "Content-Type": "application/json"
+      },
+      "queryParams": [],
+      "body": "",
+      "sign": "1DFDE4A3AC76EC682B7996140F17E9E9",
+      "signString": "compat-secretX-JOS-Access-Tokencompat-tokenX-JOS-App-Keycompat-keyX-JOS-Timestamp1700000000000compat-secret",
+      "sortedEntries": [
+        {
+          "key": "X-JOS-Access-Token",
+          "value": "compat-token",
+          "source": "header"
+        },
+        {
+          "key": "X-JOS-App-Key",
+          "value": "compat-key",
+          "source": "header"
+        },
+        {
+          "key": "X-JOS-Timestamp",
+          "value": "1700000000000",
+          "source": "header"
+        }
+      ],
+      "secret": "compat-secret",
+      "sentAt": 1700000000000,
+      "curl": "curl --location --request GET 'https://api-cn.jd.com/rest/sp-order/v0/contract-carrier-outlets' \\\n  --header 'X-JOS-Access-Token: compat-token' \\\n  --header 'X-JOS-App-Key: compat-key' \\\n  --header 'X-JOS-Timestamp: 1700000000000' \\\n  --header 'X-JOS-Request-Identity: vender' \\\n  --header 'X-Custom: unchanged' \\\n  --header 'X-JOS-Sign: 1DFDE4A3AC76EC682B7996140F17E9E9' \\\n  --header 'X-JOS-Sign-Method: md5' \\\n  --header 'X-JOS-Content-Type: application/json; charset=utf-8' \\\n  --header 'Accept: application/json' \\\n  --header 'Content-Type: application/json' \\"
+    }
+  },
+  {
+    "name": "listContractCarrierOutlets:正式:query",
+    "payload": {
+      "platformId": "jd-sp-api",
+      "apiId": "listContractCarrierOutlets",
+      "method": "GET",
+      "urlBase": "https://api-cn.jd.com/rest/sp-order/v0/contract-carrier-outlets",
+      "headerRows": [
+        {
+          "kind": "token",
+          "key": "X-JOS-Access-Token",
+          "value": "compat-token",
+          "enabled": true
+        },
+        {
+          "kind": "appKey",
+          "key": "X-JOS-App-Key",
+          "value": "compat-key",
+          "enabled": true
+        },
+        {
+          "kind": "timestamp",
+          "key": "X-JOS-Timestamp",
+          "value": "1700000000000",
+          "enabled": true
+        },
+        {
+          "kind": "secret",
+          "key": "X-JOS-App-Secret",
+          "value": "compat-secret",
+          "enabled": false
+        },
+        {
+          "kind": "identity",
+          "key": "X-JOS-Request-Identity",
+          "value": "vender",
+          "enabled": true
+        },
+        {
+          "kind": "custom",
+          "key": "X-Custom",
+          "value": "unchanged",
+          "enabled": true
+        }
+      ],
+      "queryRows": [
+        {
+          "key": "z",
+          "value": "中文+空 格",
+          "enabled": true
+        },
+        {
+          "key": "A",
+          "value": "",
+          "enabled": true
+        },
+        {
+          "key": "skip",
+          "value": "no",
+          "enabled": false
+        }
+      ],
+      "body": "{\"notSent\":true}",
+      "contentType": "application/json",
+      "sentAt": 1700000000000
+    },
+    "expected": {
+      "url": "https://api-cn.jd.com/rest/sp-order/v0/contract-carrier-outlets?z=%E4%B8%AD%E6%96%87%2B%E7%A9%BA+%E6%A0%BC&A=",
+      "method": "GET",
+      "headers": {
+        "X-JOS-Access-Token": "compat-token",
+        "X-JOS-App-Key": "compat-key",
+        "X-JOS-Timestamp": "1700000000000",
+        "X-JOS-Request-Identity": "vender",
+        "X-Custom": "unchanged",
+        "X-JOS-Sign": "D833C6EE17A0544813F9D995B692CAA4",
+        "X-JOS-Sign-Method": "md5",
+        "X-JOS-Content-Type": "application/json; charset=utf-8",
+        "Accept": "application/json",
+        "Content-Type": "application/json"
+      },
+      "queryParams": [
+        {
+          "key": "z",
+          "value": "中文+空 格"
+        },
+        {
+          "key": "A",
+          "value": ""
+        }
+      ],
+      "body": "",
+      "sign": "D833C6EE17A0544813F9D995B692CAA4",
+      "signString": "compat-secretAX-JOS-Access-Tokencompat-tokenX-JOS-App-Keycompat-keyX-JOS-Timestamp1700000000000z中文+空 格compat-secret",
+      "sortedEntries": [
+        {
+          "key": "A",
+          "value": "",
+          "source": "query"
+        },
+        {
+          "key": "X-JOS-Access-Token",
+          "value": "compat-token",
+          "source": "header"
+        },
+        {
+          "key": "X-JOS-App-Key",
+          "value": "compat-key",
+          "source": "header"
+        },
+        {
+          "key": "X-JOS-Timestamp",
+          "value": "1700000000000",
+          "source": "header"
+        },
+        {
+          "key": "z",
+          "value": "中文+空 格",
+          "source": "query"
+        }
+      ],
+      "secret": "compat-secret",
+      "sentAt": 1700000000000,
+      "curl": "curl --location --request GET 'https://api-cn.jd.com/rest/sp-order/v0/contract-carrier-outlets?z=%E4%B8%AD%E6%96%87%2B%E7%A9%BA+%E6%A0%BC&A=' \\\n  --header 'X-JOS-Access-Token: compat-token' \\\n  --header 'X-JOS-App-Key: compat-key' \\\n  --header 'X-JOS-Timestamp: 1700000000000' \\\n  --header 'X-JOS-Request-Identity: vender' \\\n  --header 'X-Custom: unchanged' \\\n  --header 'X-JOS-Sign: D833C6EE17A0544813F9D995B692CAA4' \\\n  --header 'X-JOS-Sign-Method: md5' \\\n  --header 'X-JOS-Content-Type: application/json; charset=utf-8' \\\n  --header 'Accept: application/json' \\\n  --header 'Content-Type: application/json' \\"
+    }
+  },
+  {
+    "name": "listContractCarrierOutlets:正式:custom-type",
+    "payload": {
+      "platformId": "jd-sp-api",
+      "apiId": "listContractCarrierOutlets",
+      "method": "GET",
+      "urlBase": "https://api-cn.jd.com/rest/sp-order/v0/contract-carrier-outlets",
+      "headerRows": [
+        {
+          "kind": "token",
+          "key": "X-JOS-Access-Token",
+          "value": "compat-token",
+          "enabled": true
+        },
+        {
+          "kind": "appKey",
+          "key": "X-JOS-App-Key",
+          "value": "compat-key",
+          "enabled": true
+        },
+        {
+          "kind": "timestamp",
+          "key": "X-JOS-Timestamp",
+          "value": "1700000000000",
+          "enabled": true
+        },
+        {
+          "kind": "secret",
+          "key": "X-JOS-App-Secret",
+          "value": "compat-secret",
+          "enabled": false
+        },
+        {
+          "kind": "identity",
+          "key": "X-JOS-Request-Identity",
+          "value": "vender",
+          "enabled": true
+        },
+        {
+          "kind": "custom",
+          "key": "X-Custom",
+          "value": "unchanged",
+          "enabled": true
+        }
+      ],
+      "queryRows": [],
+      "body": "{\"notSent\":true}",
+      "contentType": "",
+      "sentAt": 1700000000000
+    },
+    "expected": {
+      "url": "https://api-cn.jd.com/rest/sp-order/v0/contract-carrier-outlets",
+      "method": "GET",
+      "headers": {
+        "X-JOS-Access-Token": "compat-token",
+        "X-JOS-App-Key": "compat-key",
+        "X-JOS-Timestamp": "1700000000000",
+        "X-JOS-Request-Identity": "vender",
+        "X-Custom": "unchanged",
+        "X-JOS-Sign": "1DFDE4A3AC76EC682B7996140F17E9E9",
+        "X-JOS-Sign-Method": "md5",
+        "X-JOS-Content-Type": "application/json; charset=utf-8",
+        "Accept": "application/json"
+      },
+      "queryParams": [],
+      "body": "",
+      "sign": "1DFDE4A3AC76EC682B7996140F17E9E9",
+      "signString": "compat-secretX-JOS-Access-Tokencompat-tokenX-JOS-App-Keycompat-keyX-JOS-Timestamp1700000000000compat-secret",
+      "sortedEntries": [
+        {
+          "key": "X-JOS-Access-Token",
+          "value": "compat-token",
+          "source": "header"
+        },
+        {
+          "key": "X-JOS-App-Key",
+          "value": "compat-key",
+          "source": "header"
+        },
+        {
+          "key": "X-JOS-Timestamp",
+          "value": "1700000000000",
+          "source": "header"
+        }
+      ],
+      "secret": "compat-secret",
+      "sentAt": 1700000000000,
+      "curl": "curl --location --request GET 'https://api-cn.jd.com/rest/sp-order/v0/contract-carrier-outlets' \\\n  --header 'X-JOS-Access-Token: compat-token' \\\n  --header 'X-JOS-App-Key: compat-key' \\\n  --header 'X-JOS-Timestamp: 1700000000000' \\\n  --header 'X-JOS-Request-Identity: vender' \\\n  --header 'X-Custom: unchanged' \\\n  --header 'X-JOS-Sign: 1DFDE4A3AC76EC682B7996140F17E9E9' \\\n  --header 'X-JOS-Sign-Method: md5' \\\n  --header 'X-JOS-Content-Type: application/json; charset=utf-8' \\\n  --header 'Accept: application/json' \\"
+    }
+  },
+  {
+    "name": "listContractCarrierOutlets:预发:default",
+    "payload": {
+      "platformId": "jd-sp-api",
+      "apiId": "listContractCarrierOutlets",
+      "method": "GET",
+      "urlBase": "https://api-cn-pre.jd.com/rest/sp-order/v0/contract-carrier-outlets",
+      "headerRows": [
+        {
+          "kind": "token",
+          "key": "X-JOS-Access-Token",
+          "value": "compat-token",
+          "enabled": true
+        },
+        {
+          "kind": "appKey",
+          "key": "X-JOS-App-Key",
+          "value": "compat-key",
+          "enabled": true
+        },
+        {
+          "kind": "timestamp",
+          "key": "X-JOS-Timestamp",
+          "value": "1700000000000",
+          "enabled": true
+        },
+        {
+          "kind": "secret",
+          "key": "X-JOS-App-Secret",
+          "value": "compat-secret",
+          "enabled": false
+        },
+        {
+          "kind": "identity",
+          "key": "X-JOS-Request-Identity",
+          "value": "vender",
+          "enabled": true
+        },
+        {
+          "kind": "custom",
+          "key": "X-Custom",
+          "value": "unchanged",
+          "enabled": true
+        }
+      ],
+      "queryRows": [],
+      "body": "{\"notSent\":true}",
+      "contentType": "application/json",
+      "sentAt": 1700000000000
+    },
+    "expected": {
+      "url": "https://api-cn-pre.jd.com/rest/sp-order/v0/contract-carrier-outlets",
+      "method": "GET",
+      "headers": {
+        "X-JOS-Access-Token": "compat-token",
+        "X-JOS-App-Key": "compat-key",
+        "X-JOS-Timestamp": "1700000000000",
+        "X-JOS-Request-Identity": "vender",
+        "X-Custom": "unchanged",
+        "X-JOS-Sign": "1DFDE4A3AC76EC682B7996140F17E9E9",
+        "X-JOS-Sign-Method": "md5",
+        "X-JOS-Content-Type": "application/json; charset=utf-8",
+        "Accept": "application/json",
+        "Content-Type": "application/json"
+      },
+      "queryParams": [],
+      "body": "",
+      "sign": "1DFDE4A3AC76EC682B7996140F17E9E9",
+      "signString": "compat-secretX-JOS-Access-Tokencompat-tokenX-JOS-App-Keycompat-keyX-JOS-Timestamp1700000000000compat-secret",
+      "sortedEntries": [
+        {
+          "key": "X-JOS-Access-Token",
+          "value": "compat-token",
+          "source": "header"
+        },
+        {
+          "key": "X-JOS-App-Key",
+          "value": "compat-key",
+          "source": "header"
+        },
+        {
+          "key": "X-JOS-Timestamp",
+          "value": "1700000000000",
+          "source": "header"
+        }
+      ],
+      "secret": "compat-secret",
+      "sentAt": 1700000000000,
+      "curl": "curl --location --request GET 'https://api-cn-pre.jd.com/rest/sp-order/v0/contract-carrier-outlets' \\\n  --header 'X-JOS-Access-Token: compat-token' \\\n  --header 'X-JOS-App-Key: compat-key' \\\n  --header 'X-JOS-Timestamp: 1700000000000' \\\n  --header 'X-JOS-Request-Identity: vender' \\\n  --header 'X-Custom: unchanged' \\\n  --header 'X-JOS-Sign: 1DFDE4A3AC76EC682B7996140F17E9E9' \\\n  --header 'X-JOS-Sign-Method: md5' \\\n  --header 'X-JOS-Content-Type: application/json; charset=utf-8' \\\n  --header 'Accept: application/json' \\\n  --header 'Content-Type: application/json' \\"
+    }
+  },
+  {
+    "name": "listContractCarrierOutlets:预发:query",
+    "payload": {
+      "platformId": "jd-sp-api",
+      "apiId": "listContractCarrierOutlets",
+      "method": "GET",
+      "urlBase": "https://api-cn-pre.jd.com/rest/sp-order/v0/contract-carrier-outlets",
+      "headerRows": [
+        {
+          "kind": "token",
+          "key": "X-JOS-Access-Token",
+          "value": "compat-token",
+          "enabled": true
+        },
+        {
+          "kind": "appKey",
+          "key": "X-JOS-App-Key",
+          "value": "compat-key",
+          "enabled": true
+        },
+        {
+          "kind": "timestamp",
+          "key": "X-JOS-Timestamp",
+          "value": "1700000000000",
+          "enabled": true
+        },
+        {
+          "kind": "secret",
+          "key": "X-JOS-App-Secret",
+          "value": "compat-secret",
+          "enabled": false
+        },
+        {
+          "kind": "identity",
+          "key": "X-JOS-Request-Identity",
+          "value": "vender",
+          "enabled": true
+        },
+        {
+          "kind": "custom",
+          "key": "X-Custom",
+          "value": "unchanged",
+          "enabled": true
+        }
+      ],
+      "queryRows": [
+        {
+          "key": "z",
+          "value": "中文+空 格",
+          "enabled": true
+        },
+        {
+          "key": "A",
+          "value": "",
+          "enabled": true
+        },
+        {
+          "key": "skip",
+          "value": "no",
+          "enabled": false
+        }
+      ],
+      "body": "{\"notSent\":true}",
+      "contentType": "application/json",
+      "sentAt": 1700000000000
+    },
+    "expected": {
+      "url": "https://api-cn-pre.jd.com/rest/sp-order/v0/contract-carrier-outlets?z=%E4%B8%AD%E6%96%87%2B%E7%A9%BA+%E6%A0%BC&A=",
+      "method": "GET",
+      "headers": {
+        "X-JOS-Access-Token": "compat-token",
+        "X-JOS-App-Key": "compat-key",
+        "X-JOS-Timestamp": "1700000000000",
+        "X-JOS-Request-Identity": "vender",
+        "X-Custom": "unchanged",
+        "X-JOS-Sign": "D833C6EE17A0544813F9D995B692CAA4",
+        "X-JOS-Sign-Method": "md5",
+        "X-JOS-Content-Type": "application/json; charset=utf-8",
+        "Accept": "application/json",
+        "Content-Type": "application/json"
+      },
+      "queryParams": [
+        {
+          "key": "z",
+          "value": "中文+空 格"
+        },
+        {
+          "key": "A",
+          "value": ""
+        }
+      ],
+      "body": "",
+      "sign": "D833C6EE17A0544813F9D995B692CAA4",
+      "signString": "compat-secretAX-JOS-Access-Tokencompat-tokenX-JOS-App-Keycompat-keyX-JOS-Timestamp1700000000000z中文+空 格compat-secret",
+      "sortedEntries": [
+        {
+          "key": "A",
+          "value": "",
+          "source": "query"
+        },
+        {
+          "key": "X-JOS-Access-Token",
+          "value": "compat-token",
+          "source": "header"
+        },
+        {
+          "key": "X-JOS-App-Key",
+          "value": "compat-key",
+          "source": "header"
+        },
+        {
+          "key": "X-JOS-Timestamp",
+          "value": "1700000000000",
+          "source": "header"
+        },
+        {
+          "key": "z",
+          "value": "中文+空 格",
+          "source": "query"
+        }
+      ],
+      "secret": "compat-secret",
+      "sentAt": 1700000000000,
+      "curl": "curl --location --request GET 'https://api-cn-pre.jd.com/rest/sp-order/v0/contract-carrier-outlets?z=%E4%B8%AD%E6%96%87%2B%E7%A9%BA+%E6%A0%BC&A=' \\\n  --header 'X-JOS-Access-Token: compat-token' \\\n  --header 'X-JOS-App-Key: compat-key' \\\n  --header 'X-JOS-Timestamp: 1700000000000' \\\n  --header 'X-JOS-Request-Identity: vender' \\\n  --header 'X-Custom: unchanged' \\\n  --header 'X-JOS-Sign: D833C6EE17A0544813F9D995B692CAA4' \\\n  --header 'X-JOS-Sign-Method: md5' \\\n  --header 'X-JOS-Content-Type: application/json; charset=utf-8' \\\n  --header 'Accept: application/json' \\\n  --header 'Content-Type: application/json' \\"
+    }
+  },
+  {
+    "name": "listContractCarrierOutlets:预发:custom-type",
+    "payload": {
+      "platformId": "jd-sp-api",
+      "apiId": "listContractCarrierOutlets",
+      "method": "GET",
+      "urlBase": "https://api-cn-pre.jd.com/rest/sp-order/v0/contract-carrier-outlets",
+      "headerRows": [
+        {
+          "kind": "token",
+          "key": "X-JOS-Access-Token",
+          "value": "compat-token",
+          "enabled": true
+        },
+        {
+          "kind": "appKey",
+          "key": "X-JOS-App-Key",
+          "value": "compat-key",
+          "enabled": true
+        },
+        {
+          "kind": "timestamp",
+          "key": "X-JOS-Timestamp",
+          "value": "1700000000000",
+          "enabled": true
+        },
+        {
+          "kind": "secret",
+          "key": "X-JOS-App-Secret",
+          "value": "compat-secret",
+          "enabled": false
+        },
+        {
+          "kind": "identity",
+          "key": "X-JOS-Request-Identity",
+          "value": "vender",
+          "enabled": true
+        },
+        {
+          "kind": "custom",
+          "key": "X-Custom",
+          "value": "unchanged",
+          "enabled": true
+        }
+      ],
+      "queryRows": [],
+      "body": "{\"notSent\":true}",
+      "contentType": "",
+      "sentAt": 1700000000000
+    },
+    "expected": {
+      "url": "https://api-cn-pre.jd.com/rest/sp-order/v0/contract-carrier-outlets",
+      "method": "GET",
+      "headers": {
+        "X-JOS-Access-Token": "compat-token",
+        "X-JOS-App-Key": "compat-key",
+        "X-JOS-Timestamp": "1700000000000",
+        "X-JOS-Request-Identity": "vender",
+        "X-Custom": "unchanged",
+        "X-JOS-Sign": "1DFDE4A3AC76EC682B7996140F17E9E9",
+        "X-JOS-Sign-Method": "md5",
+        "X-JOS-Content-Type": "application/json; charset=utf-8",
+        "Accept": "application/json"
+      },
+      "queryParams": [],
+      "body": "",
+      "sign": "1DFDE4A3AC76EC682B7996140F17E9E9",
+      "signString": "compat-secretX-JOS-Access-Tokencompat-tokenX-JOS-App-Keycompat-keyX-JOS-Timestamp1700000000000compat-secret",
+      "sortedEntries": [
+        {
+          "key": "X-JOS-Access-Token",
+          "value": "compat-token",
+          "source": "header"
+        },
+        {
+          "key": "X-JOS-App-Key",
+          "value": "compat-key",
+          "source": "header"
+        },
+        {
+          "key": "X-JOS-Timestamp",
+          "value": "1700000000000",
+          "source": "header"
+        }
+      ],
+      "secret": "compat-secret",
+      "sentAt": 1700000000000,
+      "curl": "curl --location --request GET 'https://api-cn-pre.jd.com/rest/sp-order/v0/contract-carrier-outlets' \\\n  --header 'X-JOS-Access-Token: compat-token' \\\n  --header 'X-JOS-App-Key: compat-key' \\\n  --header 'X-JOS-Timestamp: 1700000000000' \\\n  --header 'X-JOS-Request-Identity: vender' \\\n  --header 'X-Custom: unchanged' \\\n  --header 'X-JOS-Sign: 1DFDE4A3AC76EC682B7996140F17E9E9' \\\n  --header 'X-JOS-Sign-Method: md5' \\\n  --header 'X-JOS-Content-Type: application/json; charset=utf-8' \\\n  --header 'Accept: application/json' \\"
+    }
+  },
+  {
+    "name": "listCarriers:正式:default",
+    "payload": {
+      "platformId": "jd-sp-api",
+      "apiId": "listCarriers",
+      "method": "GET",
+      "urlBase": "https://api-cn.jd.com/rest/sp-order/v0/carriers",
+      "headerRows": [
+        {
+          "kind": "token",
+          "key": "X-JOS-Access-Token",
+          "value": "compat-token",
+          "enabled": true
+        },
+        {
+          "kind": "appKey",
+          "key": "X-JOS-App-Key",
+          "value": "compat-key",
+          "enabled": true
+        },
+        {
+          "kind": "timestamp",
+          "key": "X-JOS-Timestamp",
+          "value": "1700000000000",
+          "enabled": true
+        },
+        {
+          "kind": "secret",
+          "key": "X-JOS-App-Secret",
+          "value": "compat-secret",
+          "enabled": false
+        },
+        {
+          "kind": "identity",
+          "key": "X-JOS-Request-Identity",
+          "value": "vender",
+          "enabled": true
+        },
+        {
+          "kind": "custom",
+          "key": "X-Custom",
+          "value": "unchanged",
+          "enabled": true
+        }
+      ],
+      "queryRows": [],
+      "body": "{\"notSent\":true}",
+      "contentType": "application/json",
+      "sentAt": 1700000000000
+    },
+    "expected": {
+      "url": "https://api-cn.jd.com/rest/sp-order/v0/carriers",
+      "method": "GET",
+      "headers": {
+        "X-JOS-Access-Token": "compat-token",
+        "X-JOS-App-Key": "compat-key",
+        "X-JOS-Timestamp": "1700000000000",
+        "X-JOS-Request-Identity": "vender",
+        "X-Custom": "unchanged",
+        "X-JOS-Sign": "1DFDE4A3AC76EC682B7996140F17E9E9",
+        "X-JOS-Sign-Method": "md5",
+        "X-JOS-Content-Type": "application/json; charset=utf-8",
+        "Accept": "application/json",
+        "Content-Type": "application/json"
+      },
+      "queryParams": [],
+      "body": "",
+      "sign": "1DFDE4A3AC76EC682B7996140F17E9E9",
+      "signString": "compat-secretX-JOS-Access-Tokencompat-tokenX-JOS-App-Keycompat-keyX-JOS-Timestamp1700000000000compat-secret",
+      "sortedEntries": [
+        {
+          "key": "X-JOS-Access-Token",
+          "value": "compat-token",
+          "source": "header"
+        },
+        {
+          "key": "X-JOS-App-Key",
+          "value": "compat-key",
+          "source": "header"
+        },
+        {
+          "key": "X-JOS-Timestamp",
+          "value": "1700000000000",
+          "source": "header"
+        }
+      ],
+      "secret": "compat-secret",
+      "sentAt": 1700000000000,
+      "curl": "curl --location --request GET 'https://api-cn.jd.com/rest/sp-order/v0/carriers' \\\n  --header 'X-JOS-Access-Token: compat-token' \\\n  --header 'X-JOS-App-Key: compat-key' \\\n  --header 'X-JOS-Timestamp: 1700000000000' \\\n  --header 'X-JOS-Request-Identity: vender' \\\n  --header 'X-Custom: unchanged' \\\n  --header 'X-JOS-Sign: 1DFDE4A3AC76EC682B7996140F17E9E9' \\\n  --header 'X-JOS-Sign-Method: md5' \\\n  --header 'X-JOS-Content-Type: application/json; charset=utf-8' \\\n  --header 'Accept: application/json' \\\n  --header 'Content-Type: application/json' \\"
+    }
+  },
+  {
+    "name": "listCarriers:正式:query",
+    "payload": {
+      "platformId": "jd-sp-api",
+      "apiId": "listCarriers",
+      "method": "GET",
+      "urlBase": "https://api-cn.jd.com/rest/sp-order/v0/carriers",
+      "headerRows": [
+        {
+          "kind": "token",
+          "key": "X-JOS-Access-Token",
+          "value": "compat-token",
+          "enabled": true
+        },
+        {
+          "kind": "appKey",
+          "key": "X-JOS-App-Key",
+          "value": "compat-key",
+          "enabled": true
+        },
+        {
+          "kind": "timestamp",
+          "key": "X-JOS-Timestamp",
+          "value": "1700000000000",
+          "enabled": true
+        },
+        {
+          "kind": "secret",
+          "key": "X-JOS-App-Secret",
+          "value": "compat-secret",
+          "enabled": false
+        },
+        {
+          "kind": "identity",
+          "key": "X-JOS-Request-Identity",
+          "value": "vender",
+          "enabled": true
+        },
+        {
+          "kind": "custom",
+          "key": "X-Custom",
+          "value": "unchanged",
+          "enabled": true
+        }
+      ],
+      "queryRows": [
+        {
+          "key": "z",
+          "value": "中文+空 格",
+          "enabled": true
+        },
+        {
+          "key": "A",
+          "value": "",
+          "enabled": true
+        },
+        {
+          "key": "skip",
+          "value": "no",
+          "enabled": false
+        }
+      ],
+      "body": "{\"notSent\":true}",
+      "contentType": "application/json",
+      "sentAt": 1700000000000
+    },
+    "expected": {
+      "url": "https://api-cn.jd.com/rest/sp-order/v0/carriers?z=%E4%B8%AD%E6%96%87%2B%E7%A9%BA+%E6%A0%BC&A=",
+      "method": "GET",
+      "headers": {
+        "X-JOS-Access-Token": "compat-token",
+        "X-JOS-App-Key": "compat-key",
+        "X-JOS-Timestamp": "1700000000000",
+        "X-JOS-Request-Identity": "vender",
+        "X-Custom": "unchanged",
+        "X-JOS-Sign": "D833C6EE17A0544813F9D995B692CAA4",
+        "X-JOS-Sign-Method": "md5",
+        "X-JOS-Content-Type": "application/json; charset=utf-8",
+        "Accept": "application/json",
+        "Content-Type": "application/json"
+      },
+      "queryParams": [
+        {
+          "key": "z",
+          "value": "中文+空 格"
+        },
+        {
+          "key": "A",
+          "value": ""
+        }
+      ],
+      "body": "",
+      "sign": "D833C6EE17A0544813F9D995B692CAA4",
+      "signString": "compat-secretAX-JOS-Access-Tokencompat-tokenX-JOS-App-Keycompat-keyX-JOS-Timestamp1700000000000z中文+空 格compat-secret",
+      "sortedEntries": [
+        {
+          "key": "A",
+          "value": "",
+          "source": "query"
+        },
+        {
+          "key": "X-JOS-Access-Token",
+          "value": "compat-token",
+          "source": "header"
+        },
+        {
+          "key": "X-JOS-App-Key",
+          "value": "compat-key",
+          "source": "header"
+        },
+        {
+          "key": "X-JOS-Timestamp",
+          "value": "1700000000000",
+          "source": "header"
+        },
+        {
+          "key": "z",
+          "value": "中文+空 格",
+          "source": "query"
+        }
+      ],
+      "secret": "compat-secret",
+      "sentAt": 1700000000000,
+      "curl": "curl --location --request GET 'https://api-cn.jd.com/rest/sp-order/v0/carriers?z=%E4%B8%AD%E6%96%87%2B%E7%A9%BA+%E6%A0%BC&A=' \\\n  --header 'X-JOS-Access-Token: compat-token' \\\n  --header 'X-JOS-App-Key: compat-key' \\\n  --header 'X-JOS-Timestamp: 1700000000000' \\\n  --header 'X-JOS-Request-Identity: vender' \\\n  --header 'X-Custom: unchanged' \\\n  --header 'X-JOS-Sign: D833C6EE17A0544813F9D995B692CAA4' \\\n  --header 'X-JOS-Sign-Method: md5' \\\n  --header 'X-JOS-Content-Type: application/json; charset=utf-8' \\\n  --header 'Accept: application/json' \\\n  --header 'Content-Type: application/json' \\"
+    }
+  },
+  {
+    "name": "listCarriers:正式:custom-type",
+    "payload": {
+      "platformId": "jd-sp-api",
+      "apiId": "listCarriers",
+      "method": "GET",
+      "urlBase": "https://api-cn.jd.com/rest/sp-order/v0/carriers",
+      "headerRows": [
+        {
+          "kind": "token",
+          "key": "X-JOS-Access-Token",
+          "value": "compat-token",
+          "enabled": true
+        },
+        {
+          "kind": "appKey",
+          "key": "X-JOS-App-Key",
+          "value": "compat-key",
+          "enabled": true
+        },
+        {
+          "kind": "timestamp",
+          "key": "X-JOS-Timestamp",
+          "value": "1700000000000",
+          "enabled": true
+        },
+        {
+          "kind": "secret",
+          "key": "X-JOS-App-Secret",
+          "value": "compat-secret",
+          "enabled": false
+        },
+        {
+          "kind": "identity",
+          "key": "X-JOS-Request-Identity",
+          "value": "vender",
+          "enabled": true
+        },
+        {
+          "kind": "custom",
+          "key": "X-Custom",
+          "value": "unchanged",
+          "enabled": true
+        }
+      ],
+      "queryRows": [],
+      "body": "{\"notSent\":true}",
+      "contentType": "",
+      "sentAt": 1700000000000
+    },
+    "expected": {
+      "url": "https://api-cn.jd.com/rest/sp-order/v0/carriers",
+      "method": "GET",
+      "headers": {
+        "X-JOS-Access-Token": "compat-token",
+        "X-JOS-App-Key": "compat-key",
+        "X-JOS-Timestamp": "1700000000000",
+        "X-JOS-Request-Identity": "vender",
+        "X-Custom": "unchanged",
+        "X-JOS-Sign": "1DFDE4A3AC76EC682B7996140F17E9E9",
+        "X-JOS-Sign-Method": "md5",
+        "X-JOS-Content-Type": "application/json; charset=utf-8",
+        "Accept": "application/json"
+      },
+      "queryParams": [],
+      "body": "",
+      "sign": "1DFDE4A3AC76EC682B7996140F17E9E9",
+      "signString": "compat-secretX-JOS-Access-Tokencompat-tokenX-JOS-App-Keycompat-keyX-JOS-Timestamp1700000000000compat-secret",
+      "sortedEntries": [
+        {
+          "key": "X-JOS-Access-Token",
+          "value": "compat-token",
+          "source": "header"
+        },
+        {
+          "key": "X-JOS-App-Key",
+          "value": "compat-key",
+          "source": "header"
+        },
+        {
+          "key": "X-JOS-Timestamp",
+          "value": "1700000000000",
+          "source": "header"
+        }
+      ],
+      "secret": "compat-secret",
+      "sentAt": 1700000000000,
+      "curl": "curl --location --request GET 'https://api-cn.jd.com/rest/sp-order/v0/carriers' \\\n  --header 'X-JOS-Access-Token: compat-token' \\\n  --header 'X-JOS-App-Key: compat-key' \\\n  --header 'X-JOS-Timestamp: 1700000000000' \\\n  --header 'X-JOS-Request-Identity: vender' \\\n  --header 'X-Custom: unchanged' \\\n  --header 'X-JOS-Sign: 1DFDE4A3AC76EC682B7996140F17E9E9' \\\n  --header 'X-JOS-Sign-Method: md5' \\\n  --header 'X-JOS-Content-Type: application/json; charset=utf-8' \\\n  --header 'Accept: application/json' \\"
+    }
+  },
+  {
+    "name": "listCarriers:预发:default",
+    "payload": {
+      "platformId": "jd-sp-api",
+      "apiId": "listCarriers",
+      "method": "GET",
+      "urlBase": "https://api-cn-pre.jd.com/rest/sp-order/v0/carriers",
+      "headerRows": [
+        {
+          "kind": "token",
+          "key": "X-JOS-Access-Token",
+          "value": "compat-token",
+          "enabled": true
+        },
+        {
+          "kind": "appKey",
+          "key": "X-JOS-App-Key",
+          "value": "compat-key",
+          "enabled": true
+        },
+        {
+          "kind": "timestamp",
+          "key": "X-JOS-Timestamp",
+          "value": "1700000000000",
+          "enabled": true
+        },
+        {
+          "kind": "secret",
+          "key": "X-JOS-App-Secret",
+          "value": "compat-secret",
+          "enabled": false
+        },
+        {
+          "kind": "identity",
+          "key": "X-JOS-Request-Identity",
+          "value": "vender",
+          "enabled": true
+        },
+        {
+          "kind": "custom",
+          "key": "X-Custom",
+          "value": "unchanged",
+          "enabled": true
+        }
+      ],
+      "queryRows": [],
+      "body": "{\"notSent\":true}",
+      "contentType": "application/json",
+      "sentAt": 1700000000000
+    },
+    "expected": {
+      "url": "https://api-cn-pre.jd.com/rest/sp-order/v0/carriers",
+      "method": "GET",
+      "headers": {
+        "X-JOS-Access-Token": "compat-token",
+        "X-JOS-App-Key": "compat-key",
+        "X-JOS-Timestamp": "1700000000000",
+        "X-JOS-Request-Identity": "vender",
+        "X-Custom": "unchanged",
+        "X-JOS-Sign": "1DFDE4A3AC76EC682B7996140F17E9E9",
+        "X-JOS-Sign-Method": "md5",
+        "X-JOS-Content-Type": "application/json; charset=utf-8",
+        "Accept": "application/json",
+        "Content-Type": "application/json"
+      },
+      "queryParams": [],
+      "body": "",
+      "sign": "1DFDE4A3AC76EC682B7996140F17E9E9",
+      "signString": "compat-secretX-JOS-Access-Tokencompat-tokenX-JOS-App-Keycompat-keyX-JOS-Timestamp1700000000000compat-secret",
+      "sortedEntries": [
+        {
+          "key": "X-JOS-Access-Token",
+          "value": "compat-token",
+          "source": "header"
+        },
+        {
+          "key": "X-JOS-App-Key",
+          "value": "compat-key",
+          "source": "header"
+        },
+        {
+          "key": "X-JOS-Timestamp",
+          "value": "1700000000000",
+          "source": "header"
+        }
+      ],
+      "secret": "compat-secret",
+      "sentAt": 1700000000000,
+      "curl": "curl --location --request GET 'https://api-cn-pre.jd.com/rest/sp-order/v0/carriers' \\\n  --header 'X-JOS-Access-Token: compat-token' \\\n  --header 'X-JOS-App-Key: compat-key' \\\n  --header 'X-JOS-Timestamp: 1700000000000' \\\n  --header 'X-JOS-Request-Identity: vender' \\\n  --header 'X-Custom: unchanged' \\\n  --header 'X-JOS-Sign: 1DFDE4A3AC76EC682B7996140F17E9E9' \\\n  --header 'X-JOS-Sign-Method: md5' \\\n  --header 'X-JOS-Content-Type: application/json; charset=utf-8' \\\n  --header 'Accept: application/json' \\\n  --header 'Content-Type: application/json' \\"
+    }
+  },
+  {
+    "name": "listCarriers:预发:query",
+    "payload": {
+      "platformId": "jd-sp-api",
+      "apiId": "listCarriers",
+      "method": "GET",
+      "urlBase": "https://api-cn-pre.jd.com/rest/sp-order/v0/carriers",
+      "headerRows": [
+        {
+          "kind": "token",
+          "key": "X-JOS-Access-Token",
+          "value": "compat-token",
+          "enabled": true
+        },
+        {
+          "kind": "appKey",
+          "key": "X-JOS-App-Key",
+          "value": "compat-key",
+          "enabled": true
+        },
+        {
+          "kind": "timestamp",
+          "key": "X-JOS-Timestamp",
+          "value": "1700000000000",
+          "enabled": true
+        },
+        {
+          "kind": "secret",
+          "key": "X-JOS-App-Secret",
+          "value": "compat-secret",
+          "enabled": false
+        },
+        {
+          "kind": "identity",
+          "key": "X-JOS-Request-Identity",
+          "value": "vender",
+          "enabled": true
+        },
+        {
+          "kind": "custom",
+          "key": "X-Custom",
+          "value": "unchanged",
+          "enabled": true
+        }
+      ],
+      "queryRows": [
+        {
+          "key": "z",
+          "value": "中文+空 格",
+          "enabled": true
+        },
+        {
+          "key": "A",
+          "value": "",
+          "enabled": true
+        },
+        {
+          "key": "skip",
+          "value": "no",
+          "enabled": false
+        }
+      ],
+      "body": "{\"notSent\":true}",
+      "contentType": "application/json",
+      "sentAt": 1700000000000
+    },
+    "expected": {
+      "url": "https://api-cn-pre.jd.com/rest/sp-order/v0/carriers?z=%E4%B8%AD%E6%96%87%2B%E7%A9%BA+%E6%A0%BC&A=",
+      "method": "GET",
+      "headers": {
+        "X-JOS-Access-Token": "compat-token",
+        "X-JOS-App-Key": "compat-key",
+        "X-JOS-Timestamp": "1700000000000",
+        "X-JOS-Request-Identity": "vender",
+        "X-Custom": "unchanged",
+        "X-JOS-Sign": "D833C6EE17A0544813F9D995B692CAA4",
+        "X-JOS-Sign-Method": "md5",
+        "X-JOS-Content-Type": "application/json; charset=utf-8",
+        "Accept": "application/json",
+        "Content-Type": "application/json"
+      },
+      "queryParams": [
+        {
+          "key": "z",
+          "value": "中文+空 格"
+        },
+        {
+          "key": "A",
+          "value": ""
+        }
+      ],
+      "body": "",
+      "sign": "D833C6EE17A0544813F9D995B692CAA4",
+      "signString": "compat-secretAX-JOS-Access-Tokencompat-tokenX-JOS-App-Keycompat-keyX-JOS-Timestamp1700000000000z中文+空 格compat-secret",
+      "sortedEntries": [
+        {
+          "key": "A",
+          "value": "",
+          "source": "query"
+        },
+        {
+          "key": "X-JOS-Access-Token",
+          "value": "compat-token",
+          "source": "header"
+        },
+        {
+          "key": "X-JOS-App-Key",
+          "value": "compat-key",
+          "source": "header"
+        },
+        {
+          "key": "X-JOS-Timestamp",
+          "value": "1700000000000",
+          "source": "header"
+        },
+        {
+          "key": "z",
+          "value": "中文+空 格",
+          "source": "query"
+        }
+      ],
+      "secret": "compat-secret",
+      "sentAt": 1700000000000,
+      "curl": "curl --location --request GET 'https://api-cn-pre.jd.com/rest/sp-order/v0/carriers?z=%E4%B8%AD%E6%96%87%2B%E7%A9%BA+%E6%A0%BC&A=' \\\n  --header 'X-JOS-Access-Token: compat-token' \\\n  --header 'X-JOS-App-Key: compat-key' \\\n  --header 'X-JOS-Timestamp: 1700000000000' \\\n  --header 'X-JOS-Request-Identity: vender' \\\n  --header 'X-Custom: unchanged' \\\n  --header 'X-JOS-Sign: D833C6EE17A0544813F9D995B692CAA4' \\\n  --header 'X-JOS-Sign-Method: md5' \\\n  --header 'X-JOS-Content-Type: application/json; charset=utf-8' \\\n  --header 'Accept: application/json' \\\n  --header 'Content-Type: application/json' \\"
+    }
+  },
+  {
+    "name": "listCarriers:预发:custom-type",
+    "payload": {
+      "platformId": "jd-sp-api",
+      "apiId": "listCarriers",
+      "method": "GET",
+      "urlBase": "https://api-cn-pre.jd.com/rest/sp-order/v0/carriers",
+      "headerRows": [
+        {
+          "kind": "token",
+          "key": "X-JOS-Access-Token",
+          "value": "compat-token",
+          "enabled": true
+        },
+        {
+          "kind": "appKey",
+          "key": "X-JOS-App-Key",
+          "value": "compat-key",
+          "enabled": true
+        },
+        {
+          "kind": "timestamp",
+          "key": "X-JOS-Timestamp",
+          "value": "1700000000000",
+          "enabled": true
+        },
+        {
+          "kind": "secret",
+          "key": "X-JOS-App-Secret",
+          "value": "compat-secret",
+          "enabled": false
+        },
+        {
+          "kind": "identity",
+          "key": "X-JOS-Request-Identity",
+          "value": "vender",
+          "enabled": true
+        },
+        {
+          "kind": "custom",
+          "key": "X-Custom",
+          "value": "unchanged",
+          "enabled": true
+        }
+      ],
+      "queryRows": [],
+      "body": "{\"notSent\":true}",
+      "contentType": "",
+      "sentAt": 1700000000000
+    },
+    "expected": {
+      "url": "https://api-cn-pre.jd.com/rest/sp-order/v0/carriers",
+      "method": "GET",
+      "headers": {
+        "X-JOS-Access-Token": "compat-token",
+        "X-JOS-App-Key": "compat-key",
+        "X-JOS-Timestamp": "1700000000000",
+        "X-JOS-Request-Identity": "vender",
+        "X-Custom": "unchanged",
+        "X-JOS-Sign": "1DFDE4A3AC76EC682B7996140F17E9E9",
+        "X-JOS-Sign-Method": "md5",
+        "X-JOS-Content-Type": "application/json; charset=utf-8",
+        "Accept": "application/json"
+      },
+      "queryParams": [],
+      "body": "",
+      "sign": "1DFDE4A3AC76EC682B7996140F17E9E9",
+      "signString": "compat-secretX-JOS-Access-Tokencompat-tokenX-JOS-App-Keycompat-keyX-JOS-Timestamp1700000000000compat-secret",
+      "sortedEntries": [
+        {
+          "key": "X-JOS-Access-Token",
+          "value": "compat-token",
+          "source": "header"
+        },
+        {
+          "key": "X-JOS-App-Key",
+          "value": "compat-key",
+          "source": "header"
+        },
+        {
+          "key": "X-JOS-Timestamp",
+          "value": "1700000000000",
+          "source": "header"
+        }
+      ],
+      "secret": "compat-secret",
+      "sentAt": 1700000000000,
+      "curl": "curl --location --request GET 'https://api-cn-pre.jd.com/rest/sp-order/v0/carriers' \\\n  --header 'X-JOS-Access-Token: compat-token' \\\n  --header 'X-JOS-App-Key: compat-key' \\\n  --header 'X-JOS-Timestamp: 1700000000000' \\\n  --header 'X-JOS-Request-Identity: vender' \\\n  --header 'X-Custom: unchanged' \\\n  --header 'X-JOS-Sign: 1DFDE4A3AC76EC682B7996140F17E9E9' \\\n  --header 'X-JOS-Sign-Method: md5' \\\n  --header 'X-JOS-Content-Type: application/json; charset=utf-8' \\\n  --header 'Accept: application/json' \\"
+    }
+  },
+  {
+    "name": "listPrintTemplates:正式:default",
+    "payload": {
+      "platformId": "jd-sp-api",
+      "apiId": "listPrintTemplates",
+      "method": "GET",
+      "urlBase": "https://api-cn.jd.com/rest/sp-order/v0/print-templates",
+      "headerRows": [
+        {
+          "kind": "token",
+          "key": "X-JOS-Access-Token",
+          "value": "compat-token",
+          "enabled": true
+        },
+        {
+          "kind": "appKey",
+          "key": "X-JOS-App-Key",
+          "value": "compat-key",
+          "enabled": true
+        },
+        {
+          "kind": "timestamp",
+          "key": "X-JOS-Timestamp",
+          "value": "1700000000000",
+          "enabled": true
+        },
+        {
+          "kind": "secret",
+          "key": "X-JOS-App-Secret",
+          "value": "compat-secret",
+          "enabled": false
+        },
+        {
+          "kind": "identity",
+          "key": "X-JOS-Request-Identity",
+          "value": "vender",
+          "enabled": true
+        },
+        {
+          "kind": "custom",
+          "key": "X-Custom",
+          "value": "unchanged",
+          "enabled": true
+        }
+      ],
+      "queryRows": [],
+      "body": "{\"notSent\":true}",
+      "contentType": "application/json",
+      "sentAt": 1700000000000
+    },
+    "expected": {
+      "url": "https://api-cn.jd.com/rest/sp-order/v0/print-templates",
+      "method": "GET",
+      "headers": {
+        "X-JOS-Access-Token": "compat-token",
+        "X-JOS-App-Key": "compat-key",
+        "X-JOS-Timestamp": "1700000000000",
+        "X-JOS-Request-Identity": "vender",
+        "X-Custom": "unchanged",
+        "X-JOS-Sign": "1DFDE4A3AC76EC682B7996140F17E9E9",
+        "X-JOS-Sign-Method": "md5",
+        "X-JOS-Content-Type": "application/json; charset=utf-8",
+        "Accept": "application/json",
+        "Content-Type": "application/json"
+      },
+      "queryParams": [],
+      "body": "",
+      "sign": "1DFDE4A3AC76EC682B7996140F17E9E9",
+      "signString": "compat-secretX-JOS-Access-Tokencompat-tokenX-JOS-App-Keycompat-keyX-JOS-Timestamp1700000000000compat-secret",
+      "sortedEntries": [
+        {
+          "key": "X-JOS-Access-Token",
+          "value": "compat-token",
+          "source": "header"
+        },
+        {
+          "key": "X-JOS-App-Key",
+          "value": "compat-key",
+          "source": "header"
+        },
+        {
+          "key": "X-JOS-Timestamp",
+          "value": "1700000000000",
+          "source": "header"
+        }
+      ],
+      "secret": "compat-secret",
+      "sentAt": 1700000000000,
+      "curl": "curl --location --request GET 'https://api-cn.jd.com/rest/sp-order/v0/print-templates' \\\n  --header 'X-JOS-Access-Token: compat-token' \\\n  --header 'X-JOS-App-Key: compat-key' \\\n  --header 'X-JOS-Timestamp: 1700000000000' \\\n  --header 'X-JOS-Request-Identity: vender' \\\n  --header 'X-Custom: unchanged' \\\n  --header 'X-JOS-Sign: 1DFDE4A3AC76EC682B7996140F17E9E9' \\\n  --header 'X-JOS-Sign-Method: md5' \\\n  --header 'X-JOS-Content-Type: application/json; charset=utf-8' \\\n  --header 'Accept: application/json' \\\n  --header 'Content-Type: application/json' \\"
+    }
+  },
+  {
+    "name": "listPrintTemplates:正式:query",
+    "payload": {
+      "platformId": "jd-sp-api",
+      "apiId": "listPrintTemplates",
+      "method": "GET",
+      "urlBase": "https://api-cn.jd.com/rest/sp-order/v0/print-templates",
+      "headerRows": [
+        {
+          "kind": "token",
+          "key": "X-JOS-Access-Token",
+          "value": "compat-token",
+          "enabled": true
+        },
+        {
+          "kind": "appKey",
+          "key": "X-JOS-App-Key",
+          "value": "compat-key",
+          "enabled": true
+        },
+        {
+          "kind": "timestamp",
+          "key": "X-JOS-Timestamp",
+          "value": "1700000000000",
+          "enabled": true
+        },
+        {
+          "kind": "secret",
+          "key": "X-JOS-App-Secret",
+          "value": "compat-secret",
+          "enabled": false
+        },
+        {
+          "kind": "identity",
+          "key": "X-JOS-Request-Identity",
+          "value": "vender",
+          "enabled": true
+        },
+        {
+          "kind": "custom",
+          "key": "X-Custom",
+          "value": "unchanged",
+          "enabled": true
+        }
+      ],
+      "queryRows": [
+        {
+          "key": "z",
+          "value": "中文+空 格",
+          "enabled": true
+        },
+        {
+          "key": "A",
+          "value": "",
+          "enabled": true
+        },
+        {
+          "key": "skip",
+          "value": "no",
+          "enabled": false
+        }
+      ],
+      "body": "{\"notSent\":true}",
+      "contentType": "application/json",
+      "sentAt": 1700000000000
+    },
+    "expected": {
+      "url": "https://api-cn.jd.com/rest/sp-order/v0/print-templates?z=%E4%B8%AD%E6%96%87%2B%E7%A9%BA+%E6%A0%BC&A=",
+      "method": "GET",
+      "headers": {
+        "X-JOS-Access-Token": "compat-token",
+        "X-JOS-App-Key": "compat-key",
+        "X-JOS-Timestamp": "1700000000000",
+        "X-JOS-Request-Identity": "vender",
+        "X-Custom": "unchanged",
+        "X-JOS-Sign": "D833C6EE17A0544813F9D995B692CAA4",
+        "X-JOS-Sign-Method": "md5",
+        "X-JOS-Content-Type": "application/json; charset=utf-8",
+        "Accept": "application/json",
+        "Content-Type": "application/json"
+      },
+      "queryParams": [
+        {
+          "key": "z",
+          "value": "中文+空 格"
+        },
+        {
+          "key": "A",
+          "value": ""
+        }
+      ],
+      "body": "",
+      "sign": "D833C6EE17A0544813F9D995B692CAA4",
+      "signString": "compat-secretAX-JOS-Access-Tokencompat-tokenX-JOS-App-Keycompat-keyX-JOS-Timestamp1700000000000z中文+空 格compat-secret",
+      "sortedEntries": [
+        {
+          "key": "A",
+          "value": "",
+          "source": "query"
+        },
+        {
+          "key": "X-JOS-Access-Token",
+          "value": "compat-token",
+          "source": "header"
+        },
+        {
+          "key": "X-JOS-App-Key",
+          "value": "compat-key",
+          "source": "header"
+        },
+        {
+          "key": "X-JOS-Timestamp",
+          "value": "1700000000000",
+          "source": "header"
+        },
+        {
+          "key": "z",
+          "value": "中文+空 格",
+          "source": "query"
+        }
+      ],
+      "secret": "compat-secret",
+      "sentAt": 1700000000000,
+      "curl": "curl --location --request GET 'https://api-cn.jd.com/rest/sp-order/v0/print-templates?z=%E4%B8%AD%E6%96%87%2B%E7%A9%BA+%E6%A0%BC&A=' \\\n  --header 'X-JOS-Access-Token: compat-token' \\\n  --header 'X-JOS-App-Key: compat-key' \\\n  --header 'X-JOS-Timestamp: 1700000000000' \\\n  --header 'X-JOS-Request-Identity: vender' \\\n  --header 'X-Custom: unchanged' \\\n  --header 'X-JOS-Sign: D833C6EE17A0544813F9D995B692CAA4' \\\n  --header 'X-JOS-Sign-Method: md5' \\\n  --header 'X-JOS-Content-Type: application/json; charset=utf-8' \\\n  --header 'Accept: application/json' \\\n  --header 'Content-Type: application/json' \\"
+    }
+  },
+  {
+    "name": "listPrintTemplates:正式:custom-type",
+    "payload": {
+      "platformId": "jd-sp-api",
+      "apiId": "listPrintTemplates",
+      "method": "GET",
+      "urlBase": "https://api-cn.jd.com/rest/sp-order/v0/print-templates",
+      "headerRows": [
+        {
+          "kind": "token",
+          "key": "X-JOS-Access-Token",
+          "value": "compat-token",
+          "enabled": true
+        },
+        {
+          "kind": "appKey",
+          "key": "X-JOS-App-Key",
+          "value": "compat-key",
+          "enabled": true
+        },
+        {
+          "kind": "timestamp",
+          "key": "X-JOS-Timestamp",
+          "value": "1700000000000",
+          "enabled": true
+        },
+        {
+          "kind": "secret",
+          "key": "X-JOS-App-Secret",
+          "value": "compat-secret",
+          "enabled": false
+        },
+        {
+          "kind": "identity",
+          "key": "X-JOS-Request-Identity",
+          "value": "vender",
+          "enabled": true
+        },
+        {
+          "kind": "custom",
+          "key": "X-Custom",
+          "value": "unchanged",
+          "enabled": true
+        }
+      ],
+      "queryRows": [],
+      "body": "{\"notSent\":true}",
+      "contentType": "",
+      "sentAt": 1700000000000
+    },
+    "expected": {
+      "url": "https://api-cn.jd.com/rest/sp-order/v0/print-templates",
+      "method": "GET",
+      "headers": {
+        "X-JOS-Access-Token": "compat-token",
+        "X-JOS-App-Key": "compat-key",
+        "X-JOS-Timestamp": "1700000000000",
+        "X-JOS-Request-Identity": "vender",
+        "X-Custom": "unchanged",
+        "X-JOS-Sign": "1DFDE4A3AC76EC682B7996140F17E9E9",
+        "X-JOS-Sign-Method": "md5",
+        "X-JOS-Content-Type": "application/json; charset=utf-8",
+        "Accept": "application/json"
+      },
+      "queryParams": [],
+      "body": "",
+      "sign": "1DFDE4A3AC76EC682B7996140F17E9E9",
+      "signString": "compat-secretX-JOS-Access-Tokencompat-tokenX-JOS-App-Keycompat-keyX-JOS-Timestamp1700000000000compat-secret",
+      "sortedEntries": [
+        {
+          "key": "X-JOS-Access-Token",
+          "value": "compat-token",
+          "source": "header"
+        },
+        {
+          "key": "X-JOS-App-Key",
+          "value": "compat-key",
+          "source": "header"
+        },
+        {
+          "key": "X-JOS-Timestamp",
+          "value": "1700000000000",
+          "source": "header"
+        }
+      ],
+      "secret": "compat-secret",
+      "sentAt": 1700000000000,
+      "curl": "curl --location --request GET 'https://api-cn.jd.com/rest/sp-order/v0/print-templates' \\\n  --header 'X-JOS-Access-Token: compat-token' \\\n  --header 'X-JOS-App-Key: compat-key' \\\n  --header 'X-JOS-Timestamp: 1700000000000' \\\n  --header 'X-JOS-Request-Identity: vender' \\\n  --header 'X-Custom: unchanged' \\\n  --header 'X-JOS-Sign: 1DFDE4A3AC76EC682B7996140F17E9E9' \\\n  --header 'X-JOS-Sign-Method: md5' \\\n  --header 'X-JOS-Content-Type: application/json; charset=utf-8' \\\n  --header 'Accept: application/json' \\"
+    }
+  },
+  {
+    "name": "listPrintTemplates:预发:default",
+    "payload": {
+      "platformId": "jd-sp-api",
+      "apiId": "listPrintTemplates",
+      "method": "GET",
+      "urlBase": "https://api-cn-pre.jd.com/rest/sp-order/v0/print-templates",
+      "headerRows": [
+        {
+          "kind": "token",
+          "key": "X-JOS-Access-Token",
+          "value": "compat-token",
+          "enabled": true
+        },
+        {
+          "kind": "appKey",
+          "key": "X-JOS-App-Key",
+          "value": "compat-key",
+          "enabled": true
+        },
+        {
+          "kind": "timestamp",
+          "key": "X-JOS-Timestamp",
+          "value": "1700000000000",
+          "enabled": true
+        },
+        {
+          "kind": "secret",
+          "key": "X-JOS-App-Secret",
+          "value": "compat-secret",
+          "enabled": false
+        },
+        {
+          "kind": "identity",
+          "key": "X-JOS-Request-Identity",
+          "value": "vender",
+          "enabled": true
+        },
+        {
+          "kind": "custom",
+          "key": "X-Custom",
+          "value": "unchanged",
+          "enabled": true
+        }
+      ],
+      "queryRows": [],
+      "body": "{\"notSent\":true}",
+      "contentType": "application/json",
+      "sentAt": 1700000000000
+    },
+    "expected": {
+      "url": "https://api-cn-pre.jd.com/rest/sp-order/v0/print-templates",
+      "method": "GET",
+      "headers": {
+        "X-JOS-Access-Token": "compat-token",
+        "X-JOS-App-Key": "compat-key",
+        "X-JOS-Timestamp": "1700000000000",
+        "X-JOS-Request-Identity": "vender",
+        "X-Custom": "unchanged",
+        "X-JOS-Sign": "1DFDE4A3AC76EC682B7996140F17E9E9",
+        "X-JOS-Sign-Method": "md5",
+        "X-JOS-Content-Type": "application/json; charset=utf-8",
+        "Accept": "application/json",
+        "Content-Type": "application/json"
+      },
+      "queryParams": [],
+      "body": "",
+      "sign": "1DFDE4A3AC76EC682B7996140F17E9E9",
+      "signString": "compat-secretX-JOS-Access-Tokencompat-tokenX-JOS-App-Keycompat-keyX-JOS-Timestamp1700000000000compat-secret",
+      "sortedEntries": [
+        {
+          "key": "X-JOS-Access-Token",
+          "value": "compat-token",
+          "source": "header"
+        },
+        {
+          "key": "X-JOS-App-Key",
+          "value": "compat-key",
+          "source": "header"
+        },
+        {
+          "key": "X-JOS-Timestamp",
+          "value": "1700000000000",
+          "source": "header"
+        }
+      ],
+      "secret": "compat-secret",
+      "sentAt": 1700000000000,
+      "curl": "curl --location --request GET 'https://api-cn-pre.jd.com/rest/sp-order/v0/print-templates' \\\n  --header 'X-JOS-Access-Token: compat-token' \\\n  --header 'X-JOS-App-Key: compat-key' \\\n  --header 'X-JOS-Timestamp: 1700000000000' \\\n  --header 'X-JOS-Request-Identity: vender' \\\n  --header 'X-Custom: unchanged' \\\n  --header 'X-JOS-Sign: 1DFDE4A3AC76EC682B7996140F17E9E9' \\\n  --header 'X-JOS-Sign-Method: md5' \\\n  --header 'X-JOS-Content-Type: application/json; charset=utf-8' \\\n  --header 'Accept: application/json' \\\n  --header 'Content-Type: application/json' \\"
+    }
+  },
+  {
+    "name": "listPrintTemplates:预发:query",
+    "payload": {
+      "platformId": "jd-sp-api",
+      "apiId": "listPrintTemplates",
+      "method": "GET",
+      "urlBase": "https://api-cn-pre.jd.com/rest/sp-order/v0/print-templates",
+      "headerRows": [
+        {
+          "kind": "token",
+          "key": "X-JOS-Access-Token",
+          "value": "compat-token",
+          "enabled": true
+        },
+        {
+          "kind": "appKey",
+          "key": "X-JOS-App-Key",
+          "value": "compat-key",
+          "enabled": true
+        },
+        {
+          "kind": "timestamp",
+          "key": "X-JOS-Timestamp",
+          "value": "1700000000000",
+          "enabled": true
+        },
+        {
+          "kind": "secret",
+          "key": "X-JOS-App-Secret",
+          "value": "compat-secret",
+          "enabled": false
+        },
+        {
+          "kind": "identity",
+          "key": "X-JOS-Request-Identity",
+          "value": "vender",
+          "enabled": true
+        },
+        {
+          "kind": "custom",
+          "key": "X-Custom",
+          "value": "unchanged",
+          "enabled": true
+        }
+      ],
+      "queryRows": [
+        {
+          "key": "z",
+          "value": "中文+空 格",
+          "enabled": true
+        },
+        {
+          "key": "A",
+          "value": "",
+          "enabled": true
+        },
+        {
+          "key": "skip",
+          "value": "no",
+          "enabled": false
+        }
+      ],
+      "body": "{\"notSent\":true}",
+      "contentType": "application/json",
+      "sentAt": 1700000000000
+    },
+    "expected": {
+      "url": "https://api-cn-pre.jd.com/rest/sp-order/v0/print-templates?z=%E4%B8%AD%E6%96%87%2B%E7%A9%BA+%E6%A0%BC&A=",
+      "method": "GET",
+      "headers": {
+        "X-JOS-Access-Token": "compat-token",
+        "X-JOS-App-Key": "compat-key",
+        "X-JOS-Timestamp": "1700000000000",
+        "X-JOS-Request-Identity": "vender",
+        "X-Custom": "unchanged",
+        "X-JOS-Sign": "D833C6EE17A0544813F9D995B692CAA4",
+        "X-JOS-Sign-Method": "md5",
+        "X-JOS-Content-Type": "application/json; charset=utf-8",
+        "Accept": "application/json",
+        "Content-Type": "application/json"
+      },
+      "queryParams": [
+        {
+          "key": "z",
+          "value": "中文+空 格"
+        },
+        {
+          "key": "A",
+          "value": ""
+        }
+      ],
+      "body": "",
+      "sign": "D833C6EE17A0544813F9D995B692CAA4",
+      "signString": "compat-secretAX-JOS-Access-Tokencompat-tokenX-JOS-App-Keycompat-keyX-JOS-Timestamp1700000000000z中文+空 格compat-secret",
+      "sortedEntries": [
+        {
+          "key": "A",
+          "value": "",
+          "source": "query"
+        },
+        {
+          "key": "X-JOS-Access-Token",
+          "value": "compat-token",
+          "source": "header"
+        },
+        {
+          "key": "X-JOS-App-Key",
+          "value": "compat-key",
+          "source": "header"
+        },
+        {
+          "key": "X-JOS-Timestamp",
+          "value": "1700000000000",
+          "source": "header"
+        },
+        {
+          "key": "z",
+          "value": "中文+空 格",
+          "source": "query"
+        }
+      ],
+      "secret": "compat-secret",
+      "sentAt": 1700000000000,
+      "curl": "curl --location --request GET 'https://api-cn-pre.jd.com/rest/sp-order/v0/print-templates?z=%E4%B8%AD%E6%96%87%2B%E7%A9%BA+%E6%A0%BC&A=' \\\n  --header 'X-JOS-Access-Token: compat-token' \\\n  --header 'X-JOS-App-Key: compat-key' \\\n  --header 'X-JOS-Timestamp: 1700000000000' \\\n  --header 'X-JOS-Request-Identity: vender' \\\n  --header 'X-Custom: unchanged' \\\n  --header 'X-JOS-Sign: D833C6EE17A0544813F9D995B692CAA4' \\\n  --header 'X-JOS-Sign-Method: md5' \\\n  --header 'X-JOS-Content-Type: application/json; charset=utf-8' \\\n  --header 'Accept: application/json' \\\n  --header 'Content-Type: application/json' \\"
+    }
+  },
+  {
+    "name": "listPrintTemplates:预发:custom-type",
+    "payload": {
+      "platformId": "jd-sp-api",
+      "apiId": "listPrintTemplates",
+      "method": "GET",
+      "urlBase": "https://api-cn-pre.jd.com/rest/sp-order/v0/print-templates",
+      "headerRows": [
+        {
+          "kind": "token",
+          "key": "X-JOS-Access-Token",
+          "value": "compat-token",
+          "enabled": true
+        },
+        {
+          "kind": "appKey",
+          "key": "X-JOS-App-Key",
+          "value": "compat-key",
+          "enabled": true
+        },
+        {
+          "kind": "timestamp",
+          "key": "X-JOS-Timestamp",
+          "value": "1700000000000",
+          "enabled": true
+        },
+        {
+          "kind": "secret",
+          "key": "X-JOS-App-Secret",
+          "value": "compat-secret",
+          "enabled": false
+        },
+        {
+          "kind": "identity",
+          "key": "X-JOS-Request-Identity",
+          "value": "vender",
+          "enabled": true
+        },
+        {
+          "kind": "custom",
+          "key": "X-Custom",
+          "value": "unchanged",
+          "enabled": true
+        }
+      ],
+      "queryRows": [],
+      "body": "{\"notSent\":true}",
+      "contentType": "",
+      "sentAt": 1700000000000
+    },
+    "expected": {
+      "url": "https://api-cn-pre.jd.com/rest/sp-order/v0/print-templates",
+      "method": "GET",
+      "headers": {
+        "X-JOS-Access-Token": "compat-token",
+        "X-JOS-App-Key": "compat-key",
+        "X-JOS-Timestamp": "1700000000000",
+        "X-JOS-Request-Identity": "vender",
+        "X-Custom": "unchanged",
+        "X-JOS-Sign": "1DFDE4A3AC76EC682B7996140F17E9E9",
+        "X-JOS-Sign-Method": "md5",
+        "X-JOS-Content-Type": "application/json; charset=utf-8",
+        "Accept": "application/json"
+      },
+      "queryParams": [],
+      "body": "",
+      "sign": "1DFDE4A3AC76EC682B7996140F17E9E9",
+      "signString": "compat-secretX-JOS-Access-Tokencompat-tokenX-JOS-App-Keycompat-keyX-JOS-Timestamp1700000000000compat-secret",
+      "sortedEntries": [
+        {
+          "key": "X-JOS-Access-Token",
+          "value": "compat-token",
+          "source": "header"
+        },
+        {
+          "key": "X-JOS-App-Key",
+          "value": "compat-key",
+          "source": "header"
+        },
+        {
+          "key": "X-JOS-Timestamp",
+          "value": "1700000000000",
+          "source": "header"
+        }
+      ],
+      "secret": "compat-secret",
+      "sentAt": 1700000000000,
+      "curl": "curl --location --request GET 'https://api-cn-pre.jd.com/rest/sp-order/v0/print-templates' \\\n  --header 'X-JOS-Access-Token: compat-token' \\\n  --header 'X-JOS-App-Key: compat-key' \\\n  --header 'X-JOS-Timestamp: 1700000000000' \\\n  --header 'X-JOS-Request-Identity: vender' \\\n  --header 'X-Custom: unchanged' \\\n  --header 'X-JOS-Sign: 1DFDE4A3AC76EC682B7996140F17E9E9' \\\n  --header 'X-JOS-Sign-Method: md5' \\\n  --header 'X-JOS-Content-Type: application/json; charset=utf-8' \\\n  --header 'Accept: application/json' \\"
+    }
+  }
+]

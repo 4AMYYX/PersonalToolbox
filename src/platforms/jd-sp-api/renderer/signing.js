@@ -125,7 +125,7 @@ function compareParameterNames(left, right) {
   return 0;
 }
 
-function buildSignEntries({ token = '', appKey = '', timestamp = '', body = '', queryParams = [] }) {
+function buildSignEntries({ token = '', appKey = '', timestamp = '', body = '', queryParams = [], pathParams = [] }) {
   const entries = [
     { key: 'X-JOS-Access-Token', value: String(token ?? ''), source: 'header' },
     { key: 'X-JOS-App-Key', value: String(appKey ?? ''), source: 'header' },
@@ -145,6 +145,7 @@ function buildSignEntries({ token = '', appKey = '', timestamp = '', body = '', 
     }
   }
 
+  for (const { key, value } of pathParams) entries.push({ key: String(key), value: String(value), source: 'path' });
   // String comparison is deliberately locale-independent: for ASCII names this
   // follows byte order, including uppercase letters before lowercase letters.
   return entries
@@ -153,8 +154,8 @@ function buildSignEntries({ token = '', appKey = '', timestamp = '', body = '', 
     .map(({ index, ...entry }) => entry);
 }
 
-export function buildSignString({ secret = '', token = '', appKey = '', timestamp = '', body = '', queryParams = [] }) {
-  const entries = buildSignEntries({ token, appKey, timestamp, body, queryParams });
+export function buildSignString({ secret = '', token = '', appKey = '', timestamp = '', body = '', queryParams = [], pathParams = [] }) {
+  const entries = buildSignEntries({ token, appKey, timestamp, body, queryParams, pathParams });
   return String(secret ?? '') + entries.map(({ key, value }) => key + value).join('') + String(secret ?? '');
 }
 
@@ -187,7 +188,8 @@ export function signRequest(params, timestamp = Date.now()) {
     appKey: params.appKey || '',
     timestamp: timestampText,
     body,
-    queryParams: params.queryParams
+    queryParams: params.queryParams,
+    pathParams: params.pathParams
   };
   const sortedEntries = buildSignEntries(signParams);
   const signString = String(signParams.secret ?? '')

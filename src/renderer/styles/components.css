@@ -876,6 +876,21 @@ details[open] > summary::before {
   font-weight: 700;
 }
 
+.modal-card__warning-icon {
+  display: grid;
+  flex: 0 0 auto;
+  width: 30px;
+  height: 30px;
+  place-items: center;
+  border-radius: 9px;
+  background: var(--warn-soft);
+  color: var(--warn);
+}
+
+.modal-card--warning .modal-card__head h2 {
+  align-self: center;
+}
+
 .modal-card__desc {
   margin-top: 10px;
   color: var(--muted);

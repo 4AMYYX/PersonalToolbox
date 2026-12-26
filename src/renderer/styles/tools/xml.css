@@ -1,0 +1,19 @@
+.view[data-tool="xml-tool"] {
+  overflow: hidden;
+}
+
+.view[data-tool="xml-tool"] .tool-root {
+  height: 100%;
+}
+
+.xml-output {
+  background: #eef3f9;
+  color: #253449;
+  white-space: pre;
+  word-break: normal;
+}
+
+:root[data-theme="dark"] .xml-output {
+  background: #172235;
+  color: #dce6f3;
+}
