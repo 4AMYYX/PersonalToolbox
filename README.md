@@ -1,12 +1,13 @@
 # PersonalToolbox · 个人工具箱
 
-一个面向 Windows 的本地桌面工具箱。当前内置 **京东 SP-API 通用请求调试台** 和 **JSON 工具**，并采用模块化结构，便于继续扩展工具和平台。
+一个面向 Windows 的本地桌面工具箱。当前内置 **京东 SP-API 通用请求调试台**、**JSON 格式化** 和 **XML 格式化**，并采用模块化结构，便于继续扩展工具和平台。
 
 ## 功能一览
 
 - **京东 SP-API 调试**：可配置接口、环境、请求头、Query、请求报文和签名。
 - **请求详情与搜索**：查看最近一次发送快照；主界面和详情面板均支持 `Ctrl+F`。
-- **JSON 工具**：格式化、压缩、校验及复制。
+- **JSON 格式化**：即时格式化和校验、多报文编辑、结构折叠；可右键字段名复制字段值或层级路径。
+- **XML 格式化**：即时格式化和校验、多报文编辑、复制与保存格式化结果。
 - **本地优先**：授权信息加密后保存在本机；自定义请求头和 Query 仅在当前运行期间保留。
 - **桌面体验**：命令面板 `Ctrl+K`、浅色/深色主题、请求历史、重启客户端按钮。
 
@@ -17,6 +18,8 @@
 ![请求详情与搜索（冒烟测试示例数据）](docs/screenshots/jos-request-details-search.png)
 
 ![JSON 工具](docs/screenshots/json-tool.png)
+
+![XML 格式化](docs/screenshots/xml-tool.png)
 
 <details>
 <summary>更多截图</summary>
@@ -128,7 +131,7 @@ docs/                       # 设计、验收报告、扩展指南和截图
 
 ## 版本与构建
 
-版本号以 `package.json` 为准。当前项目版本为 **v1.0.2**；构建产物默认写入 `release/`，该目录不纳入 Git。
+版本号以 `package.json` 为准。当前项目版本为 **v1.0.3**；构建产物默认写入 `release/`，该目录不纳入 Git。
 
 ```powershell
 npm run release -- patch          # 升级补丁版本并构建
