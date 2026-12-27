@@ -1,0 +1,1486 @@
+[
+  {
+    "Path": "src\\main\\app-resource-path.js",
+    "Hash": "E115E6FD30917062B148B8BFE625FEE68C6974EBA2816049A5047E3864DA8DC9"
+  },
+  {
+    "Path": "src\\main\\http-core.js",
+    "Hash": "32AD6B8BC51E14175072D154B74015B382C1D2C57E5AACB534184A95123A8217"
+  },
+  {
+    "Path": "src\\main\\index.js",
+    "Hash": "33D84AA646EBB71436D29B4265E0361030BBAD2FACD857E2612159FF09E03210"
+  },
+  {
+    "Path": "src\\main\\ipc\\app.js",
+    "Hash": "C1708FADCB8ADAF6A30F8FB615DE1CFCA069C438E309AEF2D5F8709B8B8AF233"
+  },
+  {
+    "Path": "src\\main\\ipc\\http.js",
+    "Hash": "CC561CC25F66956E82B1398E3157EC71B8FE18FC043850E32B458E5A235BEE9F"
+  },
+  {
+    "Path": "src\\main\\ipc\\index.js",
+    "Hash": "80C515E0B81F0887DB61174F7FA03D0C0C2AD82827EFB5AAAE0D2885A643484A"
+  },
+  {
+    "Path": "src\\main\\ipc\\platform-data.js",
+    "Hash": "D105721FE1E1D8438099E13F88E58C7C8E8C9B135B4FC1B1E4AAD996022E14C9"
+  },
+  {
+    "Path": "src\\main\\ipc\\store.js",
+    "Hash": "110FE0F679A9F765C5443B902F7B6ABB99409266ECCB4D546AB1ECCE591CA2A1"
+  },
+  {
+    "Path": "src\\main\\logger.js",
+    "Hash": "818E21A60FD0C3EC52DF0F69955B64D02E5C8DC397E57B8B889D2933C2E47147"
+  },
+  {
+    "Path": "src\\main\\menu.js",
+    "Hash": "EE83DA47EE06F523C26FCD527E98F8ABC86BCD68920AAD89D634D0ED723723CA"
+  },
+  {
+    "Path": "src\\main\\platform-data-store.js",
+    "Hash": "787D3DA3E83EB2C16623410D07497B2FD11811F9D5E9DEB55C4224C04E8F4F40"
+  },
+  {
+    "Path": "src\\main\\protocol.js",
+    "Hash": "B14C36B09599E2579178BDEF776386B1E31EC61E5F9F74B0C53E17AB4E4C179C"
+  },
+  {
+    "Path": "src\\main\\request-history-store.js",
+    "Hash": "F7B8E82A7EC4E19B2B0FCF7E5049A9F4C24A1D4A8CC509629721864A8C726717"
+  },
+  {
+    "Path": "src\\main\\restart.js",
+    "Hash": "E30918A4824DF10E3C884F1AF33AB2F981BC99D3EB0B60A7EB2527BF0385EC77"
+  },
+  {
+    "Path": "src\\main\\security.js",
+    "Hash": "0D1DB6B5DF6B4DDE8DF014E06A729C0AB7F34F93429FA36E4750AEA2A9925DEE"
+  },
+  {
+    "Path": "src\\main\\signers\\index.js",
+    "Hash": "B913B931BEB92F2A18955E8343EA206984DF6C9E0496F3277A77657ABEB43BDE"
+  },
+  {
+    "Path": "src\\main\\signers\\jd.js",
+    "Hash": "5EFA05F345951EB7AFC0A9D829CCECC9313A57619AA6AA9A105CCEDC42B038AE"
+  },
+  {
+    "Path": "src\\main\\smoke-http-fixture.js",
+    "Hash": "F066F423B2EBBFF1364F0D2640129ECF06E0BECD7578259CD72A1203BB588380"
+  },
+  {
+    "Path": "src\\main\\smoke.js",
+    "Hash": "A8FD831D3CB279FCDFBA0B15E11C21685C8F68553A8A79A08C1346E2B7E61902"
+  },
+  {
+    "Path": "src\\main\\version.js",
+    "Hash": "A790060F0E37CC8C1A54EDD56F030C12B5EF6620D3E4257BBBD61ADDA1374164"
+  },
+  {
+    "Path": "src\\main\\window-state.js",
+    "Hash": "1627D62A6D22FC3565D432604E1F21BF3F09FF8AE5E78C68D2EEF3F69E97777D"
+  },
+  {
+    "Path": "src\\main\\window.js",
+    "Hash": "0BECB6835201CA558340F908190E4423C4D18A297792C69129EE695DE9911F64"
+  },
+  {
+    "Path": "src\\platforms\\jd-logistics-cloud\\address-config.json",
+    "Hash": "4F36E73ECEA677160CCB11A9239F5327D0E88BAB01CF67B61F1E8EB24A2592B7"
+  },
+  {
+    "Path": "src\\platforms\\jd-logistics-cloud\\main\\signer.js",
+    "Hash": "B507A89A56E0D14C963A292A2A91B9F66317954471B9BF1B02492F7205A56A7F"
+  },
+  {
+    "Path": "src\\platforms\\jd-logistics-cloud\\protocol.js",
+    "Hash": "6D7801C7E84373F3617EC5E172E0DFD07BA7E53C39A610A89B9AEC31F57CBE40"
+  },
+  {
+    "Path": "src\\platforms\\jd-logistics-cloud\\renderer\\manifest.js",
+    "Hash": "296FEF0FE417289F16FFA5B0A6918E0FA67338FEE5AFF8432505D1E0BA302681"
+  },
+  {
+    "Path": "src\\platforms\\jd-logistics-cloud\\renderer\\store.js",
+    "Hash": "D6BA42C94537FC438405C379DB069FB817A16998E831D510FBDC0BFC789A9BFB"
+  },
+  {
+    "Path": "src\\platforms\\jd-sp-api\\address-config.json",
+    "Hash": "03D37846A1F8439D11862E527383CD8FAE8C6F29F240446737ED0440DD5B6A86"
+  },
+  {
+    "Path": "src\\platforms\\jd-sp-api\\catalog-upgrade.js",
+    "Hash": "C968088CEE527BD497A4000DAD894EB56D3BFC745735772BFDDD8020DABBFD08"
+  },
+  {
+    "Path": "src\\platforms\\jd-sp-api\\main\\signer.js",
+    "Hash": "2F091D9F77E2B75D6A61A2953A1D11746DBFDA956D519BFFC74E044AC453654D"
+  },
+  {
+    "Path": "src\\platforms\\jd-sp-api\\migration.js",
+    "Hash": "809CDFDB34C8E47B91334110B6E350A777C8210D2D235C12E577F21999AF285C"
+  },
+  {
+    "Path": "src\\platforms\\jd-sp-api\\renderer\\address-config.js",
+    "Hash": "E9806740614CD197D2C924C6393B1C00DF435247E0ADF4233D54CC5C76948F0F"
+  },
+  {
+    "Path": "src\\platforms\\jd-sp-api\\renderer\\default-apis.js",
+    "Hash": "EE1457BFF78BBC34FFF79AAA3EF652C49EE1562C9BD562B830B63B9007AC1370"
+  },
+  {
+    "Path": "src\\platforms\\jd-sp-api\\renderer\\manifest.js",
+    "Hash": "A62B3AF4B4EF30D72670EE8C6F60F423D64C503791921068D8AEDCA412E39B48"
+  },
+  {
+    "Path": "src\\platforms\\jd-sp-api\\renderer\\parameter-config.js",
+    "Hash": "6AB2B4E2C09D185A8D9C83073DC9DF32C15BC7CC5BEC17A62711213E6FA0691C"
+  },
+  {
+    "Path": "src\\platforms\\jd-sp-api\\renderer\\request-validation.js",
+    "Hash": "F209407989558E45E9FAD03FA33C9EF31E24DDEB596A26510709C07FA54A3D90"
+  },
+  {
+    "Path": "src\\platforms\\jd-sp-api\\renderer\\signing.js",
+    "Hash": "05BEEC18EAE9ED136048D430D849B13D0415656CAA8C0DF14179FAE296F026E2"
+  },
+  {
+    "Path": "src\\platforms\\renderer-registry.js",
+    "Hash": "F5EF99B5546003417977F2021D80EBD35D5F56FA14D6AFC32B9FC54BDD453308"
+  },
+  {
+    "Path": "src\\preload\\index.cjs",
+    "Hash": "FAD441D15A9230CE867C7DA4C94D27F985E4957BD97C4EBD44B0721972C212A5"
+  },
+  {
+    "Path": "src\\renderer\\app.js",
+    "Hash": "276B814C7B995DFC2978DDA7F69E31E9E0B0A706073200831D27A7930FAD80B7"
+  },
+  {
+    "Path": "src\\renderer\\components\\palette.js",
+    "Hash": "1CC9BBE68D2D4EBA2EEF3DF274DBAE32773094DCBCC85A11A5AA4ADD190FD625"
+  },
+  {
+    "Path": "src\\renderer\\components\\sidebar.js",
+    "Hash": "4E12301D6D1D19DC63BC7249D6EC624F0C41E26E3CC0FC9F796FFF4F0184884B"
+  },
+  {
+    "Path": "src\\renderer\\components\\topbar.js",
+    "Hash": "9C6D3BC05B018321890EDE8439A39EF79D71FDAB050ECC19ABC0D1502378F4DC"
+  },
+  {
+    "Path": "src\\renderer\\core\\clipboard.js",
+    "Hash": "A44F5620B136FE3FCB0FC3E7AA66D6A7D0D8542776C1DA4888C51F86DC4133CC"
+  },
+  {
+    "Path": "src\\renderer\\core\\dom.js",
+    "Hash": "8C078038A9D48ED3F8E2B31F1395B2C1DB961A7BB13AACE498C6D20AEF3563E6"
+  },
+  {
+    "Path": "src\\renderer\\core\\format.js",
+    "Hash": "40477BF8CA2DB7E425C5096A254159DE9B60A2F4A6107475E4B175981AE4373B"
+  },
+  {
+    "Path": "src\\renderer\\core\\icons.js",
+    "Hash": "A642A377FE7D1E435F1B2D0AD26EF37FAF5A251D23B5547DC2C1B44B9C4E2C2D"
+  },
+  {
+    "Path": "src\\renderer\\core\\input-context.js",
+    "Hash": "6410A7E97DF1B7794FB8C3E37E686B0913456257176C21972F9DD4C3E6017949"
+  },
+  {
+    "Path": "src\\renderer\\core\\json-tree.js",
+    "Hash": "A07D881A15B896983C0D21C9F9AEC324DCE2EBE8CA3248D25B41B83A3A7F75CC"
+  },
+  {
+    "Path": "src\\renderer\\core\\json.js",
+    "Hash": "1AFE20F5EF2A8DA5A6C41A9D2B6556B7403E32097A3E218D9C146EED4BCF1893"
+  },
+  {
+    "Path": "src\\renderer\\core\\liquid-glass-map.js",
+    "Hash": "163C3ADB48217E0C85165725C2BFB11DBDF0B57B671D03B33AFC22D3AC4C4235"
+  },
+  {
+    "Path": "src\\renderer\\core\\liquid-glass.js",
+    "Hash": "776F99976EC0E920799CA4F1428D0C67D0CFC6DE53C59D44FE786EF3A836A8C1"
+  },
+  {
+    "Path": "src\\renderer\\core\\modal.js",
+    "Hash": "C16EDC5296BFD517176389055EB8033B1BF66ABA0F9B12F709F048F2F01BEAC3"
+  },
+  {
+    "Path": "src\\renderer\\core\\page-state.js",
+    "Hash": "925697E7ACA340ADFA1A2E6AC9F18B877D906A44E6506E77CC76976F19EA20C2"
+  },
+  {
+    "Path": "src\\renderer\\core\\registry.js",
+    "Hash": "19EDCB47327828F74D1C9D3392340C6E7F20183E58C25A7659B5EB126734B077"
+  },
+  {
+    "Path": "src\\renderer\\core\\router.js",
+    "Hash": "E46B1DD550FBC835F0B9BBCD9F790017ED7CA2BE851C58DB29413B7437D1F67C"
+  },
+  {
+    "Path": "src\\renderer\\core\\store.js",
+    "Hash": "03A297E4764F0A00B7A92510224D16AD5D8712F70EF1751FD5C952EB7A34B6EE"
+  },
+  {
+    "Path": "src\\renderer\\core\\theme.js",
+    "Hash": "8C28BC04BE6CDF9CF9462F3AD37EF804A6D53621BACC0D88D2276A079943C208"
+  },
+  {
+    "Path": "src\\renderer\\core\\toast.js",
+    "Hash": "90BAF6F214382C2E966F78939F4384829700D00A0033C66C02F0B229B89509C7"
+  },
+  {
+    "Path": "src\\renderer\\dev\\jd-regression-smoke.js",
+    "Hash": "7D4AAAB77C446E73170320C07DB8E377E8A2738759585245A30B579DF66D6CBC"
+  },
+  {
+    "Path": "src\\renderer\\dev\\liquid-material-smoke.js",
+    "Hash": "D6B89A6AFDC7CABA355035161DFA82F9F7AA4FA6DD32ABD9326B510F293C9409"
+  },
+  {
+    "Path": "src\\renderer\\dev\\logistics-smoke.js",
+    "Hash": "52D5FA61E61E5B54E47E95483D89685ADE4742ED75F9C2013C82C2AA183843E3"
+  },
+  {
+    "Path": "src\\renderer\\dev\\payload-expansion-smoke.js",
+    "Hash": "6D3CCEB9E4E84E129889AACBEB062DEABCD6D064FF7C924420D95E0C2698ACCB"
+  },
+  {
+    "Path": "src\\renderer\\dev\\response-style-smoke.js",
+    "Hash": "2EEAEDD1CCF847613C86A2EEFB39DFF6AEA7029B03EC8A4058DEFC9BC24C64CF"
+  },
+  {
+    "Path": "src\\renderer\\dev\\smoke.js",
+    "Hash": "71ED5E825F34E6DEC6FFB99437839E9EE861E4A0D17894B70F15C0D9DE6C5B85"
+  },
+  {
+    "Path": "src\\renderer\\dev\\workspace-smoke.js",
+    "Hash": "F381344068F9DDA86936A8B201EBE42A4558E64AB0B3694F55128841FAD7541F"
+  },
+  {
+    "Path": "src\\renderer\\index.html",
+    "Hash": "087E163657CBD18FEAAA430B78AFF47225FD9C2ED822EB4084C5E81584E71BD6"
+  },
+  {
+    "Path": "src\\renderer\\styles\\base.css",
+    "Hash": "65C91C99E41FC9C6A0BC02EA59BFB875A47077812EAA29E81367F802F2C9F09F"
+  },
+  {
+    "Path": "src\\renderer\\styles\\components.css",
+    "Hash": "88DF826449C89F7D7EB6A517FB7DE310824A335E4998DE8F2A61AF23A3F101F2"
+  },
+  {
+    "Path": "src\\renderer\\styles\\glass.css",
+    "Hash": "686176905E2D316A01713271889ECCFCEB1E169B498FBAF301E9AFA76330FC54"
+  },
+  {
+    "Path": "src\\renderer\\styles\\layout.css",
+    "Hash": "CB58FCB9AAE2635BF329E6E7D2BFC201BA2F3B260043645715F1114CA701B6E3"
+  },
+  {
+    "Path": "src\\renderer\\styles\\tokens.css",
+    "Hash": "382576E3D20414ED294B572F15ACE1210EB9D710EF68D0C4212C484524AAF3D4"
+  },
+  {
+    "Path": "src\\renderer\\styles\\tools\\home.css",
+    "Hash": "52E75129675E60B5A7C2C219C21EF6583C71A1A1B1327112A83D741A764EE15C"
+  },
+  {
+    "Path": "src\\renderer\\styles\\tools\\jos.css",
+    "Hash": "D23EA0EE663DD76B5F09694A2D8D8F4EF6C40B7523F24AA863F5A63C2D1B0AB1"
+  },
+  {
+    "Path": "src\\renderer\\styles\\tools\\json.css",
+    "Hash": "6FBDC80ACF15058DFCBEB67872B7C187A1DA25F47F856D6ED82E196C0D5BE976"
+  },
+  {
+    "Path": "src\\renderer\\styles\\tools\\logistics.css",
+    "Hash": "72369666EA96F3C92A076B8AF1A3E397AAE00C6D97563500C2B2D03AB67926FA"
+  },
+  {
+    "Path": "src\\renderer\\styles\\tools\\settings.css",
+    "Hash": "81D950801F21000C373C53712D1880377AF96FBCD5AE9E4E1E12F2709A238388"
+  },
+  {
+    "Path": "src\\renderer\\styles\\tools\\xml.css",
+    "Hash": "201A5C1089D9CFB23EB9682B2F9E242E4818E9A863FBF3C75909ED237CCCAD74"
+  },
+  {
+    "Path": "src\\renderer\\tools\\about\\index.js",
+    "Hash": "E48B5F7E7A2F66EA12259423DEA44139F8A2AFE70326916FA14BFFCB61DE563D"
+  },
+  {
+    "Path": "src\\renderer\\tools\\home\\index.js",
+    "Hash": "63681DEE90B9CB5741BA81857320FB60C844ED786AA3F8949AA605491FAF5D10"
+  },
+  {
+    "Path": "src\\renderer\\tools\\index.js",
+    "Hash": "CCD574A1C406CD1FD7E196E1657B37A42EE55504A312B327AFDD7B504C0B1836"
+  },
+  {
+    "Path": "src\\renderer\\tools\\jd-logistics-cloud\\manifest.js",
+    "Hash": "EA55650335A98733E93EE392368FC53677F2891CFC036F1EC70ED88BBE007AD2"
+  },
+  {
+    "Path": "src\\renderer\\tools\\jos-tester\\apis.js",
+    "Hash": "D115255811F1B8E418EC78D24C9697CFB743E8E7AF4CA1F49476B5650ED30A53"
+  },
+  {
+    "Path": "src\\renderer\\tools\\jos-tester\\authorization-history.js",
+    "Hash": "A945D12579738D3D03F1880D3F00AFDCBE5795870E4D05C1A09810ECD13259BF"
+  },
+  {
+    "Path": "src\\renderer\\tools\\jos-tester\\drawer.js",
+    "Hash": "0A3C35DBA865E98C44CDD898E99404A165E7F5CB6637AA548FCE2302B21DA20A"
+  },
+  {
+    "Path": "src\\renderer\\tools\\jos-tester\\history.js",
+    "Hash": "C395E6728A9D584F63C225EDA2BFEF5EC56E658253DC93A044CFA4529E27CA87"
+  },
+  {
+    "Path": "src\\renderer\\tools\\jos-tester\\manifest.js",
+    "Hash": "F98973DDE4726EB3D855C9770F0EF9F72C4F39888620EBB043B545F81A87287D"
+  },
+  {
+    "Path": "src\\renderer\\tools\\jos-tester\\page-search.js",
+    "Hash": "900F86D4F81138F7981C1DAECC9DA94BF18529D4FCB4B6A3AE7C592AA1B50454"
+  },
+  {
+    "Path": "src\\renderer\\tools\\jos-tester\\parameter-config.js",
+    "Hash": "8CCFD300C3A5D375F017CC7E0D0B9E5F25EFB6C093716CF3CAB269F79154AE6B"
+  },
+  {
+    "Path": "src\\renderer\\tools\\jos-tester\\path-parameters-dialog.js",
+    "Hash": "690E5F12705F4DE8A6932BB70196CA220C60C32CFBC0DA36357913B73EDAD695"
+  },
+  {
+    "Path": "src\\renderer\\tools\\jos-tester\\query-params.js",
+    "Hash": "3A0EF6111502C839EFE99E6B097253DBE23640AC9502BBBED1D07323BB19FBCB"
+  },
+  {
+    "Path": "src\\renderer\\tools\\jos-tester\\request-builder.js",
+    "Hash": "95D616D99DA49159A391CFD6677A5E6A9FF26813F6134F40904BE4FC790016E3"
+  },
+  {
+    "Path": "src\\renderer\\tools\\jos-tester\\request-details.js",
+    "Hash": "13661AC848F8B9F82A8B2ED6890F1358E970AA5A669BB6C55761B68E6EB37C36"
+  },
+  {
+    "Path": "src\\renderer\\tools\\jos-tester\\request-download.js",
+    "Hash": "110FFC709A571C800A44BC55C0CD69561D477309F081131008ACD08066F0E778"
+  },
+  {
+    "Path": "src\\renderer\\tools\\jos-tester\\request-parameters.js",
+    "Hash": "50EEC8F8CFCE961604AD1B011FDD9C9209AA3455A778A62B1C1183FEFEC58D69"
+  },
+  {
+    "Path": "src\\renderer\\tools\\jos-tester\\session.js",
+    "Hash": "2DDABE6854CB1A9ABD43BAD8BBD0161D59CFF313F2572A695219D5F8A43217B6"
+  },
+  {
+    "Path": "src\\renderer\\tools\\jos-tester\\signing.js",
+    "Hash": "A4369E52EE595FD66EAEE9DFA43FBDF475881A5046372DF1056C485C1AA0E7BE"
+  },
+  {
+    "Path": "src\\renderer\\tools\\jos-tester\\transport.js",
+    "Hash": "73B9C9C59392E2E2DBFB93BB316503BC07C6552E5F5B1760630A70877B93CC2F"
+  },
+  {
+    "Path": "src\\renderer\\tools\\jos-tester\\view.js",
+    "Hash": "4E6A85B162F8E46CAA36C63CD8589C7BA6A799BC106A4802E120CFF1ECC6D357"
+  },
+  {
+    "Path": "src\\renderer\\tools\\jos-tester\\workspace.js",
+    "Hash": "AD39B53C0D754AF51D4A6769E698FD08D196848C8B632BD9A447320620BD072B"
+  },
+  {
+    "Path": "src\\renderer\\tools\\json-tool\\index.js",
+    "Hash": "F5B8FF66D4024288281722C60749A9348C6148D8EE9C50358A03C7074CCDF52C"
+  },
+  {
+    "Path": "src\\renderer\\tools\\settings\\index.js",
+    "Hash": "2D719DD8B1DCC3A21213E515761BB001DF80DB98921EAC1D30FFC037DE9B5364"
+  },
+  {
+    "Path": "src\\renderer\\tools\\xml-tool\\index.js",
+    "Hash": "C76C4A998E0AAA2EBFB27AC41B6A56131803212103DB56D14D94E25050D6B78C"
+  },
+  {
+    "Path": "src\\shared\\http-methods.js",
+    "Hash": "0B4C845FC53D89CBFDA23B06910B432AB12AF02996B224824DAAF8D87AE68FA0"
+  },
+  {
+    "Path": "src\\shared\\path-parameters.js",
+    "Hash": "15A31A03E13881E15100EF7DDB6EAE8C6943AB4D48992F6A43E16C70F107BDBE"
+  },
+  {
+    "Path": "src\\shared\\request-history.js",
+    "Hash": "2D9A56A52C91FAB80FE7C62B160A391EE116082AA9B12A3965682500C3549DC2"
+  },
+  {
+    "Path": "tests\\预开发平台\\fluxopenapisoft-release-V6.2.2.zip",
+    "Hash": "D94649B1AC1961547F199257B9CB3347E73C893B712BC4950AEE090E148CFF5D"
+  },
+  {
+    "Path": "tests\\预开发平台\\fluxopenapisoft-release-V6.2.2\\fluxopenapisoft-release-V6.2.2\\babel.config.js",
+    "Hash": "D2D42287E12FF0C1B9F4E5342040ECE930D01F81C787738275D694121D43374B"
+  },
+  {
+    "Path": "tests\\预开发平台\\fluxopenapisoft-release-V6.2.2\\fluxopenapisoft-release-V6.2.2\\package-lock.json",
+    "Hash": "3D4C585434C6DF098173D0DAFBFBD99596959C6698E2F61175D523359004BAF6"
+  },
+  {
+    "Path": "tests\\预开发平台\\fluxopenapisoft-release-V6.2.2\\fluxopenapisoft-release-V6.2.2\\package.json",
+    "Hash": "63C2D98480C1D44312B9D86AD84179FEA61C130BFDFC44B4AD0AE77CCFE47671"
+  },
+  {
+    "Path": "tests\\预开发平台\\fluxopenapisoft-release-V6.2.2\\fluxopenapisoft-release-V6.2.2\\postcss.config.js",
+    "Hash": "FB498E1682997191D67DB8115C9B282E0E6023B6C727B4A7F3C625E7EA7DDB8A"
+  },
+  {
+    "Path": "tests\\预开发平台\\fluxopenapisoft-release-V6.2.2\\fluxopenapisoft-release-V6.2.2\\public\\favicon.ico",
+    "Hash": "FA9F647906C907CEE9A0C54ECDAB7A1544772BD401FEEEE9ECEF318548AC2A74"
+  },
+  {
+    "Path": "tests\\预开发平台\\fluxopenapisoft-release-V6.2.2\\fluxopenapisoft-release-V6.2.2\\public\\index.html",
+    "Hash": "CA57AD90E28B8E9CACB03A7F70D52119FB943CD918A048271479697671171A8F"
+  },
+  {
+    "Path": "tests\\预开发平台\\fluxopenapisoft-release-V6.2.2\\fluxopenapisoft-release-V6.2.2\\README.md",
+    "Hash": "818CFC5162786DD0CF2A29A0316C2E96E90D5F66E4A8C01322D9D948621728DA"
+  },
+  {
+    "Path": "tests\\预开发平台\\fluxopenapisoft-release-V6.2.2\\fluxopenapisoft-release-V6.2.2\\src\\api\\api.js",
+    "Hash": "0415EFFA46D83C8A2D0F04D78CA6335CA58599BF6DDD687D500AF95F74C24565"
+  },
+  {
+    "Path": "tests\\预开发平台\\fluxopenapisoft-release-V6.2.2\\fluxopenapisoft-release-V6.2.2\\src\\App.vue",
+    "Hash": "8D8F469E237CC10F656E53E5CB2177362AC19C1AF7C593E46C9BEFE96AA8D409"
+  },
+  {
+    "Path": "tests\\预开发平台\\fluxopenapisoft-release-V6.2.2\\fluxopenapisoft-release-V6.2.2\\src\\assets\\datahub-open-platformbg1.jpg",
+    "Hash": "71FA103362F6494440E1E325340BE6115AA81F8B5FDC0E2C90A99BD5617061C6"
+  },
+  {
+    "Path": "tests\\预开发平台\\fluxopenapisoft-release-V6.2.2\\fluxopenapisoft-release-V6.2.2\\src\\assets\\datahub-open-platformbg2.jpg",
+    "Hash": "7801DA50474C89C0D893B38FC4C73C7BB40457EFCC94FC77AFFA5BB1C399E1C0"
+  },
+  {
+    "Path": "tests\\预开发平台\\fluxopenapisoft-release-V6.2.2\\fluxopenapisoft-release-V6.2.2\\src\\assets\\icons\\fluxlogo.svg",
+    "Hash": "8F7B3DA75A42EF9E42DD2B123113B1BDAFBA0AC9C435AD0378DDA8E7E067FF93"
+  },
+  {
+    "Path": "tests\\预开发平台\\fluxopenapisoft-release-V6.2.2\\fluxopenapisoft-release-V6.2.2\\src\\assets\\icons\\index.js",
+    "Hash": "C9443D8F6689FD242E1E539953BFDEA4DB242CBBD6F01B32E2D4026077A57F25"
+  },
+  {
+    "Path": "tests\\预开发平台\\fluxopenapisoft-release-V6.2.2\\fluxopenapisoft-release-V6.2.2\\src\\assets\\loading.gif",
+    "Hash": "464E7E877439222D2679836A184B77283B964B6DC1829B7D3B2913265F1C6664"
+  },
+  {
+    "Path": "tests\\预开发平台\\fluxopenapisoft-release-V6.2.2\\fluxopenapisoft-release-V6.2.2\\src\\assets\\logo.png",
+    "Hash": "03D6D6DA2545D3B3402855B8E721B779ABAA87D113E69D9329EA6EA6325A83CE"
+  },
+  {
+    "Path": "tests\\预开发平台\\fluxopenapisoft-release-V6.2.2\\fluxopenapisoft-release-V6.2.2\\src\\assets\\request1.png",
+    "Hash": "93BAF8A28EB6FE66BACF039746B9E20FCFCDA55973DF24906C007648753F6079"
+  },
+  {
+    "Path": "tests\\预开发平台\\fluxopenapisoft-release-V6.2.2\\fluxopenapisoft-release-V6.2.2\\src\\assets\\request2.png",
+    "Hash": "06BF03513A5FFEBA30A3CE30C125B3752697FF3207B2A2B228752CF925A7DBA4"
+  },
+  {
+    "Path": "tests\\预开发平台\\fluxopenapisoft-release-V6.2.2\\fluxopenapisoft-release-V6.2.2\\src\\assets\\search.png",
+    "Hash": "9F437524FAF31FBC74207DDB425DDD9116D38ECE82270F30FF8BDCE3C9AC62E6"
+  },
+  {
+    "Path": "tests\\预开发平台\\fluxopenapisoft-release-V6.2.2\\fluxopenapisoft-release-V6.2.2\\src\\assets\\white.png",
+    "Hash": "EFCA976448F7E37A25B61D44B1100773897D4090E8B2DE22229478A98F481387"
+  },
+  {
+    "Path": "tests\\预开发平台\\fluxopenapisoft-release-V6.2.2\\fluxopenapisoft-release-V6.2.2\\src\\components\\head.vue",
+    "Hash": "B498EBDA282D65F59661635229E5761A0D1FA88682DE799D23EFF5BE7739D29D"
+  },
+  {
+    "Path": "tests\\预开发平台\\fluxopenapisoft-release-V6.2.2\\fluxopenapisoft-release-V6.2.2\\src\\components\\search.vue",
+    "Hash": "E9AD0C2CCDF61B4EB70842D7B5559C49E3FE034AB3B44D6527869B03C814E98A"
+  },
+  {
+    "Path": "tests\\预开发平台\\fluxopenapisoft-release-V6.2.2\\fluxopenapisoft-release-V6.2.2\\src\\components\\SvgIcon.vue",
+    "Hash": "4FE601C0BD6CB24FA2D4CDDB96F4CC5074BB6627B56FF1322A7061A66DEE3BD4"
+  },
+  {
+    "Path": "tests\\预开发平台\\fluxopenapisoft-release-V6.2.2\\fluxopenapisoft-release-V6.2.2\\src\\constant\\constant.js",
+    "Hash": "7EFFACAB2C4A0B1621F56B33F04980101EA4B48414BAB3E4C474483E3BE4C308"
+  },
+  {
+    "Path": "tests\\预开发平台\\fluxopenapisoft-release-V6.2.2\\fluxopenapisoft-release-V6.2.2\\src\\constant\\globalVariable.js",
+    "Hash": "624A04B1799E711F6F240523E106F4AEA95B442B3F0B527C19B80DFC7ED66D8E"
+  },
+  {
+    "Path": "tests\\预开发平台\\fluxopenapisoft-release-V6.2.2\\fluxopenapisoft-release-V6.2.2\\src\\declaration.d.ts",
+    "Hash": "162F81B31DA14A0A75988B7A0DE16D6D5ED7A8B4EEFC6CC504699E5903125427"
+  },
+  {
+    "Path": "tests\\预开发平台\\fluxopenapisoft-release-V6.2.2\\fluxopenapisoft-release-V6.2.2\\src\\main.js",
+    "Hash": "EB4BFD1E97F167769D404BFF0D01D1BFAEC6FADF7CF4E4B3D9B99C63931471B8"
+  },
+  {
+    "Path": "tests\\预开发平台\\fluxopenapisoft-release-V6.2.2\\fluxopenapisoft-release-V6.2.2\\src\\page\\apidocument.vue",
+    "Hash": "DA2C7E08F2D437CD5C254BCCF2344B2A83ED63A9E26D44793EF1EB7FDDD52AC7"
+  },
+  {
+    "Path": "tests\\预开发平台\\fluxopenapisoft-release-V6.2.2\\fluxopenapisoft-release-V6.2.2\\src\\page\\basetechnology\\document.vue",
+    "Hash": "73F2ABBCE1F010E7F1E1C0C0A5145DE97257F580FD57EE966DCB049C6ECA4685"
+  },
+  {
+    "Path": "tests\\预开发平台\\fluxopenapisoft-release-V6.2.2\\fluxopenapisoft-release-V6.2.2\\src\\page\\commonSearch.vue",
+    "Hash": "D379556E0C393DA1B4E186BA68913BC2B41E24AE2F9D91D2ECBE969B6E7C9F65"
+  },
+  {
+    "Path": "tests\\预开发平台\\fluxopenapisoft-release-V6.2.2\\fluxopenapisoft-release-V6.2.2\\src\\page\\documentcenter.vue",
+    "Hash": "8B9A81E26D54D817E7A4AB1A81D30F7A4D1547DB5D2882A91E1EC7DD5A3302B6"
+  },
+  {
+    "Path": "tests\\预开发平台\\fluxopenapisoft-release-V6.2.2\\fluxopenapisoft-release-V6.2.2\\src\\page\\express\\document.vue",
+    "Hash": "FFFF0628114E2F69DB401987D227CB1099DCD2E232A7677DE2709E97467B5833"
+  },
+  {
+    "Path": "tests\\预开发平台\\fluxopenapisoft-release-V6.2.2\\fluxopenapisoft-release-V6.2.2\\src\\page\\express\\expressAuthorization.vue",
+    "Hash": "489FF95C2BBC227BF561FA45D14390E6B3CFAEE4345B10BF264F71098A6FDB37"
+  },
+  {
+    "Path": "tests\\预开发平台\\fluxopenapisoft-release-V6.2.2\\fluxopenapisoft-release-V6.2.2\\src\\page\\express\\expressTemplate.vue",
+    "Hash": "A8670ACEEBA9BACDCC6E93E0A35F8A1D746D48A3873C2104AD6F80307357EC0C"
+  },
+  {
+    "Path": "tests\\预开发平台\\fluxopenapisoft-release-V6.2.2\\fluxopenapisoft-release-V6.2.2\\src\\page\\express\\expressWeixinGetTicket.vue",
+    "Hash": "F09270B408E3003F80BE9BEEB3CF8CF7AC6D370627B688C05D9D02B2E504980C"
+  },
+  {
+    "Path": "tests\\预开发平台\\fluxopenapisoft-release-V6.2.2\\fluxopenapisoft-release-V6.2.2\\src\\page\\express\\expressYouzanGetCode.vue",
+    "Hash": "6FD0C6E493DC8B53564705FF8C857AA24E91DF19B71BD8A35BB889680003FC22"
+  },
+  {
+    "Path": "tests\\预开发平台\\fluxopenapisoft-release-V6.2.2\\fluxopenapisoft-release-V6.2.2\\src\\page\\express\\image.vue",
+    "Hash": "9C88A2D73CBF158744393713EBEF880FF187792F3736D0E2A9A913FDA7C24294"
+  },
+  {
+    "Path": "tests\\预开发平台\\fluxopenapisoft-release-V6.2.2\\fluxopenapisoft-release-V6.2.2\\src\\page\\main.vue",
+    "Hash": "681760E75EC6D8FA8ECC163A7606C6F09F112E204E6FB2C2B1F7452E01AF6386"
+  },
+  {
+    "Path": "tests\\预开发平台\\fluxopenapisoft-release-V6.2.2\\fluxopenapisoft-release-V6.2.2\\src\\page\\menu.vue",
+    "Hash": "0C0C7BA67D1FA11BDD138AEEAEDD009ED640EB052F32DE5B4611F1BF786C2914"
+  },
+  {
+    "Path": "tests\\预开发平台\\fluxopenapisoft-release-V6.2.2\\fluxopenapisoft-release-V6.2.2\\src\\page\\ocp\\document.vue",
+    "Hash": "DC77DD8ECDD49160EA9BAC49B8A64B6E84657C6C06CDC9BCA6F3C6390E2942B3"
+  },
+  {
+    "Path": "tests\\预开发平台\\fluxopenapisoft-release-V6.2.2\\fluxopenapisoft-release-V6.2.2\\src\\page\\oms\\document.vue",
+    "Hash": "D8C57352F2B6F0A2974B5061960656F38AFD3035AB61E2B067B1D0EC99A8B346"
+  },
+  {
+    "Path": "tests\\预开发平台\\fluxopenapisoft-release-V6.2.2\\fluxopenapisoft-release-V6.2.2\\src\\page\\openapi\\swagger.vue",
+    "Hash": "B4C4096F12659C6E6CE381A032E087DA4D6F0800062F15093AEB8CB24B995AFC"
+  },
+  {
+    "Path": "tests\\预开发平台\\fluxopenapisoft-release-V6.2.2\\fluxopenapisoft-release-V6.2.2\\src\\page\\test.html",
+    "Hash": "A39B726BF3E5597AAF37723DCA4167DECA4F8D0D8DD17505BEC4FC407495FF70"
+  },
+  {
+    "Path": "tests\\预开发平台\\fluxopenapisoft-release-V6.2.2\\fluxopenapisoft-release-V6.2.2\\src\\page\\tms\\document.vue",
+    "Hash": "6944925A556420A12C7A4153ECE4212FC7D83E4957CD679865B06396995D0CA2"
+  },
+  {
+    "Path": "tests\\预开发平台\\fluxopenapisoft-release-V6.2.2\\fluxopenapisoft-release-V6.2.2\\src\\page\\tools\\apiTest.vue",
+    "Hash": "E7FBE269DAA5866D3A162BBA04D1B4D56E7997ACAE0845F1D4C4A06CC0B51DB6"
+  },
+  {
+    "Path": "tests\\预开发平台\\fluxopenapisoft-release-V6.2.2\\fluxopenapisoft-release-V6.2.2\\src\\page\\tools\\document.vue",
+    "Hash": "932ECFBD71FB482D0805510C367A3A3FD85027E4E47F7B8300FBDAB49CED3738"
+  },
+  {
+    "Path": "tests\\预开发平台\\fluxopenapisoft-release-V6.2.2\\fluxopenapisoft-release-V6.2.2\\src\\page\\tools\\documentExcelToWord.vue",
+    "Hash": "0EF2AE07FCE55582EB0526F589BCA0FC6C0ECD08B4A0FB51D138CA311E8CA7CE"
+  },
+  {
+    "Path": "tests\\预开发平台\\fluxopenapisoft-release-V6.2.2\\fluxopenapisoft-release-V6.2.2\\src\\page\\tools\\documentReplace.vue",
+    "Hash": "1E4F3A650CBC9470C0E2E156940A0C6A9C8A7A47D70C73107473B732DE4EFEE7"
+  },
+  {
+    "Path": "tests\\预开发平台\\fluxopenapisoft-release-V6.2.2\\fluxopenapisoft-release-V6.2.2\\src\\page\\tools\\encryptTool.vue",
+    "Hash": "49D40F53C5D2F44D73B7B081C2B5510489D3A38905F07991D8BD6540D0AB75E4"
+  },
+  {
+    "Path": "tests\\预开发平台\\fluxopenapisoft-release-V6.2.2\\fluxopenapisoft-release-V6.2.2\\src\\page\\tools\\humptext.vue",
+    "Hash": "5E5D90665D6897935E28D97137CF0B9AFA7797BE449AADD22E5B6FFA05F4B5B8"
+  },
+  {
+    "Path": "tests\\预开发平台\\fluxopenapisoft-release-V6.2.2\\fluxopenapisoft-release-V6.2.2\\src\\page\\tools\\toolsTextGenerate.vue",
+    "Hash": "47E0587DB35646EDDFD8F4BC37333CE69C4FA5E5F4CD613910F7D24CC8F0850E"
+  },
+  {
+    "Path": "tests\\预开发平台\\fluxopenapisoft-release-V6.2.2\\fluxopenapisoft-release-V6.2.2\\src\\page\\wms\\document.vue",
+    "Hash": "7024439609B9FEA01C3F3D2AC5CD6F27CFB57936BC2F2197C9056EB080877B88"
+  },
+  {
+    "Path": "tests\\预开发平台\\fluxopenapisoft-release-V6.2.2\\fluxopenapisoft-release-V6.2.2\\src\\router\\index.js",
+    "Hash": "60A0077A7E599A31DEB7CF83DE5495D75C070519D0B598C3A71811BDF9D9E95C"
+  },
+  {
+    "Path": "tests\\预开发平台\\fluxopenapisoft-release-V6.2.2\\fluxopenapisoft-release-V6.2.2\\src\\store\\index.js",
+    "Hash": "2BF7E31B69BD2CDDE3FA40EEF311CCF8C72C68457F154DE645AF3E192EC322E6"
+  },
+  {
+    "Path": "tests\\预开发平台\\fluxopenapisoft-release-V6.2.2\\fluxopenapisoft-release-V6.2.2\\src\\test\\HelloWord.htm",
+    "Hash": "49E44DBFC21BC66FE0AADA99C9BCF2A1571A0F1B3903F62772BBEFB1E53B09E2"
+  },
+  {
+    "Path": "tests\\预开发平台\\fluxopenapisoft-release-V6.2.2\\fluxopenapisoft-release-V6.2.2\\src\\updatenote.txt",
+    "Hash": "6C12F7A6F94F151E49A87008ADF2BF46EB4F88F745429B05D2FABEF475DE2191"
+  },
+  {
+    "Path": "tests\\预开发平台\\fluxopenapisoft-release-V6.2.2\\fluxopenapisoft-release-V6.2.2\\src\\utils\\ExpressUtils.js",
+    "Hash": "8B65AC7923ED0E705ECEC62C5301579E3165AC951D430109A1D1B7C40BD53DEF"
+  },
+  {
+    "Path": "tests\\预开发平台\\fluxopenapisoft-release-V6.2.2\\fluxopenapisoft-release-V6.2.2\\src\\utils\\request.js",
+    "Hash": "DF25F0839C210714F5C45B16B76D2BC0C4EE064712BCF199A53262B841414302"
+  },
+  {
+    "Path": "tests\\预开发平台\\fluxopenapisoft-release-V6.2.2\\fluxopenapisoft-release-V6.2.2\\src\\utils\\StringUtils.js",
+    "Hash": "AB11457939F6237B7BB3A05C9826064D9CD9D4A4111DEF6D3D4E0757FB77346A"
+  },
+  {
+    "Path": "tests\\预开发平台\\fluxopenapisoft-release-V6.2.2\\fluxopenapisoft-release-V6.2.2\\vue.config.js",
+    "Hash": "3B12EF97C126C4F74D8BBA5ED9E0671CDA13488C7C1597221FFA871A1F9FC358"
+  },
+  {
+    "Path": "tests\\预开发平台\\wmsv5-datahub01soft-develop.zip",
+    "Hash": "1C9E02E7A8CACF33343639E6CB1675C36D5A384C98057C09E51C6C1FAFDE63AB"
+  },
+  {
+    "Path": "tests\\预开发平台\\wmsv5-datahub01soft-develop\\wmsv5-datahub01soft-develop\\mvnw",
+    "Hash": "2744729BF853B76866B7C074B86EA7339DC170A2A067CBAA81DA966E6A1BBD44"
+  },
+  {
+    "Path": "tests\\预开发平台\\wmsv5-datahub01soft-develop\\wmsv5-datahub01soft-develop\\mvnw.cmd",
+    "Hash": "D58F5E1A2BF0CCC6A6D3E0BD24F95BD6B60FF1DFE4D10F26C752621D5C4B1956"
+  },
+  {
+    "Path": "tests\\预开发平台\\wmsv5-datahub01soft-develop\\wmsv5-datahub01soft-develop\\pom.xml",
+    "Hash": "53198052948768AABB95C75ACA405E686FB8ACEC77128290DFF8BA0D3C1EA691"
+  },
+  {
+    "Path": "tests\\预开发平台\\wmsv5-datahub01soft-develop\\wmsv5-datahub01soft-develop\\src\\main\\java\\com\\flux\\openplate\\api\\api.java",
+    "Hash": "833B9BD59BE14078610ACBC7D1E5D935D4764A2062E067060434D8E72660030A"
+  },
+  {
+    "Path": "tests\\预开发平台\\wmsv5-datahub01soft-develop\\wmsv5-datahub01soft-develop\\src\\main\\java\\com\\flux\\openplate\\api\\datahubApi.java",
+    "Hash": "9BFE6BABAF0EAB5DCBAF5267D768BC77B3705D24287D6E15E10281885BF6824C"
+  },
+  {
+    "Path": "tests\\预开发平台\\wmsv5-datahub01soft-develop\\wmsv5-datahub01soft-develop\\src\\main\\java\\com\\flux\\openplate\\api\\ExpressApi.java",
+    "Hash": "849F55634F9ACC013AA6B56464FD91BB13781D9B0BD1EE8C9FC1267655ABC30B"
+  },
+  {
+    "Path": "tests\\预开发平台\\wmsv5-datahub01soft-develop\\wmsv5-datahub01soft-develop\\src\\main\\java\\com\\flux\\openplate\\api\\FileApi.java",
+    "Hash": "C721D9BD61C9135DBCE2D99CDEE5EB255DB004C566807178DACEB6CB16A00B1C"
+  },
+  {
+    "Path": "tests\\预开发平台\\wmsv5-datahub01soft-develop\\wmsv5-datahub01soft-develop\\src\\main\\java\\com\\flux\\openplate\\api\\helper\\FileApiHelper.java",
+    "Hash": "26D8C2185D82A0C4E1724E5A33E783F2BBFB9B0ADCC8017087AAE280B4A1DCB8"
+  },
+  {
+    "Path": "tests\\预开发平台\\wmsv5-datahub01soft-develop\\wmsv5-datahub01soft-develop\\src\\main\\java\\com\\flux\\openplate\\api\\service\\express\\ExpressAuthService.java",
+    "Hash": "8786E62003F0759FCF0AF5737A29AC8EFFE29D1ABEBF181C356D23DFECD8C4CA"
+  },
+  {
+    "Path": "tests\\预开发平台\\wmsv5-datahub01soft-develop\\wmsv5-datahub01soft-develop\\src\\main\\java\\com\\flux\\openplate\\api\\service\\express\\ExpressTemplateService.java",
+    "Hash": "4FE969B35855DA55CFE6C1C59F3059F103295129EE237DDA16B37334520CF7CF"
+  },
+  {
+    "Path": "tests\\预开发平台\\wmsv5-datahub01soft-develop\\wmsv5-datahub01soft-develop\\src\\main\\java\\com\\flux\\openplate\\api\\ToolsApi.java",
+    "Hash": "F1DA45D168046C123766EEE70678388488F2F3AF9FE3A6E3F8C217ABA9863DD3"
+  },
+  {
+    "Path": "tests\\预开发平台\\wmsv5-datahub01soft-develop\\wmsv5-datahub01soft-develop\\src\\main\\java\\com\\flux\\openplate\\api\\TreeMenu.java",
+    "Hash": "493CFFD4ED7E6AF3103A3AB7B412859C06095E6747EA1C48837A283815B0EBA8"
+  },
+  {
+    "Path": "tests\\预开发平台\\wmsv5-datahub01soft-develop\\wmsv5-datahub01soft-develop\\src\\main\\java\\com\\flux\\openplate\\cache\\CacheApi.java",
+    "Hash": "BCD957A5E642B851BAF69FABA8A7FAE5B29D8C472110D9A974FECEADCDD335B9"
+  },
+  {
+    "Path": "tests\\预开发平台\\wmsv5-datahub01soft-develop\\wmsv5-datahub01soft-develop\\src\\main\\java\\com\\flux\\openplate\\cache\\CacheConfig.java",
+    "Hash": "E23478E8EC4C2D46860A0BBB4A479D154DDD3A16BB660B4DAEFDA78D7A1F22FE"
+  },
+  {
+    "Path": "tests\\预开发平台\\wmsv5-datahub01soft-develop\\wmsv5-datahub01soft-develop\\src\\main\\java\\com\\flux\\openplate\\config\\DataSourceConfig.java",
+    "Hash": "26BB943AF4E3BB1A8114D88A270DBAF2C9D0F1FF7EC5DADC49EC4B1C45231DAE"
+  },
+  {
+    "Path": "tests\\预开发平台\\wmsv5-datahub01soft-develop\\wmsv5-datahub01soft-develop\\src\\main\\java\\com\\flux\\openplate\\config\\DataSourcePdUtil.java",
+    "Hash": "97B80B450654E9500148B8FC31D4827EDC139DA3225C8FBBC73EE003F109F741"
+  },
+  {
+    "Path": "tests\\预开发平台\\wmsv5-datahub01soft-develop\\wmsv5-datahub01soft-develop\\src\\main\\java\\com\\flux\\openplate\\config\\JpaMasterSource.java",
+    "Hash": "DB352228082439557B7846CDC9908A899B8FCC7E940023BAED8743C1FE8E1FBD"
+  },
+  {
+    "Path": "tests\\预开发平台\\wmsv5-datahub01soft-develop\\wmsv5-datahub01soft-develop\\src\\main\\java\\com\\flux\\openplate\\config\\WebSecurityConfig.java",
+    "Hash": "F50907775DBF3D31240FAA50E6E4E892862C0E0752B0EAA83578EF7C301B8AA6"
+  },
+  {
+    "Path": "tests\\预开发平台\\wmsv5-datahub01soft-develop\\wmsv5-datahub01soft-develop\\src\\main\\java\\com\\flux\\openplate\\constant\\OpenJndiCvl.java",
+    "Hash": "C1EEE8C0E04B7D2B311A663F6D4EC17ACC667638AC127290126E3FC94805E009"
+  },
+  {
+    "Path": "tests\\预开发平台\\wmsv5-datahub01soft-develop\\wmsv5-datahub01soft-develop\\src\\main\\java\\com\\flux\\openplate\\dao\\DataSourceManager.java",
+    "Hash": "7EBC28AD5FF631010784FDD141231FF67948274FE82A27FD934EE900064A1789"
+  },
+  {
+    "Path": "tests\\预开发平台\\wmsv5-datahub01soft-develop\\wmsv5-datahub01soft-develop\\src\\main\\java\\com\\flux\\openplate\\dao\\imp\\PortalApiCatelogDetailsRepositoryImp.java",
+    "Hash": "F94991CFAA277728ADC2973CADD0AAAF4A4A7CEDF316B3B42DD287E0C5BA8619"
+  },
+  {
+    "Path": "tests\\预开发平台\\wmsv5-datahub01soft-develop\\wmsv5-datahub01soft-develop\\src\\main\\java\\com\\flux\\openplate\\dao\\imp\\PortalApiCatelogInfoRepositoryImp.java",
+    "Hash": "41AA7A0EA6BA9F3B26657BD1DED7BA0836DCC1C2EB24DD96274984E404AB6B0E"
+  },
+  {
+    "Path": "tests\\预开发平台\\wmsv5-datahub01soft-develop\\wmsv5-datahub01soft-develop\\src\\main\\java\\com\\flux\\openplate\\dao\\imp\\PortalApiDocumentColumnsRepositoryImp.java",
+    "Hash": "8BB4A95C17438C0319B0CCBF5D9C8039BFBE437B68D927BD3757543E36D5108E"
+  },
+  {
+    "Path": "tests\\预开发平台\\wmsv5-datahub01soft-develop\\wmsv5-datahub01soft-develop\\src\\main\\java\\com\\flux\\openplate\\dao\\imp\\PortalApiDocumentDetailsRepositoryImp.java",
+    "Hash": "3800913E2FD5DA3F1801620A7CB485AA18C0FF9021FA8D5013842E07B208A6B1"
+  },
+  {
+    "Path": "tests\\预开发平台\\wmsv5-datahub01soft-develop\\wmsv5-datahub01soft-develop\\src\\main\\java\\com\\flux\\openplate\\dao\\imp\\TmDatahubResourcesInfoRepositoryImp.java",
+    "Hash": "50BBCDA24DF1A4636BD2FE75575AAE7940A6764745626732B8DC1AB84C93AD24"
+  },
+  {
+    "Path": "tests\\预开发平台\\wmsv5-datahub01soft-develop\\wmsv5-datahub01soft-develop\\src\\main\\java\\com\\flux\\openplate\\dao\\jdbcutil\\DbMasterOperator.java",
+    "Hash": "94F59EA73887B028C98AA7F029A691562ECEAB728C2400BB9291263DBE7D6C9F"
+  },
+  {
+    "Path": "tests\\预开发平台\\wmsv5-datahub01soft-develop\\wmsv5-datahub01soft-develop\\src\\main\\java\\com\\flux\\openplate\\dao\\jdbcutil\\DbOperatorInterface.java",
+    "Hash": "696491F0DB75DFE29FD71D55B799E25B59DFD59178D5A1789EE43E3DBBD19FDD"
+  },
+  {
+    "Path": "tests\\预开发平台\\wmsv5-datahub01soft-develop\\wmsv5-datahub01soft-develop\\src\\main\\java\\com\\flux\\openplate\\dao\\jdbcutil\\DruidDbDAO.java",
+    "Hash": "74505BEFD879387A9DAD3C24ED042CC56691549643580DF7F437A7761B0FE237"
+  },
+  {
+    "Path": "tests\\预开发平台\\wmsv5-datahub01soft-develop\\wmsv5-datahub01soft-develop\\src\\main\\java\\com\\flux\\openplate\\dao\\jdbcutil\\SqlParamUtils.java",
+    "Hash": "FC763F78771A0077BBA4EB33B06FD97FC4BBF528555D9103DE6C084F983E7E2D"
+  },
+  {
+    "Path": "tests\\预开发平台\\wmsv5-datahub01soft-develop\\wmsv5-datahub01soft-develop\\src\\main\\java\\com\\flux\\openplate\\dao\\PortalApiCatelogDetailsRepository.java",
+    "Hash": "66CAB4FE68400367256E4A887289A42A8B7EF723E43D0695F7095B0946BA9787"
+  },
+  {
+    "Path": "tests\\预开发平台\\wmsv5-datahub01soft-develop\\wmsv5-datahub01soft-develop\\src\\main\\java\\com\\flux\\openplate\\dao\\PortalApiCatelogInfoRepository.java",
+    "Hash": "4ADE4CC0EBD8D57262ADC656C434140326B7CD392FD2A9DCFC934033E5256A7E"
+  },
+  {
+    "Path": "tests\\预开发平台\\wmsv5-datahub01soft-develop\\wmsv5-datahub01soft-develop\\src\\main\\java\\com\\flux\\openplate\\dao\\PortalApiDocumentColumnsRepository.java",
+    "Hash": "521A1193F9EE4CADB5CE9854D8526028EBE43629AD7FAFE659EA1AB71F2A8F8E"
+  },
+  {
+    "Path": "tests\\预开发平台\\wmsv5-datahub01soft-develop\\wmsv5-datahub01soft-develop\\src\\main\\java\\com\\flux\\openplate\\dao\\PortalApiDocumentDetailsRepository.java",
+    "Hash": "73C684FD78E171AA234A624FE800E049B90DFBB1DDBEA2C3FED475FE47C32322"
+  },
+  {
+    "Path": "tests\\预开发平台\\wmsv5-datahub01soft-develop\\wmsv5-datahub01soft-develop\\src\\main\\java\\com\\flux\\openplate\\dao\\RecordMap.java",
+    "Hash": "AF7D8E3B2B90AA3CC54605C8F473BCD4C388C62DF96225EAB80B7AB9C4AC1BD3"
+  },
+  {
+    "Path": "tests\\预开发平台\\wmsv5-datahub01soft-develop\\wmsv5-datahub01soft-develop\\src\\main\\java\\com\\flux\\openplate\\dao\\TmDatahubResourcesInfoRepository.java",
+    "Hash": "DA44911EE506EF3109FE2AB91505FA13415223C0F1C09E18A7AD8AB6DA396526"
+  },
+  {
+    "Path": "tests\\预开发平台\\wmsv5-datahub01soft-develop\\wmsv5-datahub01soft-develop\\src\\main\\java\\com\\flux\\openplate\\daomapper\\PortalApiCatelogDetails.java",
+    "Hash": "8C9DADBA15B6EA2CF0975609D0ED423DBDAFC3E54F146D7D37F83C8A8391A4EF"
+  },
+  {
+    "Path": "tests\\预开发平台\\wmsv5-datahub01soft-develop\\wmsv5-datahub01soft-develop\\src\\main\\java\\com\\flux\\openplate\\daomapper\\PortalApiCatelogInfo.java",
+    "Hash": "D82C2252CBA4D3FB5B8CFBF3CA7533A7B0B1C2A1646E35999D3F2AF79F24C4C5"
+  },
+  {
+    "Path": "tests\\预开发平台\\wmsv5-datahub01soft-develop\\wmsv5-datahub01soft-develop\\src\\main\\java\\com\\flux\\openplate\\daomapper\\PortalApiDocumentColumns.java",
+    "Hash": "4AF8E273290192A8ED15BC9AA64A23F8239FBC268D3BB0C743DEB061F678573E"
+  },
+  {
+    "Path": "tests\\预开发平台\\wmsv5-datahub01soft-develop\\wmsv5-datahub01soft-develop\\src\\main\\java\\com\\flux\\openplate\\daomapper\\PortalApiDocumentDetails.java",
+    "Hash": "7EAB59909D8D2EBEE8A387BAB7FDBF6A6C66F2133711605ED2B4E792E46AFB66"
+  },
+  {
+    "Path": "tests\\预开发平台\\wmsv5-datahub01soft-develop\\wmsv5-datahub01soft-develop\\src\\main\\java\\com\\flux\\openplate\\daomapper\\TmDatahubResourcesInfo.java",
+    "Hash": "C1F0D3678E2D9EDF217EFAAD98F7D70D4838B650D41BA9295C3F9BAFA627C7EE"
+  },
+  {
+    "Path": "tests\\预开发平台\\wmsv5-datahub01soft-develop\\wmsv5-datahub01soft-develop\\src\\main\\java\\com\\flux\\openplate\\fileoperator\\poi\\ApachePoiUtils.java",
+    "Hash": "636A0AF3ECCD23A8F4798038B5E378E8E302362427EECD7061B83D20B563F3EF"
+  },
+  {
+    "Path": "tests\\预开发平台\\wmsv5-datahub01soft-develop\\wmsv5-datahub01soft-develop\\src\\main\\java\\com\\flux\\openplate\\fileoperator\\StandardInterfaceDocx.java",
+    "Hash": "8AA05AD91A5A6866245FD9A1700E2774A6BD7C5F944224BFFDF76E036BC8EECE"
+  },
+  {
+    "Path": "tests\\预开发平台\\wmsv5-datahub01soft-develop\\wmsv5-datahub01soft-develop\\src\\main\\java\\com\\flux\\openplate\\logutil\\LogLevel.java",
+    "Hash": "AA5FCFC0B65594E1BFD860F123DC1EDDD211195A5212C710244E2F0946434166"
+  },
+  {
+    "Path": "tests\\预开发平台\\wmsv5-datahub01soft-develop\\wmsv5-datahub01soft-develop\\src\\main\\java\\com\\flux\\openplate\\logutil\\OpenLogService.java",
+    "Hash": "B2A1E35F475820B501C06FEDAD36CD34325BD48121E38A0371B1AF358F3D1F32"
+  },
+  {
+    "Path": "tests\\预开发平台\\wmsv5-datahub01soft-develop\\wmsv5-datahub01soft-develop\\src\\main\\java\\com\\flux\\openplate\\obj\\ApiDocument.java",
+    "Hash": "F8AA24FF079C4F523796407A51227357A079E15F87F6C25129E127FDBAF3BDB8"
+  },
+  {
+    "Path": "tests\\预开发平台\\wmsv5-datahub01soft-develop\\wmsv5-datahub01soft-develop\\src\\main\\java\\com\\flux\\openplate\\obj\\ApiResult.java",
+    "Hash": "452C9437A03DD931C438F41D116C5BE176F9D1066BC61C5FFC503B06CE63166B"
+  },
+  {
+    "Path": "tests\\预开发平台\\wmsv5-datahub01soft-develop\\wmsv5-datahub01soft-develop\\src\\main\\java\\com\\flux\\openplate\\obj\\DocumentObj.java",
+    "Hash": "E8503457B6F00AEF183EB0570CCD0E116E7F4B775545B882046202C5095550F1"
+  },
+  {
+    "Path": "tests\\预开发平台\\wmsv5-datahub01soft-develop\\wmsv5-datahub01soft-develop\\src\\main\\java\\com\\flux\\openplate\\obj\\HttpObj.java",
+    "Hash": "F6429EAFB18C7E98E63A53AAC9730BA2AD3764FD56615E076B0467FAA454D73F"
+  },
+  {
+    "Path": "tests\\预开发平台\\wmsv5-datahub01soft-develop\\wmsv5-datahub01soft-develop\\src\\main\\java\\com\\flux\\openplate\\obj\\SheetObj.java",
+    "Hash": "9E5B703F4BE875A38A75EC398C68E380144FC72D2BEF9CF7116A241A95A9F80D"
+  },
+  {
+    "Path": "tests\\预开发平台\\wmsv5-datahub01soft-develop\\wmsv5-datahub01soft-develop\\src\\main\\java\\com\\flux\\openplate\\obj\\TableObj.java",
+    "Hash": "70F24F43C391D96164162B6D8242BE30FD1D92AD7925A07F64BEED9672ADF239"
+  },
+  {
+    "Path": "tests\\预开发平台\\wmsv5-datahub01soft-develop\\wmsv5-datahub01soft-develop\\src\\main\\java\\com\\flux\\openplate\\openapi\\BaseObject.java",
+    "Hash": "EF06B9678C267ED15C53A4F04DA48DAFF4E395A2546EFB09EC416D8539D8EF11"
+  },
+  {
+    "Path": "tests\\预开发平台\\wmsv5-datahub01soft-develop\\wmsv5-datahub01soft-develop\\src\\main\\java\\com\\flux\\openplate\\openapi\\OpenapiMain.java",
+    "Hash": "F9CBDAC0B95B4C9F77EF0EA38883CEE4EC490D0DBAD7B1FA096CA653F71EAE0F"
+  },
+  {
+    "Path": "tests\\预开发平台\\wmsv5-datahub01soft-develop\\wmsv5-datahub01soft-develop\\src\\main\\java\\com\\flux\\openplate\\openapi\\OpenApiType.java",
+    "Hash": "FB00F8BDCD5BA83D3EFD0CB16EAC2A657214A5A67EB4FE76D80E9F55E9F2B94B"
+  },
+  {
+    "Path": "tests\\预开发平台\\wmsv5-datahub01soft-develop\\wmsv5-datahub01soft-develop\\src\\main\\java\\com\\flux\\openplate\\OpenPlateformApplication.java",
+    "Hash": "010C256B64B310664AD2D2541C028A38DA446677A57F0123F0C58A09D188340A"
+  },
+  {
+    "Path": "tests\\预开发平台\\wmsv5-datahub01soft-develop\\wmsv5-datahub01soft-develop\\src\\main\\java\\com\\flux\\openplate\\OpenPlateformWarApplication.java",
+    "Hash": "1B50D7035BFC5C2C9C3613C5A7F2EC9C23899E599CB79350C8690BFEA134035A"
+  },
+  {
+    "Path": "tests\\预开发平台\\wmsv5-datahub01soft-develop\\wmsv5-datahub01soft-develop\\src\\main\\java\\com\\flux\\openplate\\recource\\RecourceHandler.java",
+    "Hash": "74DFE9A9C729299B41FD59E5467FFF3FAA51A27494CB56BED7443F015802F859"
+  },
+  {
+    "Path": "tests\\预开发平台\\wmsv5-datahub01soft-develop\\wmsv5-datahub01soft-develop\\src\\main\\java\\com\\flux\\openplate\\ServletInitializer.java",
+    "Hash": "A48145F4C32404A362E8303BB9BD17B5E419CADF5C809F26D4C3414CC19A59D8"
+  },
+  {
+    "Path": "tests\\预开发平台\\wmsv5-datahub01soft-develop\\wmsv5-datahub01soft-develop\\src\\main\\java\\com\\flux\\openplate\\utils\\BASE64Coding.java",
+    "Hash": "BBEA5BFAAD1F56FA31716EB0E9606DDCB992925EBDF248EC8AAF6A460F9D8BB0"
+  },
+  {
+    "Path": "tests\\预开发平台\\wmsv5-datahub01soft-develop\\wmsv5-datahub01soft-develop\\src\\main\\java\\com\\flux\\openplate\\utils\\CDateTime.java",
+    "Hash": "1AD8090E474B814EBBA20D291B858667AC80A9C6119908C42E52768F6316D0FD"
+  },
+  {
+    "Path": "tests\\预开发平台\\wmsv5-datahub01soft-develop\\wmsv5-datahub01soft-develop\\src\\main\\java\\com\\flux\\openplate\\utils\\DatahubJsonObject.java",
+    "Hash": "C676CAED57FBFA43EFFC7200DECDCE55A8A255F531153E8EC860330FC591E9D9"
+  },
+  {
+    "Path": "tests\\预开发平台\\wmsv5-datahub01soft-develop\\wmsv5-datahub01soft-develop\\src\\main\\java\\com\\flux\\openplate\\utils\\DatahubJsonUtils.java",
+    "Hash": "6339907B8F6D71673296DF4D6518C2E01AC674E0FA2E9F0117B42C7FA58F8C9D"
+  },
+  {
+    "Path": "tests\\预开发平台\\wmsv5-datahub01soft-develop\\wmsv5-datahub01soft-develop\\src\\main\\java\\com\\flux\\openplate\\utils\\DatahubStringHelper.java",
+    "Hash": "A834F0DA5BB7704AF98DE519811199EC52FEC381C9DCDD0F3812D6C1897EF926"
+  },
+  {
+    "Path": "tests\\预开发平台\\wmsv5-datahub01soft-develop\\wmsv5-datahub01soft-develop\\src\\main\\java\\com\\flux\\openplate\\utils\\EntityUtils.java",
+    "Hash": "4F5A63FC9301A3D46783CA7DB497032EB6C79C50FB47AE52D16012C394330010"
+  },
+  {
+    "Path": "tests\\预开发平台\\wmsv5-datahub01soft-develop\\wmsv5-datahub01soft-develop\\src\\main\\java\\com\\flux\\openplate\\utils\\HttpClientPool.java",
+    "Hash": "5F9B2B97AE7BDD6DDF008D6A0B20CF6359E55ACF2D0D431A22AD0D3BE44F77FE"
+  },
+  {
+    "Path": "tests\\预开发平台\\wmsv5-datahub01soft-develop\\wmsv5-datahub01soft-develop\\src\\main\\java\\com\\flux\\openplate\\utils\\JsonUtils.java",
+    "Hash": "51FAE61C258D171CC1E305BC65D8ED92CF47387FFA52568F2E8640AAC3AA69BF"
+  },
+  {
+    "Path": "tests\\预开发平台\\wmsv5-datahub01soft-develop\\wmsv5-datahub01soft-develop\\src\\main\\java\\com\\flux\\openplate\\utils\\JsonXmlSerializable.java",
+    "Hash": "B4DCFAA6B102948F9CEC118B67F06AA40BDD1882A5B3967D817451A02857AD1D"
+  },
+  {
+    "Path": "tests\\预开发平台\\wmsv5-datahub01soft-develop\\wmsv5-datahub01soft-develop\\src\\main\\java\\com\\flux\\openplate\\utils\\reqres\\HttpServletRequestResponseUtils.java",
+    "Hash": "AFDC5CC403CCE25E1E998FD811C4AEF5E0483894D8A662210BADCC26BABF98B8"
+  },
+  {
+    "Path": "tests\\预开发平台\\wmsv5-datahub01soft-develop\\wmsv5-datahub01soft-develop\\src\\main\\java\\com\\flux\\openplate\\utils\\StringTextHump.java",
+    "Hash": "ABF146A96424DC18F42721333828A6E3F317E6673063C80D12AECBB7E87FE87A"
+  },
+  {
+    "Path": "tests\\预开发平台\\wmsv5-datahub01soft-develop\\wmsv5-datahub01soft-develop\\src\\main\\java\\com\\flux\\openplate\\utils\\weixin\\AesException.java",
+    "Hash": "188B60C432364F8912E3553C2DCBE8550E3E6E9A059830FDFFD1070FA75E25AE"
+  },
+  {
+    "Path": "tests\\预开发平台\\wmsv5-datahub01soft-develop\\wmsv5-datahub01soft-develop\\src\\main\\java\\com\\flux\\openplate\\utils\\weixin\\ByteGroup.java",
+    "Hash": "B0446C94CB65CC2B2BAD5030ECF02A6482ECDA8D465F1AD738A8BA1C4C85C648"
+  },
+  {
+    "Path": "tests\\预开发平台\\wmsv5-datahub01soft-develop\\wmsv5-datahub01soft-develop\\src\\main\\java\\com\\flux\\openplate\\utils\\weixin\\PKCS7Encoder.java",
+    "Hash": "B7558C7F86CF58282508DC8AFD4CCA157CAAD3BE1AB6E3EF2D5AEAE0A3BA5916"
+  },
+  {
+    "Path": "tests\\预开发平台\\wmsv5-datahub01soft-develop\\wmsv5-datahub01soft-develop\\src\\main\\java\\com\\flux\\openplate\\utils\\weixin\\SHA1.java",
+    "Hash": "04AE6CAB3A66AAE5E8A06C90A2441F67D97AA148885744D1CF44B793AE7E7259"
+  },
+  {
+    "Path": "tests\\预开发平台\\wmsv5-datahub01soft-develop\\wmsv5-datahub01soft-develop\\src\\main\\java\\com\\flux\\openplate\\utils\\weixin\\WXBizMsgCrypt.java",
+    "Hash": "45AF0A060F5655EC37FE4C618A412731A82C752342A3BAA8756FD711A780F5BC"
+  },
+  {
+    "Path": "tests\\预开发平台\\wmsv5-datahub01soft-develop\\wmsv5-datahub01soft-develop\\src\\main\\java\\com\\flux\\openplate\\utils\\weixin\\XMLParse.java",
+    "Hash": "6E968D5E1CFE1596AFA9C1D727FE6666332ED287FB6780AC794641D137A20431"
+  },
+  {
+    "Path": "tests\\预开发平台\\wmsv5-datahub01soft-develop\\wmsv5-datahub01soft-develop\\src\\main\\resources\\apidoc\\接口技术开发说明书v1.0.docx",
+    "Hash": "85A789A39169E4960F040D12BA270C0C0BF5797241088E2F608022EAB391DD6B"
+  },
+  {
+    "Path": "tests\\预开发平台\\wmsv5-datahub01soft-develop\\wmsv5-datahub01soft-develop\\src\\main\\resources\\apidoc\\模板.xlsx",
+    "Hash": "22B7C06C4523B7B0A51A00501A6FE4878B7356DC7B428E8BB70CDFF1695D49A1"
+  },
+  {
+    "Path": "tests\\预开发平台\\wmsv5-datahub01soft-develop\\wmsv5-datahub01soft-develop\\src\\main\\resources\\apidoc\\en\\Interface Technical Development Specification v1.0.docx",
+    "Hash": "C0E0FCE5D367A11173DAE94A16DFE505D979F8EDDCA77FA19C18DF968B70CE8C"
+  },
+  {
+    "Path": "tests\\预开发平台\\wmsv5-datahub01soft-develop\\wmsv5-datahub01soft-develop\\src\\main\\resources\\apidoc\\en\\JSON-WMS Interface Technical Development Specification v1.1.docx",
+    "Hash": "B76ECCE5E8EC698E421EDE1EC99A7CDB6F15DE08F62844DE47D9B4B46E440D51"
+  },
+  {
+    "Path": "tests\\预开发平台\\wmsv5-datahub01soft-develop\\wmsv5-datahub01soft-develop\\src\\main\\resources\\apidoc\\en\\OMS Interface Technical Development Specification v1.0.docx",
+    "Hash": "6EEE06554DC256A818A2B27F6B03D8C8011308C4B3414E4670C2FEBE01BB3CC0"
+  },
+  {
+    "Path": "tests\\预开发平台\\wmsv5-datahub01soft-develop\\wmsv5-datahub01soft-develop\\src\\main\\resources\\apidoc\\en\\SCP Interface Technical Development Specification v1.0.docx",
+    "Hash": "CF624E71F6381AD234D3B5A979EAD3EF491DDECDF74D48DF259191288CC738A3"
+  },
+  {
+    "Path": "tests\\预开发平台\\wmsv5-datahub01soft-develop\\wmsv5-datahub01soft-develop\\src\\main\\resources\\apidoc\\en\\TMS Interface Technical Development Specification v1.0.docx",
+    "Hash": "BFE06681071E96052A98213C5A752980903314975BA07191E0F070AA89120F6A"
+  },
+  {
+    "Path": "tests\\预开发平台\\wmsv5-datahub01soft-develop\\wmsv5-datahub01soft-develop\\src\\main\\resources\\apidoc\\en\\WMS Interface Technical Development Specification v1.0.docx",
+    "Hash": "7858ECA2A4631241D7CF22FE4B8F52DB40487835623B7371D238446136FCF343"
+  },
+  {
+    "Path": "tests\\预开发平台\\wmsv5-datahub01soft-develop\\wmsv5-datahub01soft-develop\\src\\main\\resources\\apidoc\\en\\XML-WMS Interface Technical Development Specification v1.1.docx",
+    "Hash": "8990EA9487C3189240D2A7825FABEC7A144247FB3BED99921EDD14F7676AEA16"
+  },
+  {
+    "Path": "tests\\预开发平台\\wmsv5-datahub01soft-develop\\wmsv5-datahub01soft-develop\\src\\main\\resources\\apidoc\\excel转word模板.docx",
+    "Hash": "E4AE17DA633D8466120CDEEBC01586491B0BBA204DB00E0ABD4ADDF216B286E7"
+  },
+  {
+    "Path": "tests\\预开发平台\\wmsv5-datahub01soft-develop\\wmsv5-datahub01soft-develop\\src\\main\\resources\\apidoc\\JSON-WMS接口技术开发说明书v1.1.docx",
+    "Hash": "A9633DAB6AAF37EBA7C204B59C486340206FE838EA90B46C13B68E83A26065EC"
+  },
+  {
+    "Path": "tests\\预开发平台\\wmsv5-datahub01soft-develop\\wmsv5-datahub01soft-develop\\src\\main\\resources\\apidoc\\OMS接口技术开发说明书v1.0.docx",
+    "Hash": "DB5F6814A56BC77A108173DF3453F1CA30BA4590FA9FFC025F29FA3DBAE9F051"
+  },
+  {
+    "Path": "tests\\预开发平台\\wmsv5-datahub01soft-develop\\wmsv5-datahub01soft-develop\\src\\main\\resources\\apidoc\\SCP接口技术开发说明书v1.0.docx",
+    "Hash": "4D6AC281449ED127AC9BDE12D0E6505409AFFB97BE1C7A180B4038D374B87F5C"
+  },
+  {
+    "Path": "tests\\预开发平台\\wmsv5-datahub01soft-develop\\wmsv5-datahub01soft-develop\\src\\main\\resources\\apidoc\\TMS接口技术开发说明书v1.0.docx",
+    "Hash": "90A44F45A79628BAAA37AF555EE18E139E76967484D6D0D1B47B85E1244A596C"
+  },
+  {
+    "Path": "tests\\预开发平台\\wmsv5-datahub01soft-develop\\wmsv5-datahub01soft-develop\\src\\main\\resources\\apidoc\\WMS接口技术开发说明书v1.0.docx",
+    "Hash": "90EBD6E09B3258E508FBC67F75E83C387526C0FDEF9B24BB8F1454089147FB11"
+  },
+  {
+    "Path": "tests\\预开发平台\\wmsv5-datahub01soft-develop\\wmsv5-datahub01soft-develop\\src\\main\\resources\\apidoc\\XML-WMS接口技术开发说明书v1.1.docx",
+    "Hash": "57F04ED118C81176C179D978B1160F85EE91CABD5BB206BC8B13176ADC412DDF"
+  },
+  {
+    "Path": "tests\\预开发平台\\wmsv5-datahub01soft-develop\\wmsv5-datahub01soft-develop\\src\\main\\resources\\application.yaml",
+    "Hash": "3F3CB2A21F6BC2BFCDF8F31DBEC3DA5BE60DFDE4FBEDFF5824D8C3815BBBE114"
+  },
+  {
+    "Path": "tests\\预开发平台\\wmsv5-datahub01soft-develop\\wmsv5-datahub01soft-develop\\src\\main\\resources\\document\\sqlconnect.md",
+    "Hash": "C295D9624C8DF80AFAFD3ABB4E066158B8C0555179B3B64DA8E5768F5D58B864"
+  },
+  {
+    "Path": "tests\\预开发平台\\wmsv5-datahub01soft-develop\\wmsv5-datahub01soft-develop\\src\\main\\resources\\document\\start.sh",
+    "Hash": "D6F1FB554D7924044B72E8532F2E459D9724C4F4BE666EDFA263BC9BEF5082F1"
+  },
+  {
+    "Path": "tests\\预开发平台\\wmsv5-datahub01soft-develop\\wmsv5-datahub01soft-develop\\src\\main\\resources\\log4j2.xml",
+    "Hash": "45DB4232D6BFEBF398BC9A65AD1B8FEE51577846B4C94DE9CB2E069D745F34F3"
+  },
+  {
+    "Path": "tests\\预开发平台\\wmsv5-datahub01soft-develop\\wmsv5-datahub01soft-develop\\src\\main\\resources\\static\\css\\apidocument.5f26705f.css",
+    "Hash": "2209EE0B813AE6E5F2A2798EA60615496DB4B0D5869846CEDF8AFF9057FD4A5F"
+  },
+  {
+    "Path": "tests\\预开发平台\\wmsv5-datahub01soft-develop\\wmsv5-datahub01soft-develop\\src\\main\\resources\\static\\css\\apiTest.2a3166d8.css",
+    "Hash": "CCF8C000D3E3A059D613DD9EA6F1E29A8AFC82E4CA0EE6F58FAA5685AC36FDD3"
+  },
+  {
+    "Path": "tests\\预开发平台\\wmsv5-datahub01soft-develop\\wmsv5-datahub01soft-develop\\src\\main\\resources\\static\\css\\app.1b6de27a.css",
+    "Hash": "F096E64587ED37F9AE4831DD124E62C279CDCB85E0CE98B2754F85CFB7D7951C"
+  },
+  {
+    "Path": "tests\\预开发平台\\wmsv5-datahub01soft-develop\\wmsv5-datahub01soft-develop\\src\\main\\resources\\static\\css\\chunk-vendors.14d5f489.css",
+    "Hash": "78647AC0A1C536E58A110B80BF7C8C797F0AA9607A0D4F4CAF594B90F2369DC6"
+  },
+  {
+    "Path": "tests\\预开发平台\\wmsv5-datahub01soft-develop\\wmsv5-datahub01soft-develop\\src\\main\\resources\\static\\css\\commonSearch.f0ba716d.css",
+    "Hash": "2C9EF9C16ED200F1ADFBC9700E13C1886009C0DA9A36CFD4E16F81E3E5DAC4DA"
+  },
+  {
+    "Path": "tests\\预开发平台\\wmsv5-datahub01soft-develop\\wmsv5-datahub01soft-develop\\src\\main\\resources\\static\\css\\document.55265b3b.css",
+    "Hash": "0F7BD37775DD4A8A6CF3E52F06908E0D90519725C201A4F7CCC3E9F5E951D110"
+  },
+  {
+    "Path": "tests\\预开发平台\\wmsv5-datahub01soft-develop\\wmsv5-datahub01soft-develop\\src\\main\\resources\\static\\css\\documentcenter.c4a14005.css",
+    "Hash": "5B1147F9C20D92F04E3F81FC5DBDF24AD5EBA6BA5B9B9DEA7142B31DB343F594"
+  },
+  {
+    "Path": "tests\\预开发平台\\wmsv5-datahub01soft-develop\\wmsv5-datahub01soft-develop\\src\\main\\resources\\static\\css\\documentExcelToWord.38bac4d5.css",
+    "Hash": "C12CEAC5903C9F05FCFD58B40B7A0456AE31302ACC51D280699A3DA8AE84E2E5"
+  },
+  {
+    "Path": "tests\\预开发平台\\wmsv5-datahub01soft-develop\\wmsv5-datahub01soft-develop\\src\\main\\resources\\static\\css\\documentReplace.38bac4d5.css",
+    "Hash": "C12CEAC5903C9F05FCFD58B40B7A0456AE31302ACC51D280699A3DA8AE84E2E5"
+  },
+  {
+    "Path": "tests\\预开发平台\\wmsv5-datahub01soft-develop\\wmsv5-datahub01soft-develop\\src\\main\\resources\\static\\css\\expressAuthorization.38afb84d.css",
+    "Hash": "5C4CDD2137C68E12D25A80F332CC435A878CE7CE84B19FA9888BB85E0A7A08CC"
+  },
+  {
+    "Path": "tests\\预开发平台\\wmsv5-datahub01soft-develop\\wmsv5-datahub01soft-develop\\src\\main\\resources\\static\\css\\expressTemplate.6d7cdf8d.css",
+    "Hash": "0F3BF1C42C25E884B592D7ABD23DCF53D231100C5093CFACC9A07AFF4E9DD103"
+  },
+  {
+    "Path": "tests\\预开发平台\\wmsv5-datahub01soft-develop\\wmsv5-datahub01soft-develop\\src\\main\\resources\\static\\css\\expressWeixinGetTicket.423b463e.css",
+    "Hash": "857EE7725BB28E59A9568D6B1981DA3C34FAAA6C0999DE306FC2A66BC1E1DE0B"
+  },
+  {
+    "Path": "tests\\预开发平台\\wmsv5-datahub01soft-develop\\wmsv5-datahub01soft-develop\\src\\main\\resources\\static\\css\\expressYouzanGetCode.25ad5dce.css",
+    "Hash": "5A06D8D90FDF3D5842FF314BED7BF20A4DBBF1437F72CB1186969DD6D1DAF578"
+  },
+  {
+    "Path": "tests\\预开发平台\\wmsv5-datahub01soft-develop\\wmsv5-datahub01soft-develop\\src\\main\\resources\\static\\css\\head.fd7ae4ee.css",
+    "Hash": "0E7E68DD908B38CC741119CB03A0713BCCC68B5536A6F47CC95DE1198EE40818"
+  },
+  {
+    "Path": "tests\\预开发平台\\wmsv5-datahub01soft-develop\\wmsv5-datahub01soft-develop\\src\\main\\resources\\static\\css\\main.cfede61f.css",
+    "Hash": "5A5C0B90F101773D78AB5C9A73459182A9B89E394EDD02B34206A5FEC8EA500D"
+  },
+  {
+    "Path": "tests\\预开发平台\\wmsv5-datahub01soft-develop\\wmsv5-datahub01soft-develop\\src\\main\\resources\\static\\css\\swagger.59c281bd.css",
+    "Hash": "CD4AC399C0CCC547AF0066A6024864F3ECAE4C9481725EA703690842854DF02F"
+  },
+  {
+    "Path": "tests\\预开发平台\\wmsv5-datahub01soft-develop\\wmsv5-datahub01soft-develop\\src\\main\\resources\\static\\css\\toolsTextGenerate.f1f1d706.css",
+    "Hash": "BC3A48DABF08EFE0652C08D4493520C47B470A5D3C2671FC8B1D95C13E5487F5"
+  },
+  {
+    "Path": "tests\\预开发平台\\wmsv5-datahub01soft-develop\\wmsv5-datahub01soft-develop\\src\\main\\resources\\static\\favicon.ico",
+    "Hash": "FA9F647906C907CEE9A0C54ECDAB7A1544772BD401FEEEE9ECEF318548AC2A74"
+  },
+  {
+    "Path": "tests\\预开发平台\\wmsv5-datahub01soft-develop\\wmsv5-datahub01soft-develop\\src\\main\\resources\\static\\fonts\\element-icons.535877f5.woff",
+    "Hash": "AB40A58972BE2CEAB32E7E35DAB3131B959AAE63835D7BDA1A79AE51F9A73C17"
+  },
+  {
+    "Path": "tests\\预开发平台\\wmsv5-datahub01soft-develop\\wmsv5-datahub01soft-develop\\src\\main\\resources\\static\\fonts\\element-icons.732389de.ttf",
+    "Hash": "A30F5B3BA6A48822EAE041E0CA5412A289125E4BA661D047DAE565AC43B4A6B2"
+  },
+  {
+    "Path": "tests\\预开发平台\\wmsv5-datahub01soft-develop\\wmsv5-datahub01soft-develop\\src\\main\\resources\\static\\img\\datahub-open-platformbg1.ca6c75d5.jpg",
+    "Hash": "71FA103362F6494440E1E325340BE6115AA81F8B5FDC0E2C90A99BD5617061C6"
+  },
+  {
+    "Path": "tests\\预开发平台\\wmsv5-datahub01soft-develop\\wmsv5-datahub01soft-develop\\src\\main\\resources\\static\\img\\request1.png",
+    "Hash": "F340FAD9E6E468E29375F931087231925F2E5777E5D44B03AE8ED35CE61DE04C"
+  },
+  {
+    "Path": "tests\\预开发平台\\wmsv5-datahub01soft-develop\\wmsv5-datahub01soft-develop\\src\\main\\resources\\static\\img\\request2.png",
+    "Hash": "3B174D7240663A23DCD23ECDDD8297F1F3031BFEA903DBAACCD51692337D3415"
+  },
+  {
+    "Path": "tests\\预开发平台\\wmsv5-datahub01soft-develop\\wmsv5-datahub01soft-develop\\src\\main\\resources\\static\\index.html",
+    "Hash": "0AED19046D4CA740F69BF6101C939AD5DC9C05E4A254B01CE192CBBB309E13C7"
+  },
+  {
+    "Path": "tests\\预开发平台\\wmsv5-datahub01soft-develop\\wmsv5-datahub01soft-develop\\src\\main\\resources\\static\\js\\apidocument.a332945e.js",
+    "Hash": "8F73784AAB155DDC78862346F98F3FF5EC61FE7163E874D79DA484883D11F629"
+  },
+  {
+    "Path": "tests\\预开发平台\\wmsv5-datahub01soft-develop\\wmsv5-datahub01soft-develop\\src\\main\\resources\\static\\js\\apidocument.a332945e.js.map",
+    "Hash": "3F1986187F20EB25309D472F1F66498FDEE3778FC2487077BA38933396E8EE77"
+  },
+  {
+    "Path": "tests\\预开发平台\\wmsv5-datahub01soft-develop\\wmsv5-datahub01soft-develop\\src\\main\\resources\\static\\js\\apiTest.a6eb260a.js",
+    "Hash": "5E9B94531F03CEBB62F318A13A1841EC7DF5A2D69C4C30622DFF89C0C9727E96"
+  },
+  {
+    "Path": "tests\\预开发平台\\wmsv5-datahub01soft-develop\\wmsv5-datahub01soft-develop\\src\\main\\resources\\static\\js\\apiTest.a6eb260a.js.map",
+    "Hash": "A527274D7D57C0F79A2831B6FC46A6606344EB6AA4A957C586B9FC36C154892B"
+  },
+  {
+    "Path": "tests\\预开发平台\\wmsv5-datahub01soft-develop\\wmsv5-datahub01soft-develop\\src\\main\\resources\\static\\js\\apiTest~apidocument~commonSearch~document~documentExcelToWord~documentReplace~documentcenter~encrypt~205f2442.d12d0def.js",
+    "Hash": "155A0D7978D12AC57C0AA008D2DDEA9CAED258576F7A5DF84AE7B0DB98C008C8"
+  },
+  {
+    "Path": "tests\\预开发平台\\wmsv5-datahub01soft-develop\\wmsv5-datahub01soft-develop\\src\\main\\resources\\static\\js\\apiTest~apidocument~commonSearch~document~documentExcelToWord~documentReplace~documentcenter~encrypt~205f2442.d12d0def.js.map",
+    "Hash": "FB3D5E8556B1A995B5500818DDDCEB10F4D7F74FCC60401453668CDDE4E618EF"
+  },
+  {
+    "Path": "tests\\预开发平台\\wmsv5-datahub01soft-develop\\wmsv5-datahub01soft-develop\\src\\main\\resources\\static\\js\\app.1093ef90.js",
+    "Hash": "3F1C26ECAB7C29B482DDB63D66A8163C72BE33B6EA6DC4EFEDBCB1D9C63FB659"
+  },
+  {
+    "Path": "tests\\预开发平台\\wmsv5-datahub01soft-develop\\wmsv5-datahub01soft-develop\\src\\main\\resources\\static\\js\\app.1093ef90.js.map",
+    "Hash": "019918DA7A3ED68A99B4D4A3334E6A7FA447A780A752288AEDB4981BE11958D8"
+  },
+  {
+    "Path": "tests\\预开发平台\\wmsv5-datahub01soft-develop\\wmsv5-datahub01soft-develop\\src\\main\\resources\\static\\js\\chunk-vendors.74cda93d.js",
+    "Hash": "DA83A6F945D451356573B84C1377221BADC1C4AC268304D77E0C12A48D2E3266"
+  },
+  {
+    "Path": "tests\\预开发平台\\wmsv5-datahub01soft-develop\\wmsv5-datahub01soft-develop\\src\\main\\resources\\static\\js\\chunk-vendors.74cda93d.js.map",
+    "Hash": "594BA45BDD5845C4F8F78E10E80D7D3A2ED250B4E280437AF41B38E773550999"
+  },
+  {
+    "Path": "tests\\预开发平台\\wmsv5-datahub01soft-develop\\wmsv5-datahub01soft-develop\\src\\main\\resources\\static\\js\\commonSearch.d12c5c68.js",
+    "Hash": "CFCBBD3D18CCE2743A1068337F853CE446661E4E36BF686E3E75FA4444813FDF"
+  },
+  {
+    "Path": "tests\\预开发平台\\wmsv5-datahub01soft-develop\\wmsv5-datahub01soft-develop\\src\\main\\resources\\static\\js\\commonSearch.d12c5c68.js.map",
+    "Hash": "2A57F4E7A01531BEDAC720744113B1416CF679ED08D7A5286ED3755DC3721162"
+  },
+  {
+    "Path": "tests\\预开发平台\\wmsv5-datahub01soft-develop\\wmsv5-datahub01soft-develop\\src\\main\\resources\\static\\js\\document.01164337.js",
+    "Hash": "A0FB9EE4DCCE120CDB0FA172CDB622491F39FC5462D5E11C49F1868AC7318B21"
+  },
+  {
+    "Path": "tests\\预开发平台\\wmsv5-datahub01soft-develop\\wmsv5-datahub01soft-develop\\src\\main\\resources\\static\\js\\document.01164337.js.map",
+    "Hash": "2718DB5C9233F979CBA2954747F9E31D9E59BEAC66354254A8B9EDF5868B717C"
+  },
+  {
+    "Path": "tests\\预开发平台\\wmsv5-datahub01soft-develop\\wmsv5-datahub01soft-develop\\src\\main\\resources\\static\\js\\documentcenter.876d2dd8.js",
+    "Hash": "1D2210498991E103D5ACE30F70DF09418DC5967B8D44FA1A71E261AA7EF153A6"
+  },
+  {
+    "Path": "tests\\预开发平台\\wmsv5-datahub01soft-develop\\wmsv5-datahub01soft-develop\\src\\main\\resources\\static\\js\\documentcenter.876d2dd8.js.map",
+    "Hash": "38EF60CF9FC8B1E80B485F5874C8FA654F5486F9AB05F9C13CBC016BBBC69090"
+  },
+  {
+    "Path": "tests\\预开发平台\\wmsv5-datahub01soft-develop\\wmsv5-datahub01soft-develop\\src\\main\\resources\\static\\js\\documentExcelToWord.a473d058.js",
+    "Hash": "ED07A13206165F930E3A162D44AE04B0FD633610EC05AAB460A152FECFB2F12A"
+  },
+  {
+    "Path": "tests\\预开发平台\\wmsv5-datahub01soft-develop\\wmsv5-datahub01soft-develop\\src\\main\\resources\\static\\js\\documentExcelToWord.a473d058.js.map",
+    "Hash": "A01498CA8CA07DAC7B8BFD614F51E1A82DBD224240B0F684424E7B5E27057C26"
+  },
+  {
+    "Path": "tests\\预开发平台\\wmsv5-datahub01soft-develop\\wmsv5-datahub01soft-develop\\src\\main\\resources\\static\\js\\documentReplace.b74d7c70.js",
+    "Hash": "4001092D61EB68BE78D10A729D7F5E3F18116AB490F2091B8DD3E62962436376"
+  },
+  {
+    "Path": "tests\\预开发平台\\wmsv5-datahub01soft-develop\\wmsv5-datahub01soft-develop\\src\\main\\resources\\static\\js\\documentReplace.b74d7c70.js.map",
+    "Hash": "41CFC1F4A763489D8264F276DF09E9582F6C061AA95219402AA3F6D5CFC21D04"
+  },
+  {
+    "Path": "tests\\预开发平台\\wmsv5-datahub01soft-develop\\wmsv5-datahub01soft-develop\\src\\main\\resources\\static\\js\\encryptTool.b54a63da.js",
+    "Hash": "E5AD6D66BF4E320E4A618EB8E657F5CF5AB8C3FDFCF768EC5A8706D4B5D52938"
+  },
+  {
+    "Path": "tests\\预开发平台\\wmsv5-datahub01soft-develop\\wmsv5-datahub01soft-develop\\src\\main\\resources\\static\\js\\encryptTool.b54a63da.js.map",
+    "Hash": "1472F1A14FCCAEF4DC1444ADD6B7B1A22DE4C3893501B96E70DC98291CC34CAD"
+  },
+  {
+    "Path": "tests\\预开发平台\\wmsv5-datahub01soft-develop\\wmsv5-datahub01soft-develop\\src\\main\\resources\\static\\js\\expressAuthorization.984c7c21.js",
+    "Hash": "D3AC3B0FC2B8D297E61918A3461FD7D7AFD0DC445EAC280A0382890829FC9D69"
+  },
+  {
+    "Path": "tests\\预开发平台\\wmsv5-datahub01soft-develop\\wmsv5-datahub01soft-develop\\src\\main\\resources\\static\\js\\expressAuthorization.984c7c21.js.map",
+    "Hash": "0FC054691BE7855E2BA9A12B70EF918714B0A5218C2576BA24748F6C22CDC5A1"
+  },
+  {
+    "Path": "tests\\预开发平台\\wmsv5-datahub01soft-develop\\wmsv5-datahub01soft-develop\\src\\main\\resources\\static\\js\\expressTemplate.0788b9bb.js",
+    "Hash": "23BCA38A4AAA471823F03EF41F4EAC83CD0FB1AFF0A1376BCE8C7B05A73F3038"
+  },
+  {
+    "Path": "tests\\预开发平台\\wmsv5-datahub01soft-develop\\wmsv5-datahub01soft-develop\\src\\main\\resources\\static\\js\\expressTemplate.0788b9bb.js.map",
+    "Hash": "2D2838AD6FD48CE832E2AAE912EFD3D5FEF8D4FA104F1AEE7BF2CAF4C696B116"
+  },
+  {
+    "Path": "tests\\预开发平台\\wmsv5-datahub01soft-develop\\wmsv5-datahub01soft-develop\\src\\main\\resources\\static\\js\\expressWeixinGetTicket.d2db5904.js",
+    "Hash": "ECB9EC6D517665705AA17E0F40175FD232F0E0C05A1A40D6A13AB717FCF2C2EA"
+  },
+  {
+    "Path": "tests\\预开发平台\\wmsv5-datahub01soft-develop\\wmsv5-datahub01soft-develop\\src\\main\\resources\\static\\js\\expressWeixinGetTicket.d2db5904.js.map",
+    "Hash": "6B91A11BBFE4E08BAE6BE1CC687659E14D65FC08E41958D82F70B90D6D37C7FC"
+  },
+  {
+    "Path": "tests\\预开发平台\\wmsv5-datahub01soft-develop\\wmsv5-datahub01soft-develop\\src\\main\\resources\\static\\js\\expressYouzanGetCode.2a23f7c7.js",
+    "Hash": "5F935977D503693FF28B09EC75C8171B90EA3800D989921BABCC993C8FC1DFB0"
+  },
+  {
+    "Path": "tests\\预开发平台\\wmsv5-datahub01soft-develop\\wmsv5-datahub01soft-develop\\src\\main\\resources\\static\\js\\expressYouzanGetCode.2a23f7c7.js.map",
+    "Hash": "54755E57E18743270CA16E9BAFBF12A586FB36D6D1323085D01DC72694FAADBD"
+  },
+  {
+    "Path": "tests\\预开发平台\\wmsv5-datahub01soft-develop\\wmsv5-datahub01soft-develop\\src\\main\\resources\\static\\js\\head.47fcc876.js",
+    "Hash": "F753EAEFB569805E40FECEF92692D11C2E96362DDAADF2AFE1EB4DB70F136AD9"
+  },
+  {
+    "Path": "tests\\预开发平台\\wmsv5-datahub01soft-develop\\wmsv5-datahub01soft-develop\\src\\main\\resources\\static\\js\\head.47fcc876.js.map",
+    "Hash": "E2B994DA0CF7FFDF662540D6EBE891AF5DB4D003FF2A74537904B96663371A37"
+  },
+  {
+    "Path": "tests\\预开发平台\\wmsv5-datahub01soft-develop\\wmsv5-datahub01soft-develop\\src\\main\\resources\\static\\js\\humptext.c6fb6595.js",
+    "Hash": "7EFD0B19FFB45CE1B03FA3E0C08B3C6A43D8346FF7F2FF6204F8D7BE879DC44E"
+  },
+  {
+    "Path": "tests\\预开发平台\\wmsv5-datahub01soft-develop\\wmsv5-datahub01soft-develop\\src\\main\\resources\\static\\js\\humptext.c6fb6595.js.map",
+    "Hash": "A5C7856F118A37630FB0156DA2F6DEF6D1EC54FA3BE29EBE9F8A912ADB370249"
+  },
+  {
+    "Path": "tests\\预开发平台\\wmsv5-datahub01soft-develop\\wmsv5-datahub01soft-develop\\src\\main\\resources\\static\\js\\main.a3e5c996.js",
+    "Hash": "7848A31C4249A45529F78022D63206F621B17ADA0AFC9B77516DF8D6A6D17909"
+  },
+  {
+    "Path": "tests\\预开发平台\\wmsv5-datahub01soft-develop\\wmsv5-datahub01soft-develop\\src\\main\\resources\\static\\js\\main.a3e5c996.js.map",
+    "Hash": "A7A8D94E0CC6492014BD1094829BA44623D957ECD1C80FA689874FB80ABABC23"
+  },
+  {
+    "Path": "tests\\预开发平台\\wmsv5-datahub01soft-develop\\wmsv5-datahub01soft-develop\\src\\main\\resources\\static\\js\\swagger.6871aec1.js",
+    "Hash": "4801E58B86D7679710C358B087487E0F0154686967196093556261A6AA9796C0"
+  },
+  {
+    "Path": "tests\\预开发平台\\wmsv5-datahub01soft-develop\\wmsv5-datahub01soft-develop\\src\\main\\resources\\static\\js\\swagger.6871aec1.js.map",
+    "Hash": "EF173D8977E84E310FC29FA856DA405FDC5F4FF2C5FB825777D0FA4081E69D87"
+  },
+  {
+    "Path": "tests\\预开发平台\\wmsv5-datahub01soft-develop\\wmsv5-datahub01soft-develop\\src\\main\\resources\\static\\js\\toolsTextGenerate.9a039039.js",
+    "Hash": "25F797F97EFD3E871F8F1B8C8FAA7485F8A9346D8EC7992F0F1908C0625DCDBA"
+  },
+  {
+    "Path": "tests\\预开发平台\\wmsv5-datahub01soft-develop\\wmsv5-datahub01soft-develop\\src\\main\\resources\\static\\js\\toolsTextGenerate.9a039039.js.map",
+    "Hash": "CE3093C82271E670EC1A3643B06DDC225E36934C1C1A734893F4222E87EE2FCF"
+  },
+  {
+    "Path": "tests\\预开发平台\\wmsv5-datahub01soft-develop\\wmsv5-datahub01soft-develop\\src\\main\\resources\\updatenote.txt",
+    "Hash": "23F4031D56FAB523A7ECBCA24F55673155E2DF8C6AFBD7514998B585812FAE5C"
+  },
+  {
+    "Path": "tests\\预开发平台\\wmsv5-datahub01soft-develop\\wmsv5-datahub01soft-develop\\src\\test\\java\\com\\api\\HttpClientTest.java",
+    "Hash": "264685B2EC7AFDC94209E17D04736B893F22294A66E47A73266DBC8D9BB3A06B"
+  },
+  {
+    "Path": "tests\\预开发平台\\wmsv5-datahub01soft-develop\\wmsv5-datahub01soft-develop\\src\\test\\java\\com\\example\\demo\\DatahubOpenPlateformApplicationTests.java",
+    "Hash": "26A78C5FD0F2A4B7C514C11B13B67C7FA60ADDF421D83E9837370DFBF4C6594F"
+  },
+  {
+    "Path": "tests\\预开发平台\\wmsv5-datahub01soft-develop\\wmsv5-datahub01soft-develop\\src\\test\\java\\com\\flux\\openplate\\api\\ExpressApiTest.java",
+    "Hash": "3B455A78BBECBE46CB69F0D91FD979E3E757057C06CC34258470AC9097832132"
+  },
+  {
+    "Path": "tests\\预开发平台\\wmsv5-datahub01soft-develop\\wmsv5-datahub01soft-develop\\src\\test\\java\\com\\flux\\openplate\\api\\service\\express\\ExpressServiceTest.java",
+    "Hash": "B26FC5AAD2C657D9F728EF54070BDCB0EC9958173A8EFDA87F21D5A430CAE830"
+  },
+  {
+    "Path": "tests\\预开发平台\\wmsv5-datahub01soft-develop\\wmsv5-datahub01soft-develop\\src\\test\\java\\com\\flux\\openplate\\api\\ToolsApiTest.java",
+    "Hash": "521715906ACFD54038D0730E4594CEC608ACFFF751031C245A75C97BD3A78956"
+  },
+  {
+    "Path": "tests\\预开发平台\\wmsv5-datahub01soft-develop\\wmsv5-datahub01soft-develop\\src\\test\\java\\com\\flux\\openplate\\fileoperator\\StandardInterfaceDocxTest.java",
+    "Hash": "F2B17B9737E7A78BD3BDE6030E6F34DF7F8DD0F072DEF8C21A7B772AF4D3800D"
+  },
+  {
+    "Path": "tests\\预开发平台\\wmsv5-datahub01soft-develop\\wmsv5-datahub01soft-develop\\src\\test\\java\\com\\flux\\openplate\\openapi\\OpenapiMainTest.java",
+    "Hash": "BCBC3099A804C444E00DF2896B1AF8AB52AA91DFFF6492F2034DCE736CB428E4"
+  },
+  {
+    "Path": "tests\\预开发平台\\wmsv5-datahub01soft-develop\\wmsv5-datahub01soft-develop\\src\\test\\java\\doc\\excel.java",
+    "Hash": "A0843C7D8AA83A65D711F3C9A53826149A1F65860AEC7C70A0E80244B90E370F"
+  },
+  {
+    "Path": "tests\\预开发平台\\wmsv5-datahub01soft-develop\\wmsv5-datahub01soft-develop\\src\\test\\java\\doc\\excelToWordTest.java",
+    "Hash": "ABFD4FDDC353219F7F76E2C566CA1947B8A58D26DD78F15E2BC153EC82CBB7E5"
+  },
+  {
+    "Path": "tests\\预开发平台\\wmsv5-datahub01soft-develop\\wmsv5-datahub01soft-develop\\src\\test\\java\\doc\\excelToWordTest2.java",
+    "Hash": "7F8166D81C17B1CD30FF15E40878F407C0124AA40CF4386863964E810BCC5C2C"
+  },
+  {
+    "Path": "tests\\预开发平台\\wmsv5-datahub01soft-develop\\wmsv5-datahub01soft-develop\\src\\test\\java\\java\\com\\flux\\openplate\\dao\\PortalApiCatelogInfoRepositoryTest.java",
+    "Hash": "1CAB8B37DD630C726765A9A6F34CF42918AF66734A98F660EE4BBDCA0B408199"
+  },
+  {
+    "Path": "tests\\预开发平台\\wmsv5-datahub01soft-develop\\wmsv5-datahub01soft-develop\\src\\test\\java\\java\\com\\flux\\openplate\\demo\\OpenPlateformApplicationTests.java",
+    "Hash": "5C8AE3A95D66D1965B301DDADA49E720049553FBF3167894C401CE3872FE18C5"
+  },
+  {
+    "Path": "tests\\预开发平台\\wmsv5-datahub01soft-develop\\wmsv5-datahub01soft-develop\\TOCExample.docx",
+    "Hash": "73EF210A7581E89321D1C5D3E97B714EFA03D3D2824243FE2AAD448FE6098418"
+  },
+  {
+    "Path": "tests\\address-config-migration.test.mjs",
+    "Hash": "0AC85A1D77972CAFC729398C47310825ADADE6397090B69D2F17BD516BCAEB6F"
+  },
+  {
+    "Path": "tests\\address-config.test.mjs",
+    "Hash": "8983198F389B8655A28C2E9BCDD435BD1F6A61512E63995E8EBAF569EF829556"
+  },
+  {
+    "Path": "tests\\apis.test.mjs",
+    "Hash": "C464B2E0636B7A98961E63CDFDC3406E241C5EE63E69254D570900597B0BBF59"
+  },
+  {
+    "Path": "tests\\app-resource-path.test.mjs",
+    "Hash": "F94A4B53F0C5207937E6082B7145904BAEC0748FEC1E4B0AA4E02250116799DC"
+  },
+  {
+    "Path": "tests\\core-store-sanitization.test.mjs",
+    "Hash": "60F826056CC6D1C509A0B77C0317D87CD6AE0D06BE97D64ACF5B63CFDB564B4B"
+  },
+  {
+    "Path": "tests\\credential-history.mjs",
+    "Hash": "A27C610DCDE9B04DF952E0F288F3BED2D48345145ADFE42ADA1B52D1873B6F09"
+  },
+  {
+    "Path": "tests\\fixtures\\jd-1.0.2-compatibility.json",
+    "Hash": "2E61B95EB8E32FA5AFAD43D8E9F684B7A8191EB69837DF018B823976FC7E22E4"
+  },
+  {
+    "Path": "tests\\fixtures\\logistics-request.mjs",
+    "Hash": "1015527BAA010DC41CB52FD793AD3C53BF81AB912656FD81EE2BD99EB704486A"
+  },
+  {
+    "Path": "tests\\history-store-concurrency.test.mjs",
+    "Hash": "445389BDC6D0D3718BC2D562DBE8DE17F82F8CDAE02CCD9AB6DCE12BC6EF97FD"
+  },
+  {
+    "Path": "tests\\http-core.test.mjs",
+    "Hash": "0179B0133E457ABC29DC1BCA1B518106C7636E6E24C9109941135584FEF8AF6B"
+  },
+  {
+    "Path": "tests\\jd-compatibility.test.mjs",
+    "Hash": "8296103D8CD53C8F0B1A02BD15D95743789FE8F31B90E17169C4FFC37B72514E"
+  },
+  {
+    "Path": "tests\\jd-signer.test.mjs",
+    "Hash": "2C23088C9F7E05201097E90F26DE40112ACB852DC55F27EA5507B1B1C23605BC"
+  },
+  {
+    "Path": "tests\\jos-session.test.mjs",
+    "Hash": "8B2700DC6A7F00E128428A7BC89C8FF630EC43496DCBB42990A585F124DDD9FF"
+  },
+  {
+    "Path": "tests\\json-tree.test.mjs",
+    "Hash": "A2C5E7B524BE86F14BDBC85DFF8C1D048971A21CA54202F1A99801EED36DDC9F"
+  },
+  {
+    "Path": "tests\\liquid-glass-map.test.mjs",
+    "Hash": "16ECA9D33A3A6926690562FEFADF8590E59D22EFE7D8FDBF74D057145BD0D493"
+  },
+  {
+    "Path": "tests\\live-api.mjs",
+    "Hash": "A1BC9CB1FF5A2F2AF2BBBF3D1D2ABF7C426C54FAE1885ED84B65D082538CD8EF"
+  },
+  {
+    "Path": "tests\\logistics-ipc.mjs",
+    "Hash": "85FEF379939A07A96DCDD144577404BA88D46C38F52992739F3C371085075049"
+  },
+  {
+    "Path": "tests\\logistics-platform.test.mjs",
+    "Hash": "6B90C259DBAC89CB41337F8DA3D270DF2DCBD584AE437EF95C21AA6CFF8939ED"
+  },
+  {
+    "Path": "tests\\parameter-config.test.mjs",
+    "Hash": "892336CA89D9867BBA1A401591555C2779DD5DA07AC14B0AF6D3703B8E2F7D83"
+  },
+  {
+    "Path": "tests\\path-parameters.test.mjs",
+    "Hash": "FFBFF61C33EEE19466FF89C999F51E3B12E458AA6B5CB1F32B0878E59CCCE4B5"
+  },
+  {
+    "Path": "tests\\path-signing.test.mjs",
+    "Hash": "D2954A6248A97824AA4F988810A20FDDB9C3886CCEB4925740FD3C743C4BDE9F"
+  },
+  {
+    "Path": "tests\\platform-data-store.test.mjs",
+    "Hash": "2B80D046C548DDC8DC082AD9694B8C2C9F85ACB872F9546793A8B85CBC02E9A2"
+  },
+  {
+    "Path": "tests\\query-params.test.mjs",
+    "Hash": "5A1EAA71D3505E68FDE8CF6D5158878F5EC753582AC69376BC8796987F9B257B"
+  },
+  {
+    "Path": "tests\\request-builder.test.mjs",
+    "Hash": "D5F429CD9F12A505DBE8CC9D10E7BEC21CA95E6EE4F3355C631DE58716BD1448"
+  },
+  {
+    "Path": "tests\\request-download.test.mjs",
+    "Hash": "5CC492DF45D08AABC3B3EF8B904D1064EFF75CEF7B105015C990854A58879D99"
+  },
+  {
+    "Path": "tests\\request-history-ipc.mjs",
+    "Hash": "849E161FF625B33D38FDB7D2E555BB08D820C5BB438935F59662B7EB276A2A90"
+  },
+  {
+    "Path": "tests\\request-history.test.mjs",
+    "Hash": "33869B549D64C5A61E52EF534891043BBAB2707B82264DA89A15E99D755282E8"
+  },
+  {
+    "Path": "tests\\request-parameters.test.mjs",
+    "Hash": "BB973AB544CD07AC6FD911A5CB3060BB6061ED5FDF33107C821D1C9B29F3BF51"
+  },
+  {
+    "Path": "tests\\restart.test.mjs",
+    "Hash": "CA5369A04BC7DB874DC80F95F4B5D1FCEFD3C3714061DFA2F0D339AA13D7C9EF"
+  },
+  {
+    "Path": "tests\\signing.test.mjs",
+    "Hash": "1630C75606D91DEF2F273A3D783DDF4C6204622F01FCCA8EF403D89CBAA52BBD"
+  },
+  {
+    "Path": "tests\\transport.test.mjs",
+    "Hash": "A5EEF4E6D9F689106290DDBCE4918BC454C389749EA05E26BB3E20B590CA0655"
+  },
+  {
+    "Path": "tests\\version.test.mjs",
+    "Hash": "814803E5D6DE22B4D964A30D7EC320207EC21EA8BB576EDFDEDA91B34F561043"
+  }
+]

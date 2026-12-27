@@ -1,0 +1,1546 @@
+[
+  {
+    "platformId": "douyin",
+    "apiId": "getCustomTemplateList",
+    "payload": {
+      "platformId": "douyin",
+      "apiId": "getCustomTemplateList",
+      "method": "POST",
+      "urlBase": "https://openapi-fxg.jinritemai.com/logistics/getCustomTemplateList",
+      "headerRows": [],
+      "queryRows": [
+        {
+          "fieldId": "token",
+          "key": "access_token",
+          "required": true,
+          "value": "test-token 中文 &+=",
+          "enabled": true,
+          "kind": "token"
+        },
+        {
+          "fieldId": "appKey",
+          "key": "app_key",
+          "required": true,
+          "value": "test-app",
+          "enabled": true,
+          "kind": "appKey"
+        },
+        {
+          "fieldId": "protocolMethod",
+          "key": "method",
+          "editable": false,
+          "value": "logistics.getCustomTemplateList",
+          "enabled": true,
+          "kind": "protocolMethod"
+        },
+        {
+          "fieldId": "body",
+          "key": "param_json",
+          "editable": false,
+          "ignoreByDefault": true,
+          "value": "",
+          "enabled": false,
+          "kind": "body"
+        },
+        {
+          "fieldId": "timestamp",
+          "key": "timestamp",
+          "controlType": "standardTimestamp",
+          "autoByDefault": true,
+          "value": "2026-12-28 08:00:00",
+          "enabled": true,
+          "kind": "timestamp"
+        },
+        {
+          "fieldId": "version",
+          "key": "v",
+          "defaultValue": "2",
+          "editable": false,
+          "value": "2",
+          "enabled": true,
+          "kind": "version"
+        },
+        {
+          "fieldId": "sign",
+          "key": "sign",
+          "editable": false,
+          "value": "",
+          "enabled": true,
+          "kind": "sign"
+        },
+        {
+          "fieldId": "secret",
+          "key": "secret",
+          "ignoreByDefault": true,
+          "required": true,
+          "value": "test-secret",
+          "enabled": false,
+          "kind": "secret"
+        }
+      ],
+      "body": "{\"logistics_code\":\"\"}",
+      "contentType": "application/x-www-form-urlencoded"
+    },
+    "expectedSign": "cd97688d811cb60456cee06634d2ba46",
+    "expectedSignString": "test-secretapp_keytest-appmethodlogistics.getCustomTemplateListparam_json{\"logistics_code\":\"\"}timestamp2026-12-28 08:00:00v2test-secret"
+  },
+  {
+    "platformId": "douyin",
+    "apiId": "templateList",
+    "payload": {
+      "platformId": "douyin",
+      "apiId": "templateList",
+      "method": "POST",
+      "urlBase": "https://openapi-fxg.jinritemai.com/logistics/templateList",
+      "headerRows": [],
+      "queryRows": [
+        {
+          "fieldId": "token",
+          "key": "access_token",
+          "required": true,
+          "value": "test-token 中文 &+=",
+          "enabled": true,
+          "kind": "token"
+        },
+        {
+          "fieldId": "appKey",
+          "key": "app_key",
+          "required": true,
+          "value": "test-app",
+          "enabled": true,
+          "kind": "appKey"
+        },
+        {
+          "fieldId": "protocolMethod",
+          "key": "method",
+          "editable": false,
+          "value": "logistics.templateList",
+          "enabled": true,
+          "kind": "protocolMethod"
+        },
+        {
+          "fieldId": "body",
+          "key": "param_json",
+          "editable": false,
+          "ignoreByDefault": true,
+          "value": "",
+          "enabled": false,
+          "kind": "body"
+        },
+        {
+          "fieldId": "timestamp",
+          "key": "timestamp",
+          "controlType": "standardTimestamp",
+          "autoByDefault": true,
+          "value": "2026-12-28 08:00:00",
+          "enabled": true,
+          "kind": "timestamp"
+        },
+        {
+          "fieldId": "version",
+          "key": "v",
+          "defaultValue": "2",
+          "editable": false,
+          "value": "2",
+          "enabled": true,
+          "kind": "version"
+        },
+        {
+          "fieldId": "sign",
+          "key": "sign",
+          "editable": false,
+          "value": "",
+          "enabled": true,
+          "kind": "sign"
+        },
+        {
+          "fieldId": "secret",
+          "key": "secret",
+          "ignoreByDefault": true,
+          "required": true,
+          "value": "test-secret",
+          "enabled": false,
+          "kind": "secret"
+        }
+      ],
+      "body": "{}",
+      "contentType": "application/x-www-form-urlencoded"
+    },
+    "expectedSign": "d5d2e3e9d536323d1aa1fb078ff1ace2",
+    "expectedSignString": "test-secretapp_keytest-appmethodlogistics.templateListparam_json{}timestamp2026-12-28 08:00:00v2test-secret"
+  },
+  {
+    "platformId": "douyin",
+    "apiId": "listShopNetsite",
+    "payload": {
+      "platformId": "douyin",
+      "apiId": "listShopNetsite",
+      "method": "POST",
+      "urlBase": "https://openapi-fxg.jinritemai.com/logistics/listShopNetsite",
+      "headerRows": [],
+      "queryRows": [
+        {
+          "fieldId": "token",
+          "key": "access_token",
+          "required": true,
+          "value": "test-token 中文 &+=",
+          "enabled": true,
+          "kind": "token"
+        },
+        {
+          "fieldId": "appKey",
+          "key": "app_key",
+          "required": true,
+          "value": "test-app",
+          "enabled": true,
+          "kind": "appKey"
+        },
+        {
+          "fieldId": "protocolMethod",
+          "key": "method",
+          "editable": false,
+          "value": "logistics.listShopNetsite",
+          "enabled": true,
+          "kind": "protocolMethod"
+        },
+        {
+          "fieldId": "body",
+          "key": "param_json",
+          "editable": false,
+          "ignoreByDefault": true,
+          "value": "",
+          "enabled": false,
+          "kind": "body"
+        },
+        {
+          "fieldId": "timestamp",
+          "key": "timestamp",
+          "controlType": "standardTimestamp",
+          "autoByDefault": true,
+          "value": "2026-12-28 08:00:00",
+          "enabled": true,
+          "kind": "timestamp"
+        },
+        {
+          "fieldId": "version",
+          "key": "v",
+          "defaultValue": "2",
+          "editable": false,
+          "value": "2",
+          "enabled": true,
+          "kind": "version"
+        },
+        {
+          "fieldId": "sign",
+          "key": "sign",
+          "editable": false,
+          "value": "",
+          "enabled": true,
+          "kind": "sign"
+        },
+        {
+          "fieldId": "secret",
+          "key": "secret",
+          "ignoreByDefault": true,
+          "required": true,
+          "value": "test-secret",
+          "enabled": false,
+          "kind": "secret"
+        }
+      ],
+      "body": "{\"logistics_code\":\"\"}",
+      "contentType": "application/x-www-form-urlencoded"
+    },
+    "expectedSign": "d9f9f4da6a18f54f1980b8a882a70a6d",
+    "expectedSignString": "test-secretapp_keytest-appmethodlogistics.listShopNetsiteparam_json{\"logistics_code\":\"\"}timestamp2026-12-28 08:00:00v2test-secret"
+  },
+  {
+    "platformId": "pinduoduo",
+    "apiId": "waybillSearch",
+    "payload": {
+      "platformId": "pinduoduo",
+      "apiId": "waybillSearch",
+      "method": "POST",
+      "urlBase": "https://gw-api.pinduoduo.com/api/router",
+      "headerRows": [],
+      "queryRows": [
+        {
+          "fieldId": "token",
+          "key": "access_token",
+          "required": true,
+          "value": "test-token 中文 &+=",
+          "enabled": true,
+          "kind": "token"
+        },
+        {
+          "fieldId": "appKey",
+          "key": "client_id",
+          "required": true,
+          "value": "test-app",
+          "enabled": true,
+          "kind": "appKey"
+        },
+        {
+          "fieldId": "protocolMethod",
+          "key": "type",
+          "editable": false,
+          "value": "pdd.waybill.search",
+          "enabled": true,
+          "kind": "protocolMethod"
+        },
+        {
+          "fieldId": "timestamp",
+          "key": "timestamp",
+          "controlType": "timestamp10",
+          "autoByDefault": true,
+          "value": "1806364800",
+          "enabled": true,
+          "kind": "timestamp"
+        },
+        {
+          "fieldId": "dataType",
+          "key": "data_type",
+          "defaultValue": "JSON",
+          "editable": false,
+          "value": "JSON",
+          "enabled": true,
+          "kind": "dataType"
+        },
+        {
+          "fieldId": "version",
+          "key": "version",
+          "defaultValue": "V1",
+          "editable": false,
+          "value": "V1",
+          "enabled": true,
+          "kind": "version"
+        },
+        {
+          "fieldId": "sign",
+          "key": "sign",
+          "editable": false,
+          "value": "",
+          "enabled": true,
+          "kind": "sign"
+        },
+        {
+          "fieldId": "secret",
+          "key": "secret",
+          "ignoreByDefault": true,
+          "required": true,
+          "value": "test-secret",
+          "enabled": false,
+          "kind": "secret"
+        }
+      ],
+      "body": "{}",
+      "contentType": "application/json"
+    },
+    "expectedSign": "3C8DBA8B8CDBC18097E8E0F1A9FB0188",
+    "expectedSignString": "test-secretaccess_tokentest-token 中文 &+=client_idtest-appdata_typeJSONtimestamp1806364800typepdd.waybill.searchversionV1test-secret"
+  },
+  {
+    "platformId": "pinduoduo",
+    "apiId": "customaresGet",
+    "payload": {
+      "platformId": "pinduoduo",
+      "apiId": "customaresGet",
+      "method": "POST",
+      "urlBase": "https://gw-api.pinduoduo.com/api/router",
+      "headerRows": [],
+      "queryRows": [
+        {
+          "fieldId": "token",
+          "key": "access_token",
+          "required": true,
+          "value": "test-token 中文 &+=",
+          "enabled": true,
+          "kind": "token"
+        },
+        {
+          "fieldId": "appKey",
+          "key": "client_id",
+          "required": true,
+          "value": "test-app",
+          "enabled": true,
+          "kind": "appKey"
+        },
+        {
+          "fieldId": "protocolMethod",
+          "key": "type",
+          "editable": false,
+          "value": "pdd.cloudprint.customares.get",
+          "enabled": true,
+          "kind": "protocolMethod"
+        },
+        {
+          "fieldId": "timestamp",
+          "key": "timestamp",
+          "controlType": "timestamp10",
+          "autoByDefault": true,
+          "value": "1806364800",
+          "enabled": true,
+          "kind": "timestamp"
+        },
+        {
+          "fieldId": "dataType",
+          "key": "data_type",
+          "defaultValue": "JSON",
+          "editable": false,
+          "value": "JSON",
+          "enabled": true,
+          "kind": "dataType"
+        },
+        {
+          "fieldId": "version",
+          "key": "version",
+          "defaultValue": "V1",
+          "editable": false,
+          "value": "V1",
+          "enabled": true,
+          "kind": "version"
+        },
+        {
+          "fieldId": "sign",
+          "key": "sign",
+          "editable": false,
+          "value": "",
+          "enabled": true,
+          "kind": "sign"
+        },
+        {
+          "fieldId": "secret",
+          "key": "secret",
+          "ignoreByDefault": true,
+          "required": true,
+          "value": "test-secret",
+          "enabled": false,
+          "kind": "secret"
+        },
+        {
+          "fieldId": "templateId",
+          "key": "template_id",
+          "value": "",
+          "enabled": true,
+          "kind": "templateId"
+        }
+      ],
+      "body": "{}",
+      "contentType": "application/json"
+    },
+    "expectedSign": "ACFFAB33FDF9F44E3148612EDF875019",
+    "expectedSignString": "test-secretaccess_tokentest-token 中文 &+=client_idtest-appdata_typeJSONtimestamp1806364800typepdd.cloudprint.customares.getversionV1test-secret"
+  },
+  {
+    "platformId": "pinduoduo",
+    "apiId": "stdtemplatesGet",
+    "payload": {
+      "platformId": "pinduoduo",
+      "apiId": "stdtemplatesGet",
+      "method": "POST",
+      "urlBase": "https://gw-api.pinduoduo.com/api/router",
+      "headerRows": [],
+      "queryRows": [
+        {
+          "fieldId": "token",
+          "key": "access_token",
+          "required": true,
+          "value": "test-token 中文 &+=",
+          "enabled": true,
+          "kind": "token"
+        },
+        {
+          "fieldId": "appKey",
+          "key": "client_id",
+          "required": true,
+          "value": "test-app",
+          "enabled": true,
+          "kind": "appKey"
+        },
+        {
+          "fieldId": "protocolMethod",
+          "key": "type",
+          "editable": false,
+          "value": "pdd.cloudprint.stdtemplates.get",
+          "enabled": true,
+          "kind": "protocolMethod"
+        },
+        {
+          "fieldId": "timestamp",
+          "key": "timestamp",
+          "controlType": "timestamp10",
+          "autoByDefault": true,
+          "value": "1806364800",
+          "enabled": true,
+          "kind": "timestamp"
+        },
+        {
+          "fieldId": "dataType",
+          "key": "data_type",
+          "defaultValue": "JSON",
+          "editable": false,
+          "value": "JSON",
+          "enabled": true,
+          "kind": "dataType"
+        },
+        {
+          "fieldId": "version",
+          "key": "version",
+          "defaultValue": "V1",
+          "editable": false,
+          "value": "V1",
+          "enabled": true,
+          "kind": "version"
+        },
+        {
+          "fieldId": "sign",
+          "key": "sign",
+          "editable": false,
+          "value": "",
+          "enabled": true,
+          "kind": "sign"
+        },
+        {
+          "fieldId": "secret",
+          "key": "secret",
+          "ignoreByDefault": true,
+          "required": true,
+          "value": "test-secret",
+          "enabled": false,
+          "kind": "secret"
+        },
+        {
+          "fieldId": "wpCode",
+          "key": "wp_code",
+          "value": "",
+          "enabled": true,
+          "kind": "wpCode"
+        }
+      ],
+      "body": "{}",
+      "contentType": "application/json"
+    },
+    "expectedSign": "A853DD25528134F3BCBE7942A425BD24",
+    "expectedSignString": "test-secretaccess_tokentest-token 中文 &+=client_idtest-appdata_typeJSONtimestamp1806364800typepdd.cloudprint.stdtemplates.getversionV1test-secret"
+  },
+  {
+    "platformId": "cainiao",
+    "apiId": "stdtemplatesGet",
+    "payload": {
+      "platformId": "cainiao",
+      "apiId": "stdtemplatesGet",
+      "method": "POST",
+      "urlBase": "https://eco.taobao.com/router/rest",
+      "headerRows": [],
+      "queryRows": [
+        {
+          "fieldId": "appKey",
+          "key": "app_key",
+          "required": true,
+          "value": "test-app",
+          "enabled": true,
+          "kind": "appKey"
+        },
+        {
+          "fieldId": "token",
+          "key": "session",
+          "required": true,
+          "value": "test-token 中文 &+=",
+          "enabled": true,
+          "kind": "token"
+        },
+        {
+          "fieldId": "protocolMethod",
+          "key": "method",
+          "editable": false,
+          "value": "cainiao.cloudprint.stdtemplates.get",
+          "enabled": true,
+          "kind": "protocolMethod"
+        },
+        {
+          "fieldId": "timestamp",
+          "key": "timestamp",
+          "controlType": "standardTimestamp",
+          "autoByDefault": true,
+          "value": "2026-12-28 08:00:00",
+          "enabled": true,
+          "kind": "timestamp"
+        },
+        {
+          "fieldId": "version",
+          "key": "v",
+          "defaultValue": "2.0",
+          "editable": false,
+          "value": "2.0",
+          "enabled": true,
+          "kind": "version"
+        },
+        {
+          "fieldId": "signMethod",
+          "key": "sign_method",
+          "defaultValue": "md5",
+          "editable": false,
+          "value": "md5",
+          "enabled": true,
+          "kind": "signMethod"
+        },
+        {
+          "fieldId": "format",
+          "key": "format",
+          "defaultValue": "json",
+          "editable": false,
+          "value": "json",
+          "enabled": true,
+          "kind": "format"
+        },
+        {
+          "fieldId": "simplify",
+          "key": "simplify",
+          "defaultValue": "true",
+          "value": "true",
+          "enabled": true,
+          "kind": "simplify"
+        },
+        {
+          "fieldId": "sign",
+          "key": "sign",
+          "editable": false,
+          "value": "",
+          "enabled": true,
+          "kind": "sign"
+        },
+        {
+          "fieldId": "secret",
+          "key": "secret",
+          "ignoreByDefault": true,
+          "required": true,
+          "value": "test-secret",
+          "enabled": false,
+          "kind": "secret"
+        }
+      ],
+      "body": "{}",
+      "contentType": "application/json"
+    },
+    "expectedSign": "ED52AB94BE00AB9F224D8976DDE9A419",
+    "expectedSignString": "test-secretapp_keytest-appformatjsonmethodcainiao.cloudprint.stdtemplates.getsessiontest-token 中文 &+=sign_methodmd5simplifytruetimestamp2026-12-28 08:00:00v2.0test-secret"
+  },
+  {
+    "platformId": "cainiao",
+    "apiId": "waybillSearch",
+    "payload": {
+      "platformId": "cainiao",
+      "apiId": "waybillSearch",
+      "method": "POST",
+      "urlBase": "https://eco.taobao.com/router/rest",
+      "headerRows": [],
+      "queryRows": [
+        {
+          "fieldId": "appKey",
+          "key": "app_key",
+          "required": true,
+          "value": "test-app",
+          "enabled": true,
+          "kind": "appKey"
+        },
+        {
+          "fieldId": "token",
+          "key": "session",
+          "required": true,
+          "value": "test-token 中文 &+=",
+          "enabled": true,
+          "kind": "token"
+        },
+        {
+          "fieldId": "protocolMethod",
+          "key": "method",
+          "editable": false,
+          "value": "cainiao.waybill.ii.search",
+          "enabled": true,
+          "kind": "protocolMethod"
+        },
+        {
+          "fieldId": "timestamp",
+          "key": "timestamp",
+          "controlType": "standardTimestamp",
+          "autoByDefault": true,
+          "value": "2026-12-28 08:00:00",
+          "enabled": true,
+          "kind": "timestamp"
+        },
+        {
+          "fieldId": "version",
+          "key": "v",
+          "defaultValue": "2.0",
+          "editable": false,
+          "value": "2.0",
+          "enabled": true,
+          "kind": "version"
+        },
+        {
+          "fieldId": "signMethod",
+          "key": "sign_method",
+          "defaultValue": "md5",
+          "editable": false,
+          "value": "md5",
+          "enabled": true,
+          "kind": "signMethod"
+        },
+        {
+          "fieldId": "format",
+          "key": "format",
+          "defaultValue": "json",
+          "editable": false,
+          "value": "json",
+          "enabled": true,
+          "kind": "format"
+        },
+        {
+          "fieldId": "simplify",
+          "key": "simplify",
+          "defaultValue": "true",
+          "value": "true",
+          "enabled": true,
+          "kind": "simplify"
+        },
+        {
+          "fieldId": "sign",
+          "key": "sign",
+          "editable": false,
+          "value": "",
+          "enabled": true,
+          "kind": "sign"
+        },
+        {
+          "fieldId": "secret",
+          "key": "secret",
+          "ignoreByDefault": true,
+          "required": true,
+          "value": "test-secret",
+          "enabled": false,
+          "kind": "secret"
+        },
+        {
+          "fieldId": "cpCode",
+          "key": "cp_code",
+          "value": "",
+          "enabled": true,
+          "kind": "cpCode"
+        }
+      ],
+      "body": "{}",
+      "contentType": "application/json"
+    },
+    "expectedSign": "D11E18215C5D3585DF35E4DF0CC8AFF0",
+    "expectedSignString": "test-secretapp_keytest-appcp_codeformatjsonmethodcainiao.waybill.ii.searchsessiontest-token 中文 &+=sign_methodmd5simplifytruetimestamp2026-12-28 08:00:00v2.0test-secret"
+  },
+  {
+    "platformId": "meituan",
+    "apiId": "printTemplate",
+    "payload": {
+      "platformId": "meituan",
+      "apiId": "printTemplate",
+      "method": "POST",
+      "urlBase": "https://waimaiopen.meituan.com/api/v1/gw/logistics/label/printTemplate/list",
+      "headerRows": [],
+      "queryRows": [
+        {
+          "fieldId": "appKey",
+          "key": "app_id",
+          "required": true,
+          "value": "test-app",
+          "enabled": true,
+          "kind": "appKey"
+        },
+        {
+          "fieldId": "timestamp",
+          "key": "timestamp",
+          "controlType": "timestamp10",
+          "autoByDefault": true,
+          "value": "1806364800",
+          "enabled": true,
+          "kind": "timestamp"
+        },
+        {
+          "fieldId": "sign",
+          "key": "sig",
+          "editable": false,
+          "value": "",
+          "enabled": true,
+          "kind": "sign"
+        },
+        {
+          "fieldId": "secret",
+          "key": "secret",
+          "required": true,
+          "ignoreByDefault": true,
+          "value": "test-secret",
+          "enabled": false,
+          "kind": "secret"
+        },
+        {
+          "fieldId": "poiId",
+          "key": "poi_id",
+          "value": "",
+          "enabled": true,
+          "kind": "poiId"
+        },
+        {
+          "fieldId": "expressCode",
+          "key": "express_code",
+          "value": "",
+          "enabled": true,
+          "kind": "expressCode"
+        }
+      ],
+      "body": "",
+      "contentType": "application/x-www-form-urlencoded"
+    },
+    "expectedSign": "9987c53bdf86acdad30d4a72374e65b6",
+    "expectedSignString": "https://waimaiopen.meituan.com/api/v1/gw/logistics/label/printTemplate/list?app_id=test-app&express_code=&poi_id=&timestamp=1806364800test-secret"
+  },
+  {
+    "platformId": "meituan",
+    "apiId": "queryLabelTemplateList",
+    "payload": {
+      "platformId": "meituan",
+      "apiId": "queryLabelTemplateList",
+      "method": "POST",
+      "urlBase": "https://waimaiopen.meituan.com/api/v1/gw/health/logistics/open/queryLabelTemplateList",
+      "headerRows": [],
+      "queryRows": [
+        {
+          "fieldId": "appKey",
+          "key": "app_id",
+          "required": true,
+          "value": "test-app",
+          "enabled": true,
+          "kind": "appKey"
+        },
+        {
+          "fieldId": "timestamp",
+          "key": "timestamp",
+          "controlType": "timestamp10",
+          "autoByDefault": true,
+          "value": "1806364800",
+          "enabled": true,
+          "kind": "timestamp"
+        },
+        {
+          "fieldId": "sign",
+          "key": "sig",
+          "editable": false,
+          "value": "",
+          "enabled": true,
+          "kind": "sign"
+        },
+        {
+          "fieldId": "secret",
+          "key": "secret",
+          "required": true,
+          "ignoreByDefault": true,
+          "value": "test-secret",
+          "enabled": false,
+          "kind": "secret"
+        },
+        {
+          "fieldId": "poiCode",
+          "key": "app_poi_code",
+          "value": "",
+          "enabled": true,
+          "kind": "poiCode"
+        },
+        {
+          "fieldId": "companyCode",
+          "key": "logisticsCompanyCode",
+          "value": "",
+          "enabled": true,
+          "kind": "companyCode"
+        },
+        {
+          "fieldId": "templateId",
+          "key": "templateId",
+          "value": "",
+          "enabled": true,
+          "kind": "templateId"
+        }
+      ],
+      "body": "",
+      "contentType": "application/x-www-form-urlencoded"
+    },
+    "expectedSign": "1eafa15dc6e92cde09f11289a8b97a4c",
+    "expectedSignString": "https://waimaiopen.meituan.com/api/v1/gw/health/logistics/open/queryLabelTemplateList?app_id=test-app&app_poi_code=&logisticsCompanyCode=&templateId=&timestamp=1806364800test-secret"
+  },
+  {
+    "platformId": "meituan",
+    "apiId": "queryLabelAccountList",
+    "payload": {
+      "platformId": "meituan",
+      "apiId": "queryLabelAccountList",
+      "method": "POST",
+      "urlBase": "https://waimaiopen.meituan.com/api/v1/gw/health/logistics/open/queryLabelAccountList",
+      "headerRows": [],
+      "queryRows": [
+        {
+          "fieldId": "appKey",
+          "key": "app_id",
+          "required": true,
+          "value": "test-app",
+          "enabled": true,
+          "kind": "appKey"
+        },
+        {
+          "fieldId": "timestamp",
+          "key": "timestamp",
+          "controlType": "timestamp10",
+          "autoByDefault": true,
+          "value": "1806364800",
+          "enabled": true,
+          "kind": "timestamp"
+        },
+        {
+          "fieldId": "sign",
+          "key": "sig",
+          "editable": false,
+          "value": "",
+          "enabled": true,
+          "kind": "sign"
+        },
+        {
+          "fieldId": "secret",
+          "key": "secret",
+          "required": true,
+          "ignoreByDefault": true,
+          "value": "test-secret",
+          "enabled": false,
+          "kind": "secret"
+        },
+        {
+          "fieldId": "poiCode",
+          "key": "app_poi_code",
+          "value": "",
+          "enabled": true,
+          "kind": "poiCode"
+        },
+        {
+          "fieldId": "companyCode",
+          "key": "logisticsCompanyCode",
+          "value": "",
+          "enabled": true,
+          "kind": "companyCode"
+        },
+        {
+          "fieldId": "auditStatus",
+          "key": "auditStatus",
+          "value": "",
+          "enabled": true,
+          "kind": "auditStatus"
+        },
+        {
+          "fieldId": "validStatus",
+          "key": "validStatus",
+          "value": "",
+          "enabled": true,
+          "kind": "validStatus"
+        },
+        {
+          "fieldId": "queryBalance",
+          "key": "isQueryBalance",
+          "value": "",
+          "enabled": true,
+          "kind": "queryBalance"
+        }
+      ],
+      "body": "",
+      "contentType": "application/x-www-form-urlencoded"
+    },
+    "expectedSign": "1952dcdea2c7cba99c23549021080b42",
+    "expectedSignString": "https://waimaiopen.meituan.com/api/v1/gw/health/logistics/open/queryLabelAccountList?app_id=test-app&app_poi_code=&auditStatus=&isQueryBalance=&logisticsCompanyCode=&timestamp=1806364800&validStatus=test-secret"
+  },
+  {
+    "platformId": "meituan",
+    "apiId": "queryLogisticsCompany",
+    "payload": {
+      "platformId": "meituan",
+      "apiId": "queryLogisticsCompany",
+      "method": "POST",
+      "urlBase": "https://waimaiopen.meituan.com/api/v1/gw/health/logistics/open/queryLogisticsCompany",
+      "headerRows": [],
+      "queryRows": [
+        {
+          "fieldId": "appKey",
+          "key": "app_id",
+          "required": true,
+          "value": "test-app",
+          "enabled": true,
+          "kind": "appKey"
+        },
+        {
+          "fieldId": "timestamp",
+          "key": "timestamp",
+          "controlType": "timestamp10",
+          "autoByDefault": true,
+          "value": "1806364800",
+          "enabled": true,
+          "kind": "timestamp"
+        },
+        {
+          "fieldId": "sign",
+          "key": "sig",
+          "editable": false,
+          "value": "",
+          "enabled": true,
+          "kind": "sign"
+        },
+        {
+          "fieldId": "secret",
+          "key": "secret",
+          "required": true,
+          "ignoreByDefault": true,
+          "value": "test-secret",
+          "enabled": false,
+          "kind": "secret"
+        },
+        {
+          "fieldId": "poiCode",
+          "key": "app_poi_code",
+          "value": "",
+          "enabled": true,
+          "kind": "poiCode"
+        }
+      ],
+      "body": "",
+      "contentType": "application/x-www-form-urlencoded"
+    },
+    "expectedSign": "b4b8a90744a1d14a9cf157eb898613c2",
+    "expectedSignString": "https://waimaiopen.meituan.com/api/v1/gw/health/logistics/open/queryLogisticsCompany?app_id=test-app&app_poi_code=&timestamp=1806364800test-secret"
+  },
+  {
+    "platformId": "xiaohongshu",
+    "apiId": "queryEbillTemplates",
+    "payload": {
+      "platformId": "xiaohongshu",
+      "apiId": "queryEbillTemplates",
+      "method": "POST",
+      "urlBase": "https://ark.xiaohongshu.com/ark/open_api/v3/common_controller",
+      "headerRows": [],
+      "queryRows": [
+        {
+          "fieldId": "appKey",
+          "key": "appId",
+          "required": true,
+          "value": "test-app",
+          "enabled": true,
+          "kind": "appKey"
+        },
+        {
+          "fieldId": "token",
+          "key": "accessToken",
+          "required": true,
+          "value": "test-token 中文 &+=",
+          "enabled": true,
+          "kind": "token"
+        },
+        {
+          "fieldId": "protocolMethod",
+          "key": "method",
+          "editable": false,
+          "value": "express.queryEbillTemplates",
+          "enabled": true,
+          "kind": "protocolMethod"
+        },
+        {
+          "fieldId": "timestamp",
+          "key": "timestamp",
+          "controlType": "timestamp10",
+          "autoByDefault": true,
+          "value": "1806364800",
+          "enabled": true,
+          "kind": "timestamp"
+        },
+        {
+          "fieldId": "version",
+          "key": "version",
+          "defaultValue": "2.0",
+          "editable": false,
+          "value": "2.0",
+          "enabled": true,
+          "kind": "version"
+        },
+        {
+          "fieldId": "sign",
+          "key": "sign",
+          "editable": false,
+          "value": "",
+          "enabled": true,
+          "kind": "sign"
+        },
+        {
+          "fieldId": "secret",
+          "key": "appSecret",
+          "required": true,
+          "ignoreByDefault": true,
+          "value": "test-secret",
+          "enabled": false,
+          "kind": "secret"
+        }
+      ],
+      "body": "{\"cpCode\":\"\",\"brandCode\":\"\",\"billVersion\":\"2\"}",
+      "contentType": "application/json"
+    },
+    "expectedSign": "2e544ffeac38d2151e4349b8b491ba64",
+    "expectedSignString": "express.queryEbillTemplates?appId=test-app&timestamp=1806364800&version=2.0test-secret"
+  },
+  {
+    "platformId": "xiaohongshu",
+    "apiId": "queryEbillSubscribes",
+    "payload": {
+      "platformId": "xiaohongshu",
+      "apiId": "queryEbillSubscribes",
+      "method": "POST",
+      "urlBase": "https://ark.xiaohongshu.com/ark/open_api/v3/common_controller",
+      "headerRows": [],
+      "queryRows": [
+        {
+          "fieldId": "appKey",
+          "key": "appId",
+          "required": true,
+          "value": "test-app",
+          "enabled": true,
+          "kind": "appKey"
+        },
+        {
+          "fieldId": "token",
+          "key": "accessToken",
+          "required": true,
+          "value": "test-token 中文 &+=",
+          "enabled": true,
+          "kind": "token"
+        },
+        {
+          "fieldId": "protocolMethod",
+          "key": "method",
+          "editable": false,
+          "value": "express.queryEbillSubscribes",
+          "enabled": true,
+          "kind": "protocolMethod"
+        },
+        {
+          "fieldId": "timestamp",
+          "key": "timestamp",
+          "controlType": "timestamp10",
+          "autoByDefault": true,
+          "value": "1806364800",
+          "enabled": true,
+          "kind": "timestamp"
+        },
+        {
+          "fieldId": "version",
+          "key": "version",
+          "defaultValue": "2.0",
+          "editable": false,
+          "value": "2.0",
+          "enabled": true,
+          "kind": "version"
+        },
+        {
+          "fieldId": "sign",
+          "key": "sign",
+          "editable": false,
+          "value": "",
+          "enabled": true,
+          "kind": "sign"
+        },
+        {
+          "fieldId": "secret",
+          "key": "appSecret",
+          "required": true,
+          "ignoreByDefault": true,
+          "value": "test-secret",
+          "enabled": false,
+          "kind": "secret"
+        }
+      ],
+      "body": "{\"cpCode\":\"\",\"brandCode\":\"\",\"billVersion\":\"2\"}",
+      "contentType": "application/json"
+    },
+    "expectedSign": "58eceec7f83ef5d828c155031f027f0f",
+    "expectedSignString": "express.queryEbillSubscribes?appId=test-app&timestamp=1806364800&version=2.0test-secret"
+  },
+  {
+    "platformId": "weixin",
+    "apiId": "templateGet",
+    "payload": {
+      "platformId": "weixin",
+      "apiId": "templateGet",
+      "method": "POST",
+      "urlBase": "https://api.weixin.qq.com/channels/ec/logistics/ewaybill/biz/template/get",
+      "headerRows": [],
+      "queryRows": [
+        {
+          "fieldId": "token",
+          "key": "access_token",
+          "required": true,
+          "value": "test-token 中文 &+=",
+          "enabled": true,
+          "kind": "token"
+        }
+      ],
+      "body": "{\"delivery_id\":\"\"}",
+      "contentType": "application/json"
+    },
+    "expectedSign": "",
+    "expectedSignString": ""
+  },
+  {
+    "platformId": "weixin",
+    "apiId": "accountGet",
+    "payload": {
+      "platformId": "weixin",
+      "apiId": "accountGet",
+      "method": "POST",
+      "urlBase": "https://api.weixin.qq.com/channels/ec/logistics/ewaybill/biz/account/get",
+      "headerRows": [],
+      "queryRows": [
+        {
+          "fieldId": "token",
+          "key": "access_token",
+          "required": true,
+          "value": "test-token 中文 &+=",
+          "enabled": true,
+          "kind": "token"
+        }
+      ],
+      "body": "{\"need_balance\":true,\"limit\":100}",
+      "contentType": "application/json"
+    },
+    "expectedSign": "",
+    "expectedSignString": ""
+  },
+  {
+    "platformId": "aikucun",
+    "apiId": "templateList",
+    "payload": {
+      "platformId": "aikucun",
+      "apiId": "templateList",
+      "method": "POST",
+      "urlBase": "https://openapi.aikucun.com/route/rest",
+      "headerRows": [],
+      "queryRows": [
+        {
+          "fieldId": "appKey",
+          "key": "appid",
+          "required": true,
+          "value": "test-app",
+          "enabled": true,
+          "kind": "appKey"
+        },
+        {
+          "fieldId": "token",
+          "key": "accessToken",
+          "required": true,
+          "value": "test-token 中文 &+=",
+          "enabled": true,
+          "kind": "token"
+        },
+        {
+          "fieldId": "protocolMethod",
+          "key": "interfaceName",
+          "editable": false,
+          "value": "mengxiang.logistics.lews.templateList",
+          "enabled": true,
+          "kind": "protocolMethod"
+        },
+        {
+          "fieldId": "format",
+          "key": "format",
+          "defaultValue": "json",
+          "editable": false,
+          "value": "json",
+          "enabled": true,
+          "kind": "format"
+        },
+        {
+          "fieldId": "timestamp",
+          "key": "timestamp",
+          "controlType": "timestamp10",
+          "autoByDefault": true,
+          "value": "1806364800",
+          "enabled": true,
+          "kind": "timestamp"
+        },
+        {
+          "fieldId": "version",
+          "key": "version",
+          "defaultValue": "1.0",
+          "editable": false,
+          "value": "1.0",
+          "enabled": true,
+          "kind": "version"
+        },
+        {
+          "fieldId": "nonce",
+          "key": "noncestr",
+          "editable": false,
+          "value": "",
+          "enabled": true,
+          "kind": "nonce"
+        },
+        {
+          "fieldId": "sign",
+          "key": "sign",
+          "editable": false,
+          "value": "",
+          "enabled": true,
+          "kind": "sign"
+        },
+        {
+          "fieldId": "secret",
+          "key": "appsecret",
+          "required": true,
+          "value": "test-secret",
+          "enabled": true,
+          "kind": "secret"
+        }
+      ],
+      "body": "{\"logisticsCode\":\"\"}",
+      "contentType": "application/json"
+    },
+    "expectedSign": "085a38d770601231438260e5840509941b8a1887",
+    "expectedSignString": "accessToken=test-token 中文 &+=&appid=test-app&appsecret=test-secret&body={\"logisticsCode\":\"\"}&format=json&interfaceName=mengxiang.logistics.lews.templateList&noncestr=fixed-nonce&timestamp=1806364800&version=1.0"
+  },
+  {
+    "platformId": "aikucun",
+    "apiId": "waybillServiceApply",
+    "payload": {
+      "platformId": "aikucun",
+      "apiId": "waybillServiceApply",
+      "method": "POST",
+      "urlBase": "https://openapi.aikucun.com/route/rest",
+      "headerRows": [],
+      "queryRows": [
+        {
+          "fieldId": "appKey",
+          "key": "appid",
+          "required": true,
+          "value": "test-app",
+          "enabled": true,
+          "kind": "appKey"
+        },
+        {
+          "fieldId": "token",
+          "key": "accessToken",
+          "required": true,
+          "value": "test-token 中文 &+=",
+          "enabled": true,
+          "kind": "token"
+        },
+        {
+          "fieldId": "protocolMethod",
+          "key": "interfaceName",
+          "editable": false,
+          "value": "mengxiang.logistics.lews.waybillServiceApply",
+          "enabled": true,
+          "kind": "protocolMethod"
+        },
+        {
+          "fieldId": "format",
+          "key": "format",
+          "defaultValue": "json",
+          "editable": false,
+          "value": "json",
+          "enabled": true,
+          "kind": "format"
+        },
+        {
+          "fieldId": "timestamp",
+          "key": "timestamp",
+          "controlType": "timestamp10",
+          "autoByDefault": true,
+          "value": "1806364800",
+          "enabled": true,
+          "kind": "timestamp"
+        },
+        {
+          "fieldId": "version",
+          "key": "version",
+          "defaultValue": "1.0",
+          "editable": false,
+          "value": "1.0",
+          "enabled": true,
+          "kind": "version"
+        },
+        {
+          "fieldId": "nonce",
+          "key": "noncestr",
+          "editable": false,
+          "value": "",
+          "enabled": true,
+          "kind": "nonce"
+        },
+        {
+          "fieldId": "sign",
+          "key": "sign",
+          "editable": false,
+          "value": "",
+          "enabled": true,
+          "kind": "sign"
+        },
+        {
+          "fieldId": "secret",
+          "key": "appsecret",
+          "required": true,
+          "value": "test-secret",
+          "enabled": true,
+          "kind": "secret"
+        }
+      ],
+      "body": "{\"logisticsCode\":\"\"}",
+      "contentType": "application/json"
+    },
+    "expectedSign": "5b649402b9d847f616858c4c498735923fc6a39c",
+    "expectedSignString": "accessToken=test-token 中文 &+=&appid=test-app&appsecret=test-secret&body={\"logisticsCode\":\"\"}&format=json&interfaceName=mengxiang.logistics.lews.waybillServiceApply&noncestr=fixed-nonce&timestamp=1806364800&version=1.0"
+  },
+  {
+    "platformId": "aikucun",
+    "apiId": "customTemplateList",
+    "payload": {
+      "platformId": "aikucun",
+      "apiId": "customTemplateList",
+      "method": "POST",
+      "urlBase": "https://openapi.aikucun.com/route/rest",
+      "headerRows": [],
+      "queryRows": [
+        {
+          "fieldId": "appKey",
+          "key": "appid",
+          "required": true,
+          "value": "test-app",
+          "enabled": true,
+          "kind": "appKey"
+        },
+        {
+          "fieldId": "token",
+          "key": "accessToken",
+          "required": true,
+          "value": "test-token 中文 &+=",
+          "enabled": true,
+          "kind": "token"
+        },
+        {
+          "fieldId": "protocolMethod",
+          "key": "interfaceName",
+          "editable": false,
+          "value": "mengxiang.logistics.lews.customTemplateList",
+          "enabled": true,
+          "kind": "protocolMethod"
+        },
+        {
+          "fieldId": "format",
+          "key": "format",
+          "defaultValue": "json",
+          "editable": false,
+          "value": "json",
+          "enabled": true,
+          "kind": "format"
+        },
+        {
+          "fieldId": "timestamp",
+          "key": "timestamp",
+          "controlType": "timestamp10",
+          "autoByDefault": true,
+          "value": "1806364800",
+          "enabled": true,
+          "kind": "timestamp"
+        },
+        {
+          "fieldId": "version",
+          "key": "version",
+          "defaultValue": "1.0",
+          "editable": false,
+          "value": "1.0",
+          "enabled": true,
+          "kind": "version"
+        },
+        {
+          "fieldId": "nonce",
+          "key": "noncestr",
+          "editable": false,
+          "value": "",
+          "enabled": true,
+          "kind": "nonce"
+        },
+        {
+          "fieldId": "sign",
+          "key": "sign",
+          "editable": false,
+          "value": "",
+          "enabled": true,
+          "kind": "sign"
+        },
+        {
+          "fieldId": "secret",
+          "key": "appsecret",
+          "required": true,
+          "value": "test-secret",
+          "enabled": true,
+          "kind": "secret"
+        }
+      ],
+      "body": "{\"logisticsCode\":\"\"}",
+      "contentType": "application/json"
+    },
+    "expectedSign": "4db9c1b9460570a90dbb185c17c2bad1ff11dedf",
+    "expectedSignString": "accessToken=test-token 中文 &+=&appid=test-app&appsecret=test-secret&body={\"logisticsCode\":\"\"}&format=json&interfaceName=mengxiang.logistics.lews.customTemplateList&noncestr=fixed-nonce&timestamp=1806364800&version=1.0"
+  },
+  {
+    "platformId": "youzan",
+    "apiId": "getTemplate",
+    "payload": {
+      "platformId": "youzan",
+      "apiId": "getTemplate",
+      "method": "POST",
+      "urlBase": "https://open.youzanyun.com/api/youzan.logistics.waybill.get.template/1.0.0",
+      "headerRows": [],
+      "queryRows": [
+        {
+          "fieldId": "token",
+          "key": "access_token",
+          "required": true,
+          "value": "test-token 中文 &+=",
+          "enabled": true,
+          "kind": "token"
+        }
+      ],
+      "body": "{}",
+      "contentType": "application/json"
+    },
+    "expectedSign": "",
+    "expectedSignString": ""
+  },
+  {
+    "platformId": "youzan",
+    "apiId": "queryNetsite",
+    "payload": {
+      "platformId": "youzan",
+      "apiId": "queryNetsite",
+      "method": "POST",
+      "urlBase": "https://open.youzanyun.com/api/youzan.logistics.waybill.query.netsite/1.0.0",
+      "headerRows": [],
+      "queryRows": [
+        {
+          "fieldId": "token",
+          "key": "access_token",
+          "required": true,
+          "value": "test-token 中文 &+=",
+          "enabled": true,
+          "kind": "token"
+        }
+      ],
+      "body": "{}",
+      "contentType": "application/json"
+    },
+    "expectedSign": "",
+    "expectedSignString": ""
+  }
+]

@@ -109,6 +109,8 @@ export default {
   keywords: ['xml', '格式化', '校验', '文本'],
   fixedViewport: false,
 
+  keepAlive: true,
+
   mount(container) {
     const input = h('textarea', {
       class: 'json-editor',

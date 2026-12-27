@@ -1,0 +1,138 @@
+{
+  "id": "aikucun",
+  "name": "爱库存平台",
+  "brandMark": "AKC",
+  "auth": [
+    {
+      "fieldId": "appKey",
+      "key": "appid",
+      "required": true
+    },
+    {
+      "fieldId": "token",
+      "key": "accessToken",
+      "required": true
+    },
+    {
+      "fieldId": "secret",
+      "key": "appsecret",
+      "required": true
+    }
+  ],
+  "parameters": [
+    {
+      "fieldId": "appKey",
+      "key": "appid",
+      "required": true
+    },
+    {
+      "fieldId": "token",
+      "key": "accessToken",
+      "required": true
+    },
+    {
+      "fieldId": "protocolMethod",
+      "key": "interfaceName",
+      "editable": false
+    },
+    {
+      "fieldId": "format",
+      "key": "format",
+      "defaultValue": "json",
+      "editable": false
+    },
+    {
+      "fieldId": "timestamp",
+      "key": "timestamp",
+      "controlType": "timestamp10",
+      "autoByDefault": true
+    },
+    {
+      "fieldId": "version",
+      "key": "version",
+      "defaultValue": "1.0",
+      "editable": false
+    },
+    {
+      "fieldId": "nonce",
+      "key": "noncestr",
+      "editable": false
+    },
+    {
+      "fieldId": "sign",
+      "key": "sign",
+      "editable": false
+    },
+    {
+      "fieldId": "secret",
+      "key": "appsecret",
+      "required": true
+    }
+  ],
+  "contentType": "application/json",
+  "urlParameters": true,
+  "signatureAlgorithm": "SHA-1 · 小写十六进制",
+  "bodyLink": false,
+  "addressConfig": {
+    "schemaVersion": 1,
+    "platforms": {
+      "aikucun": {
+        "name": "爱库存平台",
+        "baseUrls": {
+          "prod": {
+            "label": "正式",
+            "url": "https://openapi.aikucun.com",
+            "production": true
+          }
+        },
+        "apis": {
+          "templateList": {
+            "name": "查询标准模板信息",
+            "apiName": "mengxiang.logistics.lews.templateList",
+            "method": "POST",
+            "suffix": "/route/rest",
+            "sample": "{\"logisticsCode\":\"\"}",
+            "docsUrl": "",
+            "requestBody": true,
+            "requestBodyRequired": true,
+            "requestBodyMode": "json",
+            "paramsLocation": "query",
+            "supportsCustomMethod": true,
+            "supportsCustomSuffix": true,
+            "parameters": []
+          },
+          "waybillServiceApply": {
+            "name": "查询商家服务申请信息",
+            "apiName": "mengxiang.logistics.lews.waybillServiceApply",
+            "method": "POST",
+            "suffix": "/route/rest",
+            "sample": "{\"logisticsCode\":\"\"}",
+            "docsUrl": "",
+            "requestBody": true,
+            "requestBodyRequired": true,
+            "requestBodyMode": "json",
+            "paramsLocation": "query",
+            "supportsCustomMethod": true,
+            "supportsCustomSuffix": true,
+            "parameters": []
+          },
+          "customTemplateList": {
+            "name": "查询自定义模板信息",
+            "apiName": "mengxiang.logistics.lews.customTemplateList",
+            "method": "POST",
+            "suffix": "/route/rest",
+            "sample": "{\"logisticsCode\":\"\"}",
+            "docsUrl": "",
+            "requestBody": true,
+            "requestBodyRequired": true,
+            "requestBodyMode": "json",
+            "paramsLocation": "query",
+            "supportsCustomMethod": true,
+            "supportsCustomSuffix": true,
+            "parameters": []
+          }
+        }
+      }
+    }
+  }
+}

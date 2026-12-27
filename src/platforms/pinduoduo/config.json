@@ -1,0 +1,144 @@
+{
+  "id": "pinduoduo",
+  "name": "拼多多平台",
+  "brandMark": "PDD",
+  "auth": [
+    {
+      "fieldId": "token",
+      "key": "access_token",
+      "required": true
+    },
+    {
+      "fieldId": "appKey",
+      "key": "client_id",
+      "required": true
+    },
+    {
+      "fieldId": "secret",
+      "key": "secret",
+      "required": true
+    }
+  ],
+  "parameters": [
+    {
+      "fieldId": "token",
+      "key": "access_token",
+      "required": true
+    },
+    {
+      "fieldId": "appKey",
+      "key": "client_id",
+      "required": true
+    },
+    {
+      "fieldId": "protocolMethod",
+      "key": "type",
+      "editable": false
+    },
+    {
+      "fieldId": "timestamp",
+      "key": "timestamp",
+      "controlType": "timestamp10",
+      "autoByDefault": true
+    },
+    {
+      "fieldId": "dataType",
+      "key": "data_type",
+      "defaultValue": "JSON",
+      "editable": false
+    },
+    {
+      "fieldId": "version",
+      "key": "version",
+      "defaultValue": "V1",
+      "editable": false
+    },
+    {
+      "fieldId": "sign",
+      "key": "sign",
+      "editable": false
+    },
+    {
+      "fieldId": "secret",
+      "key": "secret",
+      "ignoreByDefault": true,
+      "required": true
+    }
+  ],
+  "contentType": "application/json",
+  "urlParameters": true,
+  "signatureAlgorithm": "MD5 · 大写十六进制",
+  "signatureDocs": "https://open.pinduoduo.com/application/document/browse?idStr=8EC06C399636041E",
+  "addressConfig": {
+    "schemaVersion": 1,
+    "platforms": {
+      "pinduoduo": {
+        "name": "拼多多平台",
+        "baseUrls": {
+          "prod": {
+            "label": "正式",
+            "url": "https://gw-api.pinduoduo.com",
+            "production": true
+          }
+        },
+        "apis": {
+          "waybillSearch": {
+            "name": "发货地址",
+            "apiName": "pdd.waybill.search",
+            "method": "POST",
+            "suffix": "/api/router",
+            "sample": "{}",
+            "docsUrl": "",
+            "requestBody": true,
+            "requestBodyRequired": false,
+            "requestBodyMode": "json",
+            "paramsLocation": "query",
+            "supportsCustomMethod": true,
+            "supportsCustomSuffix": true,
+            "parameters": []
+          },
+          "customaresGet": {
+            "name": "自定义模板",
+            "apiName": "pdd.cloudprint.customares.get",
+            "method": "POST",
+            "suffix": "/api/router",
+            "sample": "{}",
+            "docsUrl": "",
+            "requestBody": true,
+            "requestBodyRequired": false,
+            "requestBodyMode": "json",
+            "paramsLocation": "query",
+            "supportsCustomMethod": true,
+            "supportsCustomSuffix": true,
+            "parameters": [
+              {
+                "fieldId": "templateId",
+                "key": "template_id"
+              }
+            ]
+          },
+          "stdtemplatesGet": {
+            "name": "标准模板",
+            "apiName": "pdd.cloudprint.stdtemplates.get",
+            "method": "POST",
+            "suffix": "/api/router",
+            "sample": "{}",
+            "docsUrl": "",
+            "requestBody": true,
+            "requestBodyRequired": false,
+            "requestBodyMode": "json",
+            "paramsLocation": "query",
+            "supportsCustomMethod": true,
+            "supportsCustomSuffix": true,
+            "parameters": [
+              {
+                "fieldId": "wpCode",
+                "key": "wp_code"
+              }
+            ]
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "Version": "1.0.3",
+  "UnitTests": {
+    "Passed": 194,
+    "Total": 194
+  },
+  "IpcTests": {
+    "Passed": 12,
+    "Total": 12
+  },
+  "BundledNodeTests": {
+    "Passed": 20,
+    "Total": 20
+  },
+  "Rounds": [
+    {
+      "Round": 1,
+      "Total": 462,
+      "Passed": 462,
+      "Failed": 0,
+      "FinishedAt": "2026-12-27T19:03:57.679Z"
+    },
+    {
+      "Round": 2,
+      "Total": 462,
+      "Passed": 462,
+      "Failed": 0,
+      "FinishedAt": "2026-12-27T19:05:38.233Z"
+    },
+    {
+      "Round": 3,
+      "Total": 462,
+      "Passed": 462,
+      "Failed": 0,
+      "FinishedAt": "2026-12-27T19:07:14.391Z"
+    }
+  ],
+  "SourceHashesUnchanged": true,
+  "RealJdBusinessRequestsSent": false,
+  "DependenciesAdded": false
+}

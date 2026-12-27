@@ -1,6 +1,11 @@
 import { sleep } from '../core/format.js';
 import { getVisibleTools } from '../core/registry.js';
 import { APIS, DOMAINS } from '../tools/jos-tester/apis.js';
+import { runWorkspaceSmoke } from './workspace-smoke.js';
+import { runLiquidMaterialSmoke } from './liquid-material-smoke.js';
+import { runLogisticsSmoke } from './logistics-smoke.js';
+import { runExpandedPlatformsSmoke } from './expanded-platforms-smoke.js';
+import { runCryptoSmoke } from './crypto-smoke.js';
 
 const REQUIRED_SP_API_IDS = [
   'postWaybill',
@@ -14,7 +19,7 @@ const REQUIRED_SP_API_IDS = [
  * 渲染进程冒烟测试：只在 app://bundle/index.html?smoke=1 时加载。
  * 主进程负责截图、写入 smoke-report.json 并用退出码表达结果。
  */
-export async function runSmoke({ store, router, errors, version, appInfo }) {
+export async function runSmoke({ store, router, errors, version, appInfo, glass }) {
   const results = [];
   const initialSettings = structuredClone(store.settings);
   const initialHistory = structuredClone(store.history);
@@ -621,7 +626,7 @@ export async function runSmoke({ store, router, errors, version, appInfo }) {
     const outputSurface = document.querySelector('.json-output-tree');
     const numberPrimitives = Array.from(document.querySelectorAll('.json-output-tree .json-tree__value--number .json-tree__primitive'));
     const stringPrimitive = document.querySelector('.json-output-tree .json-tree__value--string .json-tree__primitive');
-    record('JSON 输出改用浅色高对比底色', getComputedStyle(outputSurface).backgroundColor === 'rgb(238, 243, 249)' && getComputedStyle(outputSurface).backgroundColor !== 'rgb(11, 18, 32)');
+    record('JSON 输出使用选定的冰川蓝浅色底色', getComputedStyle(outputSurface).backgroundColor === 'rgb(234, 242, 253)' && getComputedStyle(outputSurface).backgroundColor !== 'rgb(11, 18, 32)');
     record('整数和浮点数同色，字符串使用低调色', numberPrimitives.length === 2 && getComputedStyle(numberPrimitives[0]).color === getComputedStyle(numberPrimitives[1]).color && getComputedStyle(numberPrimitives[0]).color !== getComputedStyle(stringPrimitive).color);
     editor.value = '{"name":"toolbox","count":2,"ok":true,"items":[null,false,{"empty":[]}]}';
     editor.dispatchEvent(new Event('input', { bubbles: true }));
@@ -869,6 +874,11 @@ export async function runSmoke({ store, router, errors, version, appInfo }) {
     record('首页最近请求', document.querySelectorAll('.activity-item').length >= 1);
     await capture('home-recent');
 
+    await runWorkspaceSmoke({ router, store, record });
+    await runLiquidMaterialSmoke({ router, store, record, glass });
+    await runLogisticsSmoke({ router, store, record });
+    await runExpandedPlatformsSmoke({ router, store, record });
+    await runCryptoSmoke({ router, record });
     record('运行时错误为零', errors.length === 0, errors.join(' | ').slice(0, 300));
     record('应用信息', Boolean(appInfo?.electron), `Electron ${appInfo?.electron || '?'}`);
   } catch (error) {

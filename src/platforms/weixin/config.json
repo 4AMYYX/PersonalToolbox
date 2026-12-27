@@ -1,0 +1,70 @@
+{
+  "id": "weixin",
+  "name": "微信平台",
+  "brandMark": "WX",
+  "auth": [
+    {
+      "fieldId": "token",
+      "key": "access_token",
+      "required": true
+    }
+  ],
+  "parameters": [
+    {
+      "fieldId": "token",
+      "key": "access_token",
+      "required": true
+    }
+  ],
+  "contentType": "application/json",
+  "urlParameters": true,
+  "signatureAlgorithm": "Access Token 授权（接口无额外签名）",
+  "signatureDocs": "https://developers.weixin.qq.com/doc/channels/API/basics/getaccesstoken.html",
+  "addressConfig": {
+    "schemaVersion": 1,
+    "platforms": {
+      "weixin": {
+        "name": "微信平台",
+        "baseUrls": {
+          "prod": {
+            "label": "正式",
+            "url": "https://api.weixin.qq.com",
+            "production": true
+          }
+        },
+        "apis": {
+          "templateGet": {
+            "name": "获取面单模板信息",
+            "apiName": "templateGet",
+            "method": "POST",
+            "suffix": "/channels/ec/logistics/ewaybill/biz/template/get",
+            "sample": "{\"delivery_id\":\"\"}",
+            "docsUrl": "",
+            "requestBody": true,
+            "requestBodyRequired": true,
+            "requestBodyMode": "json",
+            "paramsLocation": "query",
+            "supportsCustomMethod": true,
+            "supportsCustomSuffix": true,
+            "parameters": []
+          },
+          "accountGet": {
+            "name": "查询开通的网点账号信息",
+            "apiName": "accountGet",
+            "method": "POST",
+            "suffix": "/channels/ec/logistics/ewaybill/biz/account/get",
+            "sample": "{\"need_balance\":true,\"limit\":100}",
+            "docsUrl": "",
+            "requestBody": true,
+            "requestBodyRequired": true,
+            "requestBodyMode": "json",
+            "paramsLocation": "query",
+            "supportsCustomMethod": true,
+            "supportsCustomSuffix": true,
+            "parameters": []
+          }
+        }
+      }
+    }
+  }
+}

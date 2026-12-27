@@ -28,8 +28,14 @@ const api = {
     clearAll: () => invoke('data:clear'),
     dataInfo: () => invoke('data:info')
   },
+  platformState: {
+    action: (platformId, action, input) => invoke('platform-state:action', platformId, action, input)
+  },
   http: {
     request: (payload) => invoke('http:request', payload)
+  },
+  crypto: {
+    run: (action, payload) => invoke('crypto:run', action, payload)
   },
   file: {
     saveText: (options) => invoke('file:save-text', options)
@@ -49,6 +55,10 @@ const api = {
     }
   },
   smoke: {
+    glassPreferences: () => invoke('smoke:glass-preferences'),
+    glassSamples: () => invoke('smoke:glass-samples'),
+    requestTabFocusStyle: () => invoke('smoke:request-tab-focus-style'),
+    viewport: (size) => invoke('smoke:viewport', size),
     record: (results) => invoke('smoke:record', results),
     httpFixture: (fixture) => invoke('smoke:http-fixture', fixture),
     capture: (name) => invoke('smoke:capture', name),

@@ -6,7 +6,9 @@ const SOURCE_LABELS = {
   header: '请求头',
   query: 'Query 参数',
   path: '路径参数',
-  body: '请求报文'
+  body: '请求报文',
+  form: '表单参数',
+  json: 'JSON 字段'
 };
 
 function formatTime(value) {
@@ -378,11 +380,15 @@ export function createRequestDetailsDrawer({ signatureInfo = {}, historyMode = f
     paramsPanel.appendChild(h('h4', { text: 'Query 参数' }));
     if (missing('queryParams')) unavailable(paramsPanel);
     else paramsPanel.appendChild(renderTable(currentSnapshot.queryParams.map(({ key, value }) => [key, value])));
+    if (currentSnapshot.formParams?.length) {
+      paramsPanel.appendChild(h('h4', { text: '表单参数' }));
+      paramsPanel.appendChild(renderTable(currentSnapshot.formParams.map(({ key, value }) => [key, value])));
+    }
 
     const entries = currentSnapshot.sortedEntries;
     signaturePanel.append(
       h('div', { class: 'request-details__sign' },
-        h('span', { text: '算法' }), h('code', { text: signatureAlgorithm }),
+        h('span', { text: '算法' }), h('code', { text: currentSnapshot.algorithm || signatureAlgorithm }),
         h('span', { text: signatureHeader }), h('code', { class: 'request-details__sign-value', text: currentSnapshot.sign || '—' })
       ),
       h('h4', { text: '排序后的签名参数' }),

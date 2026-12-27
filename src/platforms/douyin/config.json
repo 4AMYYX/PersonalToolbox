@@ -1,0 +1,135 @@
+{
+  "id": "douyin",
+  "name": "抖音平台",
+  "brandMark": "DY",
+  "auth": [
+    {
+      "fieldId": "token",
+      "key": "access_token",
+      "required": true
+    },
+    {
+      "fieldId": "appKey",
+      "key": "app_key",
+      "required": true
+    },
+    {
+      "fieldId": "secret",
+      "key": "secret",
+      "required": true
+    }
+  ],
+  "parameters": [
+    {
+      "fieldId": "token",
+      "key": "access_token",
+      "required": true
+    },
+    {
+      "fieldId": "appKey",
+      "key": "app_key",
+      "required": true
+    },
+    {
+      "fieldId": "protocolMethod",
+      "key": "method",
+      "editable": false
+    },
+    {
+      "fieldId": "body",
+      "key": "param_json",
+      "editable": false,
+      "ignoreByDefault": false
+    },
+    {
+      "fieldId": "timestamp",
+      "key": "timestamp",
+      "controlType": "standardTimestamp",
+      "autoByDefault": true
+    },
+    {
+      "fieldId": "version",
+      "key": "v",
+      "defaultValue": "2",
+      "editable": false
+    },
+    {
+      "fieldId": "sign",
+      "key": "sign",
+      "editable": false
+    },
+    {
+      "fieldId": "secret",
+      "key": "secret",
+      "ignoreByDefault": true,
+      "required": true
+    }
+  ],
+  "contentType": "application/x-www-form-urlencoded",
+  "urlParameters": false,
+  "signatureAlgorithm": "MD5 · 小写十六进制",
+  "methodFromPath": true,
+  "bodyLink": true,
+  "addressConfig": {
+    "schemaVersion": 1,
+    "platforms": {
+      "douyin": {
+        "name": "抖音平台",
+        "baseUrls": {
+          "prod": {
+            "label": "正式",
+            "url": "https://openapi-fxg.jinritemai.com",
+            "production": true
+          }
+        },
+        "apis": {
+          "getCustomTemplateList": {
+            "name": "获取自定义区域模板",
+            "apiName": "logistics.getCustomTemplateList",
+            "method": "POST",
+            "suffix": "/logistics/getCustomTemplateList",
+            "sample": "{\"logistics_code\":\"\"}",
+            "docsUrl": "https://op.jinritemai.com/docs/api-docs/1262/476",
+            "requestBody": true,
+            "requestBodyRequired": true,
+            "requestBodyMode": "json",
+            "paramsLocation": "body",
+            "supportsCustomMethod": true,
+            "supportsCustomSuffix": true,
+            "parameters": []
+          },
+          "templateList": {
+            "name": "获取标准模板",
+            "apiName": "logistics.templateList",
+            "method": "POST",
+            "suffix": "/logistics/templateList",
+            "sample": "{}",
+            "docsUrl": "",
+            "requestBody": true,
+            "requestBodyRequired": true,
+            "requestBodyMode": "json",
+            "paramsLocation": "body",
+            "supportsCustomMethod": true,
+            "supportsCustomSuffix": true,
+            "parameters": []
+          },
+          "listShopNetsite": {
+            "name": "发货地址",
+            "apiName": "logistics.listShopNetsite",
+            "method": "POST",
+            "suffix": "/logistics/listShopNetsite",
+            "sample": "{\"logistics_code\":\"\"}",
+            "docsUrl": "",
+            "requestBody": true,
+            "requestBodyRequired": true,
+            "requestBodyMode": "json",
+            "paramsLocation": "body",
+            "supportsCustomMethod": true,
+            "supportsCustomSuffix": true,
+            "parameters": []
+          }
+        }
+      }
+    }
+  }
+}

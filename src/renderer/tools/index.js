@@ -1,12 +1,22 @@
 import { registerTool } from '../core/registry.js';
 import home from './home/index.js';
 import josTester from './jos-tester/manifest.js';
+import logisticsCloud from './jd-logistics-cloud/manifest.js';
+import douyin from './douyin/manifest.js';
+import pinduoduo from './pinduoduo/manifest.js';
+import cainiao from './cainiao/manifest.js';
+import meituan from './meituan/manifest.js';
+import xiaohongshu from './xiaohongshu/manifest.js';
+import weixin from './weixin/manifest.js';
+import aikucun from './aikucun/manifest.js';
+import youzan from './youzan/manifest.js';
 import jsonTool from './json-tool/index.js';
 import xmlTool from './xml-tool/index.js';
+import { encryptTool, decryptTool } from './crypto-tool/index.js';
 import settings from './settings/index.js';
 import about from './about/index.js';
 
-const TOOLS = [home, josTester, jsonTool, xmlTool, settings, about];
+const TOOLS = [home, josTester, logisticsCloud, douyin, pinduoduo, cainiao, meituan, xiaohongshu, weixin, aikucun, youzan, jsonTool, xmlTool, encryptTool, decryptTool, settings, about];
 
 for (const tool of TOOLS) {
   registerTool(tool);

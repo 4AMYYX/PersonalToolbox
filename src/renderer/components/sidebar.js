@@ -38,7 +38,7 @@ export function createSidebar({ container, groups, version, onSearch }) {
             ? h('span', { class: 'nav-item__jd-icon', 'aria-hidden': 'true', text: 'JD' })
             : icon(tool.icon, 18),
           h('span', { class: 'nav-item__label', text: tool.title }),
-          tool.shortcut ? h('kbd', { class: 'nav-item__kbd', text: String(tool.shortcut) }) : null
+          tool.shortcut ? h('kbd', { class: 'nav-item__kbd', text: String(tool.shortcut), title: tool.shortcutLabel || '' }) : null
         );
         section.appendChild(link);
       }

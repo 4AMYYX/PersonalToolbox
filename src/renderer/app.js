@@ -11,6 +11,7 @@ import { logoMark } from './core/icons.js';
 import { initInputContextActions } from './core/input-context.js';
 import { confirmDialog } from './core/modal.js';
 import { toast } from './core/toast.js';
+import { initLiquidGlass } from './core/liquid-glass.js';
 
 const rendererErrors = [];
 
@@ -58,6 +59,7 @@ async function boot() {
   }
   initTheme();
   initInputContextActions();
+  const glass = initLiquidGlass();
 
   let router = null;
   let palette = null;
@@ -127,7 +129,8 @@ async function boot() {
     errors: rendererErrors,
     version: store.version,
     appInfo: store.appInfo,
-    getToolGroups
+    getToolGroups,
+    glass
   };
 
   document.body.classList.add('is-ready');
@@ -138,6 +141,39 @@ async function boot() {
   });
 
   if (new URLSearchParams(location.search).has('smoke')) {
+    if (new URLSearchParams(location.search).has('expanded')) {
+      const results = [];
+      const record = (name, ok, detail = '') => results.push({ name, ok: Boolean(ok), detail: String(detail) });
+      try {
+        const { runExpandedPlatformsSmoke } = await import('./dev/expanded-platforms-smoke.js');
+        await runExpandedPlatformsSmoke({ ...window.__toolboxDebug, record });
+        record('运行时错误为零', rendererErrors.length === 0, rendererErrors.join('\n'));
+      } catch (error) { record('平台扩展专项异常', false, error?.stack || error); }
+      await window.toolbox.smoke.done({ results, version: store.version });
+      return;
+    }
+    if (new URLSearchParams(location.search).has('logistics')) {
+      const results = [];
+      const record = (name, ok, detail = '') => results.push({ name, ok: Boolean(ok), detail: String(detail) });
+      try {
+        const { runLogisticsSmoke } = await import('./dev/logistics-smoke.js');
+        await runLogisticsSmoke({ ...window.__toolboxDebug, record });
+        record('运行时错误为零', rendererErrors.length === 0, rendererErrors.join('\n'));
+      } catch (error) { record('物流云专项异常', false, error?.stack || error); }
+      await window.toolbox.smoke.done({ results, version: store.version });
+      return;
+    }
+    if (new URLSearchParams(location.search).has('material')) {
+      const results = [];
+      const record = (name, ok, detail = '') => results.push({ name, ok: Boolean(ok), detail: String(detail) });
+      try {
+        const { runLiquidMaterialSmoke } = await import('./dev/liquid-material-smoke.js');
+        await runLiquidMaterialSmoke({ ...window.__toolboxDebug, record });
+        record('运行时错误为零', rendererErrors.length === 0, rendererErrors.join('\n'));
+      } catch (error) { record('材质专项异常', false, error?.stack || error); }
+      await window.toolbox.smoke.done({ results, version: store.version });
+      return;
+    }
     const { runJdRegressionSmoke } = await import('./dev/jd-regression-smoke.js');
     await runJdRegressionSmoke(window.__toolboxDebug);
     const { runSmoke } = await import('./dev/smoke.js');

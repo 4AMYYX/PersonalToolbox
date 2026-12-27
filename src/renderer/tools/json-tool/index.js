@@ -39,6 +39,8 @@ export default {
   keywords: ['json', '格式化', '校验', '文本'],
   fixedViewport: false,
 
+  keepAlive: true,
+
   mount(container) {
     const input = h('textarea', {
       class: 'json-editor',
@@ -360,6 +362,7 @@ export default {
       if (!contextMenu.hidden && !contextMenu.contains(event.target)) closeKeyMenu();
     };
     const onDocumentKeyDown = (event) => {
+      if (!page.isConnected) return;
       if (event.key === 'Escape' && !contextMenu.hidden) closeKeyMenu();
     };
     outputTree.addEventListener('contextmenu', onTreeContextMenu);

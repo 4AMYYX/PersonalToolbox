@@ -234,6 +234,7 @@ export function createPageSearchController(root, bar) {
   observer.observe(root, { subtree: true, childList: true, characterData: true });
 
   function onKeyDown(event) {
+    if (!root.isConnected) return;
     if (event.defaultPrevented || !((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'f')) return;
     if (document.querySelector('[data-testid="jos-request-details"].is-open, .modal-overlay.is-open')) return;
     event.preventDefault();

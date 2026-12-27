@@ -1,0 +1,9 @@
+{
+  "RestartedAt": "2026-12-28T03:08:06.6771466+08:00",
+  "PreviousProcessId": 23004,
+  "ProcessId": 14956,
+  "MainWindowTitle": "个人工具箱 v1.0.3",
+  "Responding": true,
+  "LaunchMethod": "CLI Start-Process electron.exe .",
+  "ComputerUse": false
+}

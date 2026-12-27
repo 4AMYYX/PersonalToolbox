@@ -1,7 +1,21 @@
 import { prepareJdRequest } from '../../platforms/jd-sp-api/main/signer.js';
+import { prepareLogisticsRequest } from '../../platforms/jd-logistics-cloud/main/signer.js';
+import { prepareDouyinRequest } from '../../platforms/douyin/main/signer.js';
+import { preparePinduoduoRequest } from '../../platforms/pinduoduo/main/signer.js';
+import { prepareCainiaoRequest } from '../../platforms/cainiao/main/signer.js';
+import { prepareMeituanRequest } from '../../platforms/meituan/main/signer.js';
+import { prepareXiaohongshuRequest } from '../../platforms/xiaohongshu/main/signer.js';
+import { prepareWeixinRequest } from '../../platforms/weixin/main/signer.js';
+import { prepareAikucunRequest } from '../../platforms/aikucun/main/signer.js';
+import { prepareYouzanRequest } from '../../platforms/youzan/main/signer.js';
 
 const SIGNERS = new Map([
-  ['jd-sp-api', prepareJdRequest]
+  ['jd-sp-api', prepareJdRequest],
+  ['jd-logistics-cloud', prepareLogisticsRequest],
+  ['douyin', prepareDouyinRequest], ['pinduoduo', preparePinduoduoRequest],
+  ['cainiao', prepareCainiaoRequest], ['meituan', prepareMeituanRequest],
+  ['xiaohongshu', prepareXiaohongshuRequest], ['weixin', prepareWeixinRequest],
+  ['aikucun', prepareAikucunRequest], ['youzan', prepareYouzanRequest]
 ]);
 
 export function getPlatformSigner(platformId) {

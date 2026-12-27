@@ -1,0 +1,135 @@
+{
+  "id": "cainiao",
+  "name": "菜鸟平台",
+  "brandMark": "CN",
+  "auth": [
+    {
+      "fieldId": "appKey",
+      "key": "app_key",
+      "required": true
+    },
+    {
+      "fieldId": "token",
+      "key": "session",
+      "required": true
+    },
+    {
+      "fieldId": "secret",
+      "key": "secret",
+      "required": true
+    }
+  ],
+  "parameters": [
+    {
+      "fieldId": "appKey",
+      "key": "app_key",
+      "required": true
+    },
+    {
+      "fieldId": "token",
+      "key": "session",
+      "required": true
+    },
+    {
+      "fieldId": "protocolMethod",
+      "key": "method",
+      "editable": false
+    },
+    {
+      "fieldId": "timestamp",
+      "key": "timestamp",
+      "controlType": "standardTimestamp",
+      "autoByDefault": true
+    },
+    {
+      "fieldId": "version",
+      "key": "v",
+      "defaultValue": "2.0",
+      "editable": false
+    },
+    {
+      "fieldId": "signMethod",
+      "key": "sign_method",
+      "defaultValue": "md5",
+      "editable": false
+    },
+    {
+      "fieldId": "format",
+      "key": "format",
+      "defaultValue": "json",
+      "editable": false
+    },
+    {
+      "fieldId": "simplify",
+      "key": "simplify",
+      "defaultValue": "true"
+    },
+    {
+      "fieldId": "sign",
+      "key": "sign",
+      "editable": false
+    },
+    {
+      "fieldId": "secret",
+      "key": "secret",
+      "ignoreByDefault": true,
+      "required": true
+    }
+  ],
+  "contentType": "application/json",
+  "urlParameters": true,
+  "signatureAlgorithm": "MD5 · 大写十六进制",
+  "signatureDocs": "https://open.taobao.com/doc.htm?docId=101617&docType=1",
+  "addressConfig": {
+    "schemaVersion": 1,
+    "platforms": {
+      "cainiao": {
+        "name": "菜鸟平台",
+        "baseUrls": {
+          "prod": {
+            "label": "正式",
+            "url": "https://eco.taobao.com",
+            "production": true
+          }
+        },
+        "apis": {
+          "stdtemplatesGet": {
+            "name": "获取模板",
+            "apiName": "cainiao.cloudprint.stdtemplates.get",
+            "method": "POST",
+            "suffix": "/router/rest",
+            "sample": "{}",
+            "docsUrl": "",
+            "requestBody": true,
+            "requestBodyRequired": false,
+            "requestBodyMode": "json",
+            "paramsLocation": "query",
+            "supportsCustomMethod": true,
+            "supportsCustomSuffix": true,
+            "parameters": []
+          },
+          "waybillSearch": {
+            "name": "发货地址",
+            "apiName": "cainiao.waybill.ii.search",
+            "method": "POST",
+            "suffix": "/router/rest",
+            "sample": "{}",
+            "docsUrl": "",
+            "requestBody": true,
+            "requestBodyRequired": false,
+            "requestBodyMode": "json",
+            "paramsLocation": "query",
+            "supportsCustomMethod": true,
+            "supportsCustomSuffix": true,
+            "parameters": [
+              {
+                "fieldId": "cpCode",
+                "key": "cp_code"
+              }
+            ]
+          }
+        }
+      }
+    }
+  }
+}

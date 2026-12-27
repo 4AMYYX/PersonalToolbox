@@ -1,4 +1,4 @@
-import { mountJosTester } from './view.js';
+import { mountRequestWorkspace } from './workspace.js';
 
 export default {
   id: 'jos-tester',
@@ -9,5 +9,6 @@ export default {
   shortcut: 2,
   description: '京东 SP-API 平台通用请求调试，支持接口选择、签名和预发环境验证',
   keywords: ['京东', 'jd', 'jos', 'sp-api', 'SP平台', '运单', '接口', '签名', 'waybill'],
-  mount: mountJosTester
+  keepAlive: true,
+  mount: mountRequestWorkspace
 };

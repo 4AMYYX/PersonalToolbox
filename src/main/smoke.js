@@ -8,6 +8,10 @@ import { configureSmokeHttpFixture } from './smoke-http-fixture.js';
  * 渲染进程负责驱动界面并上报结果，主进程负责截图、落盘、退出码。
  */
 export function runSmoke(win) {
+  win.webContents.on('console-message', (_event, ...args) => {
+    const details = args[0] && typeof args[0] === 'object' ? args[0] : { level: args[0], message: args[1] };
+    if (details.level === 'error' || Number(details.level) >= 2) console.error('[smoke renderer]', details.message);
+  });
   const captures = [];
   let extraResults = [];
   const outputArgument = process.argv.find((argument) => argument.startsWith('--smoke-output-dir='));
@@ -21,19 +25,93 @@ export function runSmoke(win) {
     app.exit(2);
   }, 240_000);
 
+  ipcMain.handle('smoke:viewport', (_event, size) => {
+    const width = Number(size?.width);
+    const height = Number(size?.height);
+    if (!Number.isInteger(width) || !Number.isInteger(height) || width < 1120 || width > 2560 || height < 650 || height > 1600) throw new Error('冒烟窗口尺寸无效');
+    win.setContentSize(width, height);
+    return true;
+  });
+
+  // Hidden test windows cannot reliably enter keyboard focus-visible modality.
+  // Force only this CSS pseudo state through Chromium, without focusing the OS window.
+  ipcMain.handle('smoke:request-tab-focus-style', async () => {
+    const debuggerApi = win.webContents.debugger;
+    debuggerApi.attach('1.3');
+    try {
+      await debuggerApi.sendCommand('DOM.enable');
+      await debuggerApi.sendCommand('CSS.enable');
+      const { root } = await debuggerApi.sendCommand('DOM.getDocument');
+      const { nodeId } = await debuggerApi.sendCommand('DOM.querySelector', { nodeId: root.nodeId, selector: '.request-tab[aria-selected="true"]' });
+      await debuggerApi.sendCommand('CSS.forcePseudoState', { nodeId, forcedPseudoClasses: ['focus-visible'] });
+      return await win.webContents.executeJavaScript(`(() => {
+        const tab = document.querySelector('.request-tab[aria-selected="true"]');
+        const inner = getComputedStyle(tab), group = getComputedStyle(tab.parentElement);
+        return { focused: document.activeElement === tab, innerOutline: inner.outlineStyle, groupOutline: group.outlineStyle, offset: group.outlineOffset };
+      })()`);
+    } finally { debuggerApi.detach(); }
+  });
+
   ipcMain.handle('smoke:http-fixture', (_event, fixture) => {
     configureSmokeHttpFixture(fixture);
     return true;
   });
 
+  ipcMain.handle('smoke:glass-preferences', async () => {
+    const debuggerApi = win.webContents.debugger;
+    debuggerApi.attach('1.3');
+    const read = () => win.webContents.executeJavaScript(`(() => {
+      const style = getComputedStyle(document.querySelector('.sidebar'));
+      return { effects: document.documentElement.dataset.glassEffects, filter: style.backdropFilter,
+        background: style.backgroundColor, pageBackground: getComputedStyle(document.body).background };
+    })()`);
+    try {
+      const before = await read();
+      await debuggerApi.sendCommand('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-transparency', value: 'reduce' }] });
+      await new Promise((resolve) => setTimeout(resolve, 220));
+      const reduced = await read();
+      await debuggerApi.sendCommand('Emulation.setEmulatedMedia', { features: [] });
+      await new Promise((resolve) => setTimeout(resolve, 220));
+      return { before, reduced, restored: await read() };
+    } finally { debuggerApi.detach(); }
+  });
+
+  ipcMain.handle('smoke:glass-samples', async () => {
+    const reveal = !win.isVisible();
+    if (reveal) win.showInactive();
+    try {
+      await new Promise((resolve) => setTimeout(resolve, 120));
+      const bounds = await win.webContents.executeJavaScript(`new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(() => {
+        const r = document.getElementById('glass-optics-pane').getBoundingClientRect();
+        resolve({ x: r.x, y: r.y, width: r.width, height: r.height, viewportWidth: innerWidth, viewportHeight: innerHeight });
+      })))`);
+      const image = await win.capturePage(undefined, { stayHidden: true, stayAwake: true });
+      const normalized = image.resize({ width: bounds.viewportWidth, height: bounds.viewportHeight });
+      const pixels = normalized.toBitmap({ scaleFactor: 1 });
+      const stride = bounds.viewportWidth;
+      const rim = [], centre = [];
+      for (let y = 3; y < bounds.height - 3; y += 2) {
+        for (let x = 3; x < bounds.width - 3; x += 2) {
+          const edge = x < 18 || y < 18 || x >= bounds.width - 18 || y >= bounds.height - 18;
+          const middle = x > bounds.width / 3 && x < bounds.width * 2 / 3 && y > bounds.height / 3 && y < bounds.height * 2 / 3;
+          if (!edge && !middle) continue;
+          const index = (Math.round(bounds.y + y) * stride + Math.round(bounds.x + x)) * 4;
+          (edge ? rim : centre).push(pixels[index], pixels[index + 1], pixels[index + 2]);
+        }
+      }
+      return { rim, centre };
+    } finally { if (reveal) win.hide(); }
+  });
+
   ipcMain.handle('smoke:capture', async (_event, name) => {
     const safeName = String(name || 'shot').replace(/[^a-z0-9_-]/gi, '-');
-    const revealForCapture = safeName === 'xml-tool' && !win.isVisible();
+    const revealForCapture = (safeName === 'xml-tool' || safeName.startsWith('glass-')) && !win.isVisible();
     if (revealForCapture) {
       win.showInactive();
       await new Promise((resolve) => setTimeout(resolve, 180));
     }
-    const image = await win.capturePage();
+    await win.webContents.executeJavaScript('new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)))');
+    const image = await win.capturePage(undefined, { stayHidden: true, stayAwake: true });
     if (revealForCapture) win.hide();
     const file = path.join(screenshotsDir, `${safeName}.png`);
     fs.writeFileSync(file, image.toPNG());

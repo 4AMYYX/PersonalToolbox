@@ -1,0 +1,8 @@
+/* Platform-only layout; the existing SP-API/JSON/XML views stay unchanged. */
+.view[data-tool="jd-logistics-cloud"] { overflow: hidden; }
+.view[data-tool="jd-logistics-cloud"] .tool-root { height: 100%; }
+.view:has(.request-workspace) { overflow: hidden; }
+.view:has(.request-workspace) .tool-root { height: 100%; }
+.jos-page[data-platform-id="jd-logistics-cloud"] .jos-params-section--query .jos-params-table-wrap {
+  max-height: none;
+}

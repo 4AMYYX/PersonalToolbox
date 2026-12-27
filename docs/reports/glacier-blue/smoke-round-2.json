@@ -1,0 +1,2062 @@
+{
+  "passed": 401,
+  "failed": 0,
+  "total": 401,
+  "version": "1.0.3",
+  "results": [
+    {
+      "name": "JD回归 · light 响应空状态与JSON工具输出空状态同底色",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "JD回归 · light 响应JSON背景和正文与JSON工具一致",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "JD回归 · light 响应JSON字体字号行距和缩进与JSON工具一致",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "JD回归 · light 响应JSON所有类型颜色与JSON工具一致",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "JD回归 · light 响应整数浮点数同色且字符串为不同颜色",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "JD回归 · light 响应折叠按钮和层级引导线与JSON工具一致",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "JD回归 · light 同步样式后折叠不改变原文或复制内容",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "JD回归 · light 压缩响应沿用同一配色且复制内容正确",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "JD回归 · light 响应头切换及配色保留",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "JD回归 · light 非JSON响应正常显示且使用同一背景",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "JD回归 · light 复制响应与新增展开入口可用",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "JD回归 · dark 响应空状态与JSON工具输出空状态同底色",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "JD回归 · dark 响应JSON背景和正文与JSON工具一致",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "JD回归 · dark 响应JSON字体字号行距和缩进与JSON工具一致",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "JD回归 · dark 响应JSON所有类型颜色与JSON工具一致",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "JD回归 · dark 响应整数浮点数同色且字符串为不同颜色",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "JD回归 · dark 响应折叠按钮和层级引导线与JSON工具一致",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "JD回归 · dark 同步样式后折叠不改变原文或复制内容",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "JD回归 · dark 压缩响应沿用同一配色且复制内容正确",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "JD回归 · dark 响应头切换及配色保留",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "JD回归 · dark 非JSON响应正常显示且使用同一背景",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "JD回归 · dark 复制响应与新增展开入口可用",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "JD回归 · 请求响应标题下载按钮均替换为JSON工具同款展开图标",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "JD回归 · 请求与响应展开图标实际渲染尺寸均为15像素",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "JD回归 · 响应标题变窄时展开按钮和图标不缩小",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "JD回归 · 空响应也能展开并覆盖JSON工具相同内容区域",
+      "ok": true,
+      "detail": "{\"actual\":{\"left\":244,\"top\":70,\"width\":1023,\"height\":601},\"expected\":{\"left\":244,\"top\":70,\"width\":1023,\"height\":601}}"
+    },
+    {
+      "name": "JD回归 · 响应展开后隐藏页面标题地址参数及请求面板",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "JD回归 · 响应展开图标切换为还原图标并标记展开状态",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "JD回归 · 响应还原图标与请求展开图标保持相同尺寸",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "JD回归 · 响应还原后恢复并排布局和页面控件",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "JD回归 · 请求报文展开覆盖全页且另一面板与地址区隐藏",
+      "ok": true,
+      "detail": "{\"actual\":{\"left\":244,\"top\":70,\"width\":1023,\"height\":601},\"expected\":{\"left\":244,\"top\":70,\"width\":1023,\"height\":601}}"
+    },
+    {
+      "name": "JD回归 · 请求展开保留同一个编辑器及原文和选择区间",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "JD回归 · 请求展开后标题保留编辑操作并提供还原图标",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "JD回归 · 展开状态可编辑请求且复制使用新内容",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "JD回归 · 请求还原后保留编辑内容并恢复滚动位置",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "JD回归 · 响应展开不重建JSON树并保留节点折叠状态",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "JD回归 · 响应展开不改变原始响应或复制内容",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "JD回归 · 响应展开时可正常切换响应头",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "JD回归 · Esc可还原响应且保留当前响应头标签",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "JD回归 · 非JSON响应也可展开且保留文本内容",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "JD回归 · 展开响应仍可打开页面搜索",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "JD回归 · 搜索框Esc优先关闭搜索而不还原面板",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "JD回归 · 关闭搜索后Esc正常还原面板",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "JD回归 · 弹框打开时Esc只关闭弹框不还原请求面板",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "JD回归 · 反复展开还原后两侧内容保持不变",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "JD回归 · 展开中切换工具不会影响JSON工具布局",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "JD回归 · 重新打开京东页面回到正常布局",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "JD回归 · 请求详情占窗口右侧四分之三",
+      "ok": true,
+      "detail": "{\"width\":950.25,\"viewport\":1267,\"right\":\"0px\"}"
+    },
+    {
+      "name": "JD回归 · 更新运单位于打印数据与签约网点之间",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "JD回归 · 默认PATCH与可见花括号模板",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "JD回归 · 旧本地配置和旧报文草稿在选择更新运单后清空",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "JD回归 · 首排后缀与第二排地址均显示可读占位符",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "JD回归 · 粘贴正式环境编码地址后首排后缀恢复花括号",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "JD回归 · 切换环境后两排占位符保持一致",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "JD回归 · 切换接口恢复草稿后后缀无URL编码",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "JD回归 · 首排直接输入编码占位符也统一显示",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "JD回归 · 地址同步后首排后缀可读 原始输入",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "JD回归 · 未填写路径参数打开填写框 原始占位符",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "JD回归 · 填写框打开期间重复发送不叠加弹框",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "JD回归 · 空值应用显示行内错误且不发送不改地址",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "JD回归 · 取消填写不改变当前地址",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "JD回归 · 地址同步后首排后缀可读 编码输入",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "JD回归 · 未填写路径参数打开填写框 编码占位符",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "JD回归 · 填写框打开期间重复发送不叠加弹框",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "JD回归 · 空值应用显示行内错误且不发送不改地址",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "JD回归 · 取消填写不改变当前地址",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "JD回归 · 未填写路径参数打开填写框 空值",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "JD回归 · 填写框打开期间重复发送不叠加弹框",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "JD回归 · 空值应用显示行内错误且不发送不改地址",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "JD回归 · 取消填写不改变当前地址",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "JD回归 · 输入框拒绝仍含花括号的值",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "JD回归 · 应用参数自动补全两排地址并保留Query，等待用户核对发送",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "JD回归 · 填写真实运单号后两排地址同步",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "JD回归 · 路径参数来自发送时地址且纳入签名",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "JD回归 · 发送期间编辑不污染历史请求",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "JD回归 · 发送后编辑请求不再显示上一条请求的响应提示",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "JD回归 · 完整保存Query、请求头、响应头与响应原文",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "JD回归 · 历史请求详情同样占右侧四分之三",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "JD回归 · 点击历史主动打开只读详情并读取磁盘快照",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "JD回归 · 历史详情包含路径参数、签名来源与响应头",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "JD回归 · 查看历史不回填当前界面",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "JD回归 · 历史详情搜索保留可用",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "JD回归 · 网络失败保留请求、状态0和错误信息",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "JD回归 · 业务错误响应保留原文",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "JD回归 · 清空接口再选更新运单后两排恢复带括号模板",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "JD回归 · 重新选择更新运单清空请求体且不新增历史",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "JD回归 · 更新运单旧报文草稿已被空字符串覆盖保存",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "JD回归 · 重新选择后持久化草稿后缀恢复模板",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "JD回归 · 恢复模板后发送重新要求填写空的waybillCode",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "JD回归 · 经其他接口返回更新运单也清除已填路径值",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "JD回归 · 示例空对象也不会在切回更新运单后恢复",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "JD回归 · 更新运单重置按钮同样清空报文与保存草稿",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "JD回归 · 其他POST接口仍保留自己的请求报文草稿",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "JD回归 · 无动态参数的老接口仍正常恢复自定义地址草稿",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "JD回归 · 老接口UI发送 postWaybill",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "JD回归 · 老接口UI发送 batchPostWaybillPrintData",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "JD回归 · 老接口UI发送 listContractCarrierOutlets",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "JD回归 · 老接口UI发送 listCarriers",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "JD回归 · 老接口UI发送 listPrintTemplates",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "JD回归 · 多个路径参数逐行显示且回显已经填写的值",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "JD回归 · 新增任意配置接口复用多参数提取与签名",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "JD回归 · 通用地址从原始占位符提取任意字段名",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "JD回归 · 通用地址应用后仍保留模板字段名并签署实际值",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "JD回归 · 多个动态路径参数在重新选择后全部恢复模板",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "JD回归 · 多参数接口重选后输入框均为空",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "JD回归 · 旧记录及已删除接口仍可查看，缺失内容显示未记录",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "JD回归 · 清空历史不修改当前请求地址和报文",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "版本号已注入",
+      "ok": true,
+      "detail": "1.0.3"
+    },
+    {
+      "name": "工具注册表可用",
+      "ok": true,
+      "detail": "5 个可见工具"
+    },
+    {
+      "name": "侧栏菜单渲染",
+      "ok": true,
+      "detail": "5 个菜单项"
+    },
+    {
+      "name": "首页路由",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "首页工具卡片",
+      "ok": true,
+      "detail": "4 张"
+    },
+    {
+      "name": "首页顶部显示重启客户端按钮",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "点击重启按钮先请求确认",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "取消确认后客户端保持运行",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "京东 SP-API 平台挂载",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "京东 SP-API 主界面保留重启按钮",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "授权按钮位于请求参数与报文之间并左对齐",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Content-Type 卡片纵向排列并占一半宽度",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "请求地址卡片统一包含接口行和实际地址行",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "请求地址卡片固定在滚动区外",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "地址栏不显示独立 cURL 按钮",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "cURL 查看和复制入口位于请求详情",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "参数表标题加粗，参数名和值统一使用 Arial 并加大加粗",
+      "ok": true,
+      "detail": "{\"headerWeight\":\"700\",\"name\":{\"family\":\"Arial, \\\"Microsoft YaHei UI\\\", sans-serif\",\"size\":\"11.5px\",\"weight\":\"700\"},\"value\":{\"family\":\"Arial, \\\"Microsoft YaHei UI\\\", sans-serif\",\"size\":\"12.5px\",\"weight\":\"700\"},\"readOnlySignMethod\":{\"family\":\"Arial, \\\"Microsoft YaHei UI\\\", sans-serif\",\"size\":\"12.5px\",\"weight\":\"700\"},\"readOnlyJosContentType\":{\"family\":\"Arial, \\\"Microsoft YaHei UI\\\", sans-serif\",\"size\":\"12.5px\",\"weight\":\"700\"},\"queryKey\":{\"family\":\"Arial, \\\"Microsoft YaHei UI\\\", sans-serif\",\"size\":\"12.5px\",\"weight\":\"700\"},\"queryValue\":{\"family\":\"Arial, \\\"Microsoft YaHei UI\\\", sans-serif\",\"size\":\"12.5px\",\"weight\":\"700\"}}"
+    },
+    {
+      "name": "字体样例入口和预览弹框已移除",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "请求头默认完整显示8行",
+      "ok": true,
+      "detail": "8 行 / 350px 可视高度"
+    },
+    {
+      "name": "请求头操作按钮位于卡片底部右侧",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "请求参数操作按钮位于卡片底部右侧",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "已移除指定的辅助提示文案",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "请求头和参数输入框/下拉框从参数值列左边界对齐",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "请求报文标题下载入口已替换为展开按钮",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "SP-API 接口目录",
+      "ok": true,
+      "detail": "6 个已注册接口"
+    },
+    {
+      "name": "接口默认空选择",
+      "ok": true,
+      "detail": "空"
+    },
+    {
+      "name": "已选择有效环境",
+      "ok": true,
+      "detail": "pre"
+    },
+    {
+      "name": "请求后缀默认为空",
+      "ok": true,
+      "detail": "空"
+    },
+    {
+      "name": "空后缀地址预览",
+      "ok": true,
+      "detail": "https://api-cn-pre.jd.com/rest"
+    },
+    {
+      "name": "Accept 不显示为可编辑参数",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Accept 仍用于实际请求且不进入签名字段",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "接口路径填写后地址精确匹配",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "空 Query 默认显示无提示文字的空白 Key-Value 行",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "填充示例报文",
+      "ok": true,
+      "detail": "905 字符"
+    },
+    {
+      "name": "主界面搜索默认隐藏",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "主界面 Ctrl+F 打开搜索栏",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "主界面搜索可定位请求报文且不抢搜索焦点",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "命中请求地址后仍可继续输入搜索词",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Esc 关闭主界面搜索并清除选中标记",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "请求报文标题与编辑区",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "请求复制跟随格式化显示",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "请求复制跟随压缩且保留完整报文",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "请求详情抽屉打开",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "发送前签名提示为验签发送后生成",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "系统请求头参数行",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "App-Secret 默认忽略发送",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "自动时间戳行可见",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "发送前详情为空",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "发送前详情中的 cURL 无命令",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "请求详情抽屉关闭",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "发送前详情不生成签名",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "新增请求头名称和值输入框不显示占位提示",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "自定义请求头新增与编辑",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "超过8行后请求头列表出现内部滚动",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "自定义请求头可调整顺序且系统头固定",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "请求头可删除选中行",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "请求头重置只清空授权字段和自定义头值",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Query 参数拼接并编码",
+      "ok": true,
+      "detail": "https://api-cn-pre.jd.com/rest/sp-order/v0/waybills?scopeSet=consignee+info"
+    },
+    {
+      "name": "请求头跨接口共享",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "切换接口按配置重建默认 Query",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Query 重置移除自定义行并恢复接口默认参数",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "切回无默认参数接口显示空白占位行",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "无默认 Query 的接口重置后保留空白占位行",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "地址 Query 导入时替换旧行",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "地址重复 Query Key 会报错",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "自定义请求头和 Query 草稿不写本机设置",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "删除全部 Query 后保留不发送占位行",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "发送快照包含验签结果与 Accept",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "请求详情 cURL 复用最近一次发送快照且提供复制",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "请求详情显示实际请求地址且位于请求头之前",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "请求详情展示发送头、参数和签名",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "请求详情按要求显示明文 App-Secret",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "请求详情打开时 Ctrl+F 显示搜索栏",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "搜索跨区域高亮并显示命中总数",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Enter 定位下一个命中",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Shift+Enter 返回上一个命中且不改签名原文",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "搜索可命中并自动展开原先折叠的 cURL 区域",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Escape 先关闭搜索而保留详情抽屉",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "授权历史保存完整三项凭证",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "配置授权字段变化后保存为新组合",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "配置授权字段完全相同时不重复保存",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "历史授权树展示平台与请求头",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "选择历史授权回填原始三项",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "地址预览",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "响应渲染与错误条",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "响应状态码",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "主界面搜索可定位响应 JSON 结构内容",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "JSON 响应默认显示结构且全部展开",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "响应复制默认输出完整格式化文本",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "响应格式化启用折叠树",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "格式化显示不改写原始响应",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "格式化后所有层级仍默认展开",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "空对象和空数组保持紧凑显示",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "用户可手动折叠节点并看见明细数",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "用户可重新展开并查看明细",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "折叠展开不改原始数据或复制内容",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "JSON 原始类型均可呈现",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "响应根节点可折叠并显示明细数",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "响应复制跟随压缩显示且原文不变",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "重新格式化后复制完整格式文本",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "XML 响应格式化复制跟随显示且不启用 JSON 树",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "XML 响应压缩复制同步且保留原文",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "宽数组默认显示全部 205 项",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "宽数组可手动折叠且保留总数",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "宽数组重新展开仍显示全部明细",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "250 层深 JSON 默认全部展开",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "大响应也默认展开根节点",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "大响应只能由用户手动折叠",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "空对象根节点格式化渲染",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "空数组根节点格式化渲染",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "null 根节点格式化渲染",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "字符串根节点格式化渲染",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "数字根节点格式化渲染",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "特殊键与标签文本安全显示",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "JSON 工具挂载",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "工具标题为 JSON格式化",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "JSON 工具主界面保留重启按钮",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "JSON 工具副标题正确且无冗余工具条和本地处理标记",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "输入输出操作统一为带悬停说明的图标",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "JSON 格式化输出",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "JSON 输出使用选定的冰川蓝浅色底色",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "整数和浮点数同色，字符串使用低调色",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "JSON 工具格式化默认展开全部层级",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "JSON 工具输出可折叠",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "JSON 自动输出无需格式化按钮",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "标量 JSON 立即显示紧凑浮层且不遮挡报文",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "错误提示不推动输入输出面板且说明长度受限",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "确认标量错误后光标定位到报文首位",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "连续输入仍无效时再次显示警告",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "修正为有效对象后隐藏警告并立即格式化",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "语法错误即时显示首个解析错误",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "确认语法错误后光标定位到第一个错误位置",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "新增直接创建空报文并切换输入",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "第二个报文输入后自动格式化",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "连续新增报文按当前数量编号",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "删除中间报文后后续编号连续重排",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "删除最后新增报文后只保留默认报文",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "删除后新增复用连续编号",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "报文切换保留各自内容",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "切回第二个报文恢复输入和输出",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "新增报文可删除且默认报文保留",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "切换到其他工具再回来保留全部报文与当前输入",
+      "ok": true,
+      "detail": "报文数 2，当前内容 {\n  \"draft\": \"保留内容\",\n  \"sequence\": 2,\n  \"entries\":"
+    },
+    {
+      "name": "切换回来后输入输出滚动位置和光标不变",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "工具切换期间未丢失其他报文草稿",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "输出展开覆盖标题与报文标签",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "输出展开可返回并排视图",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "选中字段名后右键可打开复制菜单",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "未选中字段名时悬停并右键也可打开菜单",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "深层数组对象字段路径使用斜杠与数组序号",
+      "ok": true,
+      "detail": "复制结果：./data[0]/address/provinceId"
+    },
+    {
+      "name": "嵌套数组字段路径按层级追加数组序号",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "对象字段复制为紧凑 JSON 且不带字段名",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "数组字段复制为紧凑 JSON 方括号内容",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "字符串字段复制原始文本且不带 JSON 引号",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "XML 格式化工具挂载在文本工具下",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "XML 工具复用 JSON 双面板和图标操作布局",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "XML 输入输出面板撑满工作区高度",
+      "ok": true,
+      "detail": "454.5, 454.5, 454.5"
+    },
+    {
+      "name": "XML 示例按钮填入可格式化示例",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "XML 清空按钮清除输入、结果和校验提示",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "XML 输入后即时缩进格式化",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "XML 混合文本格式化时保留文本内容",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "XML 非法输入立即显示错误且保留原报文",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "XML 每次非法修改都会重新校验并更新提示",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "XML 错误提示截断长度受限",
+      "ok": true,
+      "detail": "提示长度 92"
+    },
+    {
+      "name": "确认 XML 错误后输入框重新获得焦点",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "XML 多报文切换保留独立输入",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "XML 第二个报文格式化结果恢复",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "XML 删除中间报文后按当前顺序重编号",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "XML 复制按钮复制当前格式化结果",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "XML 保存按钮提供 XML 文件名和保存提示",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "XML 空结果点击保存会提示且不会打开保存对话框",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "XML 输出可展开并覆盖工具标题",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "XML 输出可返回并排视图",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "XML 截图前路由与标题一致",
+      "ok": true,
+      "detail": "route=xml-tool title=XML格式化"
+    },
+    {
+      "name": "设置页挂载",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "主题选项",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "关于页挂载",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "版本展示",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "命令面板打开",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "命令面板搜索",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "请求历史抽屉",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "首页最近请求",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "多请求与玻璃界面 · 初始为请求1并提供新增操作",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "多请求与玻璃界面 · 初始化只选中请求1而不主动聚焦",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "多请求与玻璃界面 · 页签聚焦不再出现内部嵌套边框",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "多请求与玻璃界面 · 键盘焦点提示绘制在整个页签组外侧",
+      "ok": true,
+      "detail": "{\"focused\":true,\"innerOutline\":\"none\",\"groupOutline\":\"solid\",\"offset\":\"2px\"}"
+    },
+    {
+      "name": "多请求与玻璃界面 · 请求页签位于平台标题下方与请求地址上方",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "多请求与玻璃界面 · 新增请求2，名称连续且默认空白",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "多请求与玻璃界面 · 新页签不继承其他页签凭据",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "多请求与玻璃界面 · 新页签不继承响应或Query",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "多请求与玻璃界面 · 切回请求1为原页面实例和原编辑器",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "多请求与玻璃界面 · 切换请求后页签仍在标题下方",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "多请求与玻璃界面 · 请求1接口方法和地址未变化",
+      "ok": true,
+      "detail": "{\"api\":\"postWaybill\",\"method\":\"POST\",\"url\":\"https://api-cn-pre.jd.com/rest/sp-order/v0/waybills?workspace=one\",\"expected\":\"https://api-cn-pre.jd.com/rest/sp-order/v0/waybills?workspace=one\"}"
+    },
+    {
+      "name": "多请求与玻璃界面 · 请求1请求体和凭据独立",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "多请求与玻璃界面 · 请求1Query保留",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "多请求与玻璃界面 · 响应树原节点及折叠状态保留",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "多请求与玻璃界面 · 请求1滚动和文本选择保留",
+      "ok": true,
+      "detail": "{\"scroll\":746.5,\"expected\":746.5,\"start\":2,\"end\":10}"
+    },
+    {
+      "name": "多请求与玻璃界面 · 请求1状态码独立",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "多请求与玻璃界面 · 请求2接口地址及报文保留",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "多请求与玻璃界面 · 请求2凭据及响应独立",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "多请求与玻璃界面 · 隐藏请求页不响应其他工具的快捷键",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "多请求与玻璃界面 · 跨工具返回保留活动页签及响应展开状态",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "多请求与玻璃界面 · 跨工具返回和还原后页签位置正确且仅一份",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "多请求与玻璃界面 · JSON跨工具保留同一编辑器和折叠节点",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "多请求与玻璃界面 · XML跨工具保留原页面及报文",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "多请求与玻璃界面 · 发送中页签禁止关闭",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "多请求与玻璃界面 · 请求2发送中仍可切到请求1",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "多请求与玻璃界面 · 后台请求未污染活动页签响应",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "多请求与玻璃界面 · 后台发送完成后响应回到所属页签",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "多请求与玻璃界面 · 后台历史快照归属正确且签名包含路径参数",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "多请求与玻璃界面 · 当前详情对应请求2",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "多请求与玻璃界面 · 离开京东页关闭详情遮罩",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "多请求与玻璃界面 · 返回后仍可打开原发送快照",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "多请求与玻璃界面 · 两个页签允许独立并发发送",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "多请求与玻璃界面 · 并发响应一正确返回请求1",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "多请求与玻璃界面 · 并发响应二正确返回请求2",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "多请求与玻璃界面 · 并发历史的请求体凭据与响应逐条对应",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "多请求与玻璃界面 · 关闭有内容页签要求确认",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "多请求与玻璃界面 · 取消关闭保留内容",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "多请求与玻璃界面 · 确认关闭后回到邻近页签且内容未变",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "多请求与玻璃界面 · 关闭后新页签序号不重复且内容为空",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "多请求与玻璃界面 · 空白页签直接关闭",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "多请求与玻璃界面 · 键盘方向键切换页签",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "多请求与玻璃界面 · 键盘End切换到最后页签",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "多请求与玻璃界面 · 连续切换不重建页面也不重复挂载",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "多请求与玻璃界面 · light home 无横向溢出",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "多请求与玻璃界面 · light jos-tester 无横向溢出",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "多请求与玻璃界面 · light json-tool 无横向溢出",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "多请求与玻璃界面 · light xml-tool 无横向溢出",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "多请求与玻璃界面 · light settings 无横向溢出",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "多请求与玻璃界面 · light about 无横向溢出",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "多请求与玻璃界面 · light 导航玻璃效果启用",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "多请求与玻璃界面 · light 保存授权按钮保持深色底与白色文字",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "多请求与玻璃界面 · light 报文编辑背景稳定且文本可见",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "多请求与玻璃界面 · dark home 无横向溢出",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "多请求与玻璃界面 · dark jos-tester 无横向溢出",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "多请求与玻璃界面 · dark json-tool 无横向溢出",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "多请求与玻璃界面 · dark xml-tool 无横向溢出",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "多请求与玻璃界面 · dark settings 无横向溢出",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "多请求与玻璃界面 · dark about 无横向溢出",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "多请求与玻璃界面 · dark 导航玻璃效果启用",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "多请求与玻璃界面 · dark 保存授权按钮保持深色底与白色文字",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "多请求与玻璃界面 · dark 报文编辑背景稳定且文本可见",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "多请求与玻璃界面 · 设置中修改接口配置后缓存页可读取新选项",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "多请求与玻璃界面 · 配置更新不会覆盖原请求报文或响应",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "多请求与玻璃界面 · 其他缓存页签也更新配置且保持空白编辑状态",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "多请求与玻璃界面 · light 最小窗口 jos-tester 布局无横向溢出",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "多请求与玻璃界面 · light 最小窗口 json-tool 布局无横向溢出",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "多请求与玻璃界面 · light 最小窗口 xml-tool 布局无横向溢出",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "多请求与玻璃界面 · light 最小窗口 settings 布局无横向溢出",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "多请求与玻璃界面 · light 最小窗口 home 布局无横向溢出",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "多请求与玻璃界面 · light 最小窗口发送按钮与页签可操作",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "多请求与玻璃界面 · dark 最小窗口 jos-tester 布局无横向溢出",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "多请求与玻璃界面 · dark 最小窗口 json-tool 布局无横向溢出",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "多请求与玻璃界面 · dark 最小窗口 xml-tool 布局无横向溢出",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "多请求与玻璃界面 · dark 最小窗口 settings 布局无横向溢出",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "多请求与玻璃界面 · dark 最小窗口 home 布局无横向溢出",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "多请求与玻璃界面 · dark 最小窗口发送按钮与页签可操作",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "多请求与玻璃界面 · 关闭最后一个页签自动创建空白请求",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "多请求与玻璃界面 · 重启清理释放所有页签及详情节点",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "透明折射材质 · light 背景符合已确认的配色",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "透明折射材质 · light 主色符合已确认的配色",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "透明折射材质 · light 背景仍使用原有两处蓝青柔光",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "透明折射材质 · light 面板与侧栏透明度明显提高",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "透明折射材质 · light 面板使用真实SVG位移滤镜",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "透明折射材质 · light 请求页签使用胶囊玻璃材质",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "透明折射材质 · light 报文编辑区不参与折射，文字可选",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "透明折射材质 · 冰川蓝请求与响应使用选定的编辑区底色",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "透明折射材质 · 冰川蓝正文颜色与选定预览一致",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "透明折射材质 · 冰川蓝主按钮沿用选定的蓝色渐变",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "透明折射材质 · light 请求报文正文对比度满足4.5比1",
+      "ok": true,
+      "detail": "11.387889812888373"
+    },
+    {
+      "name": "透明折射材质 · light 详情抽屉保持右侧75%及可读底色",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "透明折射材质 · light XML输出区配色与当前主题一致",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "透明折射材质 · dark 背景符合已确认的配色",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "透明折射材质 · dark 主色符合已确认的配色",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "透明折射材质 · dark 背景仍使用原有两处蓝青柔光",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "透明折射材质 · dark 面板与侧栏透明度明显提高",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "透明折射材质 · dark 面板使用真实SVG位移滤镜",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "透明折射材质 · dark 请求页签使用胶囊玻璃材质",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "透明折射材质 · dark 报文编辑区不参与折射，文字可选",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "透明折射材质 · 浅色调整不覆盖原有深色配色",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "透明折射材质 · 深色响应区和主按钮保留原有颜色",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "透明折射材质 · dark 请求报文正文对比度满足4.5比1",
+      "ok": true,
+      "detail": "12.024000206316725"
+    },
+    {
+      "name": "透明折射材质 · dark 详情抽屉保持右侧75%及可读底色",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "透明折射材质 · dark XML输出区配色与当前主题一致",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "透明折射材质 · 像素对照确认边缘实际折射而非只有CSS声明",
+      "ok": true,
+      "detail": "{\"rimDifference\":19.279182630906767,\"centreDifference\":0}"
+    },
+    {
+      "name": "透明折射材质 · 折射集中在边缘，中心保持清晰",
+      "ok": true,
+      "detail": "{\"rimDifference\":19.279182630906767,\"centreDifference\":0}"
+    },
+    {
+      "name": "透明折射材质 · 减少透明度偏好停用折射与模糊",
+      "ok": true,
+      "detail": "{\"effects\":\"reduced\",\"filter\":\"none\",\"background\":\"rgb(20, 42, 59)\",\"pageBackground\":\"radial-gradient(at 8% 16%, color(srgb 0.439216 0.713726 1 / 0.16), rgba(0, 0, 0, 0) 48%) repeat scroll 0% 0% / auto padding-box border-box, radial-gradient(at 90% 80%, color(srgb 0.286275 0.807843 0.847059 / 0.15), rgba(0, 0, 0, 0) 52%) repeat scroll 0% 0% / auto padding-box border-box, rgb(13, 27, 40) none repeat scroll 0% 0% / auto padding-box border-box\"}"
+    },
+    {
+      "name": "透明折射材质 · 减少透明度偏好使用实色侧栏但保持页面背景",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "透明折射材质 · 恢复偏好后重新启用真实折射",
+      "ok": true,
+      "detail": "{\"effects\":\"full\",\"filter\":\"url(\\\"#liquid-edge-156\\\") blur(2.3px) saturate(1.2)\",\"background\":\"rgba(16, 34, 49, 0.16)\",\"pageBackground\":\"radial-gradient(at 8% 16%, color(srgb 0.439216 0.713726 1 / 0.16), rgba(0, 0, 0, 0) 48%) repeat scroll 0% 0% / auto padding-box border-box, radial-gradient(at 90% 80%, color(srgb 0.286275 0.807843 0.847059 / 0.15), rgba(0, 0, 0, 0) 52%) repeat scroll 0% 0% / auto padding-box border-box, rgb(13, 27, 40) none repeat scroll 0% 0% / auto padding-box border-box\"}"
+    },
+    {
+      "name": "透明折射材质 · 反复切换工具后滤镜缓存有界",
+      "ok": true,
+      "detail": "{\"before\":{\"targets\":8,\"filters\":25,\"unused\":18,\"generated\":177},\"after\":{\"targets\":24,\"filters\":25,\"unused\":7,\"generated\":177}}"
+    },
+    {
+      "name": "透明折射材质 · 静止页面不持续生成纹理",
+      "ok": true,
+      "detail": "{\"targets\":24,\"filters\":25,\"unused\":7,\"generated\":177}"
+    },
+    {
+      "name": "透明折射材质 · 所有已连接玻璃目标都有有效的SVG滤镜引用",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "运行时错误为零",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "应用信息",
+      "ok": true,
+      "detail": "Electron 45.6.1"
+    }
+  ],
+  "captures": [
+    "C:\\Users\\YYYYX\\AppData\\Local\\Temp\\toolbox-glacier-final-5\\jd-response-style-light.png",
+    "C:\\Users\\YYYYX\\AppData\\Local\\Temp\\toolbox-glacier-final-5\\jd-response-style-dark.png",
+    "C:\\Users\\YYYYX\\AppData\\Local\\Temp\\toolbox-glacier-final-5\\jd-request-fullpage.png",
+    "C:\\Users\\YYYYX\\AppData\\Local\\Temp\\toolbox-glacier-final-5\\jd-response-fullpage.png",
+    "C:\\Users\\YYYYX\\AppData\\Local\\Temp\\toolbox-glacier-final-5\\jd-address-placeholder.png",
+    "C:\\Users\\YYYYX\\AppData\\Local\\Temp\\toolbox-glacier-final-5\\jd-path-parameter-input.png",
+    "C:\\Users\\YYYYX\\AppData\\Local\\Temp\\toolbox-glacier-final-5\\jd-history-readonly.png",
+    "C:\\Users\\YYYYX\\AppData\\Local\\Temp\\toolbox-glacier-final-5\\jd-waybill-empty-body.png",
+    "C:\\Users\\YYYYX\\AppData\\Local\\Temp\\toolbox-glacier-final-5\\home.png",
+    "C:\\Users\\YYYYX\\AppData\\Local\\Temp\\toolbox-glacier-final-5\\jos-tester-default.png",
+    "C:\\Users\\YYYYX\\AppData\\Local\\Temp\\toolbox-glacier-final-5\\jos-details-empty.png",
+    "C:\\Users\\YYYYX\\AppData\\Local\\Temp\\toolbox-glacier-final-5\\jos-request-details.png",
+    "C:\\Users\\YYYYX\\AppData\\Local\\Temp\\toolbox-glacier-final-5\\jos-request-details-search.png",
+    "C:\\Users\\YYYYX\\AppData\\Local\\Temp\\toolbox-glacier-final-5\\jos-tester.png",
+    "C:\\Users\\YYYYX\\AppData\\Local\\Temp\\toolbox-glacier-final-5\\jos-response.png",
+    "C:\\Users\\YYYYX\\AppData\\Local\\Temp\\toolbox-glacier-final-5\\jos-response-expanded.png",
+    "C:\\Users\\YYYYX\\AppData\\Local\\Temp\\toolbox-glacier-final-5\\json-tool.png",
+    "C:\\Users\\YYYYX\\AppData\\Local\\Temp\\toolbox-glacier-final-5\\xml-tool.png",
+    "C:\\Users\\YYYYX\\AppData\\Local\\Temp\\toolbox-glacier-final-5\\settings.png",
+    "C:\\Users\\YYYYX\\AppData\\Local\\Temp\\toolbox-glacier-final-5\\about.png",
+    "C:\\Users\\YYYYX\\AppData\\Local\\Temp\\toolbox-glacier-final-5\\jos-tester-dark.png",
+    "C:\\Users\\YYYYX\\AppData\\Local\\Temp\\toolbox-glacier-final-5\\palette.png",
+    "C:\\Users\\YYYYX\\AppData\\Local\\Temp\\toolbox-glacier-final-5\\jos-history.png",
+    "C:\\Users\\YYYYX\\AppData\\Local\\Temp\\toolbox-glacier-final-5\\home-recent.png",
+    "C:\\Users\\YYYYX\\AppData\\Local\\Temp\\toolbox-glacier-final-5\\glass-initial-request-tab.png",
+    "C:\\Users\\YYYYX\\AppData\\Local\\Temp\\toolbox-glacier-final-5\\glass-home-light.png",
+    "C:\\Users\\YYYYX\\AppData\\Local\\Temp\\toolbox-glacier-final-5\\glass-json-tool-light.png",
+    "C:\\Users\\YYYYX\\AppData\\Local\\Temp\\toolbox-glacier-final-5\\glass-xml-tool-light.png",
+    "C:\\Users\\YYYYX\\AppData\\Local\\Temp\\toolbox-glacier-final-5\\glass-settings-light.png",
+    "C:\\Users\\YYYYX\\AppData\\Local\\Temp\\toolbox-glacier-final-5\\glass-about-light.png",
+    "C:\\Users\\YYYYX\\AppData\\Local\\Temp\\toolbox-glacier-final-5\\glass-workspace-light.png",
+    "C:\\Users\\YYYYX\\AppData\\Local\\Temp\\toolbox-glacier-final-5\\glass-home-dark.png",
+    "C:\\Users\\YYYYX\\AppData\\Local\\Temp\\toolbox-glacier-final-5\\glass-json-tool-dark.png",
+    "C:\\Users\\YYYYX\\AppData\\Local\\Temp\\toolbox-glacier-final-5\\glass-xml-tool-dark.png",
+    "C:\\Users\\YYYYX\\AppData\\Local\\Temp\\toolbox-glacier-final-5\\glass-settings-dark.png",
+    "C:\\Users\\YYYYX\\AppData\\Local\\Temp\\toolbox-glacier-final-5\\glass-about-dark.png",
+    "C:\\Users\\YYYYX\\AppData\\Local\\Temp\\toolbox-glacier-final-5\\glass-workspace-dark.png",
+    "C:\\Users\\YYYYX\\AppData\\Local\\Temp\\toolbox-glacier-final-5\\glass-minimum-light.png",
+    "C:\\Users\\YYYYX\\AppData\\Local\\Temp\\toolbox-glacier-final-5\\glass-minimum-dark.png",
+    "C:\\Users\\YYYYX\\AppData\\Local\\Temp\\toolbox-glacier-final-5\\glass-clear-details-light.png",
+    "C:\\Users\\YYYYX\\AppData\\Local\\Temp\\toolbox-glacier-final-5\\glass-clear-home-light.png",
+    "C:\\Users\\YYYYX\\AppData\\Local\\Temp\\toolbox-glacier-final-5\\glass-clear-workspace-light.png",
+    "C:\\Users\\YYYYX\\AppData\\Local\\Temp\\toolbox-glacier-final-5\\glass-clear-details-dark.png",
+    "C:\\Users\\YYYYX\\AppData\\Local\\Temp\\toolbox-glacier-final-5\\glass-clear-home-dark.png",
+    "C:\\Users\\YYYYX\\AppData\\Local\\Temp\\toolbox-glacier-final-5\\glass-clear-workspace-dark.png",
+    "C:\\Users\\YYYYX\\AppData\\Local\\Temp\\toolbox-glacier-final-5\\glass-refraction-proof.png"
+  ],
+  "finishedAt": "2026-12-27T18:12:14.495Z"
+}

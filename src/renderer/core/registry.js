@@ -1,7 +1,10 @@
+import { shortcutForOrdinal } from '../../shared/navigation.js';
+
 const GROUP_ORDER = new Map([
   ['工作台', 0],
   ['接口调试', 10],
   ['文本工具', 20],
+  ['加解密工具', 30],
   ['系统', 90]
 ]);
 
@@ -49,7 +52,7 @@ export function getAllTools() {
 }
 
 export function getVisibleTools() {
-  return getAllTools().filter((tool) => !tool.hidden);
+  return getAllTools().filter((tool) => !tool.hidden).map((tool, index) => ({ ...tool, shortcut: index + 1, shortcutLabel: shortcutForOrdinal(index + 1).label }));
 }
 
 export function getToolGroups() {

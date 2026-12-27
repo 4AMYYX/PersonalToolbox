@@ -1,5 +1,6 @@
 import { h, clear } from './dom.js';
 import { getTool } from './registry.js';
+import { capturePageState, restorePageState } from './page-state.js';
 
 function renderError(tool, error) {
   return h(
@@ -32,7 +33,8 @@ function renderError(tool, error) {
 
 export function createRouter({ view, context, onChange }) {
   let current = null;
-  let mountToken = 0;
+  const cache = new Map();
+  let pending = Promise.resolve();
 
   function parseHash() {
     const match = location.hash.match(/^#\/([a-z0-9-]+)/);
@@ -43,42 +45,56 @@ export function createRouter({ view, context, onChange }) {
     return getTool(id) ? id : 'home';
   }
 
-  async function mount(id) {
+  async function performMount(id, { fresh = false } = {}) {
     const tool = getTool(resolve(id));
-    const token = ++mountToken;
-
-    if (current?.cleanup) {
-      try {
-        await current.cleanup();
-      } catch (error) {
-        console.error(`[router] 卸载 ${current.id} 失败`, error);
+    if (current) {
+      current.scrollTop = view.scrollTop;
+      if (current.keepAlive) {
+        current.pageState = capturePageState(current.root);
+        current.cleanup?.deactivate?.();
+        current.root.remove();
+      } else {
+        await current.cleanup?.();
       }
     }
     current = null;
+    if (fresh && cache.has(tool.id)) {
+      await cache.get(tool.id).cleanup?.();
+      cache.delete(tool.id);
+    }
     clear(view);
     view.classList.toggle('view--fixed', Boolean(tool.fixedViewport));
     view.dataset.tool = tool.id;
-
-    const root = h('div', { class: 'tool-root', dataset: { tool: tool.id } });
-    view.appendChild(root);
-
-    try {
-      const cleanup = await tool.mount(root, context);
-      if (token !== mountToken) {
-        if (typeof cleanup === 'function') cleanup();
-        return;
+    let entry = cache.get(tool.id);
+    if (entry) {
+      view.appendChild(entry.root);
+      entry.cleanup?.activate?.();
+      restorePageState(entry.pageState);
+    } else {
+      const root = h('div', { class: 'tool-root', dataset: { tool: tool.id } });
+      view.appendChild(root);
+      entry = { id: tool.id, root, scrollTop: 0, keepAlive: Boolean(tool.keepAlive), cleanup: null };
+      try {
+        const cleanup = await tool.mount(root, context);
+        entry.cleanup = typeof cleanup === 'function' ? cleanup : null;
+        if (entry.keepAlive) cache.set(tool.id, entry);
+      } catch (error) {
+        console.error(`[router] 挂载 ${tool.id} 失败`, error);
+        clear(root);
+        root.appendChild(renderError(tool, error));
       }
-      current = { id: tool.id, cleanup: typeof cleanup === 'function' ? cleanup : null };
-    } catch (error) {
-      console.error(`[router] 挂载 ${tool.id} 失败`, error);
-      clear(root);
-      root.appendChild(renderError(tool, error));
-      current = { id: tool.id, cleanup: null };
     }
-
-    view.scrollTop = 0;
+    current = entry;
+    view.scrollTop = entry.scrollTop;
     document.title = `${tool.title} · 个人工具箱 v${context.version}`;
     onChange?.(tool);
+  }
+
+  function mount(id, options) {
+    // Serialize route changes so a slower mount cannot replace a newer page.
+    pending = pending.then(() => performMount(id, options));
+    pending = pending.catch((error) => console.error('[router]', error));
+    return pending;
   }
 
   function go(id, { replace = false } = {}) {
@@ -100,19 +116,16 @@ export function createRouter({ view, context, onChange }) {
     const id = parseHash() || defaultId;
     const target = resolve(id);
     if (location.hash !== `#/${target}`) history.replaceState(null, '', `#/${target}`);
-    mount(target);
+    return mount(target);
   }
 
   async function prepareForRestart() {
-    const active = current;
+    await pending;
+    if (current && !current.keepAlive) await current.cleanup?.();
     current = null;
-    if (active?.cleanup) {
-      try {
-        await active.cleanup();
-      } catch (error) {
-        console.error(`[router] 重启前卸载 ${active.id} 失败`, error);
-      }
-    }
+    for (const entry of cache.values()) await entry.cleanup?.();
+    cache.clear();
+    clear(view);
     return true;
   }
 
@@ -129,7 +142,7 @@ export function createRouter({ view, context, onChange }) {
     start,
     go,
     prepareForRestart,
-    refresh: () => (current ? mount(current.id) : undefined),
+    refresh: () => (current ? mount(current.id, { fresh: true }) : undefined),
     currentId: () => current?.id || null
   };
 

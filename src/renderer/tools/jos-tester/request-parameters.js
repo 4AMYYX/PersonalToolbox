@@ -285,10 +285,19 @@ export function createRequestParametersPanel({
   } catch {
     activeConfig = parameterConfig.default;
   }
+  const systemQuery = parameterConfig.systemLocation === 'query';
+  const systemSection = systemQuery ? 'query' : 'headers';
+  function systemQueryRows(definitions, saved = [], values = {}) {
+    const systems = normalizeConfiguredHeader(definitions, values, saved);
+    for (const row of systems) if (row.kind !== 'custom' && row.ignoreByDefault) row.enabled = false;
+    return systems;
+  }
   let currentApiId = String(apiId || '');
   let resolved = parameterConfig.resolve(activeConfig, currentApiId);
   let headerRows = normalizeConfiguredHeader(resolved.headerConfig, headerValues, cloneRows(headers));
-  let queryRows = ensureQueryRows(query.length ? normalizeRuntimeQueryRows(query) : normalizeQueryRows(resolved.queryConfig));
+  let queryRows = systemQuery
+    ? systemQueryRows(resolved.queryConfig, query.length ? query : headers, headerValues)
+    : ensureQueryRows(query.length ? normalizeRuntimeQueryRows(query) : normalizeQueryRows(resolved.queryConfig));
   let contentType = resolved.contentType;
 
   const selected = { headers: new Set(), query: new Set() };
@@ -320,7 +329,7 @@ export function createRequestParametersPanel({
 
   function updateRowValue(section, row, value) {
     row.value = String(value ?? '');
-    if (section === 'headers' && row.kind === 'timestamp' && row.automatic) row.automatic = false;
+    if (row.kind === 'timestamp' && row.automatic) row.automatic = false;
     emit(section);
   }
 
@@ -370,7 +379,7 @@ export function createRequestParametersPanel({
     const sourceIndex = rows.findIndex((row) => row.id === sourceId);
     const targetIndex = rows.findIndex((row) => row.id === targetId);
     if (sourceIndex < 0 || targetIndex < 0 || sourceIndex === targetIndex) return;
-    if (section === 'headers' && (rows[sourceIndex].kind !== 'custom' || rows[targetIndex].kind !== 'custom')) return;
+    if (rows[sourceIndex].kind !== 'custom' || rows[targetIndex].kind !== 'custom') return;
     const [row] = rows.splice(sourceIndex, 1);
     rows.splice(targetIndex, 0, row);
     renderRows(section);
@@ -382,7 +391,7 @@ export function createRequestParametersPanel({
     const index = rows.findIndex((row) => row.id === id);
     let target = index + direction;
     if (target < 0 || target >= rows.length) return;
-    if (section === 'headers') {
+    if (section === 'headers' || systemQuery) {
       while (target >= 0 && target < rows.length && rows[target]?.kind !== 'custom') target += direction;
       if (target < 0 || target >= rows.length) return;
     }
@@ -437,7 +446,7 @@ export function createRequestParametersPanel({
       type: 'button',
       class: 'jos-param__drag',
       draggable: row.kind === 'custom',
-      disabled: section === 'headers' && row.kind !== 'custom',
+      disabled: row.kind !== 'custom',
       title: '拖动排序；也可用方向键移动',
       'aria-label': `移动 ${row.key || '参数'}`,
       text: '⠿'
@@ -481,7 +490,7 @@ export function createRequestParametersPanel({
 
     const valueControl = createValueControl(section, row);
     let autoCell = h('td', { class: 'jos-param__auto-cell' });
-    if (section === 'headers' && isTimestampRow(row)) {
+    if (isTimestampRow(row)) {
       const automatic = h('input', {
         type: 'checkbox', class: 'jos-param__auto', checked: row.automatic === true,
         'aria-label': `自动生成：${row.key}`,
@@ -491,11 +500,11 @@ export function createRequestParametersPanel({
       const label = h('label', { class: 'checkbox jos-param__auto-label' }, automatic, h('span', { text: '自动' }));
       automatic.addEventListener('change', () => {
         row.automatic = automatic.checked;
-        const input = valueControls.headers.get(row.id);
+        const input = valueControls[section].get(row.id);
         if (input) input.readOnly = row.automatic;
         if (row.automatic) row.value = timestampNow(row.controlType);
         if (input) input.value = row.value;
-        emit('headers');
+        emit(section);
       });
       autoCell.appendChild(label);
     }
@@ -532,7 +541,7 @@ export function createRequestParametersPanel({
     });
     tr.addEventListener('dragover', (event) => {
       if (!dragging || dragging.section !== section || dragging.id === row.id) return;
-      if (section === 'headers' && row.kind !== 'custom') return;
+      if (row.kind !== 'custom') return;
       event.preventDefault();
       tr.classList.add('is-drop-target');
     });
@@ -604,7 +613,7 @@ export function createRequestParametersPanel({
         }
 
         selected.query.clear();
-        queryRows = ensureQueryRows(normalizeQueryRows(resolved.queryConfig));
+        queryRows = systemQuery ? systemQueryRows(resolved.queryConfig) : ensureQueryRows(normalizeQueryRows(resolved.queryConfig));
         renderRows('query');
         emit('query');
       }
@@ -674,36 +683,38 @@ export function createRequestParametersPanel({
     onContentTypeChange?.(contentType);
   });
   const querySection = createSection('query', '请求参数');
-  const root = h('div', { class: 'jos-parameters' }, headersSection, contentTypeSection, querySection);
+  const root = h('div', { class: 'jos-parameters' }, ...(systemQuery
+    ? [querySection, contentTypeSection, headersSection]
+    : [headersSection, contentTypeSection, querySection]));
 
   function setSystemValue(kind, value) {
-    const row = headerRows.find((item) => item.kind === kind || item.fieldId === kind);
+    const row = getRows(systemSection).find((item) => item.kind === kind || item.fieldId === kind);
     if (!row) return;
     row.value = String(value ?? '');
-    const control = valueControls.headers.get(row.id);
+    const control = valueControls[systemSection].get(row.id);
     if (control instanceof HTMLInputElement || control instanceof HTMLSelectElement) control.value = row.value;
     else if (control) control.textContent = row.value || (kind === 'sign' ? '验签发送后生成' : '');
-    emit('headers');
+    emit(systemSection);
   }
 
   function refreshAutomaticValues() {
     let changed = false;
-    for (const row of headerRows) {
+    for (const row of getRows(systemSection)) {
       if (!isTimestampRow(row) || row.automatic !== true) continue;
       const value = timestampNow(row.controlType);
       if (row.value === value) continue;
       row.value = value;
-      const control = valueControls.headers.get(row.id);
+      const control = valueControls[systemSection].get(row.id);
       if (control) control.value = value;
       changed = true;
     }
-    if (changed) emit('headers');
+    if (changed) emit(systemSection);
     return changed;
   }
 
   function setQueryRows(rows) {
     selected.query.clear();
-    queryRows = ensureQueryRows(normalizeRuntimeQueryRows(rows));
+    queryRows = systemQuery ? systemQueryRows(resolved.queryConfig, [...rows, ...queryRows.filter((row) => !rows.some((next) => next.key === row.key))]) : ensureQueryRows(normalizeRuntimeQueryRows(rows));
     renderRows('query');
     emit('query');
   }
@@ -718,6 +729,7 @@ export function createRequestParametersPanel({
   }
 
   function setConfiguration(nextApiId, preserveHeaderValues = true) {
+    const previousSystems = cloneRows(getRows(systemSection));
     const previousHeaders = cloneRows(headerRows);
     currentApiId = String(nextApiId || '');
     resolved = parameterConfig.resolve(activeConfig, currentApiId);
@@ -725,7 +737,8 @@ export function createRequestParametersPanel({
       ? Object.fromEntries(previousHeaders.map((row) => [row.kind, row.value]))
       : {};
     headerRows = normalizeConfiguredHeader(resolved.headerConfig, priorValues, preserveHeaderValues ? previousHeaders : []);
-    queryRows = ensureQueryRows(normalizeQueryRows(resolved.queryConfig));
+    const carried = preserveHeaderValues ? previousSystems.filter((row) => ['token', 'appKey', 'secret', 'timestamp', 'algorithm'].includes(row.fieldId)) : [];
+    queryRows = systemQuery ? systemQueryRows(resolved.queryConfig, carried) : ensureQueryRows(normalizeQueryRows(resolved.queryConfig));
     contentType = resolved.contentType;
     contentTypeSelect.value = contentType;
     selected.headers.clear();
@@ -737,31 +750,39 @@ export function createRequestParametersPanel({
     onContentTypeChange?.(contentType);
   }
 
-  function replaceSystemValues(values = {}) {
+  function replaceSystemValues(values = {}, { silent = false } = {}) {
     for (const [fieldId, value] of Object.entries(values)) {
-      const row = headerRows.find((item) => (item.fieldId || item.kind) === fieldId);
+      const row = getRows(systemSection).find((item) => (item.fieldId || item.kind) === fieldId);
       if (!row || value === undefined) continue;
       row.value = String(value ?? '');
-      const control = valueControls.headers.get(row.id);
+      const control = valueControls[systemSection].get(row.id);
       if (control instanceof HTMLInputElement || control instanceof HTMLSelectElement) control.value = row.value;
       else if (control) control.textContent = row.value || (fieldId === 'sign' ? '验签发送后生成' : '');
     }
-    emit('headers');
+    if (!silent) emit(systemSection);
   }
 
   function focusSystem(kind) {
-    const row = headerRows.find((item) => item.kind === kind || item.fieldId === kind);
-    valueControls.headers.get(row?.id)?.focus();
+    const row = getRows(systemSection).find((item) => item.kind === kind || item.fieldId === kind);
+    valueControls[systemSection].get(row?.id)?.focus();
   }
 
   return {
     node: root,
+    getSystemRows: () => clone(getRows(systemSection)),
     getHeaderRows: () => clone(headerRows),
     getQueryRows: () => clone(queryRows),
     getContentType: () => contentType,
     setSystemValue,
     refreshAutomaticValues,
     setConfiguration,
+    updateConfig(next) {
+      parameterConfig.validate(next);
+      const queries = clone(queryRows);
+      activeConfig = next;
+      setConfiguration(currentApiId, true);
+      setQueryRows(queries);
+    },
     setHeaderRows,
     setQueryRows,
     replaceSystemValues,

@@ -1,7 +1,7 @@
 import { h, clear } from '../../core/dom.js';
 import { icon } from '../../core/icons.js';
 import { confirmDialog } from '../../core/modal.js';
-import { store } from '../../core/store.js';
+import { store as appStore } from '../../core/store.js';
 import { toast } from '../../core/toast.js';
 
 function mask(value) {
@@ -20,7 +20,7 @@ function formatTime(value) {
   }).format(date);
 }
 
-export function createAuthorizationHistoryDialog({ onSelect, platformName, authorizationFields = [] } = {}) {
+export function createAuthorizationHistoryDialog({ onSelect, platformName, authorizationFields = [], store = appStore, parameterLocation = '请求头' } = {}) {
   const list = h('div', { class: 'auth-history__list', 'data-testid': 'jos-auth-history-list' });
   const count = h('span', { class: 'badge badge--outline', text: '0 条' });
   const overlay = h('div', { class: 'modal-overlay auth-history-overlay', hidden: true });
@@ -30,7 +30,7 @@ export function createAuthorizationHistoryDialog({ onSelect, platformName, autho
     h('div', { class: 'auth-history-card__head' },
       h('div', {},
         h('h2', { text: '历史授权参数' }),
-        h('p', { text: '仅展示已保存的 App-Key、Access-Token 和 App-Secret；选择一组即可填回请求头。' })
+        h('p', { text: parameterLocation === '请求头' ? '仅展示已保存的 App-Key、Access-Token 和 App-Secret；选择一组即可填回请求头。' : `仅展示当前平台已保存的 ${authorizationFields.map((field) => field.key).join('、')}；选择一组即可填回请求参数。` })
       ),
       count,
       h('button', { class: 'icon-btn', type: 'button', title: '关闭', 'aria-label': '关闭', onclick: () => close() }, icon('close', 16))
@@ -38,7 +38,7 @@ export function createAuthorizationHistoryDialog({ onSelect, platformName, autho
     h('div', { class: 'auth-history__tree' },
       h('div', { class: 'auth-history__level auth-history__platform' }, icon('database', 16), h('strong', { text: platformName || '平台' })),
       h('div', { class: 'auth-history__branch' },
-        h('div', { class: 'auth-history__level auth-history__section' }, icon('code', 15), h('strong', { text: '请求头' })),
+        h('div', { class: 'auth-history__level auth-history__section' }, icon('code', 15), h('strong', { text: parameterLocation })),
         list
       )
     )

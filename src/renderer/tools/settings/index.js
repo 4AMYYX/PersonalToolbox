@@ -5,7 +5,8 @@ import { setTheme } from '../../core/theme.js';
 import { toast } from '../../core/toast.js';
 import { confirmDialog } from '../../core/modal.js';
 import { formatBytes } from '../../core/format.js';
-import { getDefaultRendererPlatform, getRegisteredRendererPlatformIds } from '../../../platforms/renderer-registry.js';
+import { getDefaultRendererPlatform } from '../../../platforms/renderer-registry.js';
+import { getVisibleTools } from '../../core/registry.js';
 
 const activePlatform = getDefaultRendererPlatform();
 const DEFAULT_JOS_PARAMETER_CONFIG = activePlatform.parameterConfig.default;
@@ -85,7 +86,7 @@ export default {
         'div',
         { class: 'settings-card__head' },
         h('h2', { text: '本地数据' }),
-        h('p', { text: '凭据加密保存在系统用户目录；草稿与请求历史为明文 JSON，仅本机可读。' })
+        h('p', { text: '凭据与完整请求历史加密保存；接口草稿和历史索引保存在本机 JSON 文件中。' })
       ),
       h(
         'div',
@@ -249,7 +250,7 @@ export default {
             try {
               const parsed = JSON.parse(addressConfigEditor.value);
               validateAddressConfig(parsed);
-              for (const platformId of getRegisteredRendererPlatformIds()) {
+              for (const platformId of [activePlatform.id]) {
                 if (!parsed.platforms[platformId]) throw new Error(`缺少已启用平台配置：${platformId}`);
               }
               store.setSettings({ jos: { addressConfig: parsed } });
@@ -271,10 +272,7 @@ export default {
     /* ---------- 快捷键 ---------- */
     const shortcuts = [
       ['Ctrl K', '打开快速跳转'],
-      ['Ctrl 1', '首页'],
-      ['Ctrl 2', '京东 SP-API 平台'],
-      ['Ctrl 3', 'JSON格式化'],
-      ['Ctrl 5', '设置'],
+      ...getVisibleTools().filter((tool) => tool.shortcutLabel).map((tool) => [tool.shortcutLabel, tool.title]),
       ['Ctrl Enter', '在请求报文中发送'],
       ['Esc', '关闭抽屉 / 弹窗']
     ];

@@ -6,6 +6,7 @@ import { logError, log } from '../logger.js';
 import { ADDRESS_CONFIG_MIGRATION_VERSION, planAddressConfigMigration } from '../../platforms/jd-sp-api/migration.js';
 import { upgradeJdCatalog } from '../../platforms/jd-sp-api/catalog-upgrade.js';
 import { RequestHistoryStore, validSnapshotRef, MAX_HISTORY_DISK_BYTES } from '../request-history-store.js';
+import { clearPlatformData, platformDataInfo } from './platform-data.js';
 
 const STORE_VERSION = 1;
 const MAX_SETTINGS_BYTES = 4 * 1024 * 1024;
@@ -397,6 +398,8 @@ async function dataInfo() {
     /* 尚未创建 */
   }
   const store = loadStore();
+  const platformInfo = await platformDataInfo();
+  size += platformInfo.size;
   for (const entry of store.history) {
     if (entry.snapshotRef) size += await requestHistoryStore.size(entry.snapshotRef).catch(() => 0);
   }
@@ -405,7 +408,7 @@ async function dataInfo() {
     size,
     encryptionAvailable: await encryptionAvailable(),
     credentialsStored: Boolean(store.credentials),
-    historyCount: store.history.length
+    historyCount: store.history.length + platformInfo.historyCount
   };
 }
 
@@ -515,6 +518,7 @@ export function registerStoreIpc() {
 
   ipcMain.handle('data:clear', async () => {
     await serializeCredentialHistorySave(async () => {
+      await clearPlatformData();
       await saveRequestHistory([]);
       cache = DEFAULTS();
       await persist();

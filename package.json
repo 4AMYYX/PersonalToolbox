@@ -29,5 +29,9 @@
   "devDependencies": {
     "electron": "45.6.1",
     "electron-builder": "26.18.0"
+  },
+  "dependencies": {
+    "@noble/hashes": "1.8.2",
+    "sm-crypto": "0.5.9"
   }
 }

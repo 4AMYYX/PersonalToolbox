@@ -1,0 +1,70 @@
+{
+  "id": "youzan",
+  "name": "有赞平台",
+  "brandMark": "YZ",
+  "auth": [
+    {
+      "fieldId": "token",
+      "key": "access_token",
+      "required": true
+    }
+  ],
+  "parameters": [
+    {
+      "fieldId": "token",
+      "key": "access_token",
+      "required": true
+    }
+  ],
+  "contentType": "application/json",
+  "urlParameters": true,
+  "signatureAlgorithm": "Access Token 授权（接口无额外签名）",
+  "signatureDocs": "https://doc.youzanyun.com/resource/doc/3116",
+  "addressConfig": {
+    "schemaVersion": 1,
+    "platforms": {
+      "youzan": {
+        "name": "有赞平台",
+        "baseUrls": {
+          "prod": {
+            "label": "正式",
+            "url": "https://open.youzanyun.com",
+            "production": true
+          }
+        },
+        "apis": {
+          "getTemplate": {
+            "name": "电子面单打印模板查询",
+            "apiName": "getTemplate",
+            "method": "POST",
+            "suffix": "/api/youzan.logistics.waybill.get.template/1.0.0",
+            "sample": "{}",
+            "docsUrl": "",
+            "requestBody": true,
+            "requestBodyRequired": false,
+            "requestBodyMode": "json",
+            "paramsLocation": "query",
+            "supportsCustomMethod": true,
+            "supportsCustomSuffix": true,
+            "parameters": []
+          },
+          "queryNetsite": {
+            "name": "查询商家和物流商的订购关系",
+            "apiName": "queryNetsite",
+            "method": "POST",
+            "suffix": "/api/youzan.logistics.waybill.query.netsite/1.0.0",
+            "sample": "{}",
+            "docsUrl": "",
+            "requestBody": true,
+            "requestBodyRequired": false,
+            "requestBodyMode": "json",
+            "paramsLocation": "query",
+            "supportsCustomMethod": true,
+            "supportsCustomSuffix": true,
+            "parameters": []
+          }
+        }
+      }
+    }
+  }
+}

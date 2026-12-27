@@ -1,0 +1,25 @@
+(node:22916) ExperimentalWarning: Module mocking is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ IPC 仅持久化加密历史、可解密回读，并在加密不可用时 fail closed (55.5983ms)
+✔ 授权历史要求三项凭证且会 trim 空白 (0.3119ms)
+✔ 按配置列出的授权字段整体去重，并保留已存在的记录 (0.156ms)
+✔ 配置授权字段中的任一值变化时，保存为新的授权组合 (0.1536ms)
+✔ 相同 App-Key 的不同 Access-Token 可以分别保存 (0.1607ms)
+✔ 达到 100 条时拒绝新记录且不丢弃任何旧记录 (0.5262ms)
+(node:12532) ExperimentalWarning: Module mocking is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ 主进程历史 IPC：加密保存、查询回读、旧记录兼容、清空和失败回滚 (41.297ms)
+[2026-12-27T16:58:44.771Z] [INFO] 本机数据已清除
+✔ 最近20条上限清理过期快照，清空全部数据清除对应文件 (211.6167ms)
+[2026-12-27T16:58:44.805Z] [ERROR] 保存配置失败 Error: EPERM: operation not permitted, rename 'C:\Users\YYYYX\AppData\Local\Temp\toolbox-history-ipc-kjGoAz\settings.json.12532.tmp' -> 'C:\Users\YYYYX\AppData\Local\Temp\toolbox-history-ipc-kjGoAz\settings.json'
+    at async Object.rename (node:internal/fs/promises:786:10)
+    at async file:///C:/Users/YYYYX/Desktop/test/PersonalToolbox/src/main/ipc/store.js:170:5
+✔ 索引写入失败回滚新快照，重新加载主进程模块后仍能读取已保存快照 (45.6082ms)
+ℹ tests 9
+ℹ suites 0
+ℹ pass 9
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 468.9877

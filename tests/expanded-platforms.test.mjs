@@ -1,0 +1,103 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import http from 'node:http';
+import { once } from 'node:events';
+import vectors from './fixtures/expanded-platform-vectors.json' with { type: 'json' };
+import { EXPANDED_PLATFORM_CONFIGS } from '../src/platforms/expanded-platforms.js';
+import { getPlatformSigner } from '../src/main/signers/index.js';
+import { getRendererPlatform } from '../src/platforms/renderer-registry.js';
+import { forward } from '../src/main/http-core.js';
+import { NAVIGATION_ITEMS } from '../src/shared/navigation.js';
+
+test('新增8个平台21个接口，均独立注册，不包含华为或其他未授权平台', () => {
+  assert.equal(EXPANDED_PLATFORM_CONFIGS.length, 8); assert.equal(vectors.length, 21);
+  assert.deepEqual(EXPANDED_PLATFORM_CONFIGS.map(({ id }) => id), ['douyin','pinduoduo','cainiao','meituan','xiaohongshu','weixin','aikucun','youzan']);
+  const signers = EXPANDED_PLATFORM_CONFIGS.map(({ id }) => getPlatformSigner(id));
+  assert.equal(new Set(signers).size, 8);
+  for (const config of EXPANDED_PLATFORM_CONFIGS) {
+    const platform = getRendererPlatform(config.id);
+    platform.addressConfig.validate(platform.addressConfig.default);
+    const apis = platform.addressConfig.getApis(platform.addressConfig.default, config.id);
+    assert.equal(apis.length, vectors.filter(({ platformId }) => platformId === config.id).length);
+    assert.ok(apis.every((api) => api.suffix.startsWith('/')));
+    assert.equal(platform.authorization.fields.length, config.auth.length);
+    if (config.id === 'douyin') assert.equal(platform.parameterConfig.resolve(platform.parameterConfig.default, 'templateList').queryConfig.find(({ fieldId }) => fieldId === 'body').ignoreByDefault, false);
+  }
+  assert.throws(() => getPlatformSigner('huawei'), /不支持/);
+});
+test('新增平台后的原生快捷键无重复，10号之后使用Ctrl Shift组合而非无效Ctrl10', () => {
+  assert.equal(NAVIGATION_ITEMS.length, 16);
+  assert.equal(new Set(NAVIGATION_ITEMS.map(({ accelerator }) => accelerator)).size, 16);
+  assert.equal(NAVIGATION_ITEMS[2].id, 'jd-logistics-cloud');
+  assert.equal(NAVIGATION_ITEMS[9].accelerator, 'CmdOrCtrl+Shift+1');
+  assert.equal(NAVIGATION_ITEMS[15].id, 'settings');
+});
+for (const vector of vectors) {
+  test(`独立Python签名向量 ${vector.platformId}/${vector.apiId}`, () => {
+    const payload = structuredClone(vector.payload);
+    const snapshot = getPlatformSigner(vector.platformId)(payload, () => 'fixed-nonce');
+    assert.equal(snapshot.sign, vector.expectedSign);
+    assert.equal(snapshot.signString, vector.expectedSignString);
+    assert.equal(snapshot.method, 'POST');
+    assert.equal(snapshot.platformId, vector.platformId);
+    assert.deepEqual(payload, vector.payload, '签名不得修改用户原始输入');
+    if (vector.platformId !== 'aikucun') {
+      assert.equal(snapshot.url.includes('test-secret'), false);
+      assert.equal(snapshot.body.includes('test-secret'), false);
+      assert.equal(snapshot.curl.includes('test-secret'), false);
+    } else {
+      assert.equal(new URL(snapshot.url).searchParams.get('appsecret'), 'test-secret');
+      assert.equal(snapshot.computedValues.nonce, 'fixed-nonce');
+    }
+    if (['douyin','meituan'].includes(vector.platformId)) {
+      assert.equal(snapshot.headers['Content-Type'].startsWith('application/x-www-form-urlencoded'), true);
+      const form = new URLSearchParams(snapshot.body);
+      assert.equal(form.get(vector.platformId === 'meituan' ? 'sig' : 'sign'), snapshot.sign);
+      if (vector.platformId === 'douyin') assert.deepEqual(JSON.parse(form.get('param_json')), JSON.parse(payload.body));
+    }
+    if (['weixin','youzan'].includes(vector.platformId)) {
+      assert.equal(snapshot.sign, ''); assert.equal(new URL(snapshot.url).searchParams.has('sign'), false);
+      assert.equal(new URL(snapshot.url).searchParams.get('access_token'), 'test-token 中文 &+=');
+    }
+    if (vector.platformId === 'xiaohongshu') {
+      const data = JSON.parse(snapshot.body); assert.equal(data.sign, snapshot.sign); assert.equal(data.appId, 'test-app');
+      assert.equal(new URL(snapshot.url).search, '');
+    }
+  });
+  test(`本地HTTP实发 ${vector.platformId}/${vector.apiId}`, async (t) => {
+    let received;
+    const server = http.createServer(async (req, res) => {
+      const chunks = []; for await (const chunk of req) chunks.push(chunk);
+      received = { method: req.method, url: req.url, body: Buffer.concat(chunks).toString('utf8'), headers: req.headers };
+      res.end('{"ok":true}');
+    }).listen(0, '127.0.0.1');
+    await once(server, 'listening'); t.after(() => server.close());
+    const payload = structuredClone(vector.payload);
+    payload.urlBase = `http://127.0.0.1:${server.address().port}${new URL(payload.urlBase).pathname}`;
+    const result = await forward(payload);
+    assert.equal(result.status, 200);
+    const snapshot = result.requestSnapshot;
+    assert.equal(received.method, snapshot.method); assert.equal(received.body, snapshot.body);
+    assert.equal(received.url, new URL(snapshot.url).pathname + new URL(snapshot.url).search);
+    assert.equal(received.headers['content-type'], snapshot.headers['Content-Type']);
+  });
+}
+test('各平台在联网前拒绝缺失凭据、重复参数、无效时间戳与非法请求头', () => {
+  for (const config of EXPANDED_PLATFORM_CONFIGS) {
+    const make = () => structuredClone(vectors.find(({ platformId }) => platformId === config.id).payload);
+    const p = make(); p.queryRows.find((row) => row.key === config.auth[0].key).value = '';
+    assert.throws(() => getPlatformSigner(config.id)(p), /请先填写/);
+    const duplicate = make(); duplicate.queryRows.push({ ...duplicate.queryRows[0] });
+    assert.throws(() => getPlatformSigner(config.id)(duplicate), /重复/);
+    const invalidHeader = make(); invalidHeader.headerRows = [{ key: 'X-Test', value: 'x\r\ny', enabled: true }];
+    assert.throws(() => getPlatformSigner(config.id)(invalidHeader));
+    const timestamp = make(); const timeRow = timestamp.queryRows.find((row) => row.fieldId === 'timestamp');
+    if (timeRow) { timeRow.value = 'wrong'; assert.throws(() => getPlatformSigner(config.id)(timestamp), /时间戳/); }
+  }
+});
+test('小红书拒绝业务JSON冒充公共参数，爱库存每次发送生成新的nonce', () => {
+  const xhs = structuredClone(vectors.find(({ platformId }) => platformId === 'xiaohongshu').payload);
+  xhs.body = '{"appId":"forged"}'; assert.throws(() => getPlatformSigner('xiaohongshu')(xhs), /公共字段/);
+  const ak = vectors.find(({ platformId }) => platformId === 'aikucun').payload;
+  assert.notEqual(getPlatformSigner('aikucun')(ak).computedValues.nonce, getPlatformSigner('aikucun')(ak).computedValues.nonce);
+});

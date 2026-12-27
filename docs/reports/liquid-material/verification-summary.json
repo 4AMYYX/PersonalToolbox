@@ -1,0 +1,26 @@
+[
+  {
+    "Round": 1,
+    "Total": 392,
+    "Passed": 392,
+    "Failed": 0,
+    "FinishedAt": "2026-12-27T17:40:06.653Z",
+    "PixelCheck": "{\"rimDifference\":19.279182630906767,\"centreDifference\":0}"
+  },
+  {
+    "Round": 2,
+    "Total": 392,
+    "Passed": 392,
+    "Failed": 0,
+    "FinishedAt": "2026-12-27T17:41:35.406Z",
+    "PixelCheck": "{\"rimDifference\":19.279182630906767,\"centreDifference\":0}"
+  },
+  {
+    "Round": 3,
+    "Total": 392,
+    "Passed": 392,
+    "Failed": 0,
+    "FinishedAt": "2026-12-27T17:43:04.699Z",
+    "PixelCheck": "{\"rimDifference\":19.279182630906767,\"centreDifference\":0}"
+  }
+]

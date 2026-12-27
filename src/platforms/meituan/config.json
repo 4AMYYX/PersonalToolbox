@@ -1,0 +1,172 @@
+{
+  "id": "meituan",
+  "name": "美团平台",
+  "brandMark": "MT",
+  "auth": [
+    {
+      "fieldId": "appKey",
+      "key": "app_id",
+      "required": true
+    },
+    {
+      "fieldId": "secret",
+      "key": "secret",
+      "required": true
+    }
+  ],
+  "parameters": [
+    {
+      "fieldId": "appKey",
+      "key": "app_id",
+      "required": true
+    },
+    {
+      "fieldId": "timestamp",
+      "key": "timestamp",
+      "controlType": "timestamp10",
+      "autoByDefault": true
+    },
+    {
+      "fieldId": "sign",
+      "key": "sig",
+      "editable": false
+    },
+    {
+      "fieldId": "secret",
+      "key": "secret",
+      "required": true,
+      "ignoreByDefault": true
+    }
+  ],
+  "contentType": "application/x-www-form-urlencoded",
+  "urlParameters": false,
+  "signatureAlgorithm": "MD5 · 小写十六进制",
+  "signatureField": "sig",
+  "signatureDocs": "https://open-shangou.meituan.com/home/questionDetail/5730",
+  "bodyHint": "表单报文由上方请求参数自动生成",
+  "addressConfig": {
+    "schemaVersion": 1,
+    "platforms": {
+      "meituan": {
+        "name": "美团平台",
+        "baseUrls": {
+          "prod": {
+            "label": "正式",
+            "url": "https://waimaiopen.meituan.com",
+            "production": true
+          }
+        },
+        "apis": {
+          "printTemplate": {
+            "name": "自定义模板",
+            "apiName": "printTemplate",
+            "method": "POST",
+            "suffix": "/api/v1/gw/logistics/label/printTemplate/list",
+            "sample": "{}",
+            "docsUrl": "https://open-shangou.meituan.com/home/docDetail/692",
+            "requestBody": false,
+            "requestBodyRequired": false,
+            "requestBodyMode": "none",
+            "paramsLocation": "body",
+            "supportsCustomMethod": true,
+            "supportsCustomSuffix": true,
+            "parameters": [
+              {
+                "fieldId": "poiId",
+                "key": "poi_id"
+              },
+              {
+                "fieldId": "expressCode",
+                "key": "express_code"
+              }
+            ]
+          },
+          "queryLabelTemplateList": {
+            "name": "查询电子面单模板",
+            "apiName": "queryLabelTemplateList",
+            "method": "POST",
+            "suffix": "/api/v1/gw/health/logistics/open/queryLabelTemplateList",
+            "sample": "{}",
+            "docsUrl": "https://tscc.meituan.com/home/doc/medical/10480",
+            "requestBody": false,
+            "requestBodyRequired": false,
+            "requestBodyMode": "none",
+            "paramsLocation": "body",
+            "supportsCustomMethod": true,
+            "supportsCustomSuffix": true,
+            "parameters": [
+              {
+                "fieldId": "poiCode",
+                "key": "app_poi_code"
+              },
+              {
+                "fieldId": "companyCode",
+                "key": "logisticsCompanyCode"
+              },
+              {
+                "fieldId": "templateId",
+                "key": "templateId"
+              }
+            ]
+          },
+          "queryLabelAccountList": {
+            "name": "查询电子面单账号列表",
+            "apiName": "queryLabelAccountList",
+            "method": "POST",
+            "suffix": "/api/v1/gw/health/logistics/open/queryLabelAccountList",
+            "sample": "{}",
+            "docsUrl": "https://tscc.meituan.com/home/doc/medical/10482",
+            "requestBody": false,
+            "requestBodyRequired": false,
+            "requestBodyMode": "none",
+            "paramsLocation": "body",
+            "supportsCustomMethod": true,
+            "supportsCustomSuffix": true,
+            "parameters": [
+              {
+                "fieldId": "poiCode",
+                "key": "app_poi_code"
+              },
+              {
+                "fieldId": "companyCode",
+                "key": "logisticsCompanyCode"
+              },
+              {
+                "fieldId": "auditStatus",
+                "key": "auditStatus"
+              },
+              {
+                "fieldId": "validStatus",
+                "key": "validStatus"
+              },
+              {
+                "fieldId": "queryBalance",
+                "key": "isQueryBalance"
+              }
+            ]
+          },
+          "queryLogisticsCompany": {
+            "name": "查询支持的快递公司及产品",
+            "apiName": "queryLogisticsCompany",
+            "method": "POST",
+            "suffix": "/api/v1/gw/health/logistics/open/queryLogisticsCompany",
+            "sample": "{}",
+            "docsUrl": "https://tscc.meituan.com/home/doc/medical/10483",
+            "requestBody": false,
+            "requestBodyRequired": false,
+            "requestBodyMode": "none",
+            "paramsLocation": "body",
+            "supportsCustomMethod": true,
+            "supportsCustomSuffix": true,
+            "parameters": [
+              {
+                "fieldId": "poiCode",
+                "key": "app_poi_code"
+              }
+            ]
+          }
+        }
+      }
+    }
+  }
+}

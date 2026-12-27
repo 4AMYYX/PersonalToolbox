@@ -1,6 +1,7 @@
 import { h } from './dom.js';
 
 const PATHS = {
+  cloud: '<path d="M7 18a5 5 0 1 1 .9-9.9A6 6 0 0 1 19 10a4 4 0 0 1-1 8H7Z"/>',
   home: '<path d="M3 10.7 12 3l9 7.7V21a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1V10.7Z"/>',
   zap: '<path d="M13 2 4.5 13.5H11l-1 8.5 9.5-11.5H13V2Z"/>',
   braces:

@@ -35,6 +35,7 @@ export async function runJdRegressionSmoke({ store, router }) {
     router.go('home'); await sleep(100);
     router.go('jos-tester'); await sleep(160);
     await wait(() => element('jos-api'), '京东页面');
+    await router.refresh();
   };
   const send = async () => {
     const previousId = store.history[0]?.id;
@@ -270,9 +271,12 @@ export async function runJdRegressionSmoke({ store, router }) {
     record('回归测试异常', false, error?.stack || error);
   } finally {
     await window.toolbox.smoke.httpFixture(null);
+    await router.refresh();
     router.go('home'); await sleep(110);
+    await router.prepareForRestart();
     clearParameterSession();
     store.replaceSettings(initialSettings); await store.flush();
+    router.go('home', { replace: true }); await sleep(80);
     await window.toolbox.state.saveHistory(initialHistory);
     store.history = initialHistory;
     await window.toolbox.smoke.record(results);

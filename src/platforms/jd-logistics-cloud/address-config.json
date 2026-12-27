@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "platforms": {
+    "jd-logistics-cloud": {
+      "name": "京东物流云平台",
+      "baseUrls": {
+        "prod": { "label": "正式", "url": "https://api.jdl.com", "production": true },
+        "pre": { "label": "预发", "url": "https://uat-api.jdl.com", "production": false }
+      },
+      "apis": {
+        "commonCreateOrderV1": {
+          "name": "下单接口", "method": "POST", "suffix": "/ecap/v1/orders/create", "lopDn": "ECAP",
+          "docsUrl": "https://open.jdl.com/#/open-business-document/api-doc/267/841",
+          "sample": "[\n  {\n    \"orderId\": \"请填写唯一订单号\",\n    \"customerCode\": \"请填写客户编码\",\n    \"orderOrigin\": 1,\n    \"senderContact\": {\"name\": \"请填写\", \"mobile\": \"请填写\", \"fullAddress\": \"请填写\"},\n    \"receiverContact\": {\"name\": \"请填写\", \"mobile\": \"请填写\", \"fullAddress\": \"请填写\"},\n    \"productsReq\": {\"productCode\": \"请按业务填写\"},\n    \"settleType\": 3,\n    \"cargoes\": [{\"name\": \"请填写\", \"quantity\": 1, \"weight\": 1}]\n  }\n]",
+          "requestBody": true, "requestBodyRequired": true, "requestBodyMode": "json", "paramsLocation": "query",
+          "supportsCustomMethod": true, "supportsCustomSuffix": true
+        },
+        "pullData": {
+          "name": "获取打印数据", "method": "POST", "suffix": "/PullDataService/pullData", "lopDn": "jdcloudprint",
+          "docsUrl": "https://open.jdl.com/#/open-business-document/api-doc/157/191",
+          "sample": "[\n  {\n    \"cpCode\": \"JD\",\n    \"objectId\": \"请填写请求标识\",\n    \"wayBillInfos\": [{\"jdWayBillCode\": \"请填写运单号\", \"popFlag\": 0}],\n    \"parameters\": {\"ewCustomerCode\": \"请填写客户编码\"}\n  }\n]",
+          "requestBody": true, "requestBodyRequired": true, "requestBodyMode": "json", "paramsLocation": "query",
+          "supportsCustomMethod": true, "supportsCustomSuffix": true
+        },
+        "getTemplates": {
+          "name": "获取打印模板列表", "method": "POST", "suffix": "/cloud/print/getTemplates", "lopDn": "jdcloudprint",
+          "docsUrl": "https://open.jdl.com/#/open-business-document/api-doc/157/1903",
+          "sample": "[\n  {\"cpCode\": \"JD\", \"templateType\": 1}\n]",
+          "requestBody": true, "requestBodyRequired": true, "requestBodyMode": "json", "paramsLocation": "query",
+          "supportsCustomMethod": true, "supportsCustomSuffix": true
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,6 @@
+src/renderer/tools/jd-logistics-cloud\manifest.js
+src/platforms/jd-logistics-cloud\renderer\store.js
+src/platforms/jd-logistics-cloud\renderer\manifest.js
+src/platforms/jd-logistics-cloud\protocol.js
+src/platforms/jd-logistics-cloud\main\signer.js
+src/platforms/jd-logistics-cloud\address-config.json

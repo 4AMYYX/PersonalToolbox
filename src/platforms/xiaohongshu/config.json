@@ -1,0 +1,113 @@
+{
+  "id": "xiaohongshu",
+  "name": "小红书平台",
+  "brandMark": "XHS",
+  "auth": [
+    {
+      "fieldId": "appKey",
+      "key": "appId",
+      "required": true
+    },
+    {
+      "fieldId": "token",
+      "key": "accessToken",
+      "required": true
+    },
+    {
+      "fieldId": "secret",
+      "key": "appSecret",
+      "required": true
+    }
+  ],
+  "parameters": [
+    {
+      "fieldId": "appKey",
+      "key": "appId",
+      "required": true
+    },
+    {
+      "fieldId": "token",
+      "key": "accessToken",
+      "required": true
+    },
+    {
+      "fieldId": "protocolMethod",
+      "key": "method",
+      "editable": false
+    },
+    {
+      "fieldId": "timestamp",
+      "key": "timestamp",
+      "controlType": "timestamp10",
+      "autoByDefault": true
+    },
+    {
+      "fieldId": "version",
+      "key": "version",
+      "defaultValue": "2.0",
+      "editable": false
+    },
+    {
+      "fieldId": "sign",
+      "key": "sign",
+      "editable": false
+    },
+    {
+      "fieldId": "secret",
+      "key": "appSecret",
+      "required": true,
+      "ignoreByDefault": true
+    }
+  ],
+  "contentType": "application/json",
+  "urlParameters": false,
+  "signatureAlgorithm": "MD5 · 小写十六进制",
+  "signatureDocs": "https://open.xiaohongshu.com/document/developer/file/5",
+  "addressConfig": {
+    "schemaVersion": 1,
+    "platforms": {
+      "xiaohongshu": {
+        "name": "小红书平台",
+        "baseUrls": {
+          "prod": {
+            "label": "正式",
+            "url": "https://ark.xiaohongshu.com",
+            "production": true
+          }
+        },
+        "apis": {
+          "queryEbillTemplates": {
+            "name": "查询电子面单模板列表",
+            "apiName": "express.queryEbillTemplates",
+            "method": "POST",
+            "suffix": "/ark/open_api/v3/common_controller",
+            "sample": "{\"cpCode\":\"\",\"brandCode\":\"\",\"billVersion\":\"2\"}",
+            "docsUrl": "",
+            "requestBody": true,
+            "requestBodyRequired": true,
+            "requestBodyMode": "json",
+            "paramsLocation": "body",
+            "supportsCustomMethod": true,
+            "supportsCustomSuffix": true,
+            "parameters": []
+          },
+          "queryEbillSubscribes": {
+            "name": "查询电子面单订购关系",
+            "apiName": "express.queryEbillSubscribes",
+            "method": "POST",
+            "suffix": "/ark/open_api/v3/common_controller",
+            "sample": "{\"cpCode\":\"\",\"brandCode\":\"\",\"billVersion\":\"2\"}",
+            "docsUrl": "",
+            "requestBody": true,
+            "requestBodyRequired": true,
+            "requestBodyMode": "json",
+            "paramsLocation": "body",
+            "supportsCustomMethod": true,
+            "supportsCustomSuffix": true,
+            "parameters": []
+          }
+        }
+      }
+    }
+  }
+}

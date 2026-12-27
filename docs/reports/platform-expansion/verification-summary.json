@@ -1,0 +1,52 @@
+{
+  "version": "1.0.3",
+  "platforms": 8,
+  "businessApis": 21,
+  "unitTests": {
+    "failed": 0,
+    "passed": 247
+  },
+  "ipcTests": {
+    "failed": 0,
+    "passed": 21
+  },
+  "electronNodeTests": {
+    "failed": 0,
+    "passed": 67
+  },
+  "syntax": {
+    "failures": 0,
+    "files": 130
+  },
+  "smoke": [
+    {
+      "round": 1,
+      "passed": 677,
+      "failed": 0,
+      "total": 677,
+      "finishedAt": "2026-12-27T19:57:33.733Z"
+    },
+    {
+      "round": 2,
+      "passed": 677,
+      "failed": 0,
+      "total": 677,
+      "finishedAt": "2026-12-27T19:59:44.601Z"
+    },
+    {
+      "round": 3,
+      "passed": 677,
+      "failed": 0,
+      "total": 677,
+      "finishedAt": "2026-12-27T20:01:52.289Z"
+    }
+  ],
+  "sourceFingerprint": {
+    "files": 190,
+    "excludedGeneratedFile": "src/build-info.json",
+    "changedPaths": []
+  },
+  "liveBusinessRequests": false,
+  "restart": "Not performed; user switched to committing current code after tests",
+  "notes": "Other session crypto changes preserved. No additional tests after user requested stop."
+}

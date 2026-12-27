@@ -1,6 +1,6 @@
 import { h, clear } from '../../core/dom.js';
 import { icon } from '../../core/icons.js';
-import { store } from '../../core/store.js';
+import { store as appStore } from '../../core/store.js';
 import { toast } from '../../core/toast.js';
 import { confirmDialog } from '../../core/modal.js';
 import { copyText } from '../../core/clipboard.js';
@@ -17,7 +17,7 @@ import { createRequestParametersPanel } from './request-parameters.js';
 import { createPageSearchBar, createPageSearchController } from './page-search.js';
 import { createAuthorizationHistoryDialog } from './authorization-history.js';
 import { createHistoryDialog } from './history.js';
-import { getParameterSession, saveHeaderSession } from './session.js';
+import { getParameterSession as globalGetParameterSession, saveHeaderSession as globalSaveHeaderSession } from './session.js';
 import { resolvePathTemplate, extractPathParameters, displayPathPlaceholders, getPathParameterFields, hasPathParameters } from '../../../shared/path-parameters.js';
 import { createHistorySnapshot, historyDetailSnapshot } from '../../../shared/request-history.js';
 import { createPathParametersDialog } from './path-parameters-dialog.js';
@@ -68,7 +68,7 @@ function currentUrlBase(state) {
 
 function currentUrl(state) {
   try {
-    return displayPathPlaceholders(buildUrlWithQuery(currentUrlBase(state), state.queryRows || []));
+    return displayPathPlaceholders(buildUrlWithQuery(currentUrlBase(state), state.parametersInUrl === false ? [] : state.queryRows || []));
   } catch {
     return currentUrlBase(state);
   }
@@ -161,11 +161,20 @@ function transformPayload(payload, mode) {
 }
 
 export function mountJosTester(container, ctx) {
+  const store = ctx.requestStore || appStore;
+  const getParameterSession = ctx.parameterSession?.get || globalGetParameterSession;
+  const saveHeaderSession = ctx.parameterSession?.save || globalSaveHeaderSession;
   const saved = store.settings.jos || {};
-  const platform = getDefaultRendererPlatform();
+  let configKey = JSON.stringify([saved.addressConfig, saved.parameterConfig]);
+  const platform = ctx.platform || getDefaultRendererPlatform();
+  const normalizeSuffix = (value) => {
+    const text = displayPathPlaceholders(String(value ?? ''));
+    return platform.normalizeSuffix ? platform.normalizeSuffix(text) : text;
+  };
   const platformId = platform.id;
   const addressAdapter = platform.addressConfig;
   const parameterAdapter = platform.parameterConfig;
+  const querySystems = parameterAdapter.systemLocation === 'query';
   let addressConfig = saved.addressConfig || addressAdapter.default;
   try {
     addressAdapter.validate(addressConfig);
@@ -205,6 +214,7 @@ export function mountJosTester(container, ctx) {
     apiId: '',
     platformId,
     platformName: platformAddress.name,
+    parametersInUrl: platform.parametersInUrl,
     addressConfig,
     apis: apiCatalog,
     environments: environmentCatalog,
@@ -401,18 +411,29 @@ export function mountJosTester(container, ctx) {
     headerValues: {
       ...platform.authorization.toSystemValues(state.authorizationValues),
       identity: state.identity,
-      timestamp: sessionTimestamp || String(Date.now()),
+      ...(sessionTimestamp ? { timestamp: sessionTimestamp } : querySystems ? {} : { timestamp: String(Date.now()) }),
       signature: ''
     },
     onHeadersChange(rows) {
       state.headerRows = rows;
-      state.authorizationValues = platform.authorization.readValues(rows);
-      state.identity = rows.find((row) => row.kind === 'identity')?.value || '';
-      saveHeaderSession(rows);
+      if (!querySystems) {
+        state.authorizationValues = platform.authorization.readValues(rows);
+        state.identity = rows.find((row) => row.kind === 'identity')?.value || '';
+        saveHeaderSession(rows);
+      }
       previewSoon();
     },
     onQueryChange(rows) {
       state.queryRows = rows;
+      // Send parses this same address. Keep it current immediately, even when
+      // the user sends before the debounced preview has had a chance to run.
+      if (document.activeElement !== requestAddressInput && !requestAddressInput.hasAttribute('aria-invalid')) {
+        requestAddressInput.value = currentUrl(state);
+      }
+      if (querySystems) {
+        state.authorizationValues = platform.authorization.readValues(rows);
+        saveHeaderSession(rows);
+      }
       saveDraft();
       previewSoon();
     },
@@ -485,14 +506,14 @@ export function mountJosTester(container, ctx) {
 
   const page = h(
     'div',
-    { class: 'jos-page' },
+    { class: 'jos-page', 'data-platform-id': platformId },
     h(
       'header',
       { class: 'jos-head' },
       h(
         'div',
         { class: 'jos-head__main' },
-        h('span', { class: 'jos-head__icon', 'aria-hidden': 'true' }, 'JD'),
+        h('span', { class: 'jos-head__icon', 'aria-hidden': 'true' }, platform.brandMark || 'JD'),
         h(
           'div',
           { class: 'jos-head__titles' },
@@ -541,6 +562,7 @@ export function mountJosTester(container, ctx) {
   }
 
   function onPayloadKeyDown(event) {
+    if (!page.isConnected) return;
     if (event.key !== 'Escape' || event.defaultPrevented || !expandedPayload || !pageSearchBar.hidden) return;
     if (document.querySelector('.modal-overlay:not([hidden]), .drawer.is-open')) return;
     event.preventDefault();
@@ -556,6 +578,8 @@ export function mountJosTester(container, ctx) {
   let historyViewToken = 0;
   let disposed = false;
   const authorizationHistoryDialog = createAuthorizationHistoryDialog({
+    store,
+    parameterLocation: querySystems ? '请求参数' : '请求头',
     onSelect: restoreAuthorization,
     platformName: platformAddress.name,
     authorizationFields: platform.authorization.fields
@@ -573,7 +597,7 @@ export function mountJosTester(container, ctx) {
 
   function requestBodyEnabled() {
     const api = selectedApi();
-    return !hasNoRequestBody(state.method) && api?.requestBody !== false;
+    return (!hasNoRequestBody(state.method) || platform.logicalBodyForBodyless) && api?.requestBody !== false;
   }
 
   function currentPathTemplate(allowUnresolved = false) {
@@ -588,7 +612,16 @@ export function mountJosTester(container, ctx) {
     });
   }
 
+  function syncLinkedParameters() {
+    if (!parameterAdapter.linkedValues) return;
+    try {
+      parametersPanel.replaceSystemValues(parameterAdapter.linkedValues({ urlBase: currentUrlBase(state), body: requestBodyEnabled() ? state.body : '' }), { silent: true });
+      state.queryRows = parametersPanel.getQueryRows();
+    } catch { /* Invalid manual address is reported by normal request validation. */ }
+  }
+
   function createRequestPayload() {
+    syncLinkedParameters();
     if (!parametersPanel.validateKeys('headers', true) || !parametersPanel.validateKeys('query', true)) return null;
     parametersPanel.refreshAutomaticValues?.();
     try {
@@ -614,11 +647,13 @@ export function mountJosTester(container, ctx) {
     if (!snapshot) return null;
     state.lastSent = { ...snapshot };
     parametersPanel.setSystemValue('sign', snapshot.sign || '');
+    if (snapshot.computedValues) parametersPanel.replaceSystemValues(snapshot.computedValues);
     requestDetailsDrawer.setSnapshot(state.lastSent);
     return state.lastSent;
   }
 
   function preview() {
+    syncLinkedParameters();
     if (document.activeElement !== requestAddressInput && !requestAddressInput.hasAttribute('aria-invalid')) {
       requestAddressInput.value = currentUrl(state);
     }
@@ -646,7 +681,7 @@ export function mountJosTester(container, ctx) {
       state.addressRegistered = true;
       delete requestAddressInput.dataset.unregistered;
       state.domain = parsed.domain;
-      state.suffix = parsed.suffix;
+      state.suffix = normalizeSuffix(parsed.suffix);
       if (state.manualPathTemplate) {
         try { getPathParameterFields(state.manualPathTemplate, value); }
         catch { state.manualPathTemplate = ''; }
@@ -659,7 +694,7 @@ export function mountJosTester(container, ctx) {
         state.queryRows = parametersPanel.getQueryRows();
       }
       domainSelect.value = parsed.domain;
-      suffixInput.value = parsed.suffix;
+      suffixInput.value = state.suffix;
       requestAddressInput.removeAttribute('aria-invalid');
       saveDraft();
       persistJosSoon();
@@ -684,9 +719,9 @@ export function mountJosTester(container, ctx) {
   }
   const previewSoon = debounce(preview, 80);
   const timestampTimer = setInterval(() => {
-    if (!parametersPanel.refreshAutomaticValues?.()) return;
+    if (!page.isConnected || !parametersPanel.refreshAutomaticValues?.()) return;
     state.headerRows = parametersPanel.getHeaderRows();
-    saveHeaderSession(state.headerRows);
+    saveHeaderSession(parametersPanel.getSystemRows());
   }, 1000);
 
   function updateRequestEmpty() {
@@ -697,7 +732,7 @@ export function mountJosTester(container, ctx) {
     if (hasNoRequestBody(state.method)) {
       requestEmptyTitle.textContent = `${state.method} 请求无需填写请求体`;
     } else if (selectedApi()?.requestBody === false) {
-      requestEmptyTitle.textContent = '接口配置为无请求体';
+      requestEmptyTitle.textContent = platform.bodyHint || '接口配置为无请求体';
     } else if (state.apiId) {
       requestEmptyTitle.textContent = '请求报文为空';
     } else {
@@ -706,7 +741,7 @@ export function mountJosTester(container, ctx) {
   }
 
   function syncMethodUi() {
-    const noBody = hasNoRequestBody(state.method);
+    const noBody = hasNoRequestBody(state.method) && !platform.logicalBodyForBodyless;
     const api = selectedApi();
     methodSelect.dataset.method = state.method.toLowerCase();
     methodSelect.disabled = Boolean(api && api.supportsCustomMethod === false);
@@ -721,7 +756,7 @@ export function mountJosTester(container, ctx) {
     const overrides = draft?.overrides || draft || {};
     state.method = api?.supportsCustomMethod === false ? api.method : (overrides.method ?? api?.method ?? 'POST');
     const resetDynamicAddress = resetPathParameters && api && hasPathParameters(api.suffix);
-    state.suffix = displayPathPlaceholders(resetDynamicAddress || api?.supportsCustomSuffix === false
+    state.suffix = normalizeSuffix(resetDynamicAddress || api?.supportsCustomSuffix === false
       ? api.suffix : (overrides.suffix ?? api?.suffix ?? ''));
     state.body = api?.requestBody === false || (resetPathParameters && api?.resetBodyOnSelect === true)
       ? '' : (overrides.body ?? '');
@@ -861,7 +896,7 @@ export function mountJosTester(container, ctx) {
   });
 
   suffixInput.addEventListener('input', () => {
-    state.suffix = displayPathPlaceholders(suffixInput.value);
+    state.suffix = normalizeSuffix(suffixInput.value);
     if (suffixInput.value !== state.suffix) suffixInput.value = state.suffix;
     refreshAddressFromParts();
     saveDraft();
@@ -956,7 +991,7 @@ export function mountJosTester(container, ctx) {
     delete state.drafts[api.id];
     clearResetBodyDraft(api);
     state.method = api.method;
-    state.suffix = displayPathPlaceholders(api.suffix);
+    state.suffix = normalizeSuffix(api.suffix);
     state.manualPathTemplate = '';
     state.body = '';
     state.requestUrl = '';
@@ -1037,7 +1072,7 @@ export function mountJosTester(container, ctx) {
 
   async function saveCurrentAuthorization() {
     const fieldIds = parameterAdapter.getAuthorizationFieldIds(validParameterConfig);
-    const values = platform.authorization.readValues(parametersPanel.getHeaderRows());
+    const values = platform.authorization.readValues(parametersPanel.getSystemRows());
     const missing = platform.authorization.findMissing(values, fieldIds);
     if (missing) {
       toast(`请先填写 ${missing.key}`, { tone: 'error' });
@@ -1410,7 +1445,8 @@ export function mountJosTester(container, ctx) {
   loadDraftIntoFields();
   state.headerRows = parametersPanel.getHeaderRows();
   state.queryRows = parametersPanel.getQueryRows();
-  saveHeaderSession(state.headerRows);
+  saveHeaderSession(parametersPanel.getSystemRows());
+  parametersPanel.refreshAutomaticValues();
   syncResponseVisibility();
   syncEnvironmentTheme();
   preview();
@@ -1421,6 +1457,7 @@ export function mountJosTester(container, ctx) {
       parametersPanel.replaceSystemValues({ token: 'smoke-token', appKey: 'smoke-app-key', secret: 'smoke-secret', identity: 'vender' });
     };
     page.__getConfiguredHeaderRows = () => parametersPanel.getHeaderRows();
+    page.__getConfiguredQueryRows = () => parametersPanel.getQueryRows();
     page.__renderDemoRequest = () => {
       parametersPanel.replaceSystemValues({ token: 'smoke-token', appKey: 'smoke-app-key', secret: 'smoke-secret', identity: 'vender' });
       state.method = 'GET';
@@ -1490,7 +1527,7 @@ export function mountJosTester(container, ctx) {
     page.__getDemoCopyTexts = () => ({ request: requestCopyText(), response: responseCopyText() });
   }
 
-  return () => {
+  const cleanup = () => {
     disposed = true;
     document.removeEventListener('keydown', onPayloadKeyDown);
     historyViewToken += 1;
@@ -1498,7 +1535,7 @@ export function mountJosTester(container, ctx) {
     previewSoon.cancel();
     persistJosSoon.cancel();
     saveDraft();
-    saveHeaderSession(parametersPanel.getHeaderRows());
+    saveHeaderSession(parametersPanel.getSystemRows());
     persistJos();
     pageSearchController.destroy();
     parametersPanel.destroy();
@@ -1508,4 +1545,35 @@ export function mountJosTester(container, ctx) {
     authorizationHistoryDialog.destroy();
     historyDialog.destroy();
   };
+  cleanup.deactivate = () => {
+    historyViewToken += 1;
+    requestDetailsDrawer.close();
+    historyDetailsDrawer.close();
+    historyDialog.close();
+    authorizationHistoryDialog.close();
+    pathParametersDialog.destroy();
+  };
+  cleanup.activate = () => {
+    const latest = store.settings.jos || {};
+    const key = JSON.stringify([latest.addressConfig, latest.parameterConfig]);
+    if (key === configKey) return;
+    const nextAddress = latest.addressConfig || addressAdapter.default;
+    const nextParameters = latest.parameterConfig || parameterAdapter.default;
+    addressAdapter.validate(nextAddress);
+    parameterAdapter.validate(nextParameters);
+    validParameterConfig = nextParameters;
+    state.addressConfig = nextAddress;
+    state.apis = addressAdapter.getApis(nextAddress, platformId);
+    state.environments = addressAdapter.getEnvironments(nextAddress, platformId);
+    apiSelect.replaceChildren(h('option', { value: '', text: '' }), ...state.apis.map((api) => h('option', { value: api.id, text: `${api.name}（${api.apiName}）` })));
+    apiSelect.value = state.apiId;
+    domainSelect.replaceChildren(...state.environments.map((domain) => h('option', { value: domain.id, text: `${domain.label} · ${new URL(domain.url).host}` })));
+    domainSelect.value = state.domain;
+    parametersPanel.updateConfig(nextParameters);
+    configKey = key;
+    preview();
+  };
+  cleanup.isSending = () => state.sending;
+  cleanup.hasWork = () => Boolean(state.apiId || state.suffix || state.body || state.hasResponse || Object.values(state.authorizationValues).some(Boolean) || state.queryRows.some((row) => row.kind === 'custom' && (row.key || row.value)) || state.headerRows.some((row) => row.kind === 'custom' && (row.key || row.value)));
+  return cleanup;
 }
