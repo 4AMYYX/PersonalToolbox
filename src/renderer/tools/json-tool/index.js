@@ -5,6 +5,9 @@ import { copyText } from '../../core/clipboard.js';
 import { byteLength, formatBytes } from '../../core/format.js';
 import { jsonErrorSummary } from '../../core/json.js';
 import { renderJsonTree } from '../../core/json-tree.js';
+import { createJsonContextMenu } from '../../core/json-context-menu.js';
+import { createTextSearch } from '../../core/text-search.js';
+import { variableReference } from '../../../shared/environment.js';
 
 const SAMPLE = {
   name: '个人工具箱',
@@ -34,7 +37,6 @@ export default {
   group: '文本工具',
   icon: 'braces',
   order: 30,
-  shortcut: 3,
   description: 'JSON格式化',
   keywords: ['json', '格式化', '校验', '文本'],
   fixedViewport: false,
@@ -60,28 +62,6 @@ export default {
     const page = h('div', { class: 'page page--wide json-page' });
     const reportTabs = h('div', { class: 'json-reports', role: 'tablist', 'aria-label': '报文列表' });
     const warningHost = h('div', { class: 'json-validation-warning', hidden: true });
-    let contextKey = null;
-    const closeKeyMenu = () => {
-      contextMenu.hidden = true;
-      contextKey = null;
-    };
-    const copyKeyValue = async () => {
-      if (!contextKey) return;
-      const value = contextKey.jsonValue;
-      const text = typeof value === 'string' ? value : JSON.stringify(value);
-      closeKeyMenu();
-      await copyText(text, '字段值已复制');
-    };
-    const copyKeyPath = async () => {
-      if (!contextKey) return;
-      const path = contextKey.jsonPath;
-      closeKeyMenu();
-      await copyText(path, '字段路径已复制');
-    };
-    const contextMenu = h('div', { class: 'input-context-menu json-key-menu', role: 'menu', 'aria-label': '字段操作', hidden: true },
-      h('button', { class: 'input-context-menu__item', type: 'button', role: 'menuitem', onclick: copyKeyValue }, '复制值'),
-      h('button', { class: 'input-context-menu__item', type: 'button', role: 'menuitem', onclick: copyKeyPath }, '复制路径')
-    );
     const inputPanel = h('section', { class: 'panel json-panel json-panel--input' });
     const outputPanel = h('section', { class: 'panel json-panel json-panel--output' });
     const split = h('div', { class: 'json-split' }, inputPanel, outputPanel);
@@ -167,7 +147,7 @@ export default {
       ));
     }
 
-    function updateFromInput() {
+    async function updateFromInput() {
       const report = activeReport();
       report.value = input.value;
       persistSession();
@@ -176,10 +156,22 @@ export default {
         renderOutput('');
         return;
       }
-      const result = validateHierarchyJson(input.value);
+      const original = input.value;
+      let value = original;
+      if (variableReference(original)) {
+        try { value = await window.toolbox.environment.resolvePublic(original); }
+        catch (error) {
+          if (activeReportId === report.id && input.value === original) {
+            renderOutput(''); showValidationWarning(report, error.message, 0, original);
+          }
+          return;
+        }
+        if (activeReportId !== report.id || input.value !== original) return;
+      }
+      const result = validateHierarchyJson(value);
       if (!result.ok) {
         renderOutput('');
-        showValidationWarning(report, result.error, result.offset, input.value);
+        showValidationWarning(report, result.error, value === original ? result.offset : 0, original);
         return;
       }
       hideValidationWarning();
@@ -344,30 +336,11 @@ export default {
       ),
       reportTabs,
       warningHost,
-      split,
-      contextMenu
+      split
     );
     container.appendChild(page);
-    const onTreeContextMenu = (event) => {
-      const key = event.target.closest('.json-tree__key');
-      if (!key || !outputTree.contains(key)) return;
-      event.preventDefault();
-      contextKey = key;
-      contextMenu.hidden = false;
-      const menuRect = contextMenu.getBoundingClientRect();
-      contextMenu.style.left = `${Math.max(8, Math.min(event.clientX, window.innerWidth - menuRect.width - 8))}px`;
-      contextMenu.style.top = `${Math.max(8, Math.min(event.clientY, window.innerHeight - menuRect.height - 8))}px`;
-    };
-    const onDocumentPointerDown = (event) => {
-      if (!contextMenu.hidden && !contextMenu.contains(event.target)) closeKeyMenu();
-    };
-    const onDocumentKeyDown = (event) => {
-      if (!page.isConnected) return;
-      if (event.key === 'Escape' && !contextMenu.hidden) closeKeyMenu();
-    };
-    outputTree.addEventListener('contextmenu', onTreeContextMenu);
-    document.addEventListener('pointerdown', onDocumentPointerDown);
-    document.addEventListener('keydown', onDocumentKeyDown);
+    const keyMenu = createJsonContextMenu(page, outputTree);
+    const search = createTextSearch(page, { getTargets: () => [input, outputTree] });
     input.addEventListener('input', updateFromInput);
     input.value = activeReport().value;
     renderReportTabs();
@@ -381,11 +354,9 @@ export default {
     outputTree.scrollTop = sessionState.outputScrollTop;
     outputTree.scrollLeft = sessionState.outputScrollLeft;
 
-    return () => {
-      outputTree.removeEventListener('contextmenu', onTreeContextMenu);
-      document.removeEventListener('pointerdown', onDocumentPointerDown);
-      document.removeEventListener('keydown', onDocumentKeyDown);
-      closeKeyMenu();
+    const dispose = () => {
+      keyMenu.destroy();
+      search.destroy();
       sessionState.reports = reports;
       sessionState.nextReportId = nextReportId;
       sessionState.activeReportId = activeReportId;
@@ -396,5 +367,8 @@ export default {
       sessionState.outputScrollTop = outputTree.scrollTop;
       sessionState.outputScrollLeft = outputTree.scrollLeft;
     };
+    dispose.deactivate = () => { keyMenu.close(); search.deactivate(); };
+    dispose.activate = () => { search.activate(); if (variableReference(input.value)) void updateFromInput(); };
+    return dispose;
   }
 };

@@ -1,0 +1,67 @@
+{
+  "recordedAt": "2026-12-28T23:41:10.4601705+08:00",
+  "uiRounds": [
+    {
+      "run": "final-1",
+      "passed": 63,
+      "failed": 0
+    },
+    {
+      "run": "final-2",
+      "passed": 63,
+      "failed": 0
+    },
+    {
+      "run": "final-3",
+      "passed": 63,
+      "failed": 0
+    }
+  ],
+  "compatibility": {
+    "passed": 871,
+    "failed": 0
+  },
+  "unit": {
+    "passed": 396,
+    "newJarComparisonTests": 8,
+    "failed": 0,
+    "existingArchiveUpdateTests": 14,
+    "skipReason": "既有可选 Java 加密代码集成测试未配置 JAVA_CRYPTO_CLASSPATH",
+    "total": 397,
+    "skipped": 1
+  },
+  "sourceFiles": [
+    {
+      "path": "C:\\Users\\YYYYX\\Desktop\\test\\PersonalToolbox\\src\\main\\archive-update\\service.js",
+      "sha256": "905AC907A1E20D07A1DE53B4E0133D215C9ECE27EE8C53C591E482AC24C4C3F6"
+    },
+    {
+      "path": "C:\\Users\\YYYYX\\Desktop\\test\\PersonalToolbox\\src\\main\\archive-update\\java\\com\\flux\\codediff\\JarCompare.java",
+      "sha256": "55C49417581D3A1A72D5341DFD48D7187E60728A50A0997BD6279CB64A0FE359"
+    },
+    {
+      "path": "C:\\Users\\YYYYX\\Desktop\\test\\PersonalToolbox\\src\\main\\archive-update\\java\\com\\flux\\codediff\\CoreService.java",
+      "sha256": "E1E460D5BC60D05ABFBA469559456573D9476B5C0B29143421256A6572C83B9C"
+    },
+    {
+      "path": "C:\\Users\\YYYYX\\Desktop\\test\\PersonalToolbox\\src\\main\\archive-update\\java\\com\\flux\\codediff\\Fs.java",
+      "sha256": "9441A252E80E63BABAA7DFFC6E0759B0A402F170A3EBA3C0C1BBEB2613FCBE1D"
+    },
+    {
+      "path": "C:\\Users\\YYYYX\\Desktop\\test\\PersonalToolbox\\src\\renderer\\tools\\archive-update\\compare.js",
+      "sha256": "EC5A0ECB6DE96BBC9BCD9A18DE2F5C13D49D7C29347B61B8C2376B5B694BED79"
+    },
+    {
+      "path": "C:\\Users\\YYYYX\\Desktop\\test\\PersonalToolbox\\src\\renderer\\tools\\archive-update\\diff-view.js",
+      "sha256": "F750CA2F180F97CF0F2021BAB60D4DFFD4B34658D2CA95EE22A638E95D319DF2"
+    },
+    {
+      "path": "C:\\Users\\YYYYX\\Desktop\\test\\PersonalToolbox\\src\\renderer\\dev\\jar-compare-smoke.js",
+      "sha256": "7EB41CDE19ABF0EEE422C7A7FCDEAF48373E42C43800CD5D83C2B9F55A3965F9"
+    },
+    {
+      "path": "C:\\Users\\YYYYX\\Desktop\\test\\PersonalToolbox\\resources\\archive-update\\core.json",
+      "sha256": "0048FB2A64F8D42F4D9EC3D60EC7BF50E4619B0AA521D1489D9153DC581A5415"
+    }
+  ]
+}

@@ -4,7 +4,7 @@ import { toast } from '../core/toast.js';
 
 export function platformTool(platform, order) {
   return {
-    id: platform.id, title: platform.name, group: '接口调试', order, icon: 'cloud', keepAlive: true,
+    id: platform.id, title: platform.name, group: '接口测试工具', order, icon: 'cloud', keepAlive: true,
     logoUrl: platform.logoUrl,
     description: `${platform.name}模板和网点接口调试`, keywords: [platform.id, platform.name, '模板', '网点'],
     async mount(container, ctx) {

@@ -1,0 +1,82 @@
+{
+  "verifiedAt": "2026-12-28T22:31:41.6791459+08:00",
+  "ctrlF": {
+    "unchanged": true,
+    "sha256": "997F2F91997C9B010C592366DD6C59537686AC74139067DC9071C30F5C435DAC"
+  },
+  "unitTests": {
+    "passed": 60,
+    "total": 60,
+    "failed": 0
+  },
+  "uiTests": [
+    {
+      "passed": 95,
+      "evidence": "final-1.json",
+      "total": 95,
+      "failed": 0,
+      "round": "final-1"
+    },
+    {
+      "passed": 95,
+      "evidence": "final-2.json",
+      "total": 95,
+      "failed": 0,
+      "round": "final-2"
+    },
+    {
+      "passed": 95,
+      "evidence": "final-3.json",
+      "total": 95,
+      "failed": 0,
+      "round": "final-3"
+    },
+    {
+      "passed": 861,
+      "evidence": "compatibility.json",
+      "total": 861,
+      "failed": 0,
+      "round": "compatibility"
+    }
+  ],
+  "sourceHashes": [
+    {
+      "Path": "C:\\Users\\YYYYX\\Desktop\\test\\PersonalToolbox\\src\\shared\\navigation.js",
+      "Hash": "8778CED19CC3452D49D7FC0D9C09F39C7580074EACC1DB5BAD3C053AE45ABCB3"
+    },
+    {
+      "Path": "C:\\Users\\YYYYX\\Desktop\\test\\PersonalToolbox\\src\\renderer\\core\\navigation-tree.js",
+      "Hash": "B45E1F105BE79C6F221DAC7237B5A976F17E7BEAD03680A6F745F368AA740F3E"
+    },
+    {
+      "Path": "C:\\Users\\YYYYX\\Desktop\\test\\PersonalToolbox\\src\\renderer\\components\\tool-icon.js",
+      "Hash": "15D7FD8CEA83CCFDBA4B47624176D45D75DE267E20269F7392C5CE4CEBC719E6"
+    },
+    {
+      "Path": "C:\\Users\\YYYYX\\Desktop\\test\\PersonalToolbox\\src\\renderer\\components\\sidebar.js",
+      "Hash": "7A0CD6666914CC8377B117C8730E075D43F48DC3B4DC7AB604A232C59BEBA45B"
+    },
+    {
+      "Path": "C:\\Users\\YYYYX\\Desktop\\test\\PersonalToolbox\\src\\renderer\\components\\palette.js",
+      "Hash": "D0C1A0F27B209606DFAF2F8B67EB8F5A5ADD096D1D599F112CA105D3DDFF3987"
+    },
+    {
+      "Path": "C:\\Users\\YYYYX\\Desktop\\test\\PersonalToolbox\\src\\renderer\\tools\\home\\index.js",
+      "Hash": "0DF9DBD11796491A43211DC3E304ADA5A2DA61D802351559A8873916F7CDB28B"
+    },
+    {
+      "Path": "C:\\Users\\YYYYX\\Desktop\\test\\PersonalToolbox\\src\\renderer\\styles\\layout.css",
+      "Hash": "2664D886815F51B8FD27AC70BE7E49F9BF246B93C4224B314A8BF5FE8121DCD9"
+    },
+    {
+      "Path": "C:\\Users\\YYYYX\\Desktop\\test\\PersonalToolbox\\src\\renderer\\styles\\components.css",
+      "Hash": "4A970497D97A03467A4DFEF5D50D6F476C8BDB4D4563D5045A1F80C3C6C1ECFD"
+    }
+  ],
+  "clientRestart": {
+    "title": "接口测试工具箱 v1.0.3",
+    "pid": 37100,
+    "method": "command line",
+    "responding": true
+  }
+}

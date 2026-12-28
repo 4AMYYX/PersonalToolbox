@@ -1,13 +1,87 @@
-import { app, ipcMain } from 'electron';
+import { app, ipcMain, Menu } from 'electron';
 import fs from 'node:fs';
 import path from 'node:path';
 import { configureSmokeHttpFixture } from './smoke-http-fixture.js';
+import { setTabularSmokeFiles } from './res/service.js';
+import { readRes, decodeText } from './res/archive.js';
+import { resSecret } from './res/md5-crypt.js';
+import { parseCsv } from '../shared/tabular/csv.js';
+import { zipSync, strToU8 } from 'fflate';
 
 /**
  * 冒烟测试：仅在 `electron . --smoke` 下启用。
  * 渲染进程负责驱动界面并上报结果，主进程负责截图、落盘、退出码。
  */
 export function runSmoke(win) {
+  if (process.argv.includes('--smoke-update')) {
+    void import('./archive-update/smoke.js').then(module => module.registerUpdateSmoke());
+  }
+  let tabularDir;
+  ipcMain.handle('smoke:tabular-prepare', () => {
+    tabularDir = fs.mkdtempSync(path.join(app.getPath('userData'), 'tabular-'));
+    const fixtureDir = process.env.RES_FIXTURE_DIR || 'C:/Users/YYYYX/Desktop/test/diff-res';
+    const fixtures = fs.existsSync(fixtureDir) ? fs.readdirSync(fixtureDir).filter(n => n.endsWith('.res')).slice(0, 2) : [];
+    const paths = [0, 1].map(i => {
+      const target = path.join(tabularDir, 'sample-' + i + '.res');
+      if (fixtures[i]) fs.copyFileSync(path.join(fixtureDir, fixtures[i]), target);
+      else {
+        const adapter = zipSync({ 'table.csv': strToU8('id,value\n1,' + i) });
+        fs.writeFileSync(target, zipSync({ 'adapter.cfg': adapter, 'res.config': strToU8('type : STANDARD_CONFIGS\nsecret : ' + resSecret(adapter)) }));
+      }
+      return target;
+    });
+    const csv = [0, 1].map(i => {
+      const target = path.join(tabularDir, 'sample-' + i + '.csv');
+      fs.writeFileSync(target, 'id,value\n1,' + i);
+      return target;
+    });
+    setTabularSmokeFiles({ open: [...paths, paths[0], paths[0], ...csv], output: path.join(tabularDir, 'generated.res'), allowed: paths });
+    return true;
+  });
+  ipcMain.handle('smoke:tabular-verify', (_event, overwrite) => {
+    const filename = path.join(tabularDir, overwrite ? 'sample-0.res' : 'generated.res');
+    if (!fs.existsSync(filename)) return false;
+    const output = readRes(fs.readFileSync(filename));
+    const secret = output.config.split(/\r?\n/).find(l => /^\s*secret\s*:/i.test(l))?.split(':').slice(1).join(':').trim();
+    const doc = parseCsv(decodeText(output.inner[output.tables[0]]));
+    return secret === resSecret(output.outer['adapter.cfg']) && doc.values[doc.dataStart]?.[0] === 'SMOKE_EDIT';
+  });
+  ipcMain.handle('smoke:navigation-menu', (_event, directoryId) => {
+    const menu = Menu.getApplicationMenu();
+    const read = items => items.flatMap(item => [{ id: item.id, label: item.label, accelerator: item.accelerator || null },
+      ...(item.submenu ? read(item.submenu.items) : [])]);
+    if (directoryId) {
+      const item = menu.getMenuItemById(`directory:${directoryId}`);
+      if (!item) throw new Error('Unknown directory menu item');
+      item.click(item, win, {});
+    }
+    return read(menu.items);
+  });
+  // Native editing tests use an isolated clipboard and never overwrite the user's clipboard.
+  let testClipboard = '';
+  ipcMain.removeHandler('clipboard:write');
+  ipcMain.removeHandler('clipboard:read');
+  ipcMain.handle('clipboard:write', (_event, text) => { testClipboard = String(text ?? ''); return true; });
+  ipcMain.handle('clipboard:read', () => testClipboard);
+  ipcMain.handle('smoke:text-input', async (_event, input) => {
+    if (input.type === 'text') {
+      if (typeof input.text !== 'string' || input.text.length > 2000) throw new Error('Invalid smoke input');
+      await win.webContents.insertText(input.text);
+    } else if (input.type === 'key') {
+      if (!['f', 'a', 'z', 'Enter', 'Escape'].includes(input.key)) throw new Error('Invalid smoke key');
+      const modifiers = (input.modifiers || []).filter(value => ['control', 'meta', 'shift', 'alt'].includes(value));
+      win.webContents.sendInputEvent({ type: 'keyDown', keyCode: input.key, modifiers });
+      if (input.key === 'f' && !modifiers.length) win.webContents.sendInputEvent({ type: 'char', keyCode: 'f' });
+      if (input.key === 'Enter' && input.character === true) win.webContents.sendInputEvent({ type: 'char', keyCode: '\r', modifiers });
+      win.webContents.sendInputEvent({ type: 'keyUp', keyCode: input.key, modifiers });
+    } else if (input.type === 'composition') {
+      const debuggerApi = win.webContents.debugger;
+      debuggerApi.attach('1.3');
+      try { await debuggerApi.sendCommand('Input.imeSetComposition', { text: '中文', selectionStart: 2, selectionEnd: 2 }); }
+      finally { debuggerApi.detach(); }
+    } else throw new Error('Invalid smoke input type');
+    return true;
+  });
   win.webContents.on('console-message', (_event, ...args) => {
     const details = args[0] && typeof args[0] === 'object' ? args[0] : { level: args[0], message: args[1] };
     if (details.level === 'error' || Number(details.level) >= 2) console.error('[smoke renderer]', details.message);

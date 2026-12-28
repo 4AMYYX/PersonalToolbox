@@ -1057,6 +1057,9 @@ details[open] > summary::before {
   color: var(--brand);
 }
 
+.palette__item-logo { width: 18px; height: 18px; object-fit: contain; border-radius: 4px; }
+.tool-brand-mark { display: inline-flex; align-items: center; justify-content: center; flex: 0 0 auto; border-radius: 5px; background: var(--jd-soft); color: var(--jd); font-size: 10px; font-weight: 700; }
+
 .palette__item-icon--jd {
   background: linear-gradient(135deg, rgba(225, 37, 27, 0.14), rgba(255, 91, 69, 0.07));
   color: var(--jd);
@@ -1236,3 +1239,25 @@ details[open] > summary::before {
   gap: 8px;
   margin-top: 4px;
 }
+
+/* A dedicated toolbar keeps search outside editable document content. */
+.text-find {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 10px;
+  border: 1px solid var(--line-2);
+  border-radius: 12px;
+  background: var(--surface);
+  box-shadow: var(--shadow-sm);
+  color: var(--ink-2);
+}
+.text-find[hidden] { display: none; }
+.text-find__input { flex: 1 1 auto; width: 180px; min-width: 80px; }
+.text-find__count { flex: 0 0 auto; min-width: 64px; color: var(--muted); font-size: 12px; text-align: center; }
+.text-find .icon-btn { flex: 0 0 auto; }
+.text-find-match, .json-editor.text-find-match, .diff-source__input.text-find-match { outline: 2px solid #d59623; outline-offset: -2px; }
+.text-find-current, .json-editor.text-find-current, .diff-source__input.text-find-current { outline: 2px solid #f07816; outline-offset: -2px; }
+.diff-row__text.text-find-current { background-color: color-mix(in srgb, #ffb34d 22%, transparent); }
+.json-key-menu { inset: auto; margin: 0; }

@@ -7,6 +7,7 @@ import { copyText } from '../../core/clipboard.js';
 import { byteLength, escapeHtml, formatBytes, formatMs, debounce } from '../../core/format.js';
 import { highlightJson } from '../../core/json.js';
 import { renderJsonTree } from '../../core/json-tree.js';
+import { createJsonContextMenu } from '../../core/json-context-menu.js';
 import { HTTP_METHODS } from '../../../shared/http-methods.js';
 import { getDefaultRendererPlatform } from '../../../platforms/renderer-registry.js';
 import { parseQueryRows, buildUrlWithQuery, stripUrlQuery } from './query-params.js';
@@ -540,6 +541,7 @@ export function mountJosTester(container, ctx) {
   );
 
   container.appendChild(page);
+  const responseKeyMenu = createJsonContextMenu(page, responseTree);
   const pageSearchController = createPageSearchController(page, pageSearchBar);
   let expandedPayload = null;
   let previousScrollTop = 0;
@@ -1541,6 +1543,7 @@ export function mountJosTester(container, ctx) {
     saveHeaderSession(parametersPanel.getSystemRows());
     persistJos();
     pageSearchController.destroy();
+    responseKeyMenu.destroy();
     parametersPanel.destroy();
     requestDetailsDrawer.destroy();
     historyDetailsDrawer.destroy();
@@ -1549,6 +1552,7 @@ export function mountJosTester(container, ctx) {
     historyDialog.destroy();
   };
   cleanup.deactivate = () => {
+    responseKeyMenu.close();
     historyViewToken += 1;
     requestDetailsDrawer.close();
     historyDetailsDrawer.close();

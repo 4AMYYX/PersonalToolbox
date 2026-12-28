@@ -1,0 +1,22 @@
+.env-suggestions {
+  position: fixed; z-index: 1000; max-height: 240px; overflow: auto; padding: 5px;
+  border: 1px solid var(--line-2); border-radius: 10px; background: var(--surface);
+  color: var(--ink); box-shadow: var(--shadow-lg);
+}
+.env-suggestions__head { padding: 5px 8px; color: var(--muted); font-size: 11px; }
+.env-suggestions__item {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px; width: 100%;
+  padding: 7px 8px; border: 0; border-radius: 6px; background: transparent;
+  color: var(--ink-2); font: inherit; text-align: left; cursor: pointer;
+}
+.env-suggestions__item.is-active, .env-suggestions__item:hover { background: var(--brand-soft); color: var(--brand-ink); }
+.env-suggestions__item small, .env-manager__row > span { color: var(--muted); font-size: 11px; }
+.env-manager, .env-manager__list { display: grid; gap: 8px; }
+.env-manager__empty { color: var(--muted); font-size: 12px; padding: 6px 0; }
+.env-editor[hidden] { display: none; }
+.env-manager__toolbar, .env-manager__row, .env-editor { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.env-manager__row { padding: 8px; border-bottom: 1px solid var(--line); }
+.env-manager__row code { margin-right: auto; overflow-wrap: anywhere; }
+.env-editor { align-items: flex-end; padding: 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface-2); }
+.env-editor > .btn, .env-editor > .checkbox { height: 34px; }
+.env-editor label:not(.checkbox) { display: grid; gap: 4px; color: var(--muted); font-size: 12px; }

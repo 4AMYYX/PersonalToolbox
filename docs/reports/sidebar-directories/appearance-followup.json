@@ -1,0 +1,41 @@
+{
+  "unitTests": {
+    "failed": 0,
+    "passed": 4
+  },
+  "verifiedAt": "2026-12-28T22:20:25.9144074+08:00",
+  "typography": {
+    "firstLevelFontWeight": 700,
+    "firstLevelFontSize": 14,
+    "childFontSize": 12.5
+  },
+  "uiTests": [
+    {
+      "round": "final-1",
+      "failed": 0,
+      "passed": 69,
+      "total": 69,
+      "report": "C:\\Users\\YYYYX\\AppData\\Local\\Temp\\toolbox-directory-type-20261228-221803\\final-1\\smoke-report.json"
+    },
+    {
+      "round": "final-2",
+      "failed": 0,
+      "passed": 69,
+      "total": 69,
+      "report": "C:\\Users\\YYYYX\\AppData\\Local\\Temp\\toolbox-directory-type-20261228-221803\\final-2\\smoke-report.json"
+    },
+    {
+      "round": "final-3",
+      "failed": 0,
+      "passed": 69,
+      "total": 69,
+      "report": "C:\\Users\\YYYYX\\AppData\\Local\\Temp\\toolbox-directory-type-20261228-221803\\final-3\\smoke-report.json"
+    }
+  ],
+  "settingsEntry": "footer gear retained; sidebar leaf removed",
+  "clientRestart": {
+    "pid": 37684,
+    "method": "command line",
+    "responding": true
+  }
+}

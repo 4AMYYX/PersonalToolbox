@@ -192,6 +192,41 @@ export function executeStep(id, input, parameters = {}, rawInput = false) {
   const a = algorithmById(id);
   if (!a) fail('未知算法');
   const p = { ...defaultParameters(id), ...parameters };
+  if (a.kind === 'url') {
+    const variant = requireChoice(p.variant, ['component', 'uri', 'form'], 'URL 处理方式');
+    const text = input.toString('utf8');
+    let output;
+    try {
+      if (a.page === 'encrypt') {
+        output = variant === 'uri' ? encodeURI(text) : variant === 'form'
+          ? new URLSearchParams({ v: text }).toString().slice(2) : encodeURIComponent(text);
+      } else {
+        output = variant === 'uri' ? decodeURI(text) : decodeURIComponent(variant === 'form' ? text.replace(/\+/g, ' ') : text);
+      }
+    } catch {
+      fail(a.page === 'decrypt' ? 'URL 编码无效，请检查百分号转义和 UTF-8 字节' : '输入包含无法编码的字符');
+    }
+    return result(output, Buffer.from(output, 'utf8'));
+  }
+  if (a.kind === 'hmac') {
+    const key = decodeInput(p.key, p.keyFormat || 'utf8');
+    if (!key.length) fail('请填写 HMAC 密钥');
+    const hash = a.hash;
+    const portable = keccaks[hash] || portableHashes[hash] || (hash === 'sm3' ? data => Buffer.from(sm3(Array.from(data)), 'hex') : null);
+    const name = hashNames[hash] || hash;
+    let bytes;
+    if (crypto.getHashes().includes(name)) bytes = crypto.createHmac(name, key).update(input).digest();
+    else {
+      if (!portable) fail('当前运行时不支持该 HMAC 算法');
+      const block = /^(sha384|sha512|sha512-224|sha512-256)$/.test(hash) ? 128
+        : /^(sha3-|keccak)/.test(hash) ? ({ 224: 144, 256: 136, 384: 104, 512: 72 }[hash.match(/\d+$/)[0]]) : 64;
+      let k = Buffer.from(key.length > block ? portable(key) : key);
+      const padded = Buffer.alloc(block); k.copy(padded);
+      const inner = Buffer.from(padded.map(v => v ^ 0x36)), outer = Buffer.from(padded.map(v => v ^ 0x5c));
+      bytes = Buffer.from(portable(Buffer.concat([outer, Buffer.from(portable(Buffer.concat([inner, input])))])));
+    }
+    return result(encode(bytes, p.format === 'base64' ? 'base64' : 'hex', p.letterCase), bytes);
+  }
   if (a.kind === 'digest') {
     let bytes;
     if (keccaks[id]) bytes = Buffer.from(keccaks[id](input));

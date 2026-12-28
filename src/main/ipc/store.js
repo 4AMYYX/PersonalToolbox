@@ -7,6 +7,7 @@ import { ADDRESS_CONFIG_MIGRATION_VERSION, planAddressConfigMigration } from '..
 import { upgradeJdCatalog } from '../../platforms/jd-sp-api/catalog-upgrade.js';
 import { RequestHistoryStore, validSnapshotRef, MAX_HISTORY_DISK_BYTES } from '../request-history-store.js';
 import { clearPlatformData, platformDataInfo } from './platform-data.js';
+import { clearEnvironment } from '../environment/service.js';
 
 const STORE_VERSION = 1;
 const MAX_SETTINGS_BYTES = 4 * 1024 * 1024;
@@ -519,6 +520,7 @@ export function registerStoreIpc() {
   ipcMain.handle('data:clear', async () => {
     await serializeCredentialHistorySave(async () => {
       await clearPlatformData();
+      await clearEnvironment();
       await saveRequestHistory([]);
       cache = DEFAULTS();
       await persist();

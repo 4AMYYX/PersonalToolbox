@@ -1,6 +1,6 @@
 {
   "name": "personal-toolbox",
-  "version": "1.0.3",
+  "version": "1.0.4",
   "description": "可扩展的个人桌面工具箱：京东 SP-API 平台通用请求调试、JSON 工具等",
   "author": "YYYYX <yuyx@flux.com.cn>",
   "license": "MIT",
@@ -18,13 +18,14 @@
     "test:live": "node tests/live-api.mjs",
     "smoke": "electron . --smoke",
     "build:info": "node scripts/build-info.mjs",
-    "predist": "node scripts/build-info.mjs",
+    "predist": "node scripts/build-update-core.mjs && node scripts/build-info.mjs",
     "dist": "electron-builder --win",
-    "predist:dir": "node scripts/build-info.mjs",
+    "predist:dir": "node scripts/build-update-core.mjs && node scripts/build-info.mjs",
     "dist:dir": "electron-builder --win --dir",
     "release": "node scripts/release.mjs",
     "verify:dist": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/verify-dist.ps1",
-    "make:icon": "node scripts/make-icon.mjs"
+    "make:icon": "node scripts/make-icon.mjs",
+    "build:update-core": "node scripts/build-update-core.mjs"
   },
   "devDependencies": {
     "electron": "45.6.1",
@@ -32,6 +33,7 @@
   },
   "dependencies": {
     "@noble/hashes": "1.8.2",
+    "fflate": "^0.8.2",
     "sm-crypto": "0.5.9"
   }
 }

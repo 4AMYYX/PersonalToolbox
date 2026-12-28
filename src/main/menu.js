@@ -1,6 +1,6 @@
 import { app, Menu, shell } from 'electron';
 import { getLogDir, logError } from './logger.js';
-import { NAVIGATION_ITEMS } from '../shared/navigation.js';
+import { NAVIGATION_ITEMS, NAVIGATION_DIRECTORIES } from '../shared/navigation.js';
 
 const NAV_ITEMS = NAVIGATION_ITEMS;
 
@@ -12,6 +12,13 @@ export function buildApplicationMenu(getWindow) {
     win.show();
     win.focus();
     win.webContents.send('nav:goto', id);
+  };
+  const toggleDirectory = (id) => {
+    const win = getWindow();
+    if (!win || win.isDestroyed()) return;
+    if (win.isMinimized()) win.restore();
+    win.show(); win.focus();
+    win.webContents.send('nav:toggle-directory', id);
   };
 
   const openPath = async (target, label) => {
@@ -37,7 +44,7 @@ export function buildApplicationMenu(getWindow) {
   template.push({
     label: '文件',
     submenu: [
-      { label: '设置', accelerator: 'CmdOrCtrl+,', click: () => send('settings') },
+      { id: 'file:settings', label: '设置', click: () => send('settings') },
       { type: 'separator' },
       { label: '打开数据目录', click: () => openPath(app.getPath('userData'), '数据目录') },
       { label: '打开日志目录', click: () => openPath(getLogDir(), '日志目录') },
@@ -63,11 +70,16 @@ export function buildApplicationMenu(getWindow) {
 
   template.push({
     label: '工具',
-    submenu: NAV_ITEMS.map((item) => ({
-      label: item.label,
-      accelerator: item.accelerator,
-      click: () => send(item.id)
-    }))
+    submenu: [
+      ...NAVIGATION_DIRECTORIES.map(item => ({
+        id: `directory:${item.id}`, label: `展开/折叠${item.label}`, accelerator: item.accelerator,
+        click: () => toggleDirectory(item.id)
+      })),
+      { type: 'separator' },
+      { label: '打开具体工具', submenu: NAV_ITEMS.map(item => ({
+        id: `tool:${item.id}`, label: item.label, click: () => send(item.id)
+      })) }
+    ]
   });
 
   template.push({

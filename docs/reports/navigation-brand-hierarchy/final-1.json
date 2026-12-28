@@ -1,0 +1,506 @@
+{
+  "results": [
+    {
+      "name": "侧栏折叠 · 每次启动默认图标侧栏和折叠的平台目录",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "侧栏折叠 · 折叠宽度为72像素且文字序号隐藏",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "侧栏折叠 · 十二个平台按原顺序归入国内快递平台",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "侧栏折叠 · 二级目录和具体工具均无导航快捷键且工具顺序不变",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "侧栏折叠 · 隐藏子平台不占布局和Tab焦点",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "侧栏折叠 · 海外目录与国内目录同级并列且默认收起",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "侧栏折叠 · 海外目录为空且不新增工具路由或快捷键",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "侧栏折叠 · 展开侧栏准确调整内容区域且不自动展开目录",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "侧栏折叠 · 首页独立直达且其余一级分类为目录按钮",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "侧栏折叠 · group-api独立折叠不切换工具且隐藏全部后代",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "侧栏折叠 · group-api可重新展开",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "侧栏折叠 · group-text-tools独立折叠不切换工具且隐藏全部后代",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "侧栏折叠 · group-text-tools可重新展开",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "侧栏折叠 · group-crypto-tools独立折叠不切换工具且隐藏全部后代",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "侧栏折叠 · group-crypto-tools可重新展开",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "侧栏折叠 · group-system独立折叠不切换工具且隐藏全部后代",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "侧栏折叠 · group-system可重新展开",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "侧栏折叠 · 目录按钮支持原生Enter键折叠且不跳转",
+      "ok": true,
+      "detail": "{\"hidden\":true,\"focused\":true,\"route\":\"home\"}"
+    },
+    {
+      "name": "侧栏折叠 · 原生目录快捷键从接口调试Ctrl1开始且首页无快捷键",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "侧栏折叠 · 接口调试原生目录命令只折叠目录不跳转",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "侧栏折叠 · 文本工具原生目录命令只折叠目录不跳转",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "侧栏折叠 · 加解密工具原生目录命令只折叠目录不跳转",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "侧栏折叠 · 系统原生目录命令只折叠目录不跳转",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "侧栏折叠 · 海外空目录展开只显示占位且不改变当前页面",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "侧栏折叠 · 海外目录在图标模式保留状态和暂无平台提示",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "侧栏折叠 · 侧栏展开还原不重置海外空目录状态",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "侧栏折叠 · 海外目录可重新收起且国内目录状态不变",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "侧栏折叠 · 点击目录只显示子平台不跳转页面",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "侧栏折叠 · 点击展开后的平台正常进入原工具",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "侧栏折叠 · 折叠上级保留下级目录状态并高亮当前平台所属目录",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "侧栏折叠 · 展开上级还原原下级状态",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "侧栏折叠 · 海外目录开关与已展开国内目录和平台页面互不影响",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "侧栏折叠 · 在报文中使用一级目录命令保留内容光标和焦点",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "侧栏折叠 · 侧栏收起后已展开目录保持图标列表",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "侧栏折叠 · 折叠释放空间并保留请求DOM内容和光标",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "侧栏折叠 · 收起当前平台目录不改变页面并高亮目录",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "侧栏折叠 · 通过原路由进入隐藏平台不会自动展开任一开关",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "侧栏折叠 · 跨JSON和XML返回仍保留请求内容和目录状态",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "侧栏折叠 · 图标模式搜索仍打开原命令面板",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "侧栏折叠 · 设置仅保留底部齿轮且图标菜单具有名称提示",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "侧栏折叠 · light图标模式所有品牌图标显示且没有横向溢出",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "侧栏折叠 · light展开后文字和子平台恢复",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "侧栏折叠 · dark图标模式所有品牌图标显示且没有横向溢出",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "侧栏折叠 · dark展开后文字和子平台恢复",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "侧栏折叠 · 最小窗口图标列表可滚动且底部按钮留在窗口内",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "侧栏折叠 · 滚动可到达最后一个工具",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "侧栏折叠 · 底部齿轮仍可打开完整设置界面",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "京东商城图标 · 京东 SP-API 平台首页入口使用同一本地商城图片",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "京东商城图标 · 京东物流云平台首页入口使用同一本地商城图片",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "京东商城图标 · 抖音首页也使用与侧栏一致的品牌图标",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "京东商城图标 · 快速跳转两个京东入口使用商城图标且保留标题",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "京东商城图标 · 更换图标后快捷入口仍进入原物流云页面",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "京东商城图标 · light/京东 SP-API 平台侧栏和标题统一且保持尺寸",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "京东商城图标 · light/京东 SP-API 平台名称和平台身份不变",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "京东商城图标 · light/京东物流云平台侧栏和标题统一且保持尺寸",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "京东商城图标 · light/京东物流云平台名称和平台身份不变",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "京东商城图标 · dark/京东 SP-API 平台侧栏和标题统一且保持尺寸",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "京东商城图标 · dark/京东 SP-API 平台名称和平台身份不变",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "京东商城图标 · dark/京东物流云平台侧栏和标题统一且保持尺寸",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "京东商城图标 · dark/京东物流云平台名称和平台身份不变",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "侧栏折叠 · 四级目录全部复用折叠按钮而具体实现不折叠",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "侧栏折叠 · 逐层展开后可见原工具入口",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "侧栏折叠 · 任意上级折叠保留下级展开状态并提示当前工具",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "侧栏折叠 · 任意深度父目录展开后恢复叶子及选中状态",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "侧栏折叠 · 未来新增空目录同样可展开且无工具或快捷键",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "品牌与目录层级 · 京东 SP-API 平台首页与功能入口品牌同源且图片加载成功",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "品牌与目录层级 · 京东物流云平台首页与功能入口品牌同源且图片加载成功",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "品牌与目录层级 · 抖音平台首页与功能入口品牌同源且图片加载成功",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "品牌与目录层级 · 拼多多平台首页与功能入口品牌同源且图片加载成功",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "品牌与目录层级 · 菜鸟平台首页与功能入口品牌同源且图片加载成功",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "品牌与目录层级 · 美团平台首页与功能入口品牌同源且图片加载成功",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "品牌与目录层级 · 唯品会平台首页与功能入口品牌同源且图片加载成功",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "品牌与目录层级 · 快手平台首页与功能入口品牌同源且图片加载成功",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "品牌与目录层级 · 小红书平台首页与功能入口品牌同源且图片加载成功",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "品牌与目录层级 · 微信平台首页与功能入口品牌同源且图片加载成功",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "品牌与目录层级 · 爱库存平台首页与功能入口品牌同源且图片加载成功",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "品牌与目录层级 · 有赞平台首页与功能入口品牌同源且图片加载成功",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "品牌与目录层级 · 文本工具保留原SVG功能图标",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "品牌与目录层级 · 京东 SP-API 平台快速跳转与侧栏品牌同源",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "品牌与目录层级 · 京东物流云平台快速跳转与侧栏品牌同源",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "品牌与目录层级 · 抖音平台快速跳转与侧栏品牌同源",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "品牌与目录层级 · 拼多多平台快速跳转与侧栏品牌同源",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "品牌与目录层级 · 菜鸟平台快速跳转与侧栏品牌同源",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "品牌与目录层级 · 美团平台快速跳转与侧栏品牌同源",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "品牌与目录层级 · 唯品会平台快速跳转与侧栏品牌同源",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "品牌与目录层级 · 快手平台快速跳转与侧栏品牌同源",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "品牌与目录层级 · 小红书平台快速跳转与侧栏品牌同源",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "品牌与目录层级 · 微信平台快速跳转与侧栏品牌同源",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "品牌与目录层级 · 爱库存平台快速跳转与侧栏品牌同源",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "品牌与目录层级 · 有赞平台快速跳转与侧栏品牌同源",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "品牌与目录层级 · light目录层级与功能文字使用对应主题配色",
+      "ok": true,
+      "detail": "{\"first\":\"rgb(30, 64, 175)\",\"child\":\"rgb(3, 105, 161)\",\"tool\":\"rgb(17, 17, 17)\"}"
+    },
+    {
+      "name": "品牌与目录层级 · light首页为一级直达入口且不折叠",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "品牌与目录层级 · dark目录层级与功能文字使用对应主题配色",
+      "ok": true,
+      "detail": "{\"first\":\"rgb(147, 197, 253)\",\"child\":\"rgb(125, 211, 252)\",\"tool\":\"rgb(241, 245, 249)\"}"
+    },
+    {
+      "name": "品牌与目录层级 · dark首页为一级直达入口且不折叠",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "运行时错误为零",
+      "ok": true,
+      "detail": ""
+    }
+  ],
+  "version": "1.0.3",
+  "captures": [
+    "C:\\Users\\YYYYX\\AppData\\Local\\Temp\\toolbox-brand-hierarchy-20261228-222625\\final-1\\glass-sidebar-startup.png",
+    "C:\\Users\\YYYYX\\AppData\\Local\\Temp\\toolbox-brand-hierarchy-20261228-222625\\final-1\\glass-sidebar-wide-directory-closed.png",
+    "C:\\Users\\YYYYX\\AppData\\Local\\Temp\\toolbox-brand-hierarchy-20261228-222625\\final-1\\glass-sidebar-overseas-empty-light.png",
+    "C:\\Users\\YYYYX\\AppData\\Local\\Temp\\toolbox-brand-hierarchy-20261228-222625\\final-1\\glass-sidebar-overseas-empty-dark.png",
+    "C:\\Users\\YYYYX\\AppData\\Local\\Temp\\toolbox-brand-hierarchy-20261228-222625\\final-1\\glass-sidebar-wide-directory-open.png",
+    "C:\\Users\\YYYYX\\AppData\\Local\\Temp\\toolbox-brand-hierarchy-20261228-222625\\final-1\\glass-sidebar-icons-light.png",
+    "C:\\Users\\YYYYX\\AppData\\Local\\Temp\\toolbox-brand-hierarchy-20261228-222625\\final-1\\glass-sidebar-wide-light.png",
+    "C:\\Users\\YYYYX\\AppData\\Local\\Temp\\toolbox-brand-hierarchy-20261228-222625\\final-1\\glass-sidebar-icons-dark.png",
+    "C:\\Users\\YYYYX\\AppData\\Local\\Temp\\toolbox-brand-hierarchy-20261228-222625\\final-1\\glass-sidebar-wide-dark.png",
+    "C:\\Users\\YYYYX\\AppData\\Local\\Temp\\toolbox-brand-hierarchy-20261228-222625\\final-1\\glass-sidebar-minimum.png",
+    "C:\\Users\\YYYYX\\AppData\\Local\\Temp\\toolbox-brand-hierarchy-20261228-222625\\final-1\\glass-jd-mall-home.png",
+    "C:\\Users\\YYYYX\\AppData\\Local\\Temp\\toolbox-brand-hierarchy-20261228-222625\\final-1\\glass-jd-mall-palette.png",
+    "C:\\Users\\YYYYX\\AppData\\Local\\Temp\\toolbox-brand-hierarchy-20261228-222625\\final-1\\glass-jd-mall-jos-tester-light.png",
+    "C:\\Users\\YYYYX\\AppData\\Local\\Temp\\toolbox-brand-hierarchy-20261228-222625\\final-1\\glass-jd-mall-jd-logistics-cloud-light.png",
+    "C:\\Users\\YYYYX\\AppData\\Local\\Temp\\toolbox-brand-hierarchy-20261228-222625\\final-1\\glass-jd-mall-jos-tester-dark.png",
+    "C:\\Users\\YYYYX\\AppData\\Local\\Temp\\toolbox-brand-hierarchy-20261228-222625\\final-1\\glass-jd-mall-jd-logistics-cloud-dark.png",
+    "C:\\Users\\YYYYX\\AppData\\Local\\Temp\\toolbox-brand-hierarchy-20261228-222625\\final-1\\brands-home-all-platforms.png",
+    "C:\\Users\\YYYYX\\AppData\\Local\\Temp\\toolbox-brand-hierarchy-20261228-222625\\final-1\\brands-palette-all-platforms.png",
+    "C:\\Users\\YYYYX\\AppData\\Local\\Temp\\toolbox-brand-hierarchy-20261228-222625\\final-1\\brands-hierarchy-light.png",
+    "C:\\Users\\YYYYX\\AppData\\Local\\Temp\\toolbox-brand-hierarchy-20261228-222625\\final-1\\brands-hierarchy-dark.png"
+  ],
+  "finishedAt": "2026-12-28T14:28:07.864Z",
+  "total": 95,
+  "passed": 95,
+  "failed": 0
+}

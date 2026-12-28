@@ -1,0 +1,25 @@
+{
+  "scope": "仅反编译工具专项",
+  "uiRounds": [
+    {
+      "failed": 0,
+      "run": "final-1",
+      "passed": 42
+    },
+    {
+      "failed": 0,
+      "run": "final-2",
+      "passed": 42
+    },
+    {
+      "failed": 0,
+      "run": "final-3",
+      "passed": 42
+    }
+  ],
+  "backendDecompiler": {
+    "failed": 0,
+    "passed": 13
+  },
+  "recordedAt": "2026-12-29T00:13:08.5603712+08:00"
+}

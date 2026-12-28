@@ -11,6 +11,16 @@ files:
   - "!**/*.map"
   - "!**/*.log"
 asar: true
+extraResources:
+  - from: resources/archive-update
+    to: archive-update
+    filter:
+      - "runtime/**/*"
+      - "toolbox-update-core-*.jar"
+      - "core.json"
+      - "cfr-0.152.jar"
+      - "CFR-LICENSE.txt"
+      - "README.md"
 npmRebuild: false
 compression: normal
 win:

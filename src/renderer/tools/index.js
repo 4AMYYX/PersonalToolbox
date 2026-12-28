@@ -15,11 +15,16 @@ import youzan from './youzan/manifest.js';
 import jsonTool from './json-tool/index.js';
 import xmlTool from './xml-tool/index.js';
 import diffTool from './diff-tool/index.js';
+import { csvCompare, resCompare, resEdit } from './tabular-tool/index.js';
 import { encryptTool, decryptTool } from './crypto-tool/index.js';
 import settings from './settings/index.js';
+import environment from './environment-tool/index.js';
 import about from './about/index.js';
+import { jarUpdate, warUpdate } from './archive-update/index.js';
+import jarCompare from './archive-update/compare.js';
+import javaDecompile from './archive-update/decompile.js';
 
-const TOOLS = [home, josTester, logisticsCloud, douyin, pinduoduo, cainiao, meituan, vipshop, kuaishou, xiaohongshu, weixin, aikucun, youzan, jsonTool, xmlTool, diffTool, encryptTool, decryptTool, settings, about];
+const TOOLS = [home, josTester, logisticsCloud, douyin, pinduoduo, cainiao, meituan, vipshop, kuaishou, xiaohongshu, weixin, aikucun, youzan, jsonTool, xmlTool, diffTool, csvCompare, resCompare, resEdit, encryptTool, decryptTool, javaDecompile, jarCompare, jarUpdate, warUpdate, environment, settings, about];
 
 for (const tool of TOOLS) {
   registerTool(tool);

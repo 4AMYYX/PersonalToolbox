@@ -6,7 +6,7 @@ import { toast } from '../../core/toast.js';
 import { confirmDialog } from '../../core/modal.js';
 import { formatBytes } from '../../core/format.js';
 import { getDefaultRendererPlatform } from '../../../platforms/renderer-registry.js';
-import { getVisibleTools } from '../../core/registry.js';
+import { NAVIGATION_DIRECTORIES } from '../../../shared/navigation.js';
 
 const activePlatform = getDefaultRendererPlatform();
 const DEFAULT_JOS_PARAMETER_CONFIG = activePlatform.parameterConfig.default;
@@ -27,12 +27,12 @@ function infoRow(label, value, action) {
 export default {
   id: 'settings',
   title: '设置',
-  group: '系统',
+  group: '环境管理',
+  sidebar: false,
   icon: 'settings',
   order: 900,
-  shortcut: 5,
-  description: '外观、本地数据与快捷键',
-  keywords: ['设置', '主题', '数据', '清除'],
+  description: '环境变量、外观、本地数据与快捷键',
+  keywords: ['设置', '主题', '数据', '清除', '环境变量', '密钥'],
 
   async mount(container) {
     let info = {
@@ -272,7 +272,7 @@ export default {
     /* ---------- 快捷键 ---------- */
     const shortcuts = [
       ['Ctrl K', '打开快速跳转'],
-      ...getVisibleTools().filter((tool) => tool.shortcutLabel).map((tool) => [tool.shortcutLabel, tool.title]),
+      ...NAVIGATION_DIRECTORIES.filter(item => item.shortcutLabel).map(item => [item.shortcutLabel, `展开/折叠${item.label}`]),
       ['Ctrl Enter', '在请求报文中发送'],
       ['Esc', '关闭抽屉 / 弹窗']
     ];

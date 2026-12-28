@@ -25,7 +25,9 @@ export async function runExpandedPlatformsSmoke({ router, store, record }) {
   const logisticsStore = await getLogisticsStore();
   const oldJdl = JSON.stringify(logisticsStore.history);
 
-  check('侧栏序号连续且原生菜单顺序一致', getVisibleTools().every((tool, index) => tool.shortcut === index + 1) && JSON.stringify(getVisibleTools().map(({ id }) => id)) === JSON.stringify(NAVIGATION_ITEMS.map(({ id }) => id)));
+  check('具体平台无导航快捷键且原生工具菜单顺序一致', getVisibleTools().every(tool =>
+    !tool.shortcut && !tool.shortcutLabel)
+    && JSON.stringify(getVisibleTools().map(({ id }) => id)) === JSON.stringify(NAVIGATION_ITEMS.map(({ id }) => id)));
   const navOrder = [...document.querySelectorAll('.nav-item[data-tool]')].map((node) => node.dataset.tool);
   check('没有新增华为入口且京东入口唯一', !document.querySelector('.nav-item[data-tool="huawei"]') && document.querySelectorAll('.nav-item[data-tool="jd-logistics-cloud"]').length === 1);
   check('唯品会与快手已接入且位于美团与小红书之间', navOrder.indexOf('meituan') < navOrder.indexOf('vipshop') && navOrder.indexOf('vipshop') < navOrder.indexOf('kuaishou') && navOrder.indexOf('kuaishou') < navOrder.indexOf('xiaohongshu'));

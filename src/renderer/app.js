@@ -9,6 +9,7 @@ import { getToolGroups } from './core/registry.js';
 import { h } from './core/dom.js';
 import { logoMark } from './core/icons.js';
 import { initInputContextActions } from './core/input-context.js';
+import { initEnvironmentInputs } from './core/environment-input.js';
 import { confirmDialog } from './core/modal.js';
 import { toast } from './core/toast.js';
 import { initLiquidGlass } from './core/liquid-glass.js';
@@ -59,6 +60,7 @@ async function boot() {
   }
   initTheme();
   initInputContextActions();
+  initEnvironmentInputs();
   const glass = initLiquidGlass();
 
   let router = null;
@@ -117,6 +119,7 @@ async function boot() {
 
   store.subscribe(() => topbar.syncThemeIcon());
   window.toolbox.nav.onGo((id) => router.go(id));
+  window.toolbox.nav.onDirectoryToggle((id) => sidebar.toggleDirectory(id));
 
   const startTool = store.settings.lastTool || 'home';
   await router.start(startTool);
@@ -141,6 +144,88 @@ async function boot() {
   });
 
   if (new URLSearchParams(location.search).has('smoke')) {
+    if (new URLSearchParams(location.search).has('envmenu')) {
+      const results = [];
+      const record = (name, ok, detail = '') => results.push({ name, ok: Boolean(ok), detail: String(detail) });
+      try {
+        router.go('environment');
+        await new Promise(resolve => setTimeout(resolve, 280));
+        const sidebarToggle = document.querySelector('[data-testid="sidebar-toggle"]');
+        if (document.querySelector('.app-shell').classList.contains('is-sidebar-collapsed')) sidebarToggle.click();
+        await new Promise(resolve => setTimeout(resolve, 120));
+        const nav = document.querySelector('.sidebar-nav');
+        nav.scrollTop = nav.scrollHeight;
+        await new Promise(resolve => setTimeout(resolve, 180));
+        const directory = document.querySelector('[data-directory-id="group-system"]');
+        record('环境管理目录名称正确', directory?.querySelector('.nav-folder__label')?.textContent === '环境管理');
+        record('环境变量入口位于环境管理下', directory?.parentElement?.querySelector('[data-tool="environment"]') !== null);
+        record('环境管理目录在截图中可见', Boolean(directory?.getClientRects().length));
+        await window.toolbox.smoke.capture('environment-management');
+      } catch (error) { record('环境管理页面截图异常', false, error?.stack || error); }
+      await window.toolbox.smoke.done({ results, version: store.version });
+      return;
+    }
+    if (new URLSearchParams(location.search).has('update')) {
+      const results = [];
+      const record = (name, ok, detail = '') => results.push({ name, ok: Boolean(ok), detail: String(detail) });
+      try {
+        const scope = await window.toolbox.smoke.updateFixtures();
+        if (scope.onlyDecompile) {
+          const { runJavaDecompileSmoke } = await import('./dev/java-decompile-smoke.js');
+          await runJavaDecompileSmoke({ ...window.__toolboxDebug, record });
+        } else {
+          const { runArchiveUpdateSmoke } = await import('./dev/archive-update-smoke.js');
+          await runArchiveUpdateSmoke({ ...window.__toolboxDebug, record });
+        }
+        record('运行时错误为零', rendererErrors.length === 0, rendererErrors.join('\n'));
+      } catch (error) { record('更新工具专项异常', false, error?.stack || error); }
+      await window.toolbox.smoke.done({ results, version: store.version });
+      return;
+    }
+    if (new URLSearchParams(location.search).has('tabular')) {
+      const results = [];
+      const record = (name, ok, detail = '') => results.push({ name, ok: Boolean(ok), detail: String(detail) });
+      try {
+        const { runTabularSmoke } = await import('./dev/tabular-smoke.js');
+        await runTabularSmoke({ ...window.__toolboxDebug, record });
+        record('运行时错误为零', rendererErrors.length === 0, rendererErrors.join('\n'));
+      } catch (error) { record('RES 专项异常', false, error?.stack || error); }
+      await window.toolbox.smoke.done({ results, version: store.version });
+      return;
+    }
+    if (new URLSearchParams(location.search).has('diff')) {
+      const results = [];
+      const record = (name, ok, detail = '') => results.push({ name, ok: Boolean(ok), detail: String(detail) });
+      try {
+        const { runDiffSmoke } = await import('./dev/diff-smoke.js');
+        await runDiffSmoke({ ...window.__toolboxDebug, record });
+        record('运行时错误为零', rendererErrors.length === 0, rendererErrors.join('\n'));
+      } catch (error) { record('文本对比专项异常', false, error?.stack || error); }
+      await window.toolbox.smoke.done({ results, version: store.version });
+      return;
+    }
+    if (new URLSearchParams(location.search).has('text')) {
+      const results = [];
+      const record = (name, ok, detail = '') => results.push({ name, ok: Boolean(ok), detail: String(detail) });
+      try {
+        const { runTextInteractionsSmoke } = await import('./dev/text-interactions-smoke.js');
+        await runTextInteractionsSmoke({ ...window.__toolboxDebug, record });
+        record('运行时错误为零', rendererErrors.length === 0, rendererErrors.join('\n'));
+      } catch (error) { record('文本交互专项异常', false, error?.stack || error); }
+      await window.toolbox.smoke.done({ results, version: store.version });
+      return;
+    }
+    if (new URLSearchParams(location.search).has('crypto')) {
+      const results = [];
+      const record = (name, ok, detail = '') => results.push({ name, ok: Boolean(ok), detail: String(detail) });
+      try {
+        const { runCryptoSmoke } = await import('./dev/crypto-smoke.js');
+        await runCryptoSmoke({ ...window.__toolboxDebug, record });
+        record('运行时错误为零', rendererErrors.length === 0, rendererErrors.join('\n'));
+      } catch (error) { record('加解密专项异常', false, error?.stack || error); }
+      await window.toolbox.smoke.done({ results, version: store.version });
+      return;
+    }
     if (new URLSearchParams(location.search).has('sidebar')) {
       const results = [];
       const record = (name, ok, detail = '') => results.push({ name, ok: Boolean(ok), detail: String(detail) });

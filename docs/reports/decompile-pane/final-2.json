@@ -1,0 +1,224 @@
+{
+  "results": [
+    {
+      "name": "反编译 · 反编译菜单在JAR包对比之前",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "反编译 · 空状态只读且无文件可复制",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "反编译 · 单class导入立即反编译Java8代码",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "反编译 · 复制代码与右侧内容一致",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "反编译 · JAR仅展开顶层目录且保留原始文件名",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "反编译 · 逐级展开后选择class只反编译所选文件",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "反编译 · 内部类可独立查看",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "反编译 · 切回已查看文件保留滚动位置",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "反编译 · WAR内嵌JAR可展开并显示其class",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "反编译 · 多层内嵌JAR可以逐级展开查看",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "反编译 · 资源文件作为文本查看",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "反编译 · 二进制文件明确提示不预览",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "反编译 · 跨工具切换保留目录展开和当前代码",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "反编译 · malformed弹框且保留当前目录及代码",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "反编译 · invalidJar弹框且保留当前目录及代码",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "反编译 · notJava弹框且保留当前目录及代码",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "反编译 · 拖动分隔线可向右扩宽目录且不改代码",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "反编译 · 分隔线支持键盘调整宽度",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "反编译 · 过度拖动保留右侧代码区且不撑宽页面",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "反编译 · 双击分隔线还原默认宽度",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "反编译 · 深层目录内横向滚动可读完整文件名",
+      "ok": true,
+      "detail": "{\"width\":211,\"content\":311,\"left\":100.5,\"labelWidth\":68,\"labelContent\":68,\"overflow\":\"clip\"}"
+    },
+    {
+      "name": "反编译 · deep右键提供复制路径",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "反编译 · deep复制点号路径准确",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "反编译 · Sample.class右键提供复制路径",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "反编译 · Sample.class复制点号路径准确",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "反编译 · image.bin右键提供复制路径",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "反编译 · image.bin复制点号路径准确",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "反编译 · Escape关闭右键菜单",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "反编译 · 展开代码覆盖工作区且保留同一编辑器",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "反编译 · 展开保留代码滚动位置",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "反编译 · 展开时仍能复制当前代码",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "反编译 · Escape还原宽度及目录滚动位置",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "反编译 · 切换工具保留展开状态和代码",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "反编译 · 还原按钮恢复目录和拖宽结果",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "反编译 · 离开工具关闭右键菜单",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "反编译 · light左右布局适应窄窗口且代码区可滚动",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "反编译 · dark左右布局适应窄窗口且代码区可滚动",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "反编译 · 收起目录不改变当前代码",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "反编译 · 清空导入移除目录和代码",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "反编译 · 撤销清空可重新展开原WAR",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "反编译 · 反编译专项未残留弹窗",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "运行时错误为零",
+      "ok": true,
+      "detail": ""
+    }
+  ],
+  "version": "1.0.3",
+  "captures": [
+    "C:\\Users\\YYYYX\\AppData\\Local\\Temp\\toolbox-decompile-pane-20261229-000935\\final-2\\decompile-code-expanded.png",
+    "C:\\Users\\YYYYX\\AppData\\Local\\Temp\\toolbox-decompile-pane-20261229-000935\\final-2\\java-decompile-light.png",
+    "C:\\Users\\YYYYX\\AppData\\Local\\Temp\\toolbox-decompile-pane-20261229-000935\\final-2\\java-decompile-dark.png"
+  ],
+  "finishedAt": "2026-12-28T16:12:30.460Z",
+  "total": 42,
+  "passed": 42,
+  "failed": 0
+}

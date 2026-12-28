@@ -1,14 +1,14 @@
 import { h, qsa } from '../core/dom.js';
 import { icon, logoMark } from '../core/icons.js';
+import { buildSidebarNavigation, directoryToolIds } from '../core/navigation-tree.js';
+import { toolIcon } from './tool-icon.js';
 
-export function createSidebar({ container, groups, version, onSearch }) {
+export function createSidebar({ container, groups, navigation = buildSidebarNavigation(groups), version, onSearch }) {
   const shell = container.closest('.app-shell');
   let collapsed = true;
-  let domesticExpanded = false;
   let activeId = '';
-  let domesticButton = null;
-  let domesticChildren = null;
-  const domesticIds = new Set();
+  const directories = [];
+  const tools = new Map();
   const nav = h('nav', { class: 'sidebar-nav', id: 'sidebar-nav', 'aria-label': '工具菜单' });
   const versionNode = h('span', { class: 'sidebar-version__label', text: `v${version}` });
   const toggleButton = h('button', {
@@ -25,15 +25,16 @@ export function createSidebar({ container, groups, version, onSearch }) {
     toggleButton.title = collapsed ? '展开侧栏' : '收起侧栏';
   }
 
-  function syncDomestic() {
-    if (!domesticButton) return;
-    domesticChildren.hidden = !domesticExpanded;
-    domesticButton.setAttribute('aria-expanded', String(domesticExpanded));
-    domesticButton.classList.toggle('is-active', domesticIds.has(activeId) && !domesticExpanded);
-    const current = groups.flatMap((group) => group.items).find((tool) => tool.id === activeId);
-    const label = `${domesticExpanded ? '收起' : '展开'}国内快递平台${domesticIds.has(activeId) ? `，当前：${current.title}` : ''}`;
-    domesticButton.setAttribute('aria-label', label);
-    domesticButton.title = label;
+  function syncDirectory(entry) {
+    const { node, button, content, expanded, toolIds } = entry;
+    const hasActive = toolIds.has(activeId);
+    content.hidden = !expanded;
+    button.setAttribute('aria-expanded', String(expanded));
+    button.classList.toggle('is-active', hasActive && !expanded);
+    const label = `${expanded ? '收起' : '展开'}${node.title}${node.shortcutLabel ? `（${node.shortcutLabel}）` : ''}${!node.children.length ? `（${node.emptyText || '暂无工具'}）` : ''}${hasActive ? `，当前：${tools.get(activeId)?.title || activeId}` : ''}`;
+    button.setAttribute('aria-label', label);
+    button.title = label;
+    if (!expanded && content.contains(document.activeElement)) button.focus({ preventScroll: true });
   }
 
   const brand = h(
@@ -57,50 +58,46 @@ export function createSidebar({ container, groups, version, onSearch }) {
     h('kbd', { text: 'Ctrl K' })
   );
 
+  function renderTool(tool, depth) {
+    tools.set(tool.id, tool);
+    return h('a', {
+      class: `nav-item${depth === 0 ? ' nav-item--top-level' : ''}`, href: `#/${tool.id}`, dataset: { tool: tool.id },
+      title: tool.title, 'aria-label': tool.title
+    }, toolIcon(tool, { size: 18, imageClass: 'nav-item__logo' }),
+      h('span', { class: 'nav-item__label', text: tool.title }));
+  }
+
+  function renderNode(node, depth = 0) {
+    if (node.kind === 'tool') return renderTool(node.tool, depth);
+    if (node.kind !== 'directory') throw new Error('未知导航节点类型');
+    const content = h('div', { class: depth === 0 ? 'nav-group__children' : 'nav-folder__children',
+      id: node.contentId || `${node.id}-links`, hidden: !node.expanded });
+    const entry = { node, content, expanded: Boolean(node.expanded), toolIds: new Set(directoryToolIds(node)), button: null };
+    const button = h('button', {
+      class: `nav-folder-toggle${depth === 0 ? ' nav-group-toggle' : ''}`, type: 'button',
+      'data-testid': `${node.id}-toggle`, 'data-directory-id': node.id, 'data-directory-depth': depth,
+      'aria-controls': content.id,
+      onclick: () => { entry.expanded = !entry.expanded; syncDirectory(entry); }
+    }, icon(node.icon || 'folder', depth === 0 ? 15 : 18),
+    h('span', { class: 'nav-folder__label', text: node.title }),
+    depth === 0 && node.shortcutLabel ? h('kbd', { class: 'nav-directory__kbd', text: node.shortcutLabel, title: node.shortcutLabel }) : null,
+    icon('chevron-down', 13, 'nav-folder__chevron'));
+    entry.button = button;
+    directories.push(entry);
+    content.append(...node.children.map(child => renderNode(child, depth + 1)));
+    if (!node.children.length) content.append(h('div', {
+      class: 'nav-folder__empty', role: 'note', title: `暂未添加${node.title}`, 'aria-label': `暂未添加${node.title}`
+    }, icon('more', 16), h('span', { class: 'nav-folder__empty-label', text: node.emptyText || '暂无工具' })));
+    const fragment = document.createDocumentFragment();
+    fragment.append(button, content);
+    return fragment;
+  }
+
   function renderNav() {
-    nav.replaceChildren();
-    for (const group of groups) {
-      const section = h('div', { class: 'nav-group' });
-      section.appendChild(h('div', { class: 'nav-group__title', text: group.name }));
-      let itemsContainer = section;
-      if (group.name === '接口调试') {
-        domesticChildren = h('div', { class: 'nav-folder__children', id: 'domestic-platform-links', hidden: true });
-        domesticButton = h('button', {
-          class: 'nav-folder-toggle', type: 'button', 'data-testid': 'domestic-platform-toggle',
-          'aria-controls': 'domestic-platform-links',
-          onclick: () => { domesticExpanded = !domesticExpanded; syncDomestic(); }
-        }, icon('truck', 18), h('span', { class: 'nav-folder__label', text: '国内快递平台' }), icon('chevron-down', 13, 'nav-folder__chevron'));
-        section.append(domesticButton, domesticChildren);
-        itemsContainer = domesticChildren;
-      }
-      for (const tool of group.items) {
-        if (itemsContainer === domesticChildren) domesticIds.add(tool.id);
-        // Official platform logos first, then brand marks (JD / JDL), then the SVG icon.
-        const brandMark = tool.brandMark || (tool.id === 'jos-tester' ? 'JD' : '');
-        const link = h(
-          'a',
-          {
-            class: 'nav-item', href: `#/${tool.id}`, dataset: { tool: tool.id },
-            title: `${tool.title}${tool.shortcutLabel ? `（${tool.shortcutLabel}）` : ''}`,
-            'aria-label': tool.title
-          },
-          tool.logoUrl
-            ? h('img', { class: 'nav-item__logo', src: tool.logoUrl, alt: '', 'aria-hidden': 'true' })
-            : brandMark
-              ? h('span', {
-                  class: brandMark.length > 2 ? 'nav-item__jd-icon nav-item__jd-icon--long' : 'nav-item__jd-icon',
-                  'aria-hidden': 'true',
-                  text: brandMark
-                })
-              : icon(tool.icon, 18),
-          h('span', { class: 'nav-item__label', text: tool.title }),
-          tool.shortcut ? h('kbd', { class: 'nav-item__kbd', text: String(tool.shortcut), title: tool.shortcutLabel || '' }) : null
-        );
-        itemsContainer.appendChild(link);
-      }
-      nav.appendChild(section);
-    }
-    syncDomestic();
+    directories.length = 0;
+    tools.clear();
+    nav.replaceChildren(...navigation.map(node => h('div', { class: 'nav-group' }, renderNode(node))));
+    directories.forEach(syncDirectory);
   }
 
   const footer = h(
@@ -121,6 +118,12 @@ export function createSidebar({ container, groups, version, onSearch }) {
   setCollapsed(true);
 
   return {
+    toggleDirectory(id) {
+      const entry = directories.find(item => item.node.id === id);
+      if (!entry) return;
+      entry.expanded = !entry.expanded;
+      syncDirectory(entry);
+    },
     setActive(id) {
       activeId = id;
       for (const link of qsa('.nav-item', nav)) {
@@ -128,7 +131,7 @@ export function createSidebar({ container, groups, version, onSearch }) {
         if (link.dataset.tool === id) link.setAttribute('aria-current', 'page');
         else link.removeAttribute('aria-current');
       }
-      syncDomestic();
+      directories.forEach(syncDirectory);
     },
     destroy() {
       container.replaceChildren();

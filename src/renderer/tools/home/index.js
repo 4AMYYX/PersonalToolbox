@@ -2,6 +2,7 @@ import { h } from '../../core/dom.js';
 import { icon, logoMark } from '../../core/icons.js';
 import { store } from '../../core/store.js';
 import { getVisibleTools } from '../../core/registry.js';
+import { toolIcon } from '../../components/tool-icon.js';
 import { formatRelative, truncate } from '../../core/format.js';
 
 const ACCENTS = {
@@ -35,7 +36,7 @@ function toolCard(tool) {
     h(
       'div',
       { class: 'tool-card__head' },
-      h('span', { class: 'tool-card__icon' }, icon(tool.icon, 21)),
+      h('span', { class: 'tool-card__icon' }, toolIcon(tool, { size: 21, imageClass: 'tool-card__logo' })),
       h('span', { class: 'badge badge--outline', text: tool.group })
     ),
     h('h3', { text: tool.title }),
@@ -63,12 +64,11 @@ export default {
   group: '工作台',
   icon: 'home',
   order: 0,
-  shortcut: 1,
   description: '工具总览与快捷入口',
   keywords: ['首页', '工作台', '工具'],
 
   mount(container, ctx) {
-    const workTools = getVisibleTools().filter((tool) => tool.group !== '系统' && tool.id !== 'home');
+    const workTools = getVisibleTools().filter((tool) => tool.group !== '环境管理' && tool.id !== 'home');
     const recent = store.history.slice(0, 3);
 
     const hero = h(
@@ -107,7 +107,7 @@ export default {
         { class: 'tool-card tool-card--dashed' },
         h('span', { class: 'tool-card__icon tool-card__icon--ghost' }, icon('sparkles', 21)),
         h('h3', { text: '更多工具位' }),
-        h('p', { text: '新增一个工具目录与 manifest，菜单、首页卡片和快捷键会自动就绪。' }),
+        h('p', { text: '新增一个工具目录与 manifest，菜单、首页卡片和快速跳转会自动就绪。' }),
         h('div', { class: 'tool-card__foot tool-card__foot--muted' }, h('span', { text: 'docs/ADD_A_TOOL.md' }))
       )
     );

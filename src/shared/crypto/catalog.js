@@ -1,5 +1,7 @@
 const digest = (id, name, group = '摘要', extra = {}) => ({ id, name, group, page: 'encrypt', kind: 'digest', ...extra });
 export const ALGORITHMS = [
+  { id: 'url-encode', name: 'URL 编码', group: 'URL', page: 'encrypt', kind: 'url' },
+  { id: 'url-decode', name: 'URL 解码', group: 'URL', page: 'decrypt', kind: 'url' },
   digest('md5', 'MD5'),
   digest('sha1', 'SHA-1'),
   ...[224, 256, 384, 512].map(n => digest('sha' + n, 'SHA-' + n, 'SHA-2')),
@@ -9,6 +11,12 @@ export const ALGORITHMS = [
   ...[128, 256].map(n => digest('shake' + n, 'SHAKE' + n, 'SHAKE')),
   ...[224, 256, 384, 512].map(n => digest('keccak' + n, 'Keccak-' + n, 'Keccak')),
   digest('sm3', 'SM3', '国密摘要'),
+  ...[
+    ['md5','MD5'], ['sha1','SHA1'], ...[224,256,384,512].map(n => ['sha' + n, 'SHA' + n]),
+    ['sha512-224','SHA512/224'], ['sha512-256','SHA512/256'],
+    ...[224,256,384,512].map(n => ['sha3-' + n, 'SHA3-' + n]), ['sm3','SM3'],
+    ...[224,256,384,512].map(n => ['keccak' + n, 'Keccak-' + n])
+  ].map(([hash, name]) => ({ id: 'hmac-' + hash, name: 'HMAC-' + name, group: 'HMAC', page: 'encrypt', kind: 'hmac', hash })),
   ...['base64', 'hex'].flatMap(id => ['encrypt', 'decrypt'].map(page => ({
     id: id + '-' + page, name: (id === 'base64' ? 'Base64' : 'Hex') + (page === 'encrypt' ? ' 编码' : ' 解码'),
     group: page === 'encrypt' ? '编码' : '解码', page, kind: id
@@ -26,7 +34,9 @@ export const algorithmById = id => ALGORITHMS.find(item => item.id === id);
 export function defaultParameters(id) {
   const a = algorithmById(id);
   if (!a) return {};
+  if (a.kind === 'url') return { variant: 'component' };
   if (a.kind === 'digest') return { format: 'hex', letterCase: 'lower', length: 32, slice: 'middle' };
+  if (a.kind === 'hmac') return { key: '', keyFormat: 'utf8', format: 'hex', letterCase: 'lower' };
   if (a.kind === 'base64') return { variant: 'standard', padding: true };
   if (a.kind === 'hex') return { letterCase: 'lower' };
   if (a.kind === 'aes' || a.kind === 'sm4') return {

@@ -10,3 +10,5 @@ Thumbs.db
 *.tsbuildinfo
 .vscode/
 .idea/
+resources/archive-update/runtime/
+resources/archive-update/toolbox-update-core.jar

@@ -22,10 +22,9 @@ function infoRow(label, value, mono = false) {
 export default {
   id: 'about',
   title: '关于',
-  group: '系统',
+  group: '环境管理',
   icon: 'info',
   order: 910,
-  shortcut: 5,
   hidden: true,
   description: '版本、构建信息与开源许可',
   keywords: ['关于', '版本', '构建'],

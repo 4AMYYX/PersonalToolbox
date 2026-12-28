@@ -37,7 +37,7 @@ export function createMainWindow({ smoke = false } = {}) {
 
   win.setMenuBarVisibility(false);
 
-  win.loadURL('app://bundle/index.html' + (smoke ? `?smoke=1${process.argv.includes('--smoke-material') ? '&material=1' : ''}${process.argv.includes('--smoke-logistics') ? '&logistics=1' : ''}${process.argv.includes('--smoke-expanded') ? '&expanded=1' : ''}${process.argv.includes('--smoke-sidebar') ? '&sidebar=1' : ''}` : ''));
+  win.loadURL('app://bundle/index.html' + (smoke ? `?smoke=1${process.argv.includes('--smoke-env-menu') ? '&envmenu=1' : ''}${process.argv.includes('--smoke-update') ? '&update=1' : ''}${process.argv.includes('--smoke-tabular') ? '&tabular=1' : ''}${process.argv.includes('--smoke-material') ? '&material=1' : ''}${process.argv.includes('--smoke-logistics') ? '&logistics=1' : ''}${process.argv.includes('--smoke-expanded') ? '&expanded=1' : ''}${process.argv.includes('--smoke-sidebar') ? '&sidebar=1' : ''}${process.argv.includes('--smoke-crypto') ? '&crypto=1' : ''}${process.argv.includes('--smoke-diff') ? '&diff=1' : ''}${process.argv.includes('--smoke-text') ? '&text=1' : ''}` : ''));
   if (saved.maximized && !smoke) win.maximize();
   win.once('ready-to-show', () => { if (!smoke) win.show(); });
   if (!smoke) trackWindowState(win);

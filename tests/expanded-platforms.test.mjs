@@ -7,7 +7,7 @@ import { EXPANDED_PLATFORM_CONFIGS } from '../src/platforms/expanded-platforms.j
 import { getPlatformSigner } from '../src/main/signers/index.js';
 import { getRendererPlatform } from '../src/platforms/renderer-registry.js';
 import { forward } from '../src/main/http-core.js';
-import { NAVIGATION_ITEMS } from '../src/shared/navigation.js';
+import { NAVIGATION_ITEMS, NAVIGATION_DIRECTORIES } from '../src/shared/navigation.js';
 
 test('新增10个平台26个接口，均独立注册，不包含华为或其他未授权平台', () => {
   assert.equal(EXPANDED_PLATFORM_CONFIGS.length, 10); assert.equal(vectors.length, 26);
@@ -25,17 +25,20 @@ test('新增10个平台26个接口，均独立注册，不包含华为或其他�
   }
   assert.throws(() => getPlatformSigner('huawei'), /不支持/);
 });
-test('新增平台后的原生快捷键无重复，10号之后使用Ctrl Shift组合而非无效Ctrl10', () => {
-  assert.equal(NAVIGATION_ITEMS.length, 19);
-  assert.equal(new Set(NAVIGATION_ITEMS.map(({ accelerator }) => accelerator)).size, 19);
+test('平台入口保持顺序且导航快捷键只分配给一级目录', () => {
+  assert.equal(NAVIGATION_ITEMS.length, 27);
+  assert.equal(new Set(NAVIGATION_DIRECTORIES.map(({ accelerator }) => accelerator)).size, 6);
+  assert.ok(NAVIGATION_ITEMS.every(item => !item.accelerator && !item.shortcutLabel));
   assert.equal(NAVIGATION_ITEMS[2].id, 'jd-logistics-cloud');
   assert.deepEqual(NAVIGATION_ITEMS.slice(6, 10).map(({ id }) => id), ['meituan','vipshop','kuaishou','xiaohongshu']);
-  assert.equal(NAVIGATION_ITEMS[7].accelerator, 'CmdOrCtrl+8');
-  assert.equal(NAVIGATION_ITEMS[8].accelerator, 'CmdOrCtrl+9');
-  assert.equal(NAVIGATION_ITEMS[9].accelerator, 'CmdOrCtrl+Shift+1');
   assert.equal(NAVIGATION_ITEMS[15].id, 'diff-tool');
-  assert.equal(NAVIGATION_ITEMS[18].id, 'settings');
-  assert.equal(NAVIGATION_ITEMS[18].accelerator, undefined);
+  assert.equal(NAVIGATION_ITEMS[16].id, 'csv-compare');
+  assert.deepEqual(NAVIGATION_ITEMS.slice(17, 25).map(({ id }) => id), ['crypto-encrypt','crypto-decrypt','res-compare','res-edit','java-decompile','jar-compare','update-jar','update-war']);
+  for (const id of ['environment', 'settings']) {
+    const item = NAVIGATION_ITEMS.find(entry => entry.id === id);
+    assert.equal(item.accelerator, undefined);
+    assert.equal(item.shortcutLabel, undefined);
+  }
 });
 for (const vector of vectors) {
   test(`独立Python签名向量 ${vector.platformId}/${vector.apiId}`, () => {

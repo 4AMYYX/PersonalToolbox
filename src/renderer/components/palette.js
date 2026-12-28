@@ -1,5 +1,6 @@
 import { h, clear } from '../core/dom.js';
 import { icon } from '../core/icons.js';
+import { toolIcon } from './tool-icon.js';
 import { findTools } from '../core/registry.js';
 
 export function createPalette({ onSelect }) {
@@ -73,9 +74,7 @@ export function createPalette({ onSelect }) {
           'aria-selected': 'false',
           onclick: () => choose(tool)
         },
-        tool.id === 'jos-tester'
-          ? h('span', { class: 'palette__item-icon palette__item-icon--jd', 'aria-hidden': 'true', text: 'JD' })
-          : h('span', { class: 'palette__item-icon' }, icon(tool.icon, 18)),
+        h('span', { class: 'palette__item-icon' }, toolIcon(tool, { size: 18, imageClass: 'palette__item-logo' })),
         h(
           'span',
           { class: 'palette__item-main' },

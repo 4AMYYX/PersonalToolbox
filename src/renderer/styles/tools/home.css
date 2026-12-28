@@ -287,6 +287,8 @@
   color: var(--accent, var(--brand));
 }
 
+.tool-card__logo { width: 21px; height: 21px; object-fit: contain; border-radius: 5px; }
+
 .tool-card__icon--ghost {
   background: var(--surface-3);
   color: var(--muted-2);

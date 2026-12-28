@@ -1,0 +1,80 @@
+{
+  "verifiedAt": "2026-12-28T21:53:40.9751531+08:00",
+  "unitTests": {
+    "total": 70,
+    "passed": 70,
+    "failed": 0
+  },
+  "uiTests": [
+    {
+      "round": "integrated-1",
+      "passed": 516,
+      "failed": 0,
+      "total": 516,
+      "evidence": "integrated-1.json"
+    },
+    {
+      "round": "integrated-2",
+      "passed": 516,
+      "failed": 0,
+      "total": 516,
+      "evidence": "integrated-2.json"
+    },
+    {
+      "round": "integrated-3",
+      "passed": 516,
+      "failed": 0,
+      "total": 516,
+      "evidence": "integrated-3.json"
+    },
+    {
+      "round": "integrated-compatibility",
+      "passed": 808,
+      "failed": 0,
+      "total": 808,
+      "evidence": "integrated-compatibility.json"
+    }
+  ],
+  "sourceHashes": [
+    {
+      "Path": "C:\\Users\\YYYYX\\Desktop\\test\\PersonalToolbox\\src\\renderer\\core\\text-search.js",
+      "Hash": "997F2F91997C9B010C592366DD6C59537686AC74139067DC9071C30F5C435DAC"
+    },
+    {
+      "Path": "C:\\Users\\YYYYX\\Desktop\\test\\PersonalToolbox\\src\\renderer\\core\\json-context-menu.js",
+      "Hash": "31E3B812C96A7FDF054D115AE012DF29D5E8A4A5970A7D4D52EF95583050BB08"
+    },
+    {
+      "Path": "C:\\Users\\YYYYX\\Desktop\\test\\PersonalToolbox\\src\\renderer\\core\\json-tree.js",
+      "Hash": "4CA12219A4C45CE835BD6FBD8E7B4542381A8150D8C4859B69783FE38DF319B3"
+    },
+    {
+      "Path": "C:\\Users\\YYYYX\\Desktop\\test\\PersonalToolbox\\src\\renderer\\tools\\json-tool\\index.js",
+      "Hash": "1489B706EB5337FE8925D20756A3BA9EF495B6B4D351AA69C29495E8C1D3906E"
+    },
+    {
+      "Path": "C:\\Users\\YYYYX\\Desktop\\test\\PersonalToolbox\\src\\renderer\\tools\\xml-tool\\index.js",
+      "Hash": "B3EEBD64E31B3162213697DB931F14EC25814C0AC3633554DFF5AFE0BA3782EC"
+    },
+    {
+      "Path": "C:\\Users\\YYYYX\\Desktop\\test\\PersonalToolbox\\src\\renderer\\tools\\diff-tool\\index.js",
+      "Hash": "4F8E5EC0922411761CD7F8A5EF667BA8BE03D9E7785F2958587929B2F8A93642"
+    },
+    {
+      "Path": "C:\\Users\\YYYYX\\Desktop\\test\\PersonalToolbox\\src\\renderer\\tools\\diff-tool\\inline-panes.js",
+      "Hash": "6779EFD57A46C9E53E774E29B012A19BE215E266EEC295464CCA28D37C3FBC3F"
+    },
+    {
+      "Path": "C:\\Users\\YYYYX\\Desktop\\test\\PersonalToolbox\\src\\renderer\\tools\\jos-tester\\view.js",
+      "Hash": "131D7961ECF489F54D29C3A31277B0D4F0480AA9131A2B1CEE6BF8C6B1F8E88B"
+    }
+  ],
+  "smokeClipboard": "isolated memory clipboard",
+  "businessRequests": "fixtures and local HTTP only",
+  "clientRestart": {
+    "responding": true,
+    "method": "command line",
+    "title": "接口测试工具箱 v1.0.3",
+    "pid": 13308
+  }
+}

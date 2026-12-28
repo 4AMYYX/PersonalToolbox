@@ -11,6 +11,9 @@
 
 /* ============ 侧栏 ============ */
 .sidebar {
+  --nav-directory-first: #1e40af;
+  --nav-directory-child: #0369a1;
+  --nav-tool-ink: #111111;
   display: flex;
   flex-direction: column;
   min-height: 0;
@@ -18,6 +21,12 @@
   border-right: 1px solid var(--line);
   background: var(--sidebar-bg);
   backdrop-filter: saturate(1.4) blur(18px);
+}
+
+[data-theme="dark"] .sidebar {
+  --nav-directory-first: #93c5fd;
+  --nav-directory-child: #7dd3fc;
+  --nav-tool-ink: #f1f5f9;
 }
 
 .sidebar-brand {
@@ -101,6 +110,7 @@
 }
 
 .nav-folder-toggle {
+  --nav-current-ink: var(--nav-directory-child);
   display: flex;
   align-items: center;
   gap: 10px;
@@ -111,21 +121,26 @@
   border: 1px solid transparent;
   border-radius: 12px;
   background: transparent;
-  color: var(--ink-3);
-  font-size: 12.5px;
+  color: var(--nav-current-ink);
+  font-size: 13px;
   font-weight: 600;
   text-align: left;
 }
-.nav-folder-toggle:hover { background: var(--surface-3); color: var(--ink); }
+.nav-folder-toggle:hover { background: var(--surface-3); color: var(--nav-current-ink); }
+.nav-group-toggle { --nav-current-ink: var(--nav-directory-first); height: 34px; margin-bottom: 6px; gap: 7px; font-size: 14px; font-weight: 700; letter-spacing: 0; }
+.nav-group-toggle:focus-visible, .nav-folder-toggle:focus-visible { outline: 2px solid var(--brand); outline-offset: -2px; }
+.nav-group__children[hidden], .nav-folder__children[hidden] { display: none; }
 .nav-folder-toggle.is-active {
   border-color: var(--glass-edge, var(--line));
   background: var(--brand-soft);
-  color: var(--brand-ink);
+  color: var(--nav-current-ink);
 }
 .nav-folder__label { flex: 1; min-width: 0; white-space: nowrap; }
+.nav-directory__kbd { height: 17px; padding: 0 3px; font-size: 9px; color: var(--muted); }
 .nav-folder__chevron { transition: transform 0.15s; }
 .nav-folder-toggle[aria-expanded="false"] .nav-folder__chevron { transform: rotate(-90deg); }
 .nav-folder__children { margin-left: 9px; padding-left: 6px; border-left: 1px solid var(--line); }
+.nav-folder__empty { display: flex; align-items: center; gap: 8px; min-height: 33px; padding: 4px 9px; color: var(--muted-2); font-size: 11.5px; cursor: default; }
 .sidebar-version .icon { display: none; }
 
 .is-sidebar-collapsed .sidebar { padding-inline: 8px; }
@@ -136,7 +151,9 @@
 .is-sidebar-collapsed .nav-group__title,
 .is-sidebar-collapsed .nav-item__label,
 .is-sidebar-collapsed .nav-item__kbd,
+.is-sidebar-collapsed .nav-directory__kbd,
 .is-sidebar-collapsed .nav-folder__label,
+.is-sidebar-collapsed .nav-folder__empty-label,
 .is-sidebar-collapsed .nav-folder-toggle > .icon:last-child,
 .is-sidebar-collapsed .sidebar-version__label,
 .is-sidebar-collapsed .sidebar-version__dot { display: none; }
@@ -144,6 +161,7 @@
 .is-sidebar-collapsed .sidebar-nav { padding-inline: 0; }
 .is-sidebar-collapsed .nav-item,
 .is-sidebar-collapsed .nav-folder-toggle { justify-content: center; gap: 0; padding-inline: 0; }
+.is-sidebar-collapsed .nav-folder__empty { justify-content: center; padding-inline: 0; }
 .is-sidebar-collapsed .nav-item.is-active::before { left: 1px; }
 .is-sidebar-collapsed .nav-group { margin-bottom: 10px; }
 .is-sidebar-collapsed .nav-group + .nav-group { padding-top: 9px; border-top: 1px solid var(--line); }
@@ -171,6 +189,7 @@
 }
 
 .nav-item {
+  --nav-entry-ink: var(--nav-tool-ink);
   position: relative;
   display: flex;
   align-items: center;
@@ -178,21 +197,27 @@
   height: 36px;
   padding: 0 9px;
   border-radius: 9px;
-  color: var(--ink-3);
+  color: var(--nav-entry-ink);
   font-size: 12.5px;
-  font-weight: 500;
+  font-weight: 400;
   transition: background 0.14s, color 0.14s;
 }
 
 .nav-item:hover {
   background: var(--surface-3);
-  color: var(--ink);
+  color: var(--nav-entry-ink);
 }
 
 .nav-item.is-active {
   background: var(--brand-soft);
-  color: var(--brand-ink);
+  color: var(--nav-entry-ink);
   font-weight: 600;
+}
+
+.nav-item--top-level, .nav-item--top-level.is-active {
+  --nav-entry-ink: var(--nav-directory-first);
+  font-size: 14px;
+  font-weight: 700;
 }
 
 .nav-item.is-active::before {

@@ -79,6 +79,13 @@ function appendComma(line, comma) {
   if (comma) line.appendChild(h('span', { class: 'json-tree__comma', text: ',' }));
 }
 
+function fieldContext(line, value, path) {
+  line.dataset.jsonPath = path;
+  line.jsonValue = value;
+  line.jsonPath = path;
+  return line;
+}
+
 /** Render expanded containers iteratively so deeply nested JSON does not overflow the JS call stack. */
 export function renderJsonTree(value) {
   const root = h('div', { class: 'json-tree', role: 'tree', 'aria-label': '格式化 JSON' });
@@ -92,7 +99,7 @@ export function renderJsonTree(value) {
 function createValueNode(value, key, path, depth, comma, expandedContainers) {
   const descriptor = describeJsonValue(value);
   if (descriptor.kind !== 'array' && descriptor.kind !== 'object') {
-    const line = h('div', { class: `json-tree__line json-tree__line--value json-tree__value--${descriptor.kind}`, role: 'treeitem' });
+    const line = fieldContext(h('div', { class: `json-tree__line json-tree__line--value json-tree__value--${descriptor.kind}`, role: 'treeitem' }), value, path);
     if (depth > 0) line.appendChild(h('span', { class: 'json-tree__toggle-spacer', 'aria-hidden': 'true' }));
     appendKey(line, key, value, path);
     line.appendChild(h('span', { class: 'json-tree__primitive', text: descriptor.text }));
@@ -101,7 +108,7 @@ function createValueNode(value, key, path, depth, comma, expandedContainers) {
   }
 
   if (!descriptor.collapsible) {
-    const line = h('div', { class: `json-tree__line json-tree__line--container json-tree__line--empty`, role: 'treeitem' });
+    const line = fieldContext(h('div', { class: `json-tree__line json-tree__line--container json-tree__line--empty`, role: 'treeitem' }), value, path);
     if (depth > 0) line.appendChild(h('span', { class: 'json-tree__toggle-spacer', 'aria-hidden': 'true' }));
     appendKey(line, key, value, path);
     line.append(h('span', { class: 'json-tree__bracket', text: descriptor.open }), h('span', { class: 'json-tree__bracket', text: descriptor.close }));
@@ -116,7 +123,7 @@ function createValueNode(value, key, path, depth, comma, expandedContainers) {
     role: 'treeitem',
     'aria-expanded': String(controller.expanded)
   });
-  const head = h('div', { class: 'json-tree__line json-tree__line--container' });
+  const head = fieldContext(h('div', { class: 'json-tree__line json-tree__line--container' }), value, path);
   const toggle = h(
     'button',
     {

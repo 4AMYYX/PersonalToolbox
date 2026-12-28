@@ -1,0 +1,70 @@
+{
+  "recordedAt": "2026-12-28T23:54:57.5939907+08:00",
+  "uiRounds": [
+    {
+      "passed": 85,
+      "run": "verified-1",
+      "failed": 0
+    },
+    {
+      "passed": 85,
+      "run": "verified-2",
+      "failed": 0
+    },
+    {
+      "passed": 85,
+      "run": "verified-3",
+      "failed": 0
+    }
+  ],
+  "compatibility": {
+    "failed": 0,
+    "passed": 871
+  },
+  "unit": {
+    "newDecompilerTests": 10,
+    "passed": 406,
+    "skipped": 1,
+    "failed": 0,
+    "total": 407,
+    "skipReason": "既有可选 Java 加密代码集成测试未配置 JAVA_CRYPTO_CLASSPATH"
+  },
+  "sourceFiles": [
+    {
+      "path": "C:\\Users\\YYYYX\\Desktop\\test\\PersonalToolbox\\src\\main\\archive-update\\service.js",
+      "sha256": "28553C3700E2DE662C977FC5B8FA7A27CD07448F281262D8D2AF6456821E09A3"
+    },
+    {
+      "path": "C:\\Users\\YYYYX\\Desktop\\test\\PersonalToolbox\\src\\main\\archive-update\\java\\com\\flux\\codediff\\ArchiveBrowser.java",
+      "sha256": "06B8EEC47DE6799B4212E5B142BDB7029C43C22437F2FFFFFCDD01BA9A183E3B"
+    },
+    {
+      "path": "C:\\Users\\YYYYX\\Desktop\\test\\PersonalToolbox\\src\\main\\archive-update\\java\\com\\flux\\codediff\\CoreService.java",
+      "sha256": "C7FAC51877DA19389268921BCCF8F361F87449B8AF08E713743A08488C0E9DE3"
+    },
+    {
+      "path": "C:\\Users\\YYYYX\\Desktop\\test\\PersonalToolbox\\src\\main\\archive-update\\java\\com\\flux\\codediff\\Fs.java",
+      "sha256": "05C933FB1BC06D5E1C67EE29AD3831866249DBABA61944F669D1D8DC1FAB19C4"
+    },
+    {
+      "path": "C:\\Users\\YYYYX\\Desktop\\test\\PersonalToolbox\\src\\renderer\\tools\\archive-update\\decompile.js",
+      "sha256": "57C8C60932071805C12EE16DAF7D28CCAE9067B2F62B6E9D67FE292C2857AACA"
+    },
+    {
+      "path": "C:\\Users\\YYYYX\\Desktop\\test\\PersonalToolbox\\src\\renderer\\styles\\tools\\archive-update.css",
+      "sha256": "C9C9EE4052E61E9F159F3AA8EFB4D0E03552F297198368961C55E7063186655C"
+    },
+    {
+      "path": "C:\\Users\\YYYYX\\Desktop\\test\\PersonalToolbox\\src\\renderer\\dev\\java-decompile-smoke.js",
+      "sha256": "F4C2194C9E205F8F3C7FEEE157D40FAA7FEB12CD85252A58BF8AE96759242984"
+    },
+    {
+      "path": "C:\\Users\\YYYYX\\Desktop\\test\\PersonalToolbox\\src\\shared\\navigation.js",
+      "sha256": "35F37DEEBD1405AF42C7A6D3998DB80AAE7E53AAD67283B434C17B9443CBBE35"
+    },
+    {
+      "path": "C:\\Users\\YYYYX\\Desktop\\test\\PersonalToolbox\\resources\\archive-update\\core.json",
+      "sha256": "F56BE56800AF35FDA043AF9731D467909D1D1F5FB043295E07ADA9935BCD6164"
+    }
+  ]
+}

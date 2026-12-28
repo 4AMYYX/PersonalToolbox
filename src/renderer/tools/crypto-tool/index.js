@@ -3,14 +3,12 @@ import { icon } from '../../core/icons.js';
 import { copyText } from '../../core/clipboard.js';
 import { toast } from '../../core/toast.js';
 import { ALGORITHMS, algorithmById, defaultParameters } from '../../../shared/crypto/catalog.js';
+import { CRYPTO_CATEGORIES, categoryMatches, matchesAlgorithmSearch } from '../../../shared/crypto/categories.js';
+import { generateJava } from '../../../shared/crypto/java-generator.js';
 
 const states = {
-  encrypt: { input: '', inputFormat: 'utf8', steps: [], nextId: 1 },
-  decrypt: { input: '', inputFormat: 'utf8', steps: [], nextId: 1 }
-};
-const groups = {
-  encrypt: ['摘要','SHA-2','SHA-3','SHAKE','Keccak','国密摘要','编码','对称加密','非对称加密','数字签名'],
-  decrypt: ['解码','对称加密','非对称加密','数字签名']
+  encrypt: { input: '', inputFormat: 'utf8', steps: [], nextId: 1, category: '摘要' },
+  decrypt: { input: '', inputFormat: 'utf8', steps: [], nextId: 1, category: '解码' }
 };
 const choices = {
   format: [['base64','Base64'],['hex','Hex'],['base64url','Base64URL']],
@@ -18,6 +16,7 @@ const choices = {
   ivFormat: [['hex','Hex'],['base64','Base64'],['utf8','UTF-8']],
   letterCase: [['lower','小写'],['upper','大写']],
   variant: [['standard','标准'],['url','URL 安全']],
+  urlVariant: [['component','URL 参数 / 片段'],['uri','完整 URI'],['form','表单编码（空格为 +）']],
   slice: [['middle','中间'],['first','前面'],['last','后面']],
   mode: [['gcm','GCM'],['cbc','CBC'],['ctr','CTR'],['ecb','ECB']],
   padding: [['pkcs7','PKCS#7'],['none','无填充']],
@@ -30,9 +29,9 @@ const choices = {
 };
 function createPage(page) {
   return {
-    id: 'crypto-' + page, title: page === 'encrypt' ? '加密' : '解密', group: '加解密工具',
+    id: 'crypto-' + page, title: page === 'encrypt' ? '加密工具' : '解密工具', group: '加解密工具',
     icon: page === 'encrypt' ? 'lock' : 'key', order: page === 'encrypt' ? 50 : 51,
-    shortcut: page === 'encrypt' ? 6 : 7, description: page === 'encrypt' ? '摘要、编码、加密和签名' : '解码、解密和验签',
+    description: page === 'encrypt' ? '摘要、编码、加密和签名' : '解码、解密和验签',
     keywords: ['crypto','加解密工具',page,'AES','RSA','国密'],
     mount(container) { return mountCrypto(container, page); }
   };
@@ -41,7 +40,8 @@ function mountCrypto(container, page) {
   const state = states[page];
   let disposed = false, timer = null, generation = 0, lastResults = [];
   const search = h('input', { class: 'input crypto-search', type: 'search', placeholder: '搜索算法', 'aria-label': '搜索算法' });
-  const cards = h('div', { class: 'crypto-catalog' });
+  const tabs = h('div', { class: 'crypto-category-tabs', role: 'tablist', 'aria-label': '算法分类' });
+  const cards = h('div', { class: 'crypto-catalog', role: 'tabpanel', id: 'crypto-category-panel' });
   const input = h('textarea', { class: 'crypto-input code', spellcheck: 'false', placeholder: page === 'encrypt' ? '输入需要处理的内容…' : '输入密文或编码内容…' });
   input.value = state.input;
   const formatSelect = h('select', { class: 'select crypto-inline', 'aria-label': '输入格式' },
@@ -50,7 +50,8 @@ function mountCrypto(container, page) {
   const section = (title, ...children) => h('section', { class: 'crypto-section' }, h('div', { class: 'crypto-section__head' }, h('h2', { text: title })), ...children);
   const stepsHost = h('div', { class: 'crypto-steps' });
   const stepLinks = h('div', { class: 'crypto-step-nav__links' });
-  const catalogSection = section('选择算法', search, cards);
+  const catalogSection = h('section', { class: 'crypto-section crypto-catalog-section' },
+    h('div', { class: 'crypto-section__head' }, h('h2', { text: '选择算法' }), search), tabs, cards);
   const stepNav = h('nav', { class: 'crypto-step-nav', 'aria-label': '计算步骤导航' },
     h('span', { class: 'crypto-step-nav__label', text: '步骤' }), stepLinks,
     h('button', { class: 'crypto-step-nav__add', type: 'button', title: '选择算法', 'aria-label': '选择算法',
@@ -59,16 +60,55 @@ function mountCrypto(container, page) {
   const finalOutput = h('textarea', { class: 'crypto-output code', readOnly: true, 'aria-label': '最终结果' });
   const status = h('span', { class: 'crypto-status', role: 'status' });
   const finalCopy = h('button', { class: 'btn btn--sm', type: 'button', onclick: () => copyText(finalOutput.value, '结果已复制') }, icon('copy', 15), '复制结果');
+  const javaCode = h('textarea', { class: 'crypto-java-code code', readOnly: true, 'aria-label': 'Java 示例代码', spellcheck: 'false' });
+  const includeKeys = h('input', { type: 'checkbox' });
+  const javaCopy = h('button', { class: 'btn btn--sm', type: 'button', onclick: () => copyText(javaCode.value, 'Java 代码已复制') }, icon('copy', 15), '复制 Java 代码');
+  const javaDependency = h('p', { class: 'crypto-muted', hidden: true, text: '此实现需要 Bouncy Castle，依赖坐标见代码开头。' });
+  const javaKeyOptions = h('div', { class: 'crypto-java-key-options', hidden: true },
+    h('label', { class: 'crypto-java-options' }, includeKeys, '将已填写的密钥和密码嵌入代码'),
+    h('p', { class: 'crypto-muted', text: '默认通过环境变量读取密钥。复制前请检查原始输入是否包含敏感内容。' }));
+  const javaBody = h('div', { class: 'crypto-java-body', hidden: true },
+    javaDependency, javaCode, javaKeyOptions, h('div', { class: 'crypto-field-actions' }, javaCopy));
+  const javaToggle = h('button', { class: 'btn btn--sm', type: 'button', text: '展开代码', 'aria-expanded': 'false', onclick: () => {
+    javaBody.hidden = !javaBody.hidden;
+    javaToggle.textContent = javaBody.hidden ? '展开代码' : '收起代码';
+    javaToggle.setAttribute('aria-expanded', String(!javaBody.hidden));
+    if (!javaBody.hidden) updateJava();
+  } });
+  function updateJava() {
+    if (javaBody.hidden) return;
+    try {
+      javaCode.value = generateJava(state, { includeSecrets: includeKeys.checked }) || '// 请先选择算法步骤。';
+      javaCode.rows = Math.min(28, Math.max(8, javaCode.value.split('\n').length + 1));
+      javaCopy.disabled = !state.steps.length;
+      javaDependency.hidden = !javaCode.value.startsWith('// Maven:');
+      const hasSecrets = state.steps.some(step => {
+        const a = algorithmById(step.algorithm);
+        return ['hmac','aes','sm4'].includes(a.kind) ||
+          (['rsa','sm2'].includes(a.kind) && (a.operation === 'sign' || (!a.operation && a.page === 'decrypt')));
+      });
+      javaKeyOptions.hidden = !hasSecrets;
+      if (!hasSecrets) includeKeys.checked = false;
+    } catch (error) {
+      javaCode.value = '// 生成失败：' + error.message;
+      javaCopy.disabled = true;
+    }
+  }
+  includeKeys.addEventListener('change', updateJava);
   const pageRoot = h('div', { class: 'page page--wide crypto-page' },
     h('header', { class: 'page-head' }, h('div', { class: 'page-head__main' },
       h('span', { class: 'page-head__icon page-head__icon--blue' }, icon(page === 'encrypt' ? 'lock' : 'key', 20)),
-      h('div', {}, h('h1', { text: page === 'encrypt' ? '加密' : '解密' }),
+      h('div', {}, h('h1', { text: page === 'encrypt' ? '加密工具' : '解密工具' }),
         h('p', { text: page === 'encrypt' ? '选择算法，组合摘要、编码、加密和签名步骤。' : '选择算法，组合解码、解密和验签步骤。' })))),
     stepNav, catalogSection,
     section(page === 'encrypt' ? '原始输入' : '待解密内容',
       h('div', { class: 'crypto-field-actions' }, formatSelect, h('button', { class: 'icon-btn', type: 'button', title: '清空输入', 'aria-label': '清空输入', onclick: () => { input.value = ''; state.input = ''; schedule(); input.focus(); } }, icon('trash', 16))), input),
     section('计算步骤', h('button', { class: 'btn btn--sm btn--ghost', type: 'button', text: '清空步骤', onclick: () => { state.steps = []; renderSteps(); schedule(); } }), stepsHost),
-    section('最终结果', h('div', { class: 'crypto-field-actions' }, status, finalCopy), finalOutput));
+    h('section', { class: 'crypto-section crypto-final' },
+      h('div', { class: 'crypto-section__head' }, h('h2', { text: '最终结果' }),
+        h('div', { class: 'crypto-field-actions' }, status, finalCopy)), finalOutput),
+    h('section', { class: 'crypto-section crypto-java' },
+      h('div', { class: 'crypto-section__head' }, h('h2', { text: '算法实现' }), javaToggle), javaBody));
   container.appendChild(pageRoot);
   const scrollView = pageRoot.closest('.view');
   function scrollToElement(element, offsetNav = true) {
@@ -127,24 +167,53 @@ function mountCrypto(container, page) {
   }
   scrollView?.addEventListener('scroll', onScroll, { passive: true });
   window.addEventListener('resize', onScroll);
+  function selectCategory(category, focus = false) {
+    state.category = category;
+    search.value = '';
+    renderCards();
+    if (focus) tabs.querySelector('[aria-selected="true"]')?.focus();
+  }
+  const categories = CRYPTO_CATEGORIES[page];
+  if (!categories.includes(state.category)) state.category = categories[0];
+  tabs.replaceChildren(...categories.map((category, index) => h('button', {
+    class: 'crypto-category-tab', type: 'button', role: 'tab', id: 'crypto-tab-' + page + '-' + index,
+    'aria-controls': 'crypto-category-panel', 'data-category': category,
+    onclick: () => selectCategory(category),
+    onkeydown: event => {
+      if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) return;
+      event.preventDefault();
+      const next = event.key === 'Home' ? 0 : event.key === 'End' ? categories.length - 1
+        : (index + (event.key === 'ArrowRight' ? 1 : -1) + categories.length) % categories.length;
+      selectCategory(categories[next], true);
+    }
+  }, category)));
   function renderCards() {
-    const query = search.value.trim().toLowerCase();
-    cards.replaceChildren(...groups[page].map(group => {
-      const list = ALGORITHMS.filter(a => a.page === page && a.group === group && (a.name + ' ' + a.group).toLowerCase().includes(query));
-      if (!list.length) return null;
-      return h('div', { class: 'crypto-group' }, h('h3', { text: group }),
-        h('div', { class: 'crypto-cards' }, ...list.map(a => h('button', {
-          class: 'crypto-card', type: 'button', title: '添加 ' + a.name,
-          onclick: () => {
-            if (state.steps.length >= 30) return toast('最多支持 30 个步骤', { tone: 'warning' });
-            const parameters = defaultParameters(a.id);
-            if (a.operation === 'sign' || a.operation === 'verify') parameters.padding = 'pss';
-            state.steps.push({ id: state.nextId++, algorithm: a.id, parameters, source: '' });
-            renderSteps(); schedule();
-          }
-        }, h('strong', { text: a.name }), h('span', { class: 'crypto-card__plus', text: '+' })))));
-    }).filter(Boolean));
-    if (!cards.childElementCount) cards.appendChild(h('p', { text: '没有匹配的算法' }));
+    const query = search.value.trim();
+    for (const tab of tabs.querySelectorAll('[role="tab"]')) {
+      const active = !query && tab.dataset.category === state.category;
+      tab.classList.toggle('is-active', active);
+      tab.setAttribute('aria-selected', String(active));
+      tab.tabIndex = active || (query && tab.dataset.category === state.category) ? 0 : -1;
+      if (active) cards.setAttribute('aria-labelledby', tab.id);
+    }
+    if (query) {
+      cards.removeAttribute('aria-labelledby');
+      cards.setAttribute('aria-label', '算法搜索结果');
+    } else cards.removeAttribute('aria-label');
+    const list = ALGORITHMS.filter(a => a.page === page && (query
+      ? matchesAlgorithmSearch(a, query) : categoryMatches(a, state.category)));
+    const grid = h('div', { class: 'crypto-cards' }, ...list.map(a => h('button', {
+      class: 'crypto-card', type: 'button', title: '添加 ' + a.name,
+      onclick: () => {
+        if (state.steps.length >= 30) return toast('最多支持 30 个步骤', { tone: 'warning' });
+        const parameters = defaultParameters(a.id);
+        if (a.operation === 'sign' || a.operation === 'verify') parameters.padding = 'pss';
+        state.steps.push({ id: state.nextId++, algorithm: a.id, parameters, source: '' });
+        renderSteps(); schedule();
+      }
+    }, h('strong', { text: a.name }))));
+    cards.replaceChildren(list.length ? grid : h('p', { class: 'crypto-catalog-empty', text: '没有匹配的算法' }));
+    cards.scrollTop = 0;
   }
   function renderSteps() {
     renderStepNav();
@@ -200,6 +269,19 @@ function mountCrypto(container, page) {
             if (Number(p.length) === 16) select('截取位置', 'slice');
           }
           if (a.id.startsWith('shake')) fields.push(field('输出字节数', 'length', 'number', null, { min: 1, max: 65536 }));
+        } else if (a.kind === 'hmac') {
+          select('密钥格式', 'keyFormat', choices.keyFormat);
+          const keyField = field('密钥', 'key', 'password');
+          keyField.classList.add('crypto-field-wide'); fields.push(keyField);
+          const reveal = h('button', { class: 'btn btn--sm btn--ghost', type: 'button', text: '显示密钥', onclick: () => {
+            const el = form.querySelector('[aria-label="密钥"]'); el.type = el.type === 'password' ? 'text' : 'password';
+            reveal.textContent = el.type === 'password' ? '显示密钥' : '隐藏密钥';
+          } });
+          fields.push(reveal);
+          select('输出格式', 'format', choices.format.filter(([v]) => v !== 'base64url'));
+          if (p.format === 'hex') select('大小写', 'letterCase');
+        } else if (a.kind === 'url') {
+          select('URL 处理方式', 'variant', choices.urlVariant);
         } else if (a.kind === 'base64') {
           select('Base64 类型', 'variant');
           if (page === 'encrypt') fields.push(field('保留填充', 'padding', 'checkbox'));
@@ -285,6 +367,7 @@ function mountCrypto(container, page) {
     finalOutput.value = !error && lastResults.length === state.steps.length ? lastResults.at(-1)?.text || '' : '';
   }
   function schedule() {
+    updateJava();
     clearTimeout(timer); const request = ++generation;
     lastResults = []; applyResults(); status.textContent = '';
     if (!state.steps.length) return;

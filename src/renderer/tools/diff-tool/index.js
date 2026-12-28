@@ -4,10 +4,12 @@ import { toast } from '../../core/toast.js';
 import { copyText } from '../../core/clipboard.js';
 import { confirmDialog } from '../../core/modal.js';
 import { capturePageState, restorePageState } from '../../core/page-state.js';
+import { variableReference } from '../../../shared/environment.js';
 import { debounce, formatMs } from '../../core/format.js';
 import { applyAll, applyHunk, compareTexts, inlineSegments, joinLines } from '../../../shared/diff/index.js';
-import { createDiffPanes } from './panes.js';
-import { DEFAULT_OPTIONS, checkLimits, describeText, loadOptions, saveOptions } from './session.js';
+import { createInlinePanes } from './inline-panes.js';
+import { createTextSearch } from '../../core/text-search.js';
+import { DEFAULT_OPTIONS, checkLimits, loadOptions, saveOptions } from './session.js';
 
 /**
  * 文本对比。
@@ -15,22 +17,12 @@ import { DEFAULT_OPTIONS, checkLimits, describeText, loadOptions, saveOptions } 
  * 忽略选项、仅看差异、逐块与批量合并、撤销重做、复制与导出。
  * 文本内容只保留在渲染进程内存中，客户端重启后回到空状态。
  */
-const newSessionState = () => ({ left: '', right: '', sourceCollapsed: false });
+const newSessionState = () => ({ left: '', right: '' });
 
 const FOLD_MIN_ROWS = 3;
 const UNDO_LIMIT = 50;
 const UNDO_LIMIT_LARGE = 10;
 const LARGE_TEXT_CHARS = 8 * 1024 * 1024;
-
-function emptyState(title, detail) {
-  return h(
-    'div',
-    { class: 'empty' },
-    h('span', { class: 'empty__icon' }, icon('diff', 20)),
-    h('strong', { text: title }),
-    h('span', { class: 'empty__detail', text: detail })
-  );
-}
 
 /**
  * 生成可见行列表。开启「仅看差异」时，连续的无差异行折叠成一条占位行，
@@ -114,41 +106,6 @@ function mountDiffSession(container, ctx, sessionState, setExpanded) {
     leftInput.value = sessionState.left;
     rightInput.value = sessionState.right;
 
-    const leftMeta = h('span', { class: 'panel__meta' });
-    const rightMeta = h('span', { class: 'panel__meta' });
-
-    const clearButton = (input) =>
-      h(
-        'button',
-        {
-          class: 'icon-btn',
-          type: 'button',
-          title: '清空',
-          'aria-label': '清空',
-          onclick: () => {
-            input.value = '';
-            input.dispatchEvent(new Event('input', { bubbles: true }));
-            input.focus();
-          }
-        },
-        icon('trash', 16)
-      );
-
-    const sourcePane = (title, input, meta) =>
-      h(
-        'section',
-        { class: 'diff-source__pane' },
-        h(
-          'div',
-          { class: 'diff-source__head' },
-          h('span', { class: 'diff-source__title', text: title }),
-          meta,
-          h('span', { class: 'panel__spacer' }),
-          clearButton(input)
-        ),
-        input
-      );
-
     // ---------- 工具条 ----------
     const button = (label, iconName, onclick, title) =>
       h(
@@ -159,13 +116,6 @@ function mountDiffSession(container, ctx, sessionState, setExpanded) {
       );
 
     const swapButton = button('交换', 'swap', () => swapSides());
-    const collapseLabel = h('span', { text: '收起原文' });
-    const collapseButton = h(
-      'button',
-      { class: 'btn btn--sm', type: 'button', onclick: () => toggleSource() },
-      icon('chevron-down', 15),
-      collapseLabel
-    );
     const prevButton = button('上一处', 'arrow-up', () => goHunk(-1));
     const nextButton = button('下一处', 'arrow-down', () => goHunk(1));
     const compareButton = button('对比', 'refresh', () => runCompare());
@@ -186,7 +136,7 @@ function mountDiffSession(container, ctx, sessionState, setExpanded) {
     const toolbar = h(
       'div',
       { class: 'diff-toolbar' },
-      h('div', { class: 'diff-toolbar__group' }, swapButton, collapseButton),
+      h('div', { class: 'diff-toolbar__group' }, swapButton),
       h('div', { class: 'diff-toolbar__group' }, prevButton, nextButton, compareButton, countLabel),
       h(
         'details', { class: 'diff-menu' }, h('summary', {}, icon('settings', 15), '对比选项'),
@@ -206,24 +156,35 @@ function mountDiffSession(container, ctx, sessionState, setExpanded) {
     );
 
     // ---------- 差异视图 ----------
-    const emptyNotice = emptyState('等待对比', '在上方输入两段文本，即可查看差异。');
-    emptyNotice.classList.add('diff-empty-notice');
     const leftBody = h('div', { class: 'diff-pane__body', dataset: { side: 'left' } });
     const rightBody = h('div', { class: 'diff-pane__body', dataset: { side: 'right' } });
     const gutterBody = h('div', { class: 'diff-hunk-actions__body' });
 
-    const panes = createDiffPanes({
+    const panes = createInlinePanes({
       leftBody,
       rightBody,
       gutterBody,
-      renderRow: (item, side) => buildRow(item.row, side),
-      renderFold: (item) => buildFold(item),
-      renderGutter: (item, index) => buildGutter(item, index)
+      inputs: { left: leftInput, right: rightInput },
+      inlineFor,
+      renderGutter: (item, index) => buildGutter(item, index),
+      expandFold,
+      onEdit: (side) => {
+        (side === 'left' ? leftInput : rightInput).dispatchEvent(new Event('input', { bubbles: true }));
+      },
+      onUndo: undo,
+      onRedo: redo,
+      onNavigate: goHunk,
+      onMerge: (side) => {
+        if (state.result && state.currentHunk >= 0) {
+          void mergeHunk(hunkFingerprint(state.result.hunks[state.currentHunk]), side);
+        }
+      }
     });
     panes.setSyncScroll(options.syncScroll);
 
     const paneHead = (title, side) => h('div', { class: 'diff-pane__head' }, h('span', { text: title }),
-      h('span', { class: 'panel__spacer' }), ...[['copy','复制', () => copySide(side)], ['save','导出', () => void exportSide(side)]].map(
+      h('span', { class: 'panel__spacer' }), ...[['copy','复制', () => copySide(side)], ['save','导出', () => void exportSide(side)],
+        ['trash','清空', () => clearSide(side)]].map(
         ([glyph, label, action]) => h('button', { class: 'icon-btn', type: 'button', title: label + title,
           'aria-label': label + title, onclick: action }, icon(glyph, 15))));
     const panesHost = h(
@@ -231,7 +192,7 @@ function mountDiffSession(container, ctx, sessionState, setExpanded) {
       { class: 'diff-panes', tabindex: '0', onkeydown: onPanesKeyDown },
       h('section', { class: 'diff-pane' }, paneHead('左侧', 'left'), leftBody),
       h('div', { class: 'diff-hunk-actions' }, h('div', { class: 'diff-hunk-actions__head' }), gutterBody),
-      h('section', { class: 'diff-pane' }, paneHead('右侧', 'right'), rightBody), emptyNotice
+      h('section', { class: 'diff-pane' }, paneHead('右侧', 'right'), rightBody)
     );
 
     const statusText = h('span', { class: 'diff-statusbar__text', text: '尚未对比' });
@@ -248,7 +209,7 @@ function mountDiffSession(container, ctx, sessionState, setExpanded) {
       )
     );
 
-    const source = h('section', { class: 'diff-source' }, sourcePane('左侧', leftInput, leftMeta), sourcePane('右侧', rightInput, rightMeta));
+    const source = h('div', { hidden: true, class: 'diff-source-storage' }, leftInput, rightInput);
 
     const page = h(
       'div',
@@ -272,6 +233,15 @@ function mountDiffSession(container, ctx, sessionState, setExpanded) {
       return { left: leftInput.value, right: rightInput.value };
     }
 
+    function clearSide(side) {
+      if (!currentTexts()[side]) return;
+      state.lastTexts = currentTexts();
+      pushUndo(side === 'left' ? '清空左侧' : '清空右侧');
+      state.editSessionOpen = false;
+      writeSide(side, '');
+      void runCompare();
+    }
+
     function inlineFor(row) {
       if (row.type !== 'mod' || row.leftText === null || row.rightText === null) return null;
       let cached = inlineCache.get(row);
@@ -280,46 +250,6 @@ function mountDiffSession(container, ctx, sessionState, setExpanded) {
         inlineCache.set(row, cached);
       }
       return cached;
-    }
-
-    function buildRow(row, side) {
-      const isLeft = side === 'left';
-      const text = isLeft ? row.leftText : row.rightText;
-      const number = isLeft ? row.leftNo : row.rightNo;
-      const classes = ['diff-row'];
-      if (text === null) classes.push('diff-row--empty');
-      else classes.push('diff-row--' + row.type);
-      if (row.hunk !== null && row.hunk === state.currentHunk) classes.push('is-current');
-
-      const textCell = h('span', { class: 'diff-row__text' });
-      if (text !== null) {
-        const inline = inlineFor(row);
-        const segments = inline ? (isLeft ? inline.left : inline.right) : null;
-        if (segments) {
-          for (const segment of segments) {
-            if (segment.type === 'equal') textCell.appendChild(document.createTextNode(segment.text));
-            else textCell.appendChild(h('span', { class: 'diff-inline', text: segment.text }));
-          }
-        } else {
-          textCell.textContent = text;
-        }
-      }
-
-      return h(
-        'div',
-        { class: classes, onclick: () => onRowClick(row) },
-        h('span', { class: 'diff-row__no', text: number === null ? '' : String(number) }),
-        textCell
-      );
-    }
-
-    function buildFold(item) {
-      return h(
-        'div',
-        { class: 'diff-row diff-row--fold', onclick: () => expandFold(item.start) },
-        h('span', { class: 'diff-row__no', text: '⋯' }),
-        h('span', { class: 'diff-row__text', text: '相同 ' + item.count + ' 行，点击展开' })
-      );
     }
 
     function buildGutter(item, index) {
@@ -354,20 +284,6 @@ function mountDiffSession(container, ctx, sessionState, setExpanded) {
       return row;
     }
 
-    function updateEmptyStates() {
-      const hasItems = state.items.length > 0;
-      emptyNotice.hidden = hasItems;
-      if (hasItems) return;
-      const title = state.message ? '无法对比' : state.result ? '内容相同' : '等待对比';
-      const detail = state.message
-        ? state.message
-        : state.result
-          ? '两侧文本没有差异。'
-          : '粘贴或输入文本后，这里显示差异。';
-      emptyNotice.querySelector('strong').textContent = title;
-      emptyNotice.querySelector('.empty__detail').textContent = detail;
-    }
-
     function updateToolbar() {
       const total = state.result ? state.result.hunks.length : 0;
       prevButton.disabled = total === 0;
@@ -387,8 +303,12 @@ function mountDiffSession(container, ctx, sessionState, setExpanded) {
       if (state.undo.length > 0) extras.push('可撤销 ' + state.undo.length + ' 步');
       if (state.dirty.left) extras.push('左侧已修改（未导出）');
       if (state.dirty.right) extras.push('右侧已修改（未导出）');
+      if (panes.limited) extras.push('大文本仅高亮可见行');
+      if (state.result && (variableReference(leftInput.value) || variableReference(rightInput.value))) {
+        extras.push('环境变量按解析值比较，引用文本不标注差异');
+      }
       if (!state.result) {
-        statusText.textContent = [state.message || '尚未对比'].concat(extras).join(' · ');
+        statusText.textContent = [state.message || '在左右对比框输入文本后自动对比'].concat(extras).join(' · ');
         return;
       }
       const { stats, approximate, eolNormalized } = state.result;
@@ -413,8 +333,8 @@ function mountDiffSession(container, ctx, sessionState, setExpanded) {
         state.items = [];
         state.hunkFirstItem = new Map();
       }
-      panes.setItems(state.items);
-      updateEmptyStates();
+      const canDecorate = state.result && !variableReference(leftInput.value) && !variableReference(rightInput.value);
+      panes.setItems(canDecorate ? state.items : [], canDecorate ? state.result.rows : []);
       updateToolbar();
       updateStatus();
     }
@@ -428,9 +348,30 @@ function mountDiffSession(container, ctx, sessionState, setExpanded) {
       rebuild();
     }
 
-    function runCompare() {
-      const { left, right } = currentTexts();
-      state.lastTexts = { left, right };
+    let compareGeneration = 0;
+    async function resolvedTexts(texts) {
+      const resolve = value => variableReference(value) ? window.toolbox.environment.resolvePublic(value) : value;
+      const [left, right] = await Promise.all([resolve(texts.left), resolve(texts.right)]);
+      return { left, right };
+    }
+    async function runCompare() {
+      const generation = ++compareGeneration;
+      const original = currentTexts();
+      if (!original.left || !original.right) {
+        state.lastTexts = original;
+        state.hardLimited = false;
+        compareButton.hidden = true;
+        resetResult('');
+        return;
+      }
+      let texts = original;
+      if (variableReference(original.left) || variableReference(original.right)) {
+        try { texts = await resolvedTexts(original); }
+        catch (error) { if (generation === compareGeneration) resetResult(error.message); return; }
+        if (generation !== compareGeneration || currentTexts().left !== original.left || currentTexts().right !== original.right) return;
+      }
+      const { left, right } = texts;
+      state.lastTexts = original;
       if (!left && !right) {
         state.hardLimited = false;
         compareButton.hidden = true;
@@ -457,34 +398,27 @@ function mountDiffSession(container, ctx, sessionState, setExpanded) {
     }
 
     const scheduleCompare = debounce(runCompare, 300);
-    const scheduleBigMeta = debounce(() => {
-      leftMeta.textContent = describeText(leftInput.value);
-      rightMeta.textContent = describeText(rightInput.value);
-    }, 400);
 
     function syncMeta() {
       sessionState.left = leftInput.value;
       sessionState.right = rightInput.value;
-      if (Math.max(leftInput.value.length, rightInput.value.length) > 100000) {
-        leftMeta.textContent = '较大文本';
-        rightMeta.textContent = '较大文本';
-        scheduleBigMeta();
-        return;
-      }
-      scheduleBigMeta.cancel();
-      leftMeta.textContent = describeText(leftInput.value);
-      rightMeta.textContent = describeText(rightInput.value);
+      panes.syncValues();
     }
 
     function onInput() {
       if (!state.editSessionOpen) {
+        state.lastTexts = { left: sessionState.left, right: sessionState.right };
         pushUndo('手动编辑');
         state.editSessionOpen = true;
       }
       state.dirty.left = true;
       state.dirty.right = true;
       syncMeta();
-      scheduleCompare();
+      resetResult('');
+      if (!leftInput.value || !rightInput.value) {
+        scheduleCompare.cancel();
+        void runCompare();
+      } else scheduleCompare();
     }
 
     function setOption(key, value) {
@@ -504,6 +438,10 @@ function mountDiffSession(container, ctx, sessionState, setExpanded) {
     }
 
     function swapSides() {
+      if (leftInput.value === rightInput.value) return;
+      state.lastTexts = currentTexts();
+      pushUndo('交换左右侧');
+      state.editSessionOpen = false;
       const left = leftInput.value;
       leftInput.value = rightInput.value;
       rightInput.value = left;
@@ -579,11 +517,6 @@ function mountDiffSession(container, ctx, sessionState, setExpanded) {
       setCurrentHunk(next, true);
     }
 
-    function onRowClick(row) {
-      if (row.hunk === null || row.hunk === state.currentHunk) return;
-      setCurrentHunk(row.hunk, false);
-    }
-
     function expandFold(start) {
       state.expandedFolds.add(start);
       rebuild();
@@ -636,8 +569,12 @@ function mountDiffSession(container, ctx, sessionState, setExpanded) {
       panes.refresh();
     }
 
-    function mergeHunk(fingerprint, target) {
-      const { left, right } = currentTexts();
+    async function mergeHunk(fingerprint, target) {
+      const original = currentTexts();
+      let texts;
+      try { texts = await resolvedTexts(original); } catch (error) { toast(error.message, { tone: 'error' }); return; }
+      if (currentTexts().left !== original.left || currentTexts().right !== original.right) return;
+      const { left, right } = texts;
       const fresh = compareTexts(left, right, compareOptions());
       const hunk = fresh.hunks.find(
         (item) =>
@@ -658,18 +595,18 @@ function mountDiffSession(container, ctx, sessionState, setExpanded) {
       const meta = isLeft ? fresh.left : fresh.right;
       const position = isLeft ? hunk.leftStart : hunk.rightStart;
       const merged = applyHunk(target, targetLines, sourceLines, hunk);
-      state.lastTexts = { left, right };
+      state.lastTexts = original;
       pushUndo(isLeft ? '右侧覆盖左侧' : '左侧覆盖右侧');
       state.editSessionOpen = false;
       writeSide(target, joinLines(merged, { eol: meta.eol, trailingNewline: meta.trailingNewline }));
-      runCompare();
+      await runCompare();
       anchorCurrent(target, position);
     }
 
     async function mergeAll(target) {
       const isLeft = target === 'left';
-      const { left, right } = currentTexts();
-      if (!left && !right) return;
+      const original = currentTexts();
+      if (!original.left && !original.right) return;
       const confirmed = await confirmDialog({
         title: isLeft ? '全部用右侧覆盖左侧' : '全部用左侧覆盖右侧',
         description: isLeft ? '左侧将变得与右侧完全一致，可用撤销恢复。' : '右侧将变得与左侧完全一致，可用撤销恢复。',
@@ -677,6 +614,10 @@ function mountDiffSession(container, ctx, sessionState, setExpanded) {
         cancelText: '取消'
       });
       if (!confirmed) return;
+      let texts;
+      try { texts = await resolvedTexts(original); } catch (error) { toast(error.message, { tone: 'error' }); return; }
+      if (currentTexts().left !== original.left || currentTexts().right !== original.right) return;
+      const { left, right } = texts;
       const fresh = compareTexts(left, right, compareOptions());
       if (fresh.hunks.length === 0) {
         toast('两侧没有差异', { tone: 'info' });
@@ -684,7 +625,7 @@ function mountDiffSession(container, ctx, sessionState, setExpanded) {
       }
       const meta = isLeft ? fresh.left : fresh.right;
       const merged = applyAll(target, fresh.left.lines, fresh.right.lines, fresh.hunks);
-      state.lastTexts = { left, right };
+      state.lastTexts = original;
       pushUndo(isLeft ? '全部右侧覆盖左侧' : '全部左侧覆盖右侧');
       state.editSessionOpen = false;
       writeSide(target, joinLines(merged, { eol: meta.eol, trailingNewline: meta.trailingNewline }));
@@ -694,7 +635,7 @@ function mountDiffSession(container, ctx, sessionState, setExpanded) {
     function undo() {
       const entry = state.undo.pop();
       if (!entry) return;
-      state.redo.push({ ...state.lastTexts, label: entry.label });
+      state.redo.push({ ...currentTexts(), label: entry.label });
       state.editSessionOpen = false;
       applyTexts(entry);
       toast('已撤销：' + entry.label, { tone: 'info' });
@@ -703,7 +644,7 @@ function mountDiffSession(container, ctx, sessionState, setExpanded) {
     function redo() {
       const entry = state.redo.pop();
       if (!entry) return;
-      state.undo.push({ ...state.lastTexts, label: entry.label });
+      state.undo.push({ ...currentTexts(), label: entry.label });
       state.editSessionOpen = false;
       applyTexts(entry);
       toast('已重做：' + entry.label, { tone: 'info' });
@@ -737,16 +678,6 @@ function mountDiffSession(container, ctx, sessionState, setExpanded) {
           redo();
         }
       }
-    }
-
-    function applySourceState() {
-      page.classList.toggle('is-source-collapsed', sessionState.sourceCollapsed);
-      collapseLabel.textContent = sessionState.sourceCollapsed ? '展开原文' : '收起原文';
-    }
-
-    function toggleSource() {
-      sessionState.sourceCollapsed = !sessionState.sourceCollapsed;
-      applySourceState();
     }
 
     function onResize() {
@@ -793,25 +724,56 @@ function mountDiffSession(container, ctx, sessionState, setExpanded) {
 
     leftInput.addEventListener('input', onInput);
     rightInput.addEventListener('input', onInput);
+    leftInput.addEventListener('blur', () => { state.editSessionOpen = false; });
+    rightInput.addEventListener('blur', () => { state.editSessionOpen = false; });
     syncMeta();
-    applySourceState();
     rebuild();
     attach();
     if (sessionState.left || sessionState.right) scheduleCompare();
 
     container.appendChild(page);
+    const search = createTextSearch(page, {
+      getTargets: () => [leftInput, rightInput],
+      includeHiddenControls: true,
+      getPaintTargets: () => [...page.querySelectorAll('.CodeMirror-code')],
+      captureFocus() {
+        const editor = document.activeElement.closest?.('.CodeMirror')?.CodeMirror;
+        return editor ? { editor, value: editor.getValue(), selections: editor.listSelections() } : null;
+      },
+      restoreFocus(saved) {
+        if (!saved?.editor.getWrapperElement().isConnected) return false;
+        if (saved.value === saved.editor.getValue()) saved.editor.setSelections(saved.selections);
+        saved.editor.focus();
+        return true;
+      },
+      onNavigate(match) {
+        if (!match.control) return;
+        const side = match.control === leftInput ? 'left' : 'right';
+        if (!state.result) { panes.reveal(side, match.start, match.end); return; }
+        const line = match.control.value.slice(0, match.start).split('\n').length;
+        const rowIndex = state.result.rows.findIndex(row => row[side === 'left' ? 'leftNo' : 'rightNo'] === line);
+        if (rowIndex < 0) return;
+        const fold = state.items.find(item => item.kind === 'fold' && rowIndex >= item.start && rowIndex < item.start + item.count);
+        if (fold) { state.expandedFolds.add(fold.start); rebuild(); }
+        panes.reveal(side, match.start, match.end);
+        const itemIndex = state.items.findIndex(item => item.kind === 'row' && item.row === state.result.rows[rowIndex]);
+        if (itemIndex >= 0) panes.scrollToItem(itemIndex);
+      }
+    });
 
     const dispose = () => {
+      search.destroy();
       detach();
       scheduleCompare.cancel();
-      scheduleBigMeta.cancel();
       panes.destroy();
     };
     dispose.activate = () => {
+      search.activate();
       attach();
       panes.refresh();
+      if (variableReference(leftInput.value) || variableReference(rightInput.value)) void runCompare();
     };
-    dispose.deactivate = detach;
+    dispose.deactivate = () => { search.deactivate(); detach(); };
     dispose.setExpanded = (expanded) => {
       sessionState.expanded = expanded;
       expandButton.replaceChildren(icon(expanded ? 'collapse' : 'expand', 15),

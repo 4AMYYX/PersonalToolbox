@@ -1,6 +1,13 @@
 import { h } from './dom.js';
 
 const PATHS = {
+  archive: '<path d="M6 3h8l4 4v14H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z"/><path d="M14 3v5h5M11 8v2M11 12v2M11 16v2"/>',
+  'table-compare': '<rect x="2.5" y="4" width="19" height="16" rx="2"/><path d="M2.5 9h19M2.5 14h19M8.5 9v11M15.5 9v11M12 5v14"/>',
+  'archive-compare': '<path d="m2 7 5-3 5 3-5 3-5-3ZM2 7v9l5 3 5-3V7M12 7l5-3 5 3-5 3-5-3ZM12 7v9l5 3 5-3V7"/>',
+  'send-horizontal': '<path d="M3 7 21 12 3 17 7 12 3 7ZM7 12h14"/>',
+  'api-request': '<rect x="3" y="4" width="6" height="6" rx="1.5"/><rect x="15" y="14" width="6" height="6" rx="1.5"/><path d="M9 7h3a3 3 0 0 1 3 3v4M15 17h-3a3 3 0 0 1-3-3v-4M11 8l3 2-3 2M13 12l-3 2 3 2"/>',
+  table: '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M3 14h18M10 9v11"/>',
+  globe: '<circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/>',
   truck: '<path d="M3 6h11v12H3zM14 10h4l3 4v4h-7"/><path d="M18 10v4h3M7 18h8"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/>',
   cloud: '<path d="M7 18a5 5 0 1 1 .9-9.9A6 6 0 0 1 19 10a4 4 0 0 1-1 8H7Z"/>',
   home: '<path d="M3 10.7 12 3l9 7.7V21a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1V10.7Z"/>',

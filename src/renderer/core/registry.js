@@ -1,11 +1,11 @@
-import { shortcutForOrdinal } from '../../shared/navigation.js';
-
 const GROUP_ORDER = new Map([
   ['工作台', 0],
-  ['接口调试', 10],
+  ['接口测试工具', 10],
   ['文本工具', 20],
-  ['加解密工具', 30],
-  ['系统', 90]
+  ['加解密工具', 25],
+  ['RES工具', 30],
+  ['更新工具', 40],
+  ['环境管理', 90]
 ]);
 
 const tools = new Map();
@@ -29,11 +29,16 @@ function assertValid(tool) {
 export function registerTool(tool) {
   assertValid(tool);
   if (tools.has(tool.id)) throw new Error(`工具 id 重复：${tool.id}`);
+  const descriptor = { ...tool };
+  // Navigation shortcuts belong to first-level directories, never implementations.
+  delete descriptor.shortcut;
+  delete descriptor.shortcutLabel;
+  delete descriptor.accelerator;
   tools.set(tool.id, {
     hidden: false,
     order: 100,
     keywords: [],
-    ...tool,
+    ...descriptor,
     order: Number(tool.order) || 100
   });
 }
@@ -52,7 +57,7 @@ export function getAllTools() {
 }
 
 export function getVisibleTools() {
-  return getAllTools().filter((tool) => !tool.hidden).map((tool, index) => ({ ...tool, shortcut: index + 1, shortcutLabel: shortcutForOrdinal(index + 1).label }));
+  return getAllTools().filter((tool) => !tool.hidden).map(tool => ({ ...tool }));
 }
 
 export function getToolGroups() {

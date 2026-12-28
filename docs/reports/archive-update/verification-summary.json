@@ -1,0 +1,141 @@
+{
+  "recordedAt": "2026-12-28T23:27:29.6702926+08:00",
+  "featureUi": [
+    {
+      "run": "verified-1",
+      "passed": 38,
+      "failed": 0
+    },
+    {
+      "run": "verified-2",
+      "passed": 38,
+      "failed": 0
+    },
+    {
+      "run": "verified-3",
+      "passed": 38,
+      "failed": 0
+    }
+  ],
+  "compatibilityUi": {
+    "failed": 0,
+    "total": 871,
+    "passed": 871
+  },
+  "unit": {
+    "skipped": 1,
+    "total": 389,
+    "skipReason": "可选 Java 生成代码集成测试未配置 JAVA_CRYPTO_CLASSPATH",
+    "failed": 0,
+    "passed": 388,
+    "archiveUpdateIncluded": 14
+  },
+  "sampleArchives": "真实 JAR/WAR 仅在临时副本上更新，测试断言原文件哈希不变",
+  "sourceFiles": [
+    {
+      "path": "C:\\Users\\YYYYX\\Desktop\\test\\PersonalToolbox\\src\\main\\archive-update\\bridge.js",
+      "sha256": "959F4361C64619F640B2654358B78CF1DBADEB453F7481B641152857AD974C44"
+    },
+    {
+      "path": "C:\\Users\\YYYYX\\Desktop\\test\\PersonalToolbox\\src\\main\\archive-update\\service.js",
+      "sha256": "ABC475FDA76AA881FF82330AAF563BE05676B4683BC3AD1F3F6012088A67D2CE"
+    },
+    {
+      "path": "C:\\Users\\YYYYX\\Desktop\\test\\PersonalToolbox\\src\\renderer\\tools\\archive-update\\index.js",
+      "sha256": "37270E86CA32CD5C3AA847DA25154EB044CEB3D85119C1B2AF6E88CE31E6B133"
+    },
+    {
+      "path": "C:\\Users\\YYYYX\\Desktop\\test\\PersonalToolbox\\src\\renderer\\tools\\archive-update\\diff-view.js",
+      "sha256": "A31A97941AAC8A3CDFBFAD3A67B53CB1C4F82E8CB05DE4F7FE5470E7CCAEEF0A"
+    },
+    {
+      "path": "C:\\Users\\YYYYX\\Desktop\\test\\PersonalToolbox\\src\\renderer\\styles\\tools\\archive-update.css",
+      "sha256": "84FFD4AA5FDA23676EC2A3406BFC3FDB2662C43915FBBAED6359A647AE260321"
+    },
+    {
+      "path": "C:\\Users\\YYYYX\\Desktop\\test\\PersonalToolbox\\src\\renderer\\dev\\archive-update-smoke.js",
+      "sha256": "7F114FA789D1E385A74966C6C3E528A980FCA3E37A027525A27CCBF4C8CD71E4"
+    },
+    {
+      "path": "C:\\Users\\YYYYX\\Desktop\\test\\PersonalToolbox\\src\\shared\\navigation.js",
+      "sha256": "F263BF07434302CEAB511DA59E1536404F711F4210D508AD20A33AEFF5381942"
+    },
+    {
+      "path": "C:\\Users\\YYYYX\\Desktop\\test\\PersonalToolbox\\tests\\expanded-platforms.test.mjs",
+      "sha256": "C63EB2721770655102A219D3C6C7B78EC871C0CE9DE42F0F8E45B40799B401C6"
+    },
+    {
+      "path": "C:\\Users\\YYYYX\\Desktop\\test\\PersonalToolbox\\resources\\archive-update\\core.json",
+      "sha256": "3B5B666873E9F791744AC5C89DD4A71BFF10DF68D8BF9FA85ED1EACEBDD1276E"
+    },
+    {
+      "path": "C:\\Users\\YYYYX\\Desktop\\test\\PersonalToolbox\\src\\main\\archive-update\\java\\com\\flux\\codediff\\ArchiveUtil.java",
+      "sha256": "92465E040C3799B4C82E1960AD658C8039E2D73FD4C970642AE69B5CAA0A4B1A"
+    },
+    {
+      "path": "C:\\Users\\YYYYX\\Desktop\\test\\PersonalToolbox\\src\\main\\archive-update\\java\\com\\flux\\codediff\\ClassFileInfo.java",
+      "sha256": "226BB017DC008B8AAEFB5820A78DB3F98C2D22556A8D46EC9638042CF35991FD"
+    },
+    {
+      "path": "C:\\Users\\YYYYX\\Desktop\\test\\PersonalToolbox\\src\\main\\archive-update\\java\\com\\flux\\codediff\\CompatibilityChecker.java",
+      "sha256": "B3AC7B9904FD3137926A91C4DF0BC7E3222F8E9A8FE45B35893E007C7B7D98EA"
+    },
+    {
+      "path": "C:\\Users\\YYYYX\\Desktop\\test\\PersonalToolbox\\src\\main\\archive-update\\java\\com\\flux\\codediff\\CoreService.java",
+      "sha256": "592B6CDE38E10A35E995BC3823AD95EDC808E18185899BDF196ACB9759D4D3EF"
+    },
+    {
+      "path": "C:\\Users\\YYYYX\\Desktop\\test\\PersonalToolbox\\src\\main\\archive-update\\java\\com\\flux\\codediff\\Decompiler.java",
+      "sha256": "298CA39A7C44DA198CE7C4A640AC8A017C21156D907D4AD5BAB276EA52D9F953"
+    },
+    {
+      "path": "C:\\Users\\YYYYX\\Desktop\\test\\PersonalToolbox\\src\\main\\archive-update\\java\\com\\flux\\codediff\\Executor.java",
+      "sha256": "4B4E40E850652BDE389BCC1F8DAD722D632094001EDDD9248F2AF95F66B6F8DC"
+    },
+    {
+      "path": "C:\\Users\\YYYYX\\Desktop\\test\\PersonalToolbox\\src\\main\\archive-update\\java\\com\\flux\\codediff\\Faults.java",
+      "sha256": "6691E2B37989907881C9DFBA167C043C01E9F77AF850AE4CEB9C1FBB24AFF4B3"
+    },
+    {
+      "path": "C:\\Users\\YYYYX\\Desktop\\test\\PersonalToolbox\\src\\main\\archive-update\\java\\com\\flux\\codediff\\Fs.java",
+      "sha256": "1E551736C544F82EB92EE602B57757F7AC438C28D9F36B029C2C19C7406EDEF4"
+    },
+    {
+      "path": "C:\\Users\\YYYYX\\Desktop\\test\\PersonalToolbox\\src\\main\\archive-update\\java\\com\\flux\\codediff\\I18n.java",
+      "sha256": "75FDD18E6E1EA1308F0A24BAE627848F0507B66ED72E715387A67A92B3E43B4F"
+    },
+    {
+      "path": "C:\\Users\\YYYYX\\Desktop\\test\\PersonalToolbox\\src\\main\\archive-update\\java\\com\\flux\\codediff\\Inspector.java",
+      "sha256": "098D471951A2FF9055060DE7D6C7DDD65A55AA3A79FB04389AD776629EF3BE0E"
+    },
+    {
+      "path": "C:\\Users\\YYYYX\\Desktop\\test\\PersonalToolbox\\src\\main\\archive-update\\java\\com\\flux\\codediff\\Json.java",
+      "sha256": "B4BFF80E22EA192831A7A3EEF6BAE14BB3EEFBC9456B899CA78409FCAE33ADFF"
+    },
+    {
+      "path": "C:\\Users\\YYYYX\\Desktop\\test\\PersonalToolbox\\src\\main\\archive-update\\java\\com\\flux\\codediff\\LineDiff.java",
+      "sha256": "7E2742078AB5F886D02D93FF394ABC8D8B81365B60E8BEC04779DD4BC0BE2F42"
+    },
+    {
+      "path": "C:\\Users\\YYYYX\\Desktop\\test\\PersonalToolbox\\src\\main\\archive-update\\java\\com\\flux\\codediff\\Main.java",
+      "sha256": "FED77804DDA3662DABB0B39465A0461BD8EB9770E9D103189DB3D25C516CF471"
+    },
+    {
+      "path": "C:\\Users\\YYYYX\\Desktop\\test\\PersonalToolbox\\src\\main\\archive-update\\java\\com\\flux\\codediff\\Model.java",
+      "sha256": "0B01A46D54C05A2488FE76151C8AAFD5F3D9644991BAA70AFBA4004F5FB86EAC"
+    },
+    {
+      "path": "C:\\Users\\YYYYX\\Desktop\\test\\PersonalToolbox\\src\\main\\archive-update\\java\\com\\flux\\codediff\\PlanService.java",
+      "sha256": "BF064D2612F2DC6BD50440943D2AC8102762F867C71E489DC18B88F5912E979C"
+    },
+    {
+      "path": "C:\\Users\\YYYYX\\Desktop\\test\\PersonalToolbox\\src\\main\\archive-update\\java\\com\\flux\\codediff\\ProgressSink.java",
+      "sha256": "ED81AAEBC13A50313F948AB777047574CD345D26929B5D6D3C310F8638B3F46C"
+    },
+    {
+      "path": "C:\\Users\\YYYYX\\Desktop\\test\\PersonalToolbox\\src\\main\\archive-update\\java\\com\\flux\\codediff\\SnapshotStore.java",
+      "sha256": "01D5FB20C18C3CC1C473C74A4EF1C67F2D767C5F47A261830F9C6BE73B9C1403"
+    }
+  ],
+  "evidenceDirectory": "C:\\Users\\YYYYX\\Desktop\\test\\PersonalToolbox\\docs\\reports\\archive-update"
+}

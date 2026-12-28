@@ -4,8 +4,9 @@ import { mountRequestWorkspace } from '../jos-tester/workspace.js';
 import { toast } from '../../core/toast.js';
 
 export default {
-  id: 'jd-logistics-cloud', title: '京东物流云平台', group: '接口调试', order: 21,
+  id: 'jd-logistics-cloud', title: '京东物流云平台', group: '接口测试工具', order: 21,
   icon: 'cloud', brandMark: jdLogisticsCloudPlatform.brandMark, keepAlive: true,
+  logoUrl: jdLogisticsCloudPlatform.logoUrl, entryLogoUrl: jdLogisticsCloudPlatform.logoUrl,
   description: '京东物流下单、打印数据与打印模板调试',
   keywords: ['京东物流', 'JDL', '云打印', 'ECAP', 'jdcloudprint'],
   async mount(container, ctx) {

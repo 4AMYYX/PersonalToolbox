@@ -1,5 +1,6 @@
 import addressJson from '../address-config.json' with { type: 'json' };
 import { PLATFORM_ID, SYSTEM_KEYS, ALGORITHMS, validateRequest } from '../protocol.js';
+import { JD_MALL_LOGO } from '../../common/renderer/brand-assets.js';
 import { validateAddressConfig, getAddressPlatform, getConfiguredApis, getConfiguredEnvironments, resolveEnvironmentAddress } from '../../jd-sp-api/renderer/address-config.js';
 
 const defaults = { schemaVersion: 1 };
@@ -36,6 +37,7 @@ function resolve(_config, apiId) {
 const readValues = (rows = []) => Object.fromEntries(authFields.map(({ id, key }) => [id, String(rows.find((row) => row.fieldId === id || row.key === key)?.value ?? '')]));
 export const jdLogisticsCloudPlatform = Object.freeze({
   id: PLATFORM_ID, name: '京东物流云平台', brandMark: 'JDL',
+  logoUrl: JD_MALL_LOGO.url, logoSource: JD_MALL_LOGO.source,
   normalizeSuffix: (value) => value ? '/' + String(value).replace(/^\/+/, '') : '',
   validateRequestPayload: validateRequest,
   effectiveBody: (body) => String(body ?? ''),

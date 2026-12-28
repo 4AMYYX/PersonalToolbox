@@ -2,7 +2,9 @@ import { h } from '../../core/dom.js';
 import { icon } from '../../core/icons.js';
 import { toast } from '../../core/toast.js';
 import { copyText } from '../../core/clipboard.js';
+import { createTextSearch } from '../../core/text-search.js';
 import { byteLength, formatBytes } from '../../core/format.js';
+import { variableReference } from '../../../shared/environment.js';
 
 const SAMPLE = `<?xml version="1.0" encoding="UTF-8"?>
 <order id="A-1001">
@@ -104,7 +106,6 @@ export default {
   group: '文本工具',
   icon: 'code',
   order: 31,
-  shortcut: 4,
   description: 'XML格式化',
   keywords: ['xml', '格式化', '校验', '文本'],
   fixedViewport: false,
@@ -183,7 +184,7 @@ export default {
       ));
     }
 
-    function updateFromInput() {
+    async function updateFromInput() {
       const report = activeReport();
       report.value = input.value;
       persistSession();
@@ -192,10 +193,22 @@ export default {
         renderOutput('');
         return;
       }
-      const result = formatXml(input.value);
+      const original = input.value;
+      let value = original;
+      if (variableReference(original)) {
+        try { value = await window.toolbox.environment.resolvePublic(original); }
+        catch (error) {
+          if (activeReportId === report.id && input.value === original) {
+            renderOutput(''); showWarning(report, error.message, 0, original);
+          }
+          return;
+        }
+        if (activeReportId !== report.id || input.value !== original) return;
+      }
+      const result = formatXml(value);
       if (!result.ok) {
         renderOutput('');
-        showWarning(report, result.error, result.offset, input.value);
+        showWarning(report, result.error, value === original ? result.offset : 0, original);
         return;
       }
       hideWarning();
@@ -312,6 +325,7 @@ export default {
       split
     );
     container.appendChild(page);
+    const search = createTextSearch(page, { getTargets: () => [input, output] });
     input.addEventListener('input', updateFromInput);
     input.value = activeReport().value;
     renderTabs();
@@ -320,7 +334,8 @@ export default {
     input.scrollTop = sessionState.inputScrollTop;
     input.scrollLeft = sessionState.inputScrollLeft;
 
-    return () => {
+    const dispose = () => {
+      search.destroy();
       persistSession();
       sessionState.inputScrollTop = input.scrollTop;
       sessionState.inputScrollLeft = input.scrollLeft;
@@ -329,5 +344,8 @@ export default {
       sessionState.outputScrollTop = output.scrollTop;
       sessionState.outputScrollLeft = output.scrollLeft;
     };
+    dispose.deactivate = () => search.deactivate();
+    dispose.activate = () => { search.activate(); if (variableReference(input.value)) void updateFromInput(); };
+    return dispose;
   }
 };

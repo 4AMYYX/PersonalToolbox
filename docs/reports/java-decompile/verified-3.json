@@ -1,0 +1,445 @@
+{
+  "results": [
+    {
+      "name": "更新工具 · 更新工具一级目录已注册且四个实现不折叠",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "更新工具 · JAR默认空状态禁止执行且支持两侧撤销按钮",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "更新工具 · 导入class显示完整路径与类名并自动收集内部类",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "更新工具 · 目标JAR显示完整更新前路径和位置按钮",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "更新工具 · 按完整类名生成覆盖计划并允许执行",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "更新工具 · 跨工具切换保留导入和计划缓存",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "更新工具 · 双栏对比包含旧新反编译代码并只读",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "更新工具 · 对比支持同步滚动且可以查看长代码",
+      "ok": true,
+      "detail": "[700,700]"
+    },
+    {
+      "name": "更新工具 · 关闭同步后左右可独立滚动",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "更新工具 · 默认生成新包且原包未改动",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "更新工具 · 更新结果显示前后路径且不能重复执行计划",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "更新工具 · 源文件、原包、输出包都能一键打开所在目录",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "更新工具 · 更新后仍能回看旧新class内容",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "更新工具 · 二次导入使原计划失效",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "更新工具 · 撤销二次导入恢复原class",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "更新工具 · 清空左侧可重新导入",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "更新工具 · 清空后可撤销并恢复文件",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "更新工具 · 右侧清空使计划失效",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "更新工具 · 右侧撤销恢复原目标",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "更新工具 · 重新选择相同文件也使旧计划失效",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "更新工具 · 覆盖模式生成备份并实际替换class",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "更新工具 · 原包覆盖后仍读取更新前快照",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "更新工具 · light长路径及窄窗口不撑宽页面",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "更新工具 · dark长路径及窄窗口不撑宽页面",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "更新工具 · WAR界面独立缓存且默认class模式",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "更新工具 · WAR的class多位置冲突禁止执行",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "更新工具 · WAR class模式可更新WEB-INF/classes",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "更新工具 · 切换整JAR模式清空不兼容源文件及旧计划",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "更新工具 · 整JAR按去版本名称匹配目标落点",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "更新工具 · WAR整JAR替换内容正确",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "更新工具 · WAR未匹配JAR主动弹出覆盖或增加选项",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "更新工具 · 未匹配JAR确认增加后写入新条目",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "更新工具 · 未匹配JAR可明确覆盖用户选择的已有JAR",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "更新工具 · 无效class/JAR导入报错且保留原选择",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "更新工具 · JAR与WAR源目标互不串用",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "更新工具 · 失效会话不能打开任意文件路径",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "更新工具 · 专项没有残留对话框",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "JAR包对比 · 菜单位于更新JAR之前且没有新增目录快捷键",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "JAR包对比 · 空界面禁止对比且不打开差异窗口",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "JAR包对比 · 对比完成先显示汇总和筛选控件",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "JAR包对比 · 不自动选文件或展开全部差异",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "JAR包对比 · 文件名不区分大小写筛选",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "JAR包对比 · 只显示选中文件的Java8反编译差异",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "JAR包对比 · 左右标题明确为两个JAR",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "JAR包对比 · 选择文本文件显示该文件文本差异",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "JAR包对比 · 二进制文件显示哈希而非乱码",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "JAR包对比 · 无匹配结果时提示并禁止查看",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "JAR包对比 · 按新增类型筛选后仍需用户选择文件",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "JAR包对比 · 新增文件左侧空白且右侧显示内容",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "JAR包对比 · 可查看相同文件",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "JAR包对比 · 跨工具切换缓存左右文件及筛选结果",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "JAR包对比 · sources/newClass弹框且保留原选择",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "JAR包对比 · target/war弹框且保留原选择",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "JAR包对比 · sources/invalidJar弹框且保留原选择",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "JAR包对比 · target/invalidJar弹框且保留原选择",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "JAR包对比 · 清空右侧使对比结果失效",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "JAR包对比 · 撤销恢复右侧JAR但需重新对比",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "JAR包对比 · 重新导入同一文件也清除旧结果",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "JAR包对比 · 相同包对比没有差异且不误报",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "JAR包对比 · light窄窗口内容不撑宽页面",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "JAR包对比 · dark窄窗口内容不撑宽页面",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "JAR包对比 · 对比没有遗留弹框",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "反编译 · 反编译菜单在JAR包对比之前",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "反编译 · 空状态只读且无文件可复制",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "反编译 · 单class导入立即反编译Java8代码",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "反编译 · 复制代码与右侧内容一致",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "反编译 · JAR仅展开顶层目录且保留原始文件名",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "反编译 · 逐级展开后选择class只反编译所选文件",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "反编译 · 内部类可独立查看",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "反编译 · 切回已查看文件保留滚动位置",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "反编译 · WAR内嵌JAR可展开并显示其class",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "反编译 · 多层内嵌JAR可以逐级展开查看",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "反编译 · 资源文件作为文本查看",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "反编译 · 二进制文件明确提示不预览",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "反编译 · 跨工具切换保留目录展开和当前代码",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "反编译 · malformed弹框且保留当前目录及代码",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "反编译 · invalidJar弹框且保留当前目录及代码",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "反编译 · notJava弹框且保留当前目录及代码",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "反编译 · light左右布局适应窄窗口且代码区可滚动",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "反编译 · dark左右布局适应窄窗口且代码区可滚动",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "反编译 · 收起目录不改变当前代码",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "反编译 · 清空导入移除目录和代码",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "反编译 · 撤销清空可重新展开原WAR",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "反编译 · 反编译专项未残留弹窗",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "运行时错误为零",
+      "ok": true,
+      "detail": ""
+    }
+  ],
+  "version": "1.0.3",
+  "captures": [
+    "C:\\Users\\YYYYX\\AppData\\Local\\Temp\\toolbox-decompile-20261228-235051\\verified-3\\update-class-diff-light.png",
+    "C:\\Users\\YYYYX\\AppData\\Local\\Temp\\toolbox-decompile-20261228-235051\\verified-3\\update-jar-light-narrow.png",
+    "C:\\Users\\YYYYX\\AppData\\Local\\Temp\\toolbox-decompile-20261228-235051\\verified-3\\update-jar-dark-narrow.png",
+    "C:\\Users\\YYYYX\\AppData\\Local\\Temp\\toolbox-decompile-20261228-235051\\verified-3\\update-war-result.png",
+    "C:\\Users\\YYYYX\\AppData\\Local\\Temp\\toolbox-decompile-20261228-235051\\verified-3\\jar-compare-class-diff.png",
+    "C:\\Users\\YYYYX\\AppData\\Local\\Temp\\toolbox-decompile-20261228-235051\\verified-3\\jar-compare-light.png",
+    "C:\\Users\\YYYYX\\AppData\\Local\\Temp\\toolbox-decompile-20261228-235051\\verified-3\\jar-compare-dark.png",
+    "C:\\Users\\YYYYX\\AppData\\Local\\Temp\\toolbox-decompile-20261228-235051\\verified-3\\java-decompile-light.png",
+    "C:\\Users\\YYYYX\\AppData\\Local\\Temp\\toolbox-decompile-20261228-235051\\verified-3\\java-decompile-dark.png"
+  ],
+  "finishedAt": "2026-12-28T15:53:21.552Z",
+  "total": 85,
+  "passed": 85,
+  "failed": 0
+}

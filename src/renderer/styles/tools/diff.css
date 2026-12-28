@@ -385,3 +385,41 @@
   .diff-source { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .diff-toolbar__spacer { display: none; }
 }
+
+.diff-source-storage[hidden] { display: none; }
+.diff-pane__body { overflow: hidden; }
+.diff-inline-editor.CodeMirror {
+  width: 100%;
+  height: 100%;
+  background: var(--surface);
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 22px;
+}
+.diff-inline-editor.is-empty:not(.CodeMirror-focused)::after {
+  content: attr(data-placeholder);
+  position: absolute;
+  top: 0;
+  left: 52px;
+  color: var(--muted-2);
+  font-family: inherit;
+  pointer-events: none;
+}
+.diff-inline-editor .CodeMirror-lines { padding: 0; }
+.diff-inline-editor pre.CodeMirror-line,
+.diff-inline-editor pre.CodeMirror-line-like { line-height: 22px; padding: 0 9px; }
+.diff-inline-editor .CodeMirror-gutters {
+  background: var(--diff-gutter-bg);
+  border-right: 1px solid var(--line);
+}
+.diff-inline-editor .CodeMirror-linenumber { color: var(--muted-2); padding: 0 7px; }
+.diff-inline-editor .CodeMirror-cursor { border-left-color: var(--ink); }
+.diff-inline-editor .CodeMirror-selected { background: var(--brand-soft); }
+.diff-inline-editor .cm-diff-add { background: var(--diff-add-bg); }
+.diff-inline-editor .cm-diff-del { background: var(--diff-del-bg); }
+.diff-inline-editor .cm-diff-mod { background: var(--diff-mod-bg); }
+.diff-inline-editor .cm-diff-inline { background: var(--diff-inline-bg); border-radius: 2px; }
+.cm-diff-gap { background: var(--diff-empty-bg); }
+.cm-diff-fold { display: inline-block; color: var(--muted); background: var(--surface-2); cursor: pointer; padding: 0 8px; }
+.diff-inline-gutter { position: absolute; inset: 0; overflow: hidden; }

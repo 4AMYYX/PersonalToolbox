@@ -1,0 +1,2596 @@
+{
+  "results": [
+    {
+      "name": "文本查找与字段复制 · json-tool 初始查找栏关闭",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "文本查找与字段复制 · json-tool 普通f原生输入不触发查找",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "文本查找与字段复制 · json-tool CtrlAltF不抢焦点",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "文本查找与字段复制 · json-tool 原生CtrlF只打开当前查找并聚焦",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "文本查找与字段复制 · json-tool 查找输入不改报文且焦点稳定",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "文本查找与字段复制 · json-tool 查找有计数高亮且无mark改写",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "文本查找与字段复制 · json-tool Enter下一个保持查找焦点",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "文本查找与字段复制 · json-tool ShiftEnter返回上一个",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "文本查找与字段复制 · json-tool 重复CtrlF选中查找词",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "文本查找与字段复制 · json-tool 中文组合输入Enter不被查找拦截",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "文本查找与字段复制 · json-tool 中文查找提交不改原文",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "文本查找与字段复制 · json-tool Esc关闭并恢复编辑焦点光标",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "文本查找与字段复制 · json-tool 关闭查找后中文正常插入",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "文本查找与字段复制 · json-tool 原生撤销仍可用",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "文本查找与字段复制 · json-tool 查找打开时编辑原文不抢焦点不移光标",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "文本查找与字段复制 · json-tool 查找打开时编辑器真实中文组合输入正常",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "文本查找与字段复制 · json-tool 查找不拦截编辑器CtrlV",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "文本查找与字段复制 · json-tool 编辑器组合输入快捷键不被处理",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "文本查找与字段复制 · json-tool 编辑区Esc仅关闭查找且保留新光标",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "文本查找与字段复制 · json-tool 无匹配禁用导航",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "文本查找与字段复制 · json-tool 离开工具后旧查找不拦截",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "文本查找与字段复制 · json-tool 返回工具保持报文与查找词",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "文本查找与字段复制 · json-tool 展开输出仍能查找高亮",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "文本查找与字段复制 · json-tool 模态框打开时CtrlF不抢焦点",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "文本查找与字段复制 · json-tool 切到空报文查找计数清空",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "文本查找与字段复制 · json-tool 切回页签报文不变且查找更新",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "文本查找与字段复制 · xml-tool 初始查找栏关闭",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "文本查找与字段复制 · xml-tool 普通f原生输入不触发查找",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "文本查找与字段复制 · xml-tool CtrlAltF不抢焦点",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "文本查找与字段复制 · xml-tool 原生CtrlF只打开当前查找并聚焦",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "文本查找与字段复制 · xml-tool 查找输入不改报文且焦点稳定",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "文本查找与字段复制 · xml-tool 查找有计数高亮且无mark改写",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "文本查找与字段复制 · xml-tool Enter下一个保持查找焦点",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "文本查找与字段复制 · xml-tool ShiftEnter返回上一个",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "文本查找与字段复制 · xml-tool 重复CtrlF选中查找词",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "文本查找与字段复制 · xml-tool 中文组合输入Enter不被查找拦截",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "文本查找与字段复制 · xml-tool 中文查找提交不改原文",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "文本查找与字段复制 · xml-tool Esc关闭并恢复编辑焦点光标",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "文本查找与字段复制 · xml-tool 关闭查找后中文正常插入",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "文本查找与字段复制 · xml-tool 原生撤销仍可用",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "文本查找与字段复制 · xml-tool 查找打开时编辑原文不抢焦点不移光标",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "文本查找与字段复制 · xml-tool 查找打开时编辑器真实中文组合输入正常",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "文本查找与字段复制 · xml-tool 查找不拦截编辑器CtrlV",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "文本查找与字段复制 · xml-tool 编辑器组合输入快捷键不被处理",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "文本查找与字段复制 · xml-tool 编辑区Esc仅关闭查找且保留新光标",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "文本查找与字段复制 · xml-tool 无匹配禁用导航",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "文本查找与字段复制 · xml-tool 离开工具后旧查找不拦截",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "文本查找与字段复制 · xml-tool 返回工具保持报文与查找词",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "文本查找与字段复制 · xml-tool 展开输出仍能查找高亮",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "文本查找与字段复制 · xml-tool 模态框打开时CtrlF不抢焦点",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "文本查找与字段复制 · xml-tool 切到空报文查找计数清空",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "文本查找与字段复制 · xml-tool 切回页签报文不变且查找更新",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "文本查找与字段复制 · diff原位编辑器普通f输入不触发查找",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "文本查找与字段复制 · diff原位编辑器CtrlF不改文本不抢查找焦点",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "文本查找与字段复制 · diff查找覆盖两个编辑器全文",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "文本查找与字段复制 · diff查找下一项不聚焦编辑器",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "文本查找与字段复制 · diff查找上一项",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "文本查找与字段复制 · diff查找框中文组合输入不改编辑器",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "文本查找与字段复制 · diff退出查找恢复编辑器原始光标而非替换匹配项",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "文本查找与字段复制 · diff查找关闭后正常在原光标插入中文",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "文本查找与字段复制 · diff编辑器撤销仍可用",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "文本查找与字段复制 · diff查找打开时继续编辑不抢焦点不移光标",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "文本查找与字段复制 · diff查找打开时编辑器中文组合输入正常",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "文本查找与字段复制 · diff查找未拦截编辑器粘贴快捷键",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "文本查找与字段复制 · diff新编辑器展开及折叠视图可定位远端匹配",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "文本查找与字段复制 · diff新编辑器多页签查找隔离",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "文本查找与字段复制 · diff切回页签保留文本和查找词",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "文本查找与字段复制 · diff离开后原查找不拦截",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "文本查找与字段复制 · 大报文匹配和可视高亮均限制为一万项且不干扰查找输入",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "文本查找与字段复制 · jd-sp-api 菜单复制值 ./data[0]/label位于窗口内",
+      "ok": true,
+      "detail": "{\"hidden\":false,\"rect\":{\"x\":1109,\"y\":577,\"right\":1259,\"bottom\":657},\"width\":1267,\"height\":665}"
+    },
+    {
+      "name": "文本查找与字段复制 · jos-tester 复制值 ./data[0]/label",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "文本查找与字段复制 · jd-sp-api 菜单复制路径 ./data[0]/label位于窗口内",
+      "ok": true,
+      "detail": "{\"hidden\":false,\"rect\":{\"x\":1109,\"y\":577,\"right\":1259,\"bottom\":657},\"width\":1267,\"height\":665}"
+    },
+    {
+      "name": "文本查找与字段复制 · jos-tester 复制路径 ./data[0]/label",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "文本查找与字段复制 · jd-sp-api 菜单复制值 ./data[0]/zero位于窗口内",
+      "ok": true,
+      "detail": "{\"hidden\":false,\"rect\":{\"x\":1109,\"y\":577,\"right\":1259,\"bottom\":657},\"width\":1267,\"height\":665}"
+    },
+    {
+      "name": "文本查找与字段复制 · jos-tester 复制值 ./data[0]/zero",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "文本查找与字段复制 · jd-sp-api 菜单复制路径 ./data[0]/zero位于窗口内",
+      "ok": true,
+      "detail": "{\"hidden\":false,\"rect\":{\"x\":1109,\"y\":577,\"right\":1259,\"bottom\":657},\"width\":1267,\"height\":665}"
+    },
+    {
+      "name": "文本查找与字段复制 · jos-tester 复制路径 ./data[0]/zero",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "文本查找与字段复制 · jd-sp-api 菜单复制值 ./data[0]/flag位于窗口内",
+      "ok": true,
+      "detail": "{\"hidden\":false,\"rect\":{\"x\":1109,\"y\":577,\"right\":1259,\"bottom\":657},\"width\":1267,\"height\":665}"
+    },
+    {
+      "name": "文本查找与字段复制 · jos-tester 复制值 ./data[0]/flag",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "文本查找与字段复制 · jd-sp-api 菜单复制路径 ./data[0]/flag位于窗口内",
+      "ok": true,
+      "detail": "{\"hidden\":false,\"rect\":{\"x\":1109,\"y\":577,\"right\":1259,\"bottom\":657},\"width\":1267,\"height\":665}"
+    },
+    {
+      "name": "文本查找与字段复制 · jos-tester 复制路径 ./data[0]/flag",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "文本查找与字段复制 · jd-sp-api 菜单复制值 ./data[0]/empty位于窗口内",
+      "ok": true,
+      "detail": "{\"hidden\":false,\"rect\":{\"x\":1109,\"y\":577,\"right\":1259,\"bottom\":657},\"width\":1267,\"height\":665}"
+    },
+    {
+      "name": "文本查找与字段复制 · jos-tester 复制值 ./data[0]/empty",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "文本查找与字段复制 · jd-sp-api 菜单复制路径 ./data[0]/empty位于窗口内",
+      "ok": true,
+      "detail": "{\"hidden\":false,\"rect\":{\"x\":1109,\"y\":577,\"right\":1259,\"bottom\":657},\"width\":1267,\"height\":665}"
+    },
+    {
+      "name": "文本查找与字段复制 · jos-tester 复制路径 ./data[0]/empty",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "文本查找与字段复制 · jd-sp-api 菜单复制值 ./data[0]/nothing位于窗口内",
+      "ok": true,
+      "detail": "{\"hidden\":false,\"rect\":{\"x\":1109,\"y\":577,\"right\":1259,\"bottom\":657},\"width\":1267,\"height\":665}"
+    },
+    {
+      "name": "文本查找与字段复制 · jos-tester 复制值 ./data[0]/nothing",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "文本查找与字段复制 · jd-sp-api 菜单复制路径 ./data[0]/nothing位于窗口内",
+      "ok": true,
+      "detail": "{\"hidden\":false,\"rect\":{\"x\":1109,\"y\":577,\"right\":1259,\"bottom\":657},\"width\":1267,\"height\":665}"
+    },
+    {
+      "name": "文本查找与字段复制 · jos-tester 复制路径 ./data[0]/nothing",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "文本查找与字段复制 · jd-sp-api 菜单复制值 ./data[0]/a~1b~0[1]位于窗口内",
+      "ok": true,
+      "detail": "{\"hidden\":false,\"rect\":{\"x\":1109,\"y\":577,\"right\":1259,\"bottom\":657},\"width\":1267,\"height\":665}"
+    },
+    {
+      "name": "文本查找与字段复制 · jos-tester 复制值 ./data[0]/a~1b~0[1]",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "文本查找与字段复制 · jd-sp-api 菜单复制路径 ./data[0]/a~1b~0[1]位于窗口内",
+      "ok": true,
+      "detail": "{\"hidden\":false,\"rect\":{\"x\":1109,\"y\":577,\"right\":1259,\"bottom\":657},\"width\":1267,\"height\":665}"
+    },
+    {
+      "name": "文本查找与字段复制 · jos-tester 复制路径 ./data[0]/a~1b~0[1]",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "文本查找与字段复制 · jd-sp-api 菜单复制值 ./data[0]位于窗口内",
+      "ok": true,
+      "detail": "{\"hidden\":false,\"rect\":{\"x\":1109,\"y\":577,\"right\":1259,\"bottom\":657},\"width\":1267,\"height\":665}"
+    },
+    {
+      "name": "文本查找与字段复制 · jos-tester 复制值 ./data[0]",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "文本查找与字段复制 · jd-sp-api 菜单复制路径 ./data[0]位于窗口内",
+      "ok": true,
+      "detail": "{\"hidden\":false,\"rect\":{\"x\":1109,\"y\":577,\"right\":1259,\"bottom\":657},\"width\":1267,\"height\":665}"
+    },
+    {
+      "name": "文本查找与字段复制 · jos-tester 复制路径 ./data[0]",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "文本查找与字段复制 · jd-sp-api 菜单复制值 ./位于窗口内",
+      "ok": true,
+      "detail": "{\"hidden\":false,\"rect\":{\"x\":1109,\"y\":577,\"right\":1259,\"bottom\":657},\"width\":1267,\"height\":665}"
+    },
+    {
+      "name": "文本查找与字段复制 · jos-tester 复制值 ./",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "文本查找与字段复制 · jd-sp-api 菜单复制路径 ./位于窗口内",
+      "ok": true,
+      "detail": "{\"hidden\":false,\"rect\":{\"x\":1109,\"y\":577,\"right\":1259,\"bottom\":657},\"width\":1267,\"height\":665}"
+    },
+    {
+      "name": "文本查找与字段复制 · jos-tester 复制路径 ./",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "文本查找与字段复制 · jd-sp-api 菜单复制值 ./data[0]/label位于窗口内",
+      "ok": true,
+      "detail": "{\"hidden\":false,\"rect\":{\"x\":1109,\"y\":577,\"right\":1259,\"bottom\":657},\"width\":1267,\"height\":665}"
+    },
+    {
+      "name": "文本查找与字段复制 · jos-tester 展开响应仍能复制字段",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "文本查找与字段复制 · jos-tester Esc关闭右键菜单不退出展开",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "文本查找与字段复制 · jos-tester 响应更新关闭旧菜单防止复制旧值",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "文本查找与字段复制 · jos-tester 非JSON保留原文且无字段菜单",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "文本查找与字段复制 · jd-logistics-cloud 菜单复制值 ./data[0]/label位于窗口内",
+      "ok": true,
+      "detail": "{\"hidden\":false,\"rect\":{\"x\":1109,\"y\":577,\"right\":1259,\"bottom\":657},\"width\":1267,\"height\":665}"
+    },
+    {
+      "name": "文本查找与字段复制 · jd-logistics-cloud 复制值 ./data[0]/label",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "文本查找与字段复制 · jd-logistics-cloud 菜单复制路径 ./data[0]/label位于窗口内",
+      "ok": true,
+      "detail": "{\"hidden\":false,\"rect\":{\"x\":1109,\"y\":577,\"right\":1259,\"bottom\":657},\"width\":1267,\"height\":665}"
+    },
+    {
+      "name": "文本查找与字段复制 · jd-logistics-cloud 复制路径 ./data[0]/label",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "文本查找与字段复制 · jd-logistics-cloud 菜单复制值 ./data[0]/zero位于窗口内",
+      "ok": true,
+      "detail": "{\"hidden\":false,\"rect\":{\"x\":1109,\"y\":577,\"right\":1259,\"bottom\":657},\"width\":1267,\"height\":665}"
+    },
+    {
+      "name": "文本查找与字段复制 · jd-logistics-cloud 复制值 ./data[0]/zero",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "文本查找与字段复制 · jd-logistics-cloud 菜单复制路径 ./data[0]/zero位于窗口内",
+      "ok": true,
+      "detail": "{\"hidden\":false,\"rect\":{\"x\":1109,\"y\":577,\"right\":1259,\"bottom\":657},\"width\":1267,\"height\":665}"
+    },
+    {
+      "name": "文本查找与字段复制 · jd-logistics-cloud 复制路径 ./data[0]/zero",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "文本查找与字段复制 · jd-logistics-cloud 菜单复制值 ./data[0]/flag位于窗口内",
+      "ok": true,
+      "detail": "{\"hidden\":false,\"rect\":{\"x\":1109,\"y\":577,\"right\":1259,\"bottom\":657},\"width\":1267,\"height\":665}"
+    },
+    {
+      "name": "文本查找与字段复制 · jd-logistics-cloud 复制值 ./data[0]/flag",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "文本查找与字段复制 · jd-logistics-cloud 菜单复制路径 ./data[0]/flag位于窗口内",
+      "ok": true,
+      "detail": "{\"hidden\":false,\"rect\":{\"x\":1109,\"y\":577,\"right\":1259,\"bottom\":657},\"width\":1267,\"height\":665}"
+    },
+    {
+      "name": "文本查找与字段复制 · jd-logistics-cloud 复制路径 ./data[0]/flag",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "文本查找与字段复制 · jd-logistics-cloud 菜单复制值 ./data[0]/empty位于窗口内",
+      "ok": true,
+      "detail": "{\"hidden\":false,\"rect\":{\"x\":1109,\"y\":577,\"right\":1259,\"bottom\":657},\"width\":1267,\"height\":665}"
+    },
+    {
+      "name": "文本查找与字段复制 · jd-logistics-cloud 复制值 ./data[0]/empty",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "文本查找与字段复制 · jd-logistics-cloud 菜单复制路径 ./data[0]/empty位于窗口内",
+      "ok": true,
+      "detail": "{\"hidden\":false,\"rect\":{\"x\":1109,\"y\":577,\"right\":1259,\"bottom\":657},\"width\":1267,\"height\":665}"
+    },
+    {
+      "name": "文本查找与字段复制 · jd-logistics-cloud 复制路径 ./data[0]/empty",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "文本查找与字段复制 · jd-logistics-cloud 菜单复制值 ./data[0]/nothing位于窗口内",
+      "ok": true,
+      "detail": "{\"hidden\":false,\"rect\":{\"x\":1109,\"y\":577,\"right\":1259,\"bottom\":657},\"width\":1267,\"height\":665}"
+    },
+    {
+      "name": "文本查找与字段复制 · jd-logistics-cloud 复制值 ./data[0]/nothing",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "文本查找与字段复制 · jd-logistics-cloud 菜单复制路径 ./data[0]/nothing位于窗口内",
+      "ok": true,
+      "detail": "{\"hidden\":false,\"rect\":{\"x\":1109,\"y\":577,\"right\":1259,\"bottom\":657},\"width\":1267,\"height\":665}"
+    },
+    {
+      "name": "文本查找与字段复制 · jd-logistics-cloud 复制路径 ./data[0]/nothing",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "文本查找与字段复制 · jd-logistics-cloud 菜单复制值 ./data[0]/a~1b~0[1]位于窗口内",
+      "ok": true,
+      "detail": "{\"hidden\":false,\"rect\":{\"x\":1109,\"y\":577,\"right\":1259,\"bottom\":657},\"width\":1267,\"height\":665}"
+    },
+    {
+      "name": "文本查找与字段复制 · jd-logistics-cloud 复制值 ./data[0]/a~1b~0[1]",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "文本查找与字段复制 · jd-logistics-cloud 菜单复制路径 ./data[0]/a~1b~0[1]位于窗口内",
+      "ok": true,
+      "detail": "{\"hidden\":false,\"rect\":{\"x\":1109,\"y\":577,\"right\":1259,\"bottom\":657},\"width\":1267,\"height\":665}"
+    },
+    {
+      "name": "文本查找与字段复制 · jd-logistics-cloud 复制路径 ./data[0]/a~1b~0[1]",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "文本查找与字段复制 · jd-logistics-cloud 菜单复制值 ./data[0]位于窗口内",
+      "ok": true,
+      "detail": "{\"hidden\":false,\"rect\":{\"x\":1109,\"y\":577,\"right\":1259,\"bottom\":657},\"width\":1267,\"height\":665}"
+    },
+    {
+      "name": "文本查找与字段复制 · jd-logistics-cloud 复制值 ./data[0]",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "文本查找与字段复制 · jd-logistics-cloud 菜单复制路径 ./data[0]位于窗口内",
+      "ok": true,
+      "detail": "{\"hidden\":false,\"rect\":{\"x\":1109,\"y\":577,\"right\":1259,\"bottom\":657},\"width\":1267,\"height\":665}"
+    },
+    {
+      "name": "文本查找与字段复制 · jd-logistics-cloud 复制路径 ./data[0]",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "文本查找与字段复制 · jd-logistics-cloud 菜单复制值 ./位于窗口内",
+      "ok": true,
+      "detail": "{\"hidden\":false,\"rect\":{\"x\":1109,\"y\":577,\"right\":1259,\"bottom\":657},\"width\":1267,\"height\":665}"
+    },
+    {
+      "name": "文本查找与字段复制 · jd-logistics-cloud 复制值 ./",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "文本查找与字段复制 · jd-logistics-cloud 菜单复制路径 ./位于窗口内",
+      "ok": true,
+      "detail": "{\"hidden\":false,\"rect\":{\"x\":1109,\"y\":577,\"right\":1259,\"bottom\":657},\"width\":1267,\"height\":665}"
+    },
+    {
+      "name": "文本查找与字段复制 · jd-logistics-cloud 复制路径 ./",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "文本查找与字段复制 · jd-logistics-cloud 菜单复制值 ./data[0]/label位于窗口内",
+      "ok": true,
+      "detail": "{\"hidden\":false,\"rect\":{\"x\":1109,\"y\":577,\"right\":1259,\"bottom\":657},\"width\":1267,\"height\":665}"
+    },
+    {
+      "name": "文本查找与字段复制 · jd-logistics-cloud 展开响应仍能复制字段",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "文本查找与字段复制 · jd-logistics-cloud Esc关闭右键菜单不退出展开",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "文本查找与字段复制 · jd-logistics-cloud 响应更新关闭旧菜单防止复制旧值",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "文本查找与字段复制 · jd-logistics-cloud 非JSON保留原文且无字段菜单",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "文本查找与字段复制 · douyin 菜单复制值 ./data[0]/label位于窗口内",
+      "ok": true,
+      "detail": "{\"hidden\":false,\"rect\":{\"x\":1109,\"y\":577,\"right\":1259,\"bottom\":657},\"width\":1267,\"height\":665}"
+    },
+    {
+      "name": "文本查找与字段复制 · douyin 复制值 ./data[0]/label",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "文本查找与字段复制 · douyin 菜单复制路径 ./data[0]/label位于窗口内",
+      "ok": true,
+      "detail": "{\"hidden\":false,\"rect\":{\"x\":1109,\"y\":577,\"right\":1259,\"bottom\":657},\"width\":1267,\"height\":665}"
+    },
+    {
+      "name": "文本查找与字段复制 · douyin 复制路径 ./data[0]/label",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "文本查找与字段复制 · douyin 菜单复制值 ./data[0]/zero位于窗口内",
+      "ok": true,
+      "detail": "{\"hidden\":false,\"rect\":{\"x\":1109,\"y\":577,\"right\":1259,\"bottom\":657},\"width\":1267,\"height\":665}"
+    },
+    {
+      "name": "文本查找与字段复制 · douyin 复制值 ./data[0]/zero",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "文本查找与字段复制 · douyin 菜单复制路径 ./data[0]/zero位于窗口内",
+      "ok": true,
+      "detail": "{\"hidden\":false,\"rect\":{\"x\":1109,\"y\":577,\"right\":1259,\"bottom\":657},\"width\":1267,\"height\":665}"
+    },
+    {
+      "name": "文本查找与字段复制 · douyin 复制路径 ./data[0]/zero",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "文本查找与字段复制 · douyin 菜单复制值 ./data[0]/flag位于窗口内",
+      "ok": true,
+      "detail": "{\"hidden\":false,\"rect\":{\"x\":1109,\"y\":577,\"right\":1259,\"bottom\":657},\"width\":1267,\"height\":665}"
+    },
+    {
+      "name": "文本查找与字段复制 · douyin 复制值 ./data[0]/flag",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "文本查找与字段复制 · douyin 菜单复制路径 ./data[0]/flag位于窗口内",
+      "ok": true,
+      "detail": "{\"hidden\":false,\"rect\":{\"x\":1109,\"y\":577,\"right\":1259,\"bottom\":657},\"width\":1267,\"height\":665}"
+    },
+    {
+      "name": "文本查找与字段复制 · douyin 复制路径 ./data[0]/flag",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "文本查找与字段复制 · douyin 菜单复制值 ./data[0]/empty位于窗口内",
+      "ok": true,
+      "detail": "{\"hidden\":false,\"rect\":{\"x\":1109,\"y\":577,\"right\":1259,\"bottom\":657},\"width\":1267,\"height\":665}"
+    },
+    {
+      "name": "文本查找与字段复制 · douyin 复制值 ./data[0]/empty",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "文本查找与字段复制 · douyin 菜单复制路径 ./data[0]/empty位于窗口内",
+      "ok": true,
+      "detail": "{\"hidden\":false,\"rect\":{\"x\":1109,\"y\":577,\"right\":1259,\"bottom\":657},\"width\":1267,\"height\":665}"
+    },
+    {
+      "name": "文本查找与字段复制 · douyin 复制路径 ./data[0]/empty",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "文本查找与字段复制 · douyin 菜单复制值 ./data[0]/nothing位于窗口内",
+      "ok": true,
+      "detail": "{\"hidden\":false,\"rect\":{\"x\":1109,\"y\":577,\"right\":1259,\"bottom\":657},\"width\":1267,\"height\":665}"
+    },
+    {
+      "name": "文本查找与字段复制 · douyin 复制值 ./data[0]/nothing",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "文本查找与字段复制 · douyin 菜单复制路径 ./data[0]/nothing位于窗口内",
+      "ok": true,
+      "detail": "{\"hidden\":false,\"rect\":{\"x\":1109,\"y\":577,\"right\":1259,\"bottom\":657},\"width\":1267,\"height\":665}"
+    },
+    {
+      "name": "文本查找与字段复制 · douyin 复制路径 ./data[0]/nothing",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "文本查找与字段复制 · douyin 菜单复制值 ./data[0]/a~1b~0[1]位于窗口内",
+      "ok": true,
+      "detail": "{\"hidden\":false,\"rect\":{\"x\":1109,\"y\":577,\"right\":1259,\"bottom\":657},\"width\":1267,\"height\":665}"
+    },
+    {
+      "name": "文本查找与字段复制 · douyin 复制值 ./data[0]/a~1b~0[1]",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "文本查找与字段复制 · douyin 菜单复制路径 ./data[0]/a~1b~0[1]位于窗口内",
+      "ok": true,
+      "detail": "{\"hidden\":false,\"rect\":{\"x\":1109,\"y\":577,\"right\":1259,\"bottom\":657},\"width\":1267,\"height\":665}"
+    },
+    {
+      "name": "文本查找与字段复制 · douyin 复制路径 ./data[0]/a~1b~0[1]",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "文本查找与字段复制 · douyin 菜单复制值 ./data[0]位于窗口内",
+      "ok": true,
+      "detail": "{\"hidden\":false,\"rect\":{\"x\":1109,\"y\":577,\"right\":1259,\"bottom\":657},\"width\":1267,\"height\":665}"
+    },
+    {
+      "name": "文本查找与字段复制 · douyin 复制值 ./data[0]",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "文本查找与字段复制 · douyin 菜单复制路径 ./data[0]位于窗口内",
+      "ok": true,
+      "detail": "{\"hidden\":false,\"rect\":{\"x\":1109,\"y\":577,\"right\":1259,\"bottom\":657},\"width\":1267,\"height\":665}"
+    },
+    {
+      "name": "文本查找与字段复制 · douyin 复制路径 ./data[0]",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "文本查找与字段复制 · douyin 菜单复制值 ./位于窗口内",
+      "ok": true,
+      "detail": "{\"hidden\":false,\"rect\":{\"x\":1109,\"y\":577,\"right\":1259,\"bottom\":657},\"width\":1267,\"height\":665}"
+    },
+    {
+      "name": "文本查找与字段复制 · douyin 复制值 ./",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "文本查找与字段复制 · douyin 菜单复制路径 ./位于窗口内",
+      "ok": true,
+      "detail": "{\"hidden\":false,\"rect\":{\"x\":1109,\"y\":577,\"right\":1259,\"bottom\":657},\"width\":1267,\"height\":665}"
+    },
+    {
+      "name": "文本查找与字段复制 · douyin 复制路径 ./",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "文本查找与字段复制 · douyin 菜单复制值 ./data[0]/label位于窗口内",
+      "ok": true,
+      "detail": "{\"hidden\":false,\"rect\":{\"x\":1109,\"y\":577,\"right\":1259,\"bottom\":657},\"width\":1267,\"height\":665}"
+    },
+    {
+      "name": "文本查找与字段复制 · douyin 展开响应仍能复制字段",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "文本查找与字段复制 · douyin Esc关闭右键菜单不退出展开",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "文本查找与字段复制 · douyin 响应更新关闭旧菜单防止复制旧值",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "文本查找与字段复制 · douyin 非JSON保留原文且无字段菜单",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "文本查找与字段复制 · pinduoduo 菜单复制值 ./data[0]/label位于窗口内",
+      "ok": true,
+      "detail": "{\"hidden\":false,\"rect\":{\"x\":1109,\"y\":577,\"right\":1259,\"bottom\":657},\"width\":1267,\"height\":665}"
+    },
+    {
+      "name": "文本查找与字段复制 · pinduoduo 复制值 ./data[0]/label",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "文本查找与字段复制 · pinduoduo 菜单复制路径 ./data[0]/label位于窗口内",
+      "ok": true,
+      "detail": "{\"hidden\":false,\"rect\":{\"x\":1109,\"y\":577,\"right\":1259,\"bottom\":657},\"width\":1267,\"height\":665}"
+    },
+    {
+      "name": "文本查找与字段复制 · pinduoduo 复制路径 ./data[0]/label",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "文本查找与字段复制 · pinduoduo 菜单复制值 ./data[0]/zero位于窗口内",
+      "ok": true,
+      "detail": "{\"hidden\":false,\"rect\":{\"x\":1109,\"y\":577,\"right\":1259,\"bottom\":657},\"width\":1267,\"height\":665}"
+    },
+    {
+      "name": "文本查找与字段复制 · pinduoduo 复制值 ./data[0]/zero",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "文本查找与字段复制 · pinduoduo 菜单复制路径 ./data[0]/zero位于窗口内",
+      "ok": true,
+      "detail": "{\"hidden\":false,\"rect\":{\"x\":1109,\"y\":577,\"right\":1259,\"bottom\":657},\"width\":1267,\"height\":665}"
+    },
+    {
+      "name": "文本查找与字段复制 · pinduoduo 复制路径 ./data[0]/zero",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "文本查找与字段复制 · pinduoduo 菜单复制值 ./data[0]/flag位于窗口内",
+      "ok": true,
+      "detail": "{\"hidden\":false,\"rect\":{\"x\":1109,\"y\":577,\"right\":1259,\"bottom\":657},\"width\":1267,\"height\":665}"
+    },
+    {
+      "name": "文本查找与字段复制 · pinduoduo 复制值 ./data[0]/flag",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "文本查找与字段复制 · pinduoduo 菜单复制路径 ./data[0]/flag位于窗口内",
+      "ok": true,
+      "detail": "{\"hidden\":false,\"rect\":{\"x\":1109,\"y\":577,\"right\":1259,\"bottom\":657},\"width\":1267,\"height\":665}"
+    },
+    {
+      "name": "文本查找与字段复制 · pinduoduo 复制路径 ./data[0]/flag",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "文本查找与字段复制 · pinduoduo 菜单复制值 ./data[0]/empty位于窗口内",
+      "ok": true,
+      "detail": "{\"hidden\":false,\"rect\":{\"x\":1109,\"y\":577,\"right\":1259,\"bottom\":657},\"width\":1267,\"height\":665}"
+    },
+    {
+      "name": "文本查找与字段复制 · pinduoduo 复制值 ./data[0]/empty",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "文本查找与字段复制 · pinduoduo 菜单复制路径 ./data[0]/empty位于窗口内",
+      "ok": true,
+      "detail": "{\"hidden\":false,\"rect\":{\"x\":1109,\"y\":577,\"right\":1259,\"bottom\":657},\"width\":1267,\"height\":665}"
+    },
+    {
+      "name": "文本查找与字段复制 · pinduoduo 复制路径 ./data[0]/empty",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "文本查找与字段复制 · pinduoduo 菜单复制值 ./data[0]/nothing位于窗口内",
+      "ok": true,
+      "detail": "{\"hidden\":false,\"rect\":{\"x\":1109,\"y\":577,\"right\":1259,\"bottom\":657},\"width\":1267,\"height\":665}"
+    },
+    {
+      "name": "文本查找与字段复制 · pinduoduo 复制值 ./data[0]/nothing",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "文本查找与字段复制 · pinduoduo 菜单复制路径 ./data[0]/nothing位于窗口内",
+      "ok": true,
+      "detail": "{\"hidden\":false,\"rect\":{\"x\":1109,\"y\":577,\"right\":1259,\"bottom\":657},\"width\":1267,\"height\":665}"
+    },
+    {
+      "name": "文本查找与字段复制 · pinduoduo 复制路径 ./data[0]/nothing",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "文本查找与字段复制 · pinduoduo 菜单复制值 ./data[0]/a~1b~0[1]位于窗口内",
+      "ok": true,
+      "detail": "{\"hidden\":false,\"rect\":{\"x\":1109,\"y\":577,\"right\":1259,\"bottom\":657},\"width\":1267,\"height\":665}"
+    },
+    {
+      "name": "文本查找与字段复制 · pinduoduo 复制值 ./data[0]/a~1b~0[1]",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "文本查找与字段复制 · pinduoduo 菜单复制路径 ./data[0]/a~1b~0[1]位于窗口内",
+      "ok": true,
+      "detail": "{\"hidden\":false,\"rect\":{\"x\":1109,\"y\":577,\"right\":1259,\"bottom\":657},\"width\":1267,\"height\":665}"
+    },
+    {
+      "name": "文本查找与字段复制 · pinduoduo 复制路径 ./data[0]/a~1b~0[1]",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "文本查找与字段复制 · pinduoduo 菜单复制值 ./data[0]位于窗口内",
+      "ok": true,
+      "detail": "{\"hidden\":false,\"rect\":{\"x\":1109,\"y\":577,\"right\":1259,\"bottom\":657},\"width\":1267,\"height\":665}"
+    },
+    {
+      "name": "文本查找与字段复制 · pinduoduo 复制值 ./data[0]",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "文本查找与字段复制 · pinduoduo 菜单复制路径 ./data[0]位于窗口内",
+      "ok": true,
+      "detail": "{\"hidden\":false,\"rect\":{\"x\":1109,\"y\":577,\"right\":1259,\"bottom\":657},\"width\":1267,\"height\":665}"
+    },
+    {
+      "name": "文本查找与字段复制 · pinduoduo 复制路径 ./data[0]",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "文本查找与字段复制 · pinduoduo 菜单复制值 ./位于窗口内",
+      "ok": true,
+      "detail": "{\"hidden\":false,\"rect\":{\"x\":1109,\"y\":577,\"right\":1259,\"bottom\":657},\"width\":1267,\"height\":665}"
+    },
+    {
+      "name": "文本查找与字段复制 · pinduoduo 复制值 ./",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "文本查找与字段复制 · pinduoduo 菜单复制路径 ./位于窗口内",
+      "ok": true,
+      "detail": "{\"hidden\":false,\"rect\":{\"x\":1109,\"y\":577,\"right\":1259,\"bottom\":657},\"width\":1267,\"height\":665}"
+    },
+    {
+      "name": "文本查找与字段复制 · pinduoduo 复制路径 ./",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "文本查找与字段复制 · pinduoduo 菜单复制值 ./data[0]/label位于窗口内",
+      "ok": true,
+      "detail": "{\"hidden\":false,\"rect\":{\"x\":1109,\"y\":577,\"right\":1259,\"bottom\":657},\"width\":1267,\"height\":665}"
+    },
+    {
+      "name": "文本查找与字段复制 · pinduoduo 展开响应仍能复制字段",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "文本查找与字段复制 · pinduoduo Esc关闭右键菜单不退出展开",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "文本查找与字段复制 · pinduoduo 响应更新关闭旧菜单防止复制旧值",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "文本查找与字段复制 · pinduoduo 非JSON保留原文且无字段菜单",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "文本查找与字段复制 · cainiao 菜单复制值 ./data[0]/label位于窗口内",
+      "ok": true,
+      "detail": "{\"hidden\":false,\"rect\":{\"x\":1109,\"y\":577,\"right\":1259,\"bottom\":657},\"width\":1267,\"height\":665}"
+    },
+    {
+      "name": "文本查找与字段复制 · cainiao 复制值 ./data[0]/label",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "文本查找与字段复制 · cainiao 菜单复制路径 ./data[0]/label位于窗口内",
+      "ok": true,
+      "detail": "{\"hidden\":false,\"rect\":{\"x\":1109,\"y\":577,\"right\":1259,\"bottom\":657},\"width\":1267,\"height\":665}"
+    },
+    {
+      "name": "文本查找与字段复制 · cainiao 复制路径 ./data[0]/label",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "文本查找与字段复制 · cainiao 菜单复制值 ./data[0]/zero位于窗口内",
+      "ok": true,
+      "detail": "{\"hidden\":false,\"rect\":{\"x\":1109,\"y\":577,\"right\":1259,\"bottom\":657},\"width\":1267,\"height\":665}"
+    },
+    {
+      "name": "文本查找与字段复制 · cainiao 复制值 ./data[0]/zero",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "文本查找与字段复制 · cainiao 菜单复制路径 ./data[0]/zero位于窗口内",
+      "ok": true,
+      "detail": "{\"hidden\":false,\"rect\":{\"x\":1109,\"y\":577,\"right\":1259,\"bottom\":657},\"width\":1267,\"height\":665}"
+    },
+    {
+      "name": "文本查找与字段复制 · cainiao 复制路径 ./data[0]/zero",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "文本查找与字段复制 · cainiao 菜单复制值 ./data[0]/flag位于窗口内",
+      "ok": true,
+      "detail": "{\"hidden\":false,\"rect\":{\"x\":1109,\"y\":577,\"right\":1259,\"bottom\":657},\"width\":1267,\"height\":665}"
+    },
+    {
+      "name": "文本查找与字段复制 · cainiao 复制值 ./data[0]/flag",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "文本查找与字段复制 · cainiao 菜单复制路径 ./data[0]/flag位于窗口内",
+      "ok": true,
+      "detail": "{\"hidden\":false,\"rect\":{\"x\":1109,\"y\":577,\"right\":1259,\"bottom\":657},\"width\":1267,\"height\":665}"
+    },
+    {
+      "name": "文本查找与字段复制 · cainiao 复制路径 ./data[0]/flag",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "文本查找与字段复制 · cainiao 菜单复制值 ./data[0]/empty位于窗口内",
+      "ok": true,
+      "detail": "{\"hidden\":false,\"rect\":{\"x\":1109,\"y\":577,\"right\":1259,\"bottom\":657},\"width\":1267,\"height\":665}"
+    },
+    {
+      "name": "文本查找与字段复制 · cainiao 复制值 ./data[0]/empty",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "文本查找与字段复制 · cainiao 菜单复制路径 ./data[0]/empty位于窗口内",
+      "ok": true,
+      "detail": "{\"hidden\":false,\"rect\":{\"x\":1109,\"y\":577,\"right\":1259,\"bottom\":657},\"width\":1267,\"height\":665}"
+    },
+    {
+      "name": "文本查找与字段复制 · cainiao 复制路径 ./data[0]/empty",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "文本查找与字段复制 · cainiao 菜单复制值 ./data[0]/nothing位于窗口内",
+      "ok": true,
+      "detail": "{\"hidden\":false,\"rect\":{\"x\":1109,\"y\":577,\"right\":1259,\"bottom\":657},\"width\":1267,\"height\":665}"
+    },
+    {
+      "name": "文本查找与字段复制 · cainiao 复制值 ./data[0]/nothing",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "文本查找与字段复制 · cainiao 菜单复制路径 ./data[0]/nothing位于窗口内",
+      "ok": true,
+      "detail": "{\"hidden\":false,\"rect\":{\"x\":1109,\"y\":577,\"right\":1259,\"bottom\":657},\"width\":1267,\"height\":665}"
+    },
+    {
+      "name": "文本查找与字段复制 · cainiao 复制路径 ./data[0]/nothing",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "文本查找与字段复制 · cainiao 菜单复制值 ./data[0]/a~1b~0[1]位于窗口内",
+      "ok": true,
+      "detail": "{\"hidden\":false,\"rect\":{\"x\":1109,\"y\":577,\"right\":1259,\"bottom\":657},\"width\":1267,\"height\":665}"
+    },
+    {
+      "name": "文本查找与字段复制 · cainiao 复制值 ./data[0]/a~1b~0[1]",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "文本查找与字段复制 · cainiao 菜单复制路径 ./data[0]/a~1b~0[1]位于窗口内",
+      "ok": true,
+      "detail": "{\"hidden\":false,\"rect\":{\"x\":1109,\"y\":577,\"right\":1259,\"bottom\":657},\"width\":1267,\"height\":665}"
+    },
+    {
+      "name": "文本查找与字段复制 · cainiao 复制路径 ./data[0]/a~1b~0[1]",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "文本查找与字段复制 · cainiao 菜单复制值 ./data[0]位于窗口内",
+      "ok": true,
+      "detail": "{\"hidden\":false,\"rect\":{\"x\":1109,\"y\":577,\"right\":1259,\"bottom\":657},\"width\":1267,\"height\":665}"
+    },
+    {
+      "name": "文本查找与字段复制 · cainiao 复制值 ./data[0]",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "文本查找与字段复制 · cainiao 菜单复制路径 ./data[0]位于窗口内",
+      "ok": true,
+      "detail": "{\"hidden\":false,\"rect\":{\"x\":1109,\"y\":577,\"right\":1259,\"bottom\":657},\"width\":1267,\"height\":665}"
+    },
+    {
+      "name": "文本查找与字段复制 · cainiao 复制路径 ./data[0]",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "文本查找与字段复制 · cainiao 菜单复制值 ./位于窗口内",
+      "ok": true,
+      "detail": "{\"hidden\":false,\"rect\":{\"x\":1109,\"y\":577,\"right\":1259,\"bottom\":657},\"width\":1267,\"height\":665}"
+    },
+    {
+      "name": "文本查找与字段复制 · cainiao 复制值 ./",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "文本查找与字段复制 · cainiao 菜单复制路径 ./位于窗口内",
+      "ok": true,
+      "detail": "{\"hidden\":false,\"rect\":{\"x\":1109,\"y\":577,\"right\":1259,\"bottom\":657},\"width\":1267,\"height\":665}"
+    },
+    {
+      "name": "文本查找与字段复制 · cainiao 复制路径 ./",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "文本查找与字段复制 · cainiao 菜单复制值 ./data[0]/label位于窗口内",
+      "ok": true,
+      "detail": "{\"hidden\":false,\"rect\":{\"x\":1109,\"y\":577,\"right\":1259,\"bottom\":657},\"width\":1267,\"height\":665}"
+    },
+    {
+      "name": "文本查找与字段复制 · cainiao 展开响应仍能复制字段",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "文本查找与字段复制 · cainiao Esc关闭右键菜单不退出展开",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "文本查找与字段复制 · cainiao 响应更新关闭旧菜单防止复制旧值",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "文本查找与字段复制 · cainiao 非JSON保留原文且无字段菜单",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "文本查找与字段复制 · meituan 菜单复制值 ./data[0]/label位于窗口内",
+      "ok": true,
+      "detail": "{\"hidden\":false,\"rect\":{\"x\":1109,\"y\":577,\"right\":1259,\"bottom\":657},\"width\":1267,\"height\":665}"
+    },
+    {
+      "name": "文本查找与字段复制 · meituan 复制值 ./data[0]/label",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "文本查找与字段复制 · meituan 菜单复制路径 ./data[0]/label位于窗口内",
+      "ok": true,
+      "detail": "{\"hidden\":false,\"rect\":{\"x\":1109,\"y\":577,\"right\":1259,\"bottom\":657},\"width\":1267,\"height\":665}"
+    },
+    {
+      "name": "文本查找与字段复制 · meituan 复制路径 ./data[0]/label",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "文本查找与字段复制 · meituan 菜单复制值 ./data[0]/zero位于窗口内",
+      "ok": true,
+      "detail": "{\"hidden\":false,\"rect\":{\"x\":1109,\"y\":577,\"right\":1259,\"bottom\":657},\"width\":1267,\"height\":665}"
+    },
+    {
+      "name": "文本查找与字段复制 · meituan 复制值 ./data[0]/zero",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "文本查找与字段复制 · meituan 菜单复制路径 ./data[0]/zero位于窗口内",
+      "ok": true,
+      "detail": "{\"hidden\":false,\"rect\":{\"x\":1109,\"y\":577,\"right\":1259,\"bottom\":657},\"width\":1267,\"height\":665}"
+    },
+    {
+      "name": "文本查找与字段复制 · meituan 复制路径 ./data[0]/zero",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "文本查找与字段复制 · meituan 菜单复制值 ./data[0]/flag位于窗口内",
+      "ok": true,
+      "detail": "{\"hidden\":false,\"rect\":{\"x\":1109,\"y\":577,\"right\":1259,\"bottom\":657},\"width\":1267,\"height\":665}"
+    },
+    {
+      "name": "文本查找与字段复制 · meituan 复制值 ./data[0]/flag",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "文本查找与字段复制 · meituan 菜单复制路径 ./data[0]/flag位于窗口内",
+      "ok": true,
+      "detail": "{\"hidden\":false,\"rect\":{\"x\":1109,\"y\":577,\"right\":1259,\"bottom\":657},\"width\":1267,\"height\":665}"
+    },
+    {
+      "name": "文本查找与字段复制 · meituan 复制路径 ./data[0]/flag",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "文本查找与字段复制 · meituan 菜单复制值 ./data[0]/empty位于窗口内",
+      "ok": true,
+      "detail": "{\"hidden\":false,\"rect\":{\"x\":1109,\"y\":577,\"right\":1259,\"bottom\":657},\"width\":1267,\"height\":665}"
+    },
+    {
+      "name": "文本查找与字段复制 · meituan 复制值 ./data[0]/empty",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "文本查找与字段复制 · meituan 菜单复制路径 ./data[0]/empty位于窗口内",
+      "ok": true,
+      "detail": "{\"hidden\":false,\"rect\":{\"x\":1109,\"y\":577,\"right\":1259,\"bottom\":657},\"width\":1267,\"height\":665}"
+    },
+    {
+      "name": "文本查找与字段复制 · meituan 复制路径 ./data[0]/empty",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "文本查找与字段复制 · meituan 菜单复制值 ./data[0]/nothing位于窗口内",
+      "ok": true,
+      "detail": "{\"hidden\":false,\"rect\":{\"x\":1109,\"y\":577,\"right\":1259,\"bottom\":657},\"width\":1267,\"height\":665}"
+    },
+    {
+      "name": "文本查找与字段复制 · meituan 复制值 ./data[0]/nothing",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "文本查找与字段复制 · meituan 菜单复制路径 ./data[0]/nothing位于窗口内",
+      "ok": true,
+      "detail": "{\"hidden\":false,\"rect\":{\"x\":1109,\"y\":577,\"right\":1259,\"bottom\":657},\"width\":1267,\"height\":665}"
+    },
+    {
+      "name": "文本查找与字段复制 · meituan 复制路径 ./data[0]/nothing",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "文本查找与字段复制 · meituan 菜单复制值 ./data[0]/a~1b~0[1]位于窗口内",
+      "ok": true,
+      "detail": "{\"hidden\":false,\"rect\":{\"x\":1109,\"y\":577,\"right\":1259,\"bottom\":657},\"width\":1267,\"height\":665}"
+    },
+    {
+      "name": "文本查找与字段复制 · meituan 复制值 ./data[0]/a~1b~0[1]",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "文本查找与字段复制 · meituan 菜单复制路径 ./data[0]/a~1b~0[1]位于窗口内",
+      "ok": true,
+      "detail": "{\"hidden\":false,\"rect\":{\"x\":1109,\"y\":577,\"right\":1259,\"bottom\":657},\"width\":1267,\"height\":665}"
+    },
+    {
+      "name": "文本查找与字段复制 · meituan 复制路径 ./data[0]/a~1b~0[1]",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "文本查找与字段复制 · meituan 菜单复制值 ./data[0]位于窗口内",
+      "ok": true,
+      "detail": "{\"hidden\":false,\"rect\":{\"x\":1109,\"y\":577,\"right\":1259,\"bottom\":657},\"width\":1267,\"height\":665}"
+    },
+    {
+      "name": "文本查找与字段复制 · meituan 复制值 ./data[0]",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "文本查找与字段复制 · meituan 菜单复制路径 ./data[0]位于窗口内",
+      "ok": true,
+      "detail": "{\"hidden\":false,\"rect\":{\"x\":1109,\"y\":577,\"right\":1259,\"bottom\":657},\"width\":1267,\"height\":665}"
+    },
+    {
+      "name": "文本查找与字段复制 · meituan 复制路径 ./data[0]",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "文本查找与字段复制 · meituan 菜单复制值 ./位于窗口内",
+      "ok": true,
+      "detail": "{\"hidden\":false,\"rect\":{\"x\":1109,\"y\":577,\"right\":1259,\"bottom\":657},\"width\":1267,\"height\":665}"
+    },
+    {
+      "name": "文本查找与字段复制 · meituan 复制值 ./",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "文本查找与字段复制 · meituan 菜单复制路径 ./位于窗口内",
+      "ok": true,
+      "detail": "{\"hidden\":false,\"rect\":{\"x\":1109,\"y\":577,\"right\":1259,\"bottom\":657},\"width\":1267,\"height\":665}"
+    },
+    {
+      "name": "文本查找与字段复制 · meituan 复制路径 ./",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "文本查找与字段复制 · meituan 菜单复制值 ./data[0]/label位于窗口内",
+      "ok": true,
+      "detail": "{\"hidden\":false,\"rect\":{\"x\":1109,\"y\":577,\"right\":1259,\"bottom\":657},\"width\":1267,\"height\":665}"
+    },
+    {
+      "name": "文本查找与字段复制 · meituan 展开响应仍能复制字段",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "文本查找与字段复制 · meituan Esc关闭右键菜单不退出展开",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "文本查找与字段复制 · meituan 响应更新关闭旧菜单防止复制旧值",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "文本查找与字段复制 · meituan 非JSON保留原文且无字段菜单",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "文本查找与字段复制 · vipshop 菜单复制值 ./data[0]/label位于窗口内",
+      "ok": true,
+      "detail": "{\"hidden\":false,\"rect\":{\"x\":1109,\"y\":577,\"right\":1259,\"bottom\":657},\"width\":1267,\"height\":665}"
+    },
+    {
+      "name": "文本查找与字段复制 · vipshop 复制值 ./data[0]/label",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "文本查找与字段复制 · vipshop 菜单复制路径 ./data[0]/label位于窗口内",
+      "ok": true,
+      "detail": "{\"hidden\":false,\"rect\":{\"x\":1109,\"y\":577,\"right\":1259,\"bottom\":657},\"width\":1267,\"height\":665}"
+    },
+    {
+      "name": "文本查找与字段复制 · vipshop 复制路径 ./data[0]/label",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "文本查找与字段复制 · vipshop 菜单复制值 ./data[0]/zero位于窗口内",
+      "ok": true,
+      "detail": "{\"hidden\":false,\"rect\":{\"x\":1109,\"y\":577,\"right\":1259,\"bottom\":657},\"width\":1267,\"height\":665}"
+    },
+    {
+      "name": "文本查找与字段复制 · vipshop 复制值 ./data[0]/zero",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "文本查找与字段复制 · vipshop 菜单复制路径 ./data[0]/zero位于窗口内",
+      "ok": true,
+      "detail": "{\"hidden\":false,\"rect\":{\"x\":1109,\"y\":577,\"right\":1259,\"bottom\":657},\"width\":1267,\"height\":665}"
+    },
+    {
+      "name": "文本查找与字段复制 · vipshop 复制路径 ./data[0]/zero",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "文本查找与字段复制 · vipshop 菜单复制值 ./data[0]/flag位于窗口内",
+      "ok": true,
+      "detail": "{\"hidden\":false,\"rect\":{\"x\":1109,\"y\":577,\"right\":1259,\"bottom\":657},\"width\":1267,\"height\":665}"
+    },
+    {
+      "name": "文本查找与字段复制 · vipshop 复制值 ./data[0]/flag",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "文本查找与字段复制 · vipshop 菜单复制路径 ./data[0]/flag位于窗口内",
+      "ok": true,
+      "detail": "{\"hidden\":false,\"rect\":{\"x\":1109,\"y\":577,\"right\":1259,\"bottom\":657},\"width\":1267,\"height\":665}"
+    },
+    {
+      "name": "文本查找与字段复制 · vipshop 复制路径 ./data[0]/flag",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "文本查找与字段复制 · vipshop 菜单复制值 ./data[0]/empty位于窗口内",
+      "ok": true,
+      "detail": "{\"hidden\":false,\"rect\":{\"x\":1109,\"y\":577,\"right\":1259,\"bottom\":657},\"width\":1267,\"height\":665}"
+    },
+    {
+      "name": "文本查找与字段复制 · vipshop 复制值 ./data[0]/empty",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "文本查找与字段复制 · vipshop 菜单复制路径 ./data[0]/empty位于窗口内",
+      "ok": true,
+      "detail": "{\"hidden\":false,\"rect\":{\"x\":1109,\"y\":577,\"right\":1259,\"bottom\":657},\"width\":1267,\"height\":665}"
+    },
+    {
+      "name": "文本查找与字段复制 · vipshop 复制路径 ./data[0]/empty",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "文本查找与字段复制 · vipshop 菜单复制值 ./data[0]/nothing位于窗口内",
+      "ok": true,
+      "detail": "{\"hidden\":false,\"rect\":{\"x\":1109,\"y\":577,\"right\":1259,\"bottom\":657},\"width\":1267,\"height\":665}"
+    },
+    {
+      "name": "文本查找与字段复制 · vipshop 复制值 ./data[0]/nothing",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "文本查找与字段复制 · vipshop 菜单复制路径 ./data[0]/nothing位于窗口内",
+      "ok": true,
+      "detail": "{\"hidden\":false,\"rect\":{\"x\":1109,\"y\":577,\"right\":1259,\"bottom\":657},\"width\":1267,\"height\":665}"
+    },
+    {
+      "name": "文本查找与字段复制 · vipshop 复制路径 ./data[0]/nothing",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "文本查找与字段复制 · vipshop 菜单复制值 ./data[0]/a~1b~0[1]位于窗口内",
+      "ok": true,
+      "detail": "{\"hidden\":false,\"rect\":{\"x\":1109,\"y\":577,\"right\":1259,\"bottom\":657},\"width\":1267,\"height\":665}"
+    },
+    {
+      "name": "文本查找与字段复制 · vipshop 复制值 ./data[0]/a~1b~0[1]",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "文本查找与字段复制 · vipshop 菜单复制路径 ./data[0]/a~1b~0[1]位于窗口内",
+      "ok": true,
+      "detail": "{\"hidden\":false,\"rect\":{\"x\":1109,\"y\":577,\"right\":1259,\"bottom\":657},\"width\":1267,\"height\":665}"
+    },
+    {
+      "name": "文本查找与字段复制 · vipshop 复制路径 ./data[0]/a~1b~0[1]",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "文本查找与字段复制 · vipshop 菜单复制值 ./data[0]位于窗口内",
+      "ok": true,
+      "detail": "{\"hidden\":false,\"rect\":{\"x\":1109,\"y\":577,\"right\":1259,\"bottom\":657},\"width\":1267,\"height\":665}"
+    },
+    {
+      "name": "文本查找与字段复制 · vipshop 复制值 ./data[0]",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "文本查找与字段复制 · vipshop 菜单复制路径 ./data[0]位于窗口内",
+      "ok": true,
+      "detail": "{\"hidden\":false,\"rect\":{\"x\":1109,\"y\":577,\"right\":1259,\"bottom\":657},\"width\":1267,\"height\":665}"
+    },
+    {
+      "name": "文本查找与字段复制 · vipshop 复制路径 ./data[0]",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "文本查找与字段复制 · vipshop 菜单复制值 ./位于窗口内",
+      "ok": true,
+      "detail": "{\"hidden\":false,\"rect\":{\"x\":1109,\"y\":577,\"right\":1259,\"bottom\":657},\"width\":1267,\"height\":665}"
+    },
+    {
+      "name": "文本查找与字段复制 · vipshop 复制值 ./",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "文本查找与字段复制 · vipshop 菜单复制路径 ./位于窗口内",
+      "ok": true,
+      "detail": "{\"hidden\":false,\"rect\":{\"x\":1109,\"y\":577,\"right\":1259,\"bottom\":657},\"width\":1267,\"height\":665}"
+    },
+    {
+      "name": "文本查找与字段复制 · vipshop 复制路径 ./",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "文本查找与字段复制 · vipshop 菜单复制值 ./data[0]/label位于窗口内",
+      "ok": true,
+      "detail": "{\"hidden\":false,\"rect\":{\"x\":1109,\"y\":577,\"right\":1259,\"bottom\":657},\"width\":1267,\"height\":665}"
+    },
+    {
+      "name": "文本查找与字段复制 · vipshop 展开响应仍能复制字段",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "文本查找与字段复制 · vipshop Esc关闭右键菜单不退出展开",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "文本查找与字段复制 · vipshop 响应更新关闭旧菜单防止复制旧值",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "文本查找与字段复制 · vipshop 非JSON保留原文且无字段菜单",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "文本查找与字段复制 · kuaishou 菜单复制值 ./data[0]/label位于窗口内",
+      "ok": true,
+      "detail": "{\"hidden\":false,\"rect\":{\"x\":1109,\"y\":577,\"right\":1259,\"bottom\":657},\"width\":1267,\"height\":665}"
+    },
+    {
+      "name": "文本查找与字段复制 · kuaishou 复制值 ./data[0]/label",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "文本查找与字段复制 · kuaishou 菜单复制路径 ./data[0]/label位于窗口内",
+      "ok": true,
+      "detail": "{\"hidden\":false,\"rect\":{\"x\":1109,\"y\":577,\"right\":1259,\"bottom\":657},\"width\":1267,\"height\":665}"
+    },
+    {
+      "name": "文本查找与字段复制 · kuaishou 复制路径 ./data[0]/label",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "文本查找与字段复制 · kuaishou 菜单复制值 ./data[0]/zero位于窗口内",
+      "ok": true,
+      "detail": "{\"hidden\":false,\"rect\":{\"x\":1109,\"y\":577,\"right\":1259,\"bottom\":657},\"width\":1267,\"height\":665}"
+    },
+    {
+      "name": "文本查找与字段复制 · kuaishou 复制值 ./data[0]/zero",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "文本查找与字段复制 · kuaishou 菜单复制路径 ./data[0]/zero位于窗口内",
+      "ok": true,
+      "detail": "{\"hidden\":false,\"rect\":{\"x\":1109,\"y\":577,\"right\":1259,\"bottom\":657},\"width\":1267,\"height\":665}"
+    },
+    {
+      "name": "文本查找与字段复制 · kuaishou 复制路径 ./data[0]/zero",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "文本查找与字段复制 · kuaishou 菜单复制值 ./data[0]/flag位于窗口内",
+      "ok": true,
+      "detail": "{\"hidden\":false,\"rect\":{\"x\":1109,\"y\":577,\"right\":1259,\"bottom\":657},\"width\":1267,\"height\":665}"
+    },
+    {
+      "name": "文本查找与字段复制 · kuaishou 复制值 ./data[0]/flag",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "文本查找与字段复制 · kuaishou 菜单复制路径 ./data[0]/flag位于窗口内",
+      "ok": true,
+      "detail": "{\"hidden\":false,\"rect\":{\"x\":1109,\"y\":577,\"right\":1259,\"bottom\":657},\"width\":1267,\"height\":665}"
+    },
+    {
+      "name": "文本查找与字段复制 · kuaishou 复制路径 ./data[0]/flag",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "文本查找与字段复制 · kuaishou 菜单复制值 ./data[0]/empty位于窗口内",
+      "ok": true,
+      "detail": "{\"hidden\":false,\"rect\":{\"x\":1109,\"y\":577,\"right\":1259,\"bottom\":657},\"width\":1267,\"height\":665}"
+    },
+    {
+      "name": "文本查找与字段复制 · kuaishou 复制值 ./data[0]/empty",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "文本查找与字段复制 · kuaishou 菜单复制路径 ./data[0]/empty位于窗口内",
+      "ok": true,
+      "detail": "{\"hidden\":false,\"rect\":{\"x\":1109,\"y\":577,\"right\":1259,\"bottom\":657},\"width\":1267,\"height\":665}"
+    },
+    {
+      "name": "文本查找与字段复制 · kuaishou 复制路径 ./data[0]/empty",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "文本查找与字段复制 · kuaishou 菜单复制值 ./data[0]/nothing位于窗口内",
+      "ok": true,
+      "detail": "{\"hidden\":false,\"rect\":{\"x\":1109,\"y\":577,\"right\":1259,\"bottom\":657},\"width\":1267,\"height\":665}"
+    },
+    {
+      "name": "文本查找与字段复制 · kuaishou 复制值 ./data[0]/nothing",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "文本查找与字段复制 · kuaishou 菜单复制路径 ./data[0]/nothing位于窗口内",
+      "ok": true,
+      "detail": "{\"hidden\":false,\"rect\":{\"x\":1109,\"y\":577,\"right\":1259,\"bottom\":657},\"width\":1267,\"height\":665}"
+    },
+    {
+      "name": "文本查找与字段复制 · kuaishou 复制路径 ./data[0]/nothing",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "文本查找与字段复制 · kuaishou 菜单复制值 ./data[0]/a~1b~0[1]位于窗口内",
+      "ok": true,
+      "detail": "{\"hidden\":false,\"rect\":{\"x\":1109,\"y\":577,\"right\":1259,\"bottom\":657},\"width\":1267,\"height\":665}"
+    },
+    {
+      "name": "文本查找与字段复制 · kuaishou 复制值 ./data[0]/a~1b~0[1]",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "文本查找与字段复制 · kuaishou 菜单复制路径 ./data[0]/a~1b~0[1]位于窗口内",
+      "ok": true,
+      "detail": "{\"hidden\":false,\"rect\":{\"x\":1109,\"y\":577,\"right\":1259,\"bottom\":657},\"width\":1267,\"height\":665}"
+    },
+    {
+      "name": "文本查找与字段复制 · kuaishou 复制路径 ./data[0]/a~1b~0[1]",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "文本查找与字段复制 · kuaishou 菜单复制值 ./data[0]位于窗口内",
+      "ok": true,
+      "detail": "{\"hidden\":false,\"rect\":{\"x\":1109,\"y\":577,\"right\":1259,\"bottom\":657},\"width\":1267,\"height\":665}"
+    },
+    {
+      "name": "文本查找与字段复制 · kuaishou 复制值 ./data[0]",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "文本查找与字段复制 · kuaishou 菜单复制路径 ./data[0]位于窗口内",
+      "ok": true,
+      "detail": "{\"hidden\":false,\"rect\":{\"x\":1109,\"y\":577,\"right\":1259,\"bottom\":657},\"width\":1267,\"height\":665}"
+    },
+    {
+      "name": "文本查找与字段复制 · kuaishou 复制路径 ./data[0]",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "文本查找与字段复制 · kuaishou 菜单复制值 ./位于窗口内",
+      "ok": true,
+      "detail": "{\"hidden\":false,\"rect\":{\"x\":1109,\"y\":577,\"right\":1259,\"bottom\":657},\"width\":1267,\"height\":665}"
+    },
+    {
+      "name": "文本查找与字段复制 · kuaishou 复制值 ./",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "文本查找与字段复制 · kuaishou 菜单复制路径 ./位于窗口内",
+      "ok": true,
+      "detail": "{\"hidden\":false,\"rect\":{\"x\":1109,\"y\":577,\"right\":1259,\"bottom\":657},\"width\":1267,\"height\":665}"
+    },
+    {
+      "name": "文本查找与字段复制 · kuaishou 复制路径 ./",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "文本查找与字段复制 · kuaishou 菜单复制值 ./data[0]/label位于窗口内",
+      "ok": true,
+      "detail": "{\"hidden\":false,\"rect\":{\"x\":1109,\"y\":577,\"right\":1259,\"bottom\":657},\"width\":1267,\"height\":665}"
+    },
+    {
+      "name": "文本查找与字段复制 · kuaishou 展开响应仍能复制字段",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "文本查找与字段复制 · kuaishou Esc关闭右键菜单不退出展开",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "文本查找与字段复制 · kuaishou 响应更新关闭旧菜单防止复制旧值",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "文本查找与字段复制 · kuaishou 非JSON保留原文且无字段菜单",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "文本查找与字段复制 · xiaohongshu 菜单复制值 ./data[0]/label位于窗口内",
+      "ok": true,
+      "detail": "{\"hidden\":false,\"rect\":{\"x\":1109,\"y\":577,\"right\":1259,\"bottom\":657},\"width\":1267,\"height\":665}"
+    },
+    {
+      "name": "文本查找与字段复制 · xiaohongshu 复制值 ./data[0]/label",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "文本查找与字段复制 · xiaohongshu 菜单复制路径 ./data[0]/label位于窗口内",
+      "ok": true,
+      "detail": "{\"hidden\":false,\"rect\":{\"x\":1109,\"y\":577,\"right\":1259,\"bottom\":657},\"width\":1267,\"height\":665}"
+    },
+    {
+      "name": "文本查找与字段复制 · xiaohongshu 复制路径 ./data[0]/label",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "文本查找与字段复制 · xiaohongshu 菜单复制值 ./data[0]/zero位于窗口内",
+      "ok": true,
+      "detail": "{\"hidden\":false,\"rect\":{\"x\":1109,\"y\":577,\"right\":1259,\"bottom\":657},\"width\":1267,\"height\":665}"
+    },
+    {
+      "name": "文本查找与字段复制 · xiaohongshu 复制值 ./data[0]/zero",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "文本查找与字段复制 · xiaohongshu 菜单复制路径 ./data[0]/zero位于窗口内",
+      "ok": true,
+      "detail": "{\"hidden\":false,\"rect\":{\"x\":1109,\"y\":577,\"right\":1259,\"bottom\":657},\"width\":1267,\"height\":665}"
+    },
+    {
+      "name": "文本查找与字段复制 · xiaohongshu 复制路径 ./data[0]/zero",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "文本查找与字段复制 · xiaohongshu 菜单复制值 ./data[0]/flag位于窗口内",
+      "ok": true,
+      "detail": "{\"hidden\":false,\"rect\":{\"x\":1109,\"y\":577,\"right\":1259,\"bottom\":657},\"width\":1267,\"height\":665}"
+    },
+    {
+      "name": "文本查找与字段复制 · xiaohongshu 复制值 ./data[0]/flag",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "文本查找与字段复制 · xiaohongshu 菜单复制路径 ./data[0]/flag位于窗口内",
+      "ok": true,
+      "detail": "{\"hidden\":false,\"rect\":{\"x\":1109,\"y\":577,\"right\":1259,\"bottom\":657},\"width\":1267,\"height\":665}"
+    },
+    {
+      "name": "文本查找与字段复制 · xiaohongshu 复制路径 ./data[0]/flag",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "文本查找与字段复制 · xiaohongshu 菜单复制值 ./data[0]/empty位于窗口内",
+      "ok": true,
+      "detail": "{\"hidden\":false,\"rect\":{\"x\":1109,\"y\":577,\"right\":1259,\"bottom\":657},\"width\":1267,\"height\":665}"
+    },
+    {
+      "name": "文本查找与字段复制 · xiaohongshu 复制值 ./data[0]/empty",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "文本查找与字段复制 · xiaohongshu 菜单复制路径 ./data[0]/empty位于窗口内",
+      "ok": true,
+      "detail": "{\"hidden\":false,\"rect\":{\"x\":1109,\"y\":577,\"right\":1259,\"bottom\":657},\"width\":1267,\"height\":665}"
+    },
+    {
+      "name": "文本查找与字段复制 · xiaohongshu 复制路径 ./data[0]/empty",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "文本查找与字段复制 · xiaohongshu 菜单复制值 ./data[0]/nothing位于窗口内",
+      "ok": true,
+      "detail": "{\"hidden\":false,\"rect\":{\"x\":1109,\"y\":577,\"right\":1259,\"bottom\":657},\"width\":1267,\"height\":665}"
+    },
+    {
+      "name": "文本查找与字段复制 · xiaohongshu 复制值 ./data[0]/nothing",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "文本查找与字段复制 · xiaohongshu 菜单复制路径 ./data[0]/nothing位于窗口内",
+      "ok": true,
+      "detail": "{\"hidden\":false,\"rect\":{\"x\":1109,\"y\":577,\"right\":1259,\"bottom\":657},\"width\":1267,\"height\":665}"
+    },
+    {
+      "name": "文本查找与字段复制 · xiaohongshu 复制路径 ./data[0]/nothing",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "文本查找与字段复制 · xiaohongshu 菜单复制值 ./data[0]/a~1b~0[1]位于窗口内",
+      "ok": true,
+      "detail": "{\"hidden\":false,\"rect\":{\"x\":1109,\"y\":577,\"right\":1259,\"bottom\":657},\"width\":1267,\"height\":665}"
+    },
+    {
+      "name": "文本查找与字段复制 · xiaohongshu 复制值 ./data[0]/a~1b~0[1]",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "文本查找与字段复制 · xiaohongshu 菜单复制路径 ./data[0]/a~1b~0[1]位于窗口内",
+      "ok": true,
+      "detail": "{\"hidden\":false,\"rect\":{\"x\":1109,\"y\":577,\"right\":1259,\"bottom\":657},\"width\":1267,\"height\":665}"
+    },
+    {
+      "name": "文本查找与字段复制 · xiaohongshu 复制路径 ./data[0]/a~1b~0[1]",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "文本查找与字段复制 · xiaohongshu 菜单复制值 ./data[0]位于窗口内",
+      "ok": true,
+      "detail": "{\"hidden\":false,\"rect\":{\"x\":1109,\"y\":577,\"right\":1259,\"bottom\":657},\"width\":1267,\"height\":665}"
+    },
+    {
+      "name": "文本查找与字段复制 · xiaohongshu 复制值 ./data[0]",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "文本查找与字段复制 · xiaohongshu 菜单复制路径 ./data[0]位于窗口内",
+      "ok": true,
+      "detail": "{\"hidden\":false,\"rect\":{\"x\":1109,\"y\":577,\"right\":1259,\"bottom\":657},\"width\":1267,\"height\":665}"
+    },
+    {
+      "name": "文本查找与字段复制 · xiaohongshu 复制路径 ./data[0]",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "文本查找与字段复制 · xiaohongshu 菜单复制值 ./位于窗口内",
+      "ok": true,
+      "detail": "{\"hidden\":false,\"rect\":{\"x\":1109,\"y\":577,\"right\":1259,\"bottom\":657},\"width\":1267,\"height\":665}"
+    },
+    {
+      "name": "文本查找与字段复制 · xiaohongshu 复制值 ./",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "文本查找与字段复制 · xiaohongshu 菜单复制路径 ./位于窗口内",
+      "ok": true,
+      "detail": "{\"hidden\":false,\"rect\":{\"x\":1109,\"y\":577,\"right\":1259,\"bottom\":657},\"width\":1267,\"height\":665}"
+    },
+    {
+      "name": "文本查找与字段复制 · xiaohongshu 复制路径 ./",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "文本查找与字段复制 · xiaohongshu 菜单复制值 ./data[0]/label位于窗口内",
+      "ok": true,
+      "detail": "{\"hidden\":false,\"rect\":{\"x\":1109,\"y\":577,\"right\":1259,\"bottom\":657},\"width\":1267,\"height\":665}"
+    },
+    {
+      "name": "文本查找与字段复制 · xiaohongshu 展开响应仍能复制字段",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "文本查找与字段复制 · xiaohongshu Esc关闭右键菜单不退出展开",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "文本查找与字段复制 · xiaohongshu 响应更新关闭旧菜单防止复制旧值",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "文本查找与字段复制 · xiaohongshu 非JSON保留原文且无字段菜单",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "文本查找与字段复制 · weixin 菜单复制值 ./data[0]/label位于窗口内",
+      "ok": true,
+      "detail": "{\"hidden\":false,\"rect\":{\"x\":1109,\"y\":577,\"right\":1259,\"bottom\":657},\"width\":1267,\"height\":665}"
+    },
+    {
+      "name": "文本查找与字段复制 · weixin 复制值 ./data[0]/label",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "文本查找与字段复制 · weixin 菜单复制路径 ./data[0]/label位于窗口内",
+      "ok": true,
+      "detail": "{\"hidden\":false,\"rect\":{\"x\":1109,\"y\":577,\"right\":1259,\"bottom\":657},\"width\":1267,\"height\":665}"
+    },
+    {
+      "name": "文本查找与字段复制 · weixin 复制路径 ./data[0]/label",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "文本查找与字段复制 · weixin 菜单复制值 ./data[0]/zero位于窗口内",
+      "ok": true,
+      "detail": "{\"hidden\":false,\"rect\":{\"x\":1109,\"y\":577,\"right\":1259,\"bottom\":657},\"width\":1267,\"height\":665}"
+    },
+    {
+      "name": "文本查找与字段复制 · weixin 复制值 ./data[0]/zero",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "文本查找与字段复制 · weixin 菜单复制路径 ./data[0]/zero位于窗口内",
+      "ok": true,
+      "detail": "{\"hidden\":false,\"rect\":{\"x\":1109,\"y\":577,\"right\":1259,\"bottom\":657},\"width\":1267,\"height\":665}"
+    },
+    {
+      "name": "文本查找与字段复制 · weixin 复制路径 ./data[0]/zero",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "文本查找与字段复制 · weixin 菜单复制值 ./data[0]/flag位于窗口内",
+      "ok": true,
+      "detail": "{\"hidden\":false,\"rect\":{\"x\":1109,\"y\":577,\"right\":1259,\"bottom\":657},\"width\":1267,\"height\":665}"
+    },
+    {
+      "name": "文本查找与字段复制 · weixin 复制值 ./data[0]/flag",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "文本查找与字段复制 · weixin 菜单复制路径 ./data[0]/flag位于窗口内",
+      "ok": true,
+      "detail": "{\"hidden\":false,\"rect\":{\"x\":1109,\"y\":577,\"right\":1259,\"bottom\":657},\"width\":1267,\"height\":665}"
+    },
+    {
+      "name": "文本查找与字段复制 · weixin 复制路径 ./data[0]/flag",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "文本查找与字段复制 · weixin 菜单复制值 ./data[0]/empty位于窗口内",
+      "ok": true,
+      "detail": "{\"hidden\":false,\"rect\":{\"x\":1109,\"y\":577,\"right\":1259,\"bottom\":657},\"width\":1267,\"height\":665}"
+    },
+    {
+      "name": "文本查找与字段复制 · weixin 复制值 ./data[0]/empty",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "文本查找与字段复制 · weixin 菜单复制路径 ./data[0]/empty位于窗口内",
+      "ok": true,
+      "detail": "{\"hidden\":false,\"rect\":{\"x\":1109,\"y\":577,\"right\":1259,\"bottom\":657},\"width\":1267,\"height\":665}"
+    },
+    {
+      "name": "文本查找与字段复制 · weixin 复制路径 ./data[0]/empty",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "文本查找与字段复制 · weixin 菜单复制值 ./data[0]/nothing位于窗口内",
+      "ok": true,
+      "detail": "{\"hidden\":false,\"rect\":{\"x\":1109,\"y\":577,\"right\":1259,\"bottom\":657},\"width\":1267,\"height\":665}"
+    },
+    {
+      "name": "文本查找与字段复制 · weixin 复制值 ./data[0]/nothing",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "文本查找与字段复制 · weixin 菜单复制路径 ./data[0]/nothing位于窗口内",
+      "ok": true,
+      "detail": "{\"hidden\":false,\"rect\":{\"x\":1109,\"y\":577,\"right\":1259,\"bottom\":657},\"width\":1267,\"height\":665}"
+    },
+    {
+      "name": "文本查找与字段复制 · weixin 复制路径 ./data[0]/nothing",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "文本查找与字段复制 · weixin 菜单复制值 ./data[0]/a~1b~0[1]位于窗口内",
+      "ok": true,
+      "detail": "{\"hidden\":false,\"rect\":{\"x\":1109,\"y\":577,\"right\":1259,\"bottom\":657},\"width\":1267,\"height\":665}"
+    },
+    {
+      "name": "文本查找与字段复制 · weixin 复制值 ./data[0]/a~1b~0[1]",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "文本查找与字段复制 · weixin 菜单复制路径 ./data[0]/a~1b~0[1]位于窗口内",
+      "ok": true,
+      "detail": "{\"hidden\":false,\"rect\":{\"x\":1109,\"y\":577,\"right\":1259,\"bottom\":657},\"width\":1267,\"height\":665}"
+    },
+    {
+      "name": "文本查找与字段复制 · weixin 复制路径 ./data[0]/a~1b~0[1]",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "文本查找与字段复制 · weixin 菜单复制值 ./data[0]位于窗口内",
+      "ok": true,
+      "detail": "{\"hidden\":false,\"rect\":{\"x\":1109,\"y\":577,\"right\":1259,\"bottom\":657},\"width\":1267,\"height\":665}"
+    },
+    {
+      "name": "文本查找与字段复制 · weixin 复制值 ./data[0]",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "文本查找与字段复制 · weixin 菜单复制路径 ./data[0]位于窗口内",
+      "ok": true,
+      "detail": "{\"hidden\":false,\"rect\":{\"x\":1109,\"y\":577,\"right\":1259,\"bottom\":657},\"width\":1267,\"height\":665}"
+    },
+    {
+      "name": "文本查找与字段复制 · weixin 复制路径 ./data[0]",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "文本查找与字段复制 · weixin 菜单复制值 ./位于窗口内",
+      "ok": true,
+      "detail": "{\"hidden\":false,\"rect\":{\"x\":1109,\"y\":577,\"right\":1259,\"bottom\":657},\"width\":1267,\"height\":665}"
+    },
+    {
+      "name": "文本查找与字段复制 · weixin 复制值 ./",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "文本查找与字段复制 · weixin 菜单复制路径 ./位于窗口内",
+      "ok": true,
+      "detail": "{\"hidden\":false,\"rect\":{\"x\":1109,\"y\":577,\"right\":1259,\"bottom\":657},\"width\":1267,\"height\":665}"
+    },
+    {
+      "name": "文本查找与字段复制 · weixin 复制路径 ./",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "文本查找与字段复制 · weixin 菜单复制值 ./data[0]/label位于窗口内",
+      "ok": true,
+      "detail": "{\"hidden\":false,\"rect\":{\"x\":1109,\"y\":577,\"right\":1259,\"bottom\":657},\"width\":1267,\"height\":665}"
+    },
+    {
+      "name": "文本查找与字段复制 · weixin 展开响应仍能复制字段",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "文本查找与字段复制 · weixin Esc关闭右键菜单不退出展开",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "文本查找与字段复制 · weixin 响应更新关闭旧菜单防止复制旧值",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "文本查找与字段复制 · weixin 非JSON保留原文且无字段菜单",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "文本查找与字段复制 · aikucun 菜单复制值 ./data[0]/label位于窗口内",
+      "ok": true,
+      "detail": "{\"hidden\":false,\"rect\":{\"x\":1109,\"y\":577,\"right\":1259,\"bottom\":657},\"width\":1267,\"height\":665}"
+    },
+    {
+      "name": "文本查找与字段复制 · aikucun 复制值 ./data[0]/label",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "文本查找与字段复制 · aikucun 菜单复制路径 ./data[0]/label位于窗口内",
+      "ok": true,
+      "detail": "{\"hidden\":false,\"rect\":{\"x\":1109,\"y\":577,\"right\":1259,\"bottom\":657},\"width\":1267,\"height\":665}"
+    },
+    {
+      "name": "文本查找与字段复制 · aikucun 复制路径 ./data[0]/label",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "文本查找与字段复制 · aikucun 菜单复制值 ./data[0]/zero位于窗口内",
+      "ok": true,
+      "detail": "{\"hidden\":false,\"rect\":{\"x\":1109,\"y\":577,\"right\":1259,\"bottom\":657},\"width\":1267,\"height\":665}"
+    },
+    {
+      "name": "文本查找与字段复制 · aikucun 复制值 ./data[0]/zero",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "文本查找与字段复制 · aikucun 菜单复制路径 ./data[0]/zero位于窗口内",
+      "ok": true,
+      "detail": "{\"hidden\":false,\"rect\":{\"x\":1109,\"y\":577,\"right\":1259,\"bottom\":657},\"width\":1267,\"height\":665}"
+    },
+    {
+      "name": "文本查找与字段复制 · aikucun 复制路径 ./data[0]/zero",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "文本查找与字段复制 · aikucun 菜单复制值 ./data[0]/flag位于窗口内",
+      "ok": true,
+      "detail": "{\"hidden\":false,\"rect\":{\"x\":1109,\"y\":577,\"right\":1259,\"bottom\":657},\"width\":1267,\"height\":665}"
+    },
+    {
+      "name": "文本查找与字段复制 · aikucun 复制值 ./data[0]/flag",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "文本查找与字段复制 · aikucun 菜单复制路径 ./data[0]/flag位于窗口内",
+      "ok": true,
+      "detail": "{\"hidden\":false,\"rect\":{\"x\":1109,\"y\":577,\"right\":1259,\"bottom\":657},\"width\":1267,\"height\":665}"
+    },
+    {
+      "name": "文本查找与字段复制 · aikucun 复制路径 ./data[0]/flag",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "文本查找与字段复制 · aikucun 菜单复制值 ./data[0]/empty位于窗口内",
+      "ok": true,
+      "detail": "{\"hidden\":false,\"rect\":{\"x\":1109,\"y\":577,\"right\":1259,\"bottom\":657},\"width\":1267,\"height\":665}"
+    },
+    {
+      "name": "文本查找与字段复制 · aikucun 复制值 ./data[0]/empty",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "文本查找与字段复制 · aikucun 菜单复制路径 ./data[0]/empty位于窗口内",
+      "ok": true,
+      "detail": "{\"hidden\":false,\"rect\":{\"x\":1109,\"y\":577,\"right\":1259,\"bottom\":657},\"width\":1267,\"height\":665}"
+    },
+    {
+      "name": "文本查找与字段复制 · aikucun 复制路径 ./data[0]/empty",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "文本查找与字段复制 · aikucun 菜单复制值 ./data[0]/nothing位于窗口内",
+      "ok": true,
+      "detail": "{\"hidden\":false,\"rect\":{\"x\":1109,\"y\":577,\"right\":1259,\"bottom\":657},\"width\":1267,\"height\":665}"
+    },
+    {
+      "name": "文本查找与字段复制 · aikucun 复制值 ./data[0]/nothing",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "文本查找与字段复制 · aikucun 菜单复制路径 ./data[0]/nothing位于窗口内",
+      "ok": true,
+      "detail": "{\"hidden\":false,\"rect\":{\"x\":1109,\"y\":577,\"right\":1259,\"bottom\":657},\"width\":1267,\"height\":665}"
+    },
+    {
+      "name": "文本查找与字段复制 · aikucun 复制路径 ./data[0]/nothing",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "文本查找与字段复制 · aikucun 菜单复制值 ./data[0]/a~1b~0[1]位于窗口内",
+      "ok": true,
+      "detail": "{\"hidden\":false,\"rect\":{\"x\":1109,\"y\":577,\"right\":1259,\"bottom\":657},\"width\":1267,\"height\":665}"
+    },
+    {
+      "name": "文本查找与字段复制 · aikucun 复制值 ./data[0]/a~1b~0[1]",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "文本查找与字段复制 · aikucun 菜单复制路径 ./data[0]/a~1b~0[1]位于窗口内",
+      "ok": true,
+      "detail": "{\"hidden\":false,\"rect\":{\"x\":1109,\"y\":577,\"right\":1259,\"bottom\":657},\"width\":1267,\"height\":665}"
+    },
+    {
+      "name": "文本查找与字段复制 · aikucun 复制路径 ./data[0]/a~1b~0[1]",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "文本查找与字段复制 · aikucun 菜单复制值 ./data[0]位于窗口内",
+      "ok": true,
+      "detail": "{\"hidden\":false,\"rect\":{\"x\":1109,\"y\":577,\"right\":1259,\"bottom\":657},\"width\":1267,\"height\":665}"
+    },
+    {
+      "name": "文本查找与字段复制 · aikucun 复制值 ./data[0]",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "文本查找与字段复制 · aikucun 菜单复制路径 ./data[0]位于窗口内",
+      "ok": true,
+      "detail": "{\"hidden\":false,\"rect\":{\"x\":1109,\"y\":577,\"right\":1259,\"bottom\":657},\"width\":1267,\"height\":665}"
+    },
+    {
+      "name": "文本查找与字段复制 · aikucun 复制路径 ./data[0]",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "文本查找与字段复制 · aikucun 菜单复制值 ./位于窗口内",
+      "ok": true,
+      "detail": "{\"hidden\":false,\"rect\":{\"x\":1109,\"y\":577,\"right\":1259,\"bottom\":657},\"width\":1267,\"height\":665}"
+    },
+    {
+      "name": "文本查找与字段复制 · aikucun 复制值 ./",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "文本查找与字段复制 · aikucun 菜单复制路径 ./位于窗口内",
+      "ok": true,
+      "detail": "{\"hidden\":false,\"rect\":{\"x\":1109,\"y\":577,\"right\":1259,\"bottom\":657},\"width\":1267,\"height\":665}"
+    },
+    {
+      "name": "文本查找与字段复制 · aikucun 复制路径 ./",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "文本查找与字段复制 · aikucun 菜单复制值 ./data[0]/label位于窗口内",
+      "ok": true,
+      "detail": "{\"hidden\":false,\"rect\":{\"x\":1109,\"y\":577,\"right\":1259,\"bottom\":657},\"width\":1267,\"height\":665}"
+    },
+    {
+      "name": "文本查找与字段复制 · aikucun 展开响应仍能复制字段",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "文本查找与字段复制 · aikucun Esc关闭右键菜单不退出展开",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "文本查找与字段复制 · aikucun 响应更新关闭旧菜单防止复制旧值",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "文本查找与字段复制 · aikucun 非JSON保留原文且无字段菜单",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "文本查找与字段复制 · youzan 菜单复制值 ./data[0]/label位于窗口内",
+      "ok": true,
+      "detail": "{\"hidden\":false,\"rect\":{\"x\":1109,\"y\":577,\"right\":1259,\"bottom\":657},\"width\":1267,\"height\":665}"
+    },
+    {
+      "name": "文本查找与字段复制 · youzan 复制值 ./data[0]/label",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "文本查找与字段复制 · youzan 菜单复制路径 ./data[0]/label位于窗口内",
+      "ok": true,
+      "detail": "{\"hidden\":false,\"rect\":{\"x\":1109,\"y\":577,\"right\":1259,\"bottom\":657},\"width\":1267,\"height\":665}"
+    },
+    {
+      "name": "文本查找与字段复制 · youzan 复制路径 ./data[0]/label",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "文本查找与字段复制 · youzan 菜单复制值 ./data[0]/zero位于窗口内",
+      "ok": true,
+      "detail": "{\"hidden\":false,\"rect\":{\"x\":1109,\"y\":577,\"right\":1259,\"bottom\":657},\"width\":1267,\"height\":665}"
+    },
+    {
+      "name": "文本查找与字段复制 · youzan 复制值 ./data[0]/zero",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "文本查找与字段复制 · youzan 菜单复制路径 ./data[0]/zero位于窗口内",
+      "ok": true,
+      "detail": "{\"hidden\":false,\"rect\":{\"x\":1109,\"y\":577,\"right\":1259,\"bottom\":657},\"width\":1267,\"height\":665}"
+    },
+    {
+      "name": "文本查找与字段复制 · youzan 复制路径 ./data[0]/zero",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "文本查找与字段复制 · youzan 菜单复制值 ./data[0]/flag位于窗口内",
+      "ok": true,
+      "detail": "{\"hidden\":false,\"rect\":{\"x\":1109,\"y\":577,\"right\":1259,\"bottom\":657},\"width\":1267,\"height\":665}"
+    },
+    {
+      "name": "文本查找与字段复制 · youzan 复制值 ./data[0]/flag",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "文本查找与字段复制 · youzan 菜单复制路径 ./data[0]/flag位于窗口内",
+      "ok": true,
+      "detail": "{\"hidden\":false,\"rect\":{\"x\":1109,\"y\":577,\"right\":1259,\"bottom\":657},\"width\":1267,\"height\":665}"
+    },
+    {
+      "name": "文本查找与字段复制 · youzan 复制路径 ./data[0]/flag",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "文本查找与字段复制 · youzan 菜单复制值 ./data[0]/empty位于窗口内",
+      "ok": true,
+      "detail": "{\"hidden\":false,\"rect\":{\"x\":1109,\"y\":577,\"right\":1259,\"bottom\":657},\"width\":1267,\"height\":665}"
+    },
+    {
+      "name": "文本查找与字段复制 · youzan 复制值 ./data[0]/empty",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "文本查找与字段复制 · youzan 菜单复制路径 ./data[0]/empty位于窗口内",
+      "ok": true,
+      "detail": "{\"hidden\":false,\"rect\":{\"x\":1109,\"y\":577,\"right\":1259,\"bottom\":657},\"width\":1267,\"height\":665}"
+    },
+    {
+      "name": "文本查找与字段复制 · youzan 复制路径 ./data[0]/empty",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "文本查找与字段复制 · youzan 菜单复制值 ./data[0]/nothing位于窗口内",
+      "ok": true,
+      "detail": "{\"hidden\":false,\"rect\":{\"x\":1109,\"y\":577,\"right\":1259,\"bottom\":657},\"width\":1267,\"height\":665}"
+    },
+    {
+      "name": "文本查找与字段复制 · youzan 复制值 ./data[0]/nothing",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "文本查找与字段复制 · youzan 菜单复制路径 ./data[0]/nothing位于窗口内",
+      "ok": true,
+      "detail": "{\"hidden\":false,\"rect\":{\"x\":1109,\"y\":577,\"right\":1259,\"bottom\":657},\"width\":1267,\"height\":665}"
+    },
+    {
+      "name": "文本查找与字段复制 · youzan 复制路径 ./data[0]/nothing",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "文本查找与字段复制 · youzan 菜单复制值 ./data[0]/a~1b~0[1]位于窗口内",
+      "ok": true,
+      "detail": "{\"hidden\":false,\"rect\":{\"x\":1109,\"y\":577,\"right\":1259,\"bottom\":657},\"width\":1267,\"height\":665}"
+    },
+    {
+      "name": "文本查找与字段复制 · youzan 复制值 ./data[0]/a~1b~0[1]",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "文本查找与字段复制 · youzan 菜单复制路径 ./data[0]/a~1b~0[1]位于窗口内",
+      "ok": true,
+      "detail": "{\"hidden\":false,\"rect\":{\"x\":1109,\"y\":577,\"right\":1259,\"bottom\":657},\"width\":1267,\"height\":665}"
+    },
+    {
+      "name": "文本查找与字段复制 · youzan 复制路径 ./data[0]/a~1b~0[1]",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "文本查找与字段复制 · youzan 菜单复制值 ./data[0]位于窗口内",
+      "ok": true,
+      "detail": "{\"hidden\":false,\"rect\":{\"x\":1109,\"y\":577,\"right\":1259,\"bottom\":657},\"width\":1267,\"height\":665}"
+    },
+    {
+      "name": "文本查找与字段复制 · youzan 复制值 ./data[0]",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "文本查找与字段复制 · youzan 菜单复制路径 ./data[0]位于窗口内",
+      "ok": true,
+      "detail": "{\"hidden\":false,\"rect\":{\"x\":1109,\"y\":577,\"right\":1259,\"bottom\":657},\"width\":1267,\"height\":665}"
+    },
+    {
+      "name": "文本查找与字段复制 · youzan 复制路径 ./data[0]",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "文本查找与字段复制 · youzan 菜单复制值 ./位于窗口内",
+      "ok": true,
+      "detail": "{\"hidden\":false,\"rect\":{\"x\":1109,\"y\":577,\"right\":1259,\"bottom\":657},\"width\":1267,\"height\":665}"
+    },
+    {
+      "name": "文本查找与字段复制 · youzan 复制值 ./",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "文本查找与字段复制 · youzan 菜单复制路径 ./位于窗口内",
+      "ok": true,
+      "detail": "{\"hidden\":false,\"rect\":{\"x\":1109,\"y\":577,\"right\":1259,\"bottom\":657},\"width\":1267,\"height\":665}"
+    },
+    {
+      "name": "文本查找与字段复制 · youzan 复制路径 ./",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "文本查找与字段复制 · youzan 菜单复制值 ./data[0]/label位于窗口内",
+      "ok": true,
+      "detail": "{\"hidden\":false,\"rect\":{\"x\":1109,\"y\":577,\"right\":1259,\"bottom\":657},\"width\":1267,\"height\":665}"
+    },
+    {
+      "name": "文本查找与字段复制 · youzan 展开响应仍能复制字段",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "文本查找与字段复制 · youzan Esc关闭右键菜单不退出展开",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "文本查找与字段复制 · youzan 响应更新关闭旧菜单防止复制旧值",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "文本查找与字段复制 · youzan 非JSON保留原文且无字段菜单",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "文本查找与字段复制 · json 菜单复制路径 ./data[0]/a~1b~0[1]位于窗口内",
+      "ok": true,
+      "detail": "{\"hidden\":false,\"rect\":{\"x\":1109,\"y\":577,\"right\":1259,\"bottom\":657},\"width\":1267,\"height\":665}"
+    },
+    {
+      "name": "文本查找与字段复制 · JSON格式化原有右键复制保持一致",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "运行时错误为零",
+      "ok": true,
+      "detail": ""
+    }
+  ],
+  "version": "1.0.3",
+  "captures": [
+    "C:\\Users\\YYYYX\\AppData\\Local\\Temp\\toolbox-text-interactions-20261228-213102\\integrated-2\\text-find-json-tool.png",
+    "C:\\Users\\YYYYX\\AppData\\Local\\Temp\\toolbox-text-interactions-20261228-213102\\integrated-2\\text-find-xml-tool.png",
+    "C:\\Users\\YYYYX\\AppData\\Local\\Temp\\toolbox-text-interactions-20261228-213102\\integrated-2\\text-find-diff-tool.png",
+    "C:\\Users\\YYYYX\\AppData\\Local\\Temp\\toolbox-text-interactions-20261228-213102\\integrated-2\\response-field-menu-sp.png",
+    "C:\\Users\\YYYYX\\AppData\\Local\\Temp\\toolbox-text-interactions-20261228-213102\\integrated-2\\text-interactions-dark.png"
+  ],
+  "finishedAt": "2026-12-28T13:50:04.663Z",
+  "total": 516,
+  "passed": 516,
+  "failed": 0
+}

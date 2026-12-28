@@ -1,0 +1,205 @@
+{
+  "results": [
+    {
+      "name": "更新工具 · 更新工具一级目录已注册且两个实现不折叠",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "更新工具 · JAR默认空状态禁止执行且支持两侧撤销按钮",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "更新工具 · 导入class显示完整路径与类名并自动收集内部类",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "更新工具 · 目标JAR显示完整更新前路径和位置按钮",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "更新工具 · 按完整类名生成覆盖计划并允许执行",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "更新工具 · 跨工具切换保留导入和计划缓存",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "更新工具 · 双栏对比包含旧新反编译代码并只读",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "更新工具 · 对比支持同步滚动且可以查看长代码",
+      "ok": true,
+      "detail": "[700,700]"
+    },
+    {
+      "name": "更新工具 · 关闭同步后左右可独立滚动",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "更新工具 · 默认生成新包且原包未改动",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "更新工具 · 更新结果显示前后路径且不能重复执行计划",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "更新工具 · 源文件、原包、输出包都能一键打开所在目录",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "更新工具 · 更新后仍能回看旧新class内容",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "更新工具 · 二次导入使原计划失效",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "更新工具 · 撤销二次导入恢复原class",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "更新工具 · 清空左侧可重新导入",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "更新工具 · 清空后可撤销并恢复文件",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "更新工具 · 右侧清空使计划失效",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "更新工具 · 右侧撤销恢复原目标",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "更新工具 · 重新选择相同文件也使旧计划失效",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "更新工具 · 覆盖模式生成备份并实际替换class",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "更新工具 · 原包覆盖后仍读取更新前快照",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "更新工具 · light长路径及窄窗口不撑宽页面",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "更新工具 · dark长路径及窄窗口不撑宽页面",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "更新工具 · WAR界面独立缓存且默认class模式",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "更新工具 · WAR的class多位置冲突禁止执行",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "更新工具 · WAR class模式可更新WEB-INF/classes",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "更新工具 · 切换整JAR模式清空不兼容源文件及旧计划",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "更新工具 · 整JAR按去版本名称匹配目标落点",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "更新工具 · WAR整JAR替换内容正确",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "更新工具 · WAR未匹配JAR主动弹出覆盖或增加选项",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "更新工具 · 未匹配JAR确认增加后写入新条目",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "更新工具 · 未匹配JAR可明确覆盖用户选择的已有JAR",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "更新工具 · 无效class/JAR导入报错且保留原选择",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "更新工具 · JAR与WAR源目标互不串用",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "更新工具 · 失效会话不能打开任意文件路径",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "更新工具 · 专项没有残留对话框",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "运行时错误为零",
+      "ok": true,
+      "detail": ""
+    }
+  ],
+  "version": "1.0.3",
+  "captures": [
+    "C:\\Users\\YYYYX\\AppData\\Local\\Temp\\toolbox-archive-update-20261228-231501\\verified-1\\update-class-diff-light.png",
+    "C:\\Users\\YYYYX\\AppData\\Local\\Temp\\toolbox-archive-update-20261228-231501\\verified-1\\update-jar-light-narrow.png",
+    "C:\\Users\\YYYYX\\AppData\\Local\\Temp\\toolbox-archive-update-20261228-231501\\verified-1\\update-jar-dark-narrow.png",
+    "C:\\Users\\YYYYX\\AppData\\Local\\Temp\\toolbox-archive-update-20261228-231501\\verified-1\\update-war-result.png"
+  ],
+  "finishedAt": "2026-12-28T15:24:23.188Z",
+  "total": 38,
+  "passed": 38,
+  "failed": 0
+}

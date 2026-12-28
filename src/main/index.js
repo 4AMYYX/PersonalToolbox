@@ -9,10 +9,13 @@ import { buildApplicationMenu } from './menu.js';
 import { applySecurityPolicy } from './security.js';
 import { runSmoke } from './smoke.js';
 import { log, logError } from './logger.js';
+import { stopUpdateCore } from './archive-update/service.js';
 
 const isSmoke = process.argv.includes('--smoke');
 
 app.setName('PersonalToolbox');
+app.on('before-quit', () => { void stopUpdateCore(); });
+app.on('will-quit', () => { void stopUpdateCore(); });
 if (isSmoke) {
   // Never run UI tests against the user's real settings, credentials or cache.
   const isolatedData = fs.mkdtempSync(path.join(os.tmpdir(), 'personal-toolbox-smoke-'));

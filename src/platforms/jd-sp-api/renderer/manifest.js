@@ -15,6 +15,7 @@ import {
 } from './parameter-config.js';
 import { validateJdRequestPayload } from './request-validation.js';
 import { effectiveBody } from './signing.js';
+import { JD_MALL_LOGO } from '../../common/renderer/brand-assets.js';
 
 const authorizationFields = Object.freeze([
   { id: 'appKey', key: 'X-JOS-App-Key', label: 'App-Key' },
@@ -43,6 +44,8 @@ export const jdSpApiPlatform = Object.freeze({
   id: JD_SP_API_ID,
   name: '京东 SP-API 平台',
   brandMark: 'JD',
+  logoUrl: JD_MALL_LOGO.url,
+  logoSource: JD_MALL_LOGO.source,
   validateRequestPayload: validateJdRequestPayload,
   effectiveBody,
   addressConfig: Object.freeze({
