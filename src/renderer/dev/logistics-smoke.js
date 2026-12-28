@@ -37,8 +37,11 @@ export async function runLogisticsSmoke({ router, store: spStore, record }) {
     check('打印模板LOP-DN', input('lopDn').value === 'jdcloudprint');
     await wait(() => /^\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2}$/.test(input('timestamp').value));
     check('标准时间戳自动生成且只读', input('timestamp').readOnly && row('timestamp').querySelector('.jos-param__auto').checked);
-    const beijing = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Asia/Shanghai', dateStyle: 'short', timeStyle: 'medium', hourCycle: 'h23' }).format(new Date());
-    check('时间戳采用北京时间', input('timestamp').value.slice(0, 16) === beijing.slice(0, 16), input('timestamp').value);
+    const displayedTime = input('timestamp').value;
+    const timestampMs = Date.parse(`${displayedTime.replace(' ', 'T')}+08:00`);
+    // The UI refreshes once a second. Compare instants so crossing a minute
+    // between rendering and this assertion does not report a false failure.
+    check('时间戳采用北京时间', Number.isFinite(timestampMs) && Math.abs(Date.now() - timestampMs) <= 2000, displayedTime);
     row('timestamp').querySelector('.jos-param__auto').click();
     value(input('timestamp'), '2026-12-28 02:00:00'); await sleep(1100);
     check('手动标准时间戳不会被自动刷新覆盖', input('timestamp').value === '2026-12-28 02:00:00' && !input('timestamp').readOnly);
