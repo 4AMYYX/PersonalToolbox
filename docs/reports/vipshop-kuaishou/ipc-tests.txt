@@ -1,0 +1,44 @@
+(node:6160) ExperimentalWarning: Module mocking is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ IPC 仅持久化加密历史、可解密回读，并在加密不可用时 fail closed (60.5094ms)
+✔ 授权历史要求三项凭证且会 trim 空白 (0.3143ms)
+✔ 按配置列出的授权字段整体去重，并保留已存在的记录 (0.1661ms)
+✔ 配置授权字段中的任一值变化时，保存为新的授权组合 (0.144ms)
+✔ 相同 App-Key 的不同 Access-Token 可以分别保存 (0.1427ms)
+✔ 达到 100 条时拒绝新记录且不丢弃任何旧记录 (0.4969ms)
+(node:20060) ExperimentalWarning: Module mocking is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ 抖音平台独立加密授权字段、历史、去重与删除 (28.1645ms)
+✔ 拼多多平台独立加密授权字段、历史、去重与删除 (16.4575ms)
+✔ 菜鸟平台独立加密授权字段、历史、去重与删除 (14.6547ms)
+✔ 美团平台独立加密授权字段、历史、去重与删除 (15.6428ms)
+✔ 唯品会平台独立加密授权字段、历史、去重与删除 (14.4179ms)
+✔ 快手平台独立加密授权字段、历史、去重与删除 (12.3405ms)
+✔ 小红书平台独立加密授权字段、历史、去重与删除 (11.8438ms)
+✔ 微信平台独立加密授权字段、历史、去重与删除 (10.793ms)
+✔ 爱库存平台独立加密授权字段、历史、去重与删除 (11.0083ms)
+✔ 有赞平台独立加密授权字段、历史、去重与删除 (10.3411ms)
+✔ 所有新平台重建存储后可读，彼此隔离，全局清除覆盖全部文件 (20.2663ms)
+(node:22228) ExperimentalWarning: Module mocking is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ 物流云IPC平台白名单和操作白名单拒绝任意路径或操作 (2.6019ms)
+✔ 物流云授权和历史不进入SP数据，data:info统计新平台文件 (28.4879ms)
+[2026-12-28T02:35:52.999Z] [INFO] 本机数据已清除
+✔ 加密不可用时不保存新授权，显式全局清除同时清除新平台 (16.5248ms)
+(node:22976) ExperimentalWarning: Module mocking is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ 主进程历史 IPC：加密保存、查询回读、旧记录兼容、清空和失败回滚 (39.792ms)
+[2026-12-28T02:35:53.157Z] [INFO] 本机数据已清除
+✔ 最近20条上限清理过期快照，清空全部数据清除对应文件 (144.9156ms)
+[2026-12-28T02:35:53.178Z] [ERROR] 保存配置失败 Error: EPERM: operation not permitted, rename 'C:\Users\YYYYX\AppData\Local\Temp\toolbox-history-ipc-LQ2dBb\settings.json.22976.tmp' -> 'C:\Users\YYYYX\AppData\Local\Temp\toolbox-history-ipc-LQ2dBb\settings.json'
+    at async Object.rename (node:internal/fs/promises:786:10)
+    at async file:///C:/Users/YYYYX/Desktop/test/PersonalToolbox/src/main/ipc/store.js:171:5
+✔ 索引写入失败回滚新快照，重新加载主进程模块后仍能读取已保存快照 (27.684ms)
+ℹ tests 23
+ℹ suites 0
+ℹ pass 23
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 377.9975

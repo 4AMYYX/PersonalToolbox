@@ -1542,5 +1542,483 @@
     },
     "expectedSign": "",
     "expectedSignString": ""
+  },
+  {
+    "platformId": "vipshop",
+    "apiId": "getPrintTemplate",
+    "payload": {
+      "platformId": "vipshop",
+      "apiId": "getPrintTemplate",
+      "method": "POST",
+      "urlBase": "https://vop.vipapis.com/",
+      "headerRows": [],
+      "queryRows": [
+        {
+          "fieldId": "appKey",
+          "key": "appKey",
+          "value": "test-app",
+          "enabled": true,
+          "kind": "appKey",
+          "required": true
+        },
+        {
+          "fieldId": "token",
+          "key": "accessToken",
+          "value": "test-token 中文 &+=",
+          "enabled": true,
+          "kind": "token",
+          "required": true
+        },
+        {
+          "fieldId": "protocolMethod",
+          "key": "method",
+          "value": "getPrintTemplate",
+          "enabled": true,
+          "kind": "protocolMethod",
+          "editable": false
+        },
+        {
+          "fieldId": "version",
+          "key": "version",
+          "value": "1.0.0",
+          "enabled": true,
+          "kind": "version",
+          "defaultValue": "1.0.0",
+          "editable": false
+        },
+        {
+          "fieldId": "format",
+          "key": "format",
+          "value": "json",
+          "enabled": true,
+          "kind": "format",
+          "defaultValue": "json",
+          "editable": false
+        },
+        {
+          "fieldId": "language",
+          "key": "language",
+          "value": "zh",
+          "enabled": true,
+          "kind": "language",
+          "defaultValue": "zh"
+        },
+        {
+          "fieldId": "service",
+          "key": "service",
+          "value": "com.vip.lbs.api.service.printtemplate.LbsPrintLabelTmpService",
+          "enabled": true,
+          "kind": "service",
+          "editable": false
+        },
+        {
+          "fieldId": "timestamp",
+          "key": "timestamp",
+          "value": "1806364800",
+          "enabled": true,
+          "kind": "timestamp",
+          "controlType": "timestamp10",
+          "autoByDefault": true
+        },
+        {
+          "fieldId": "sign",
+          "key": "sign",
+          "value": "",
+          "enabled": true,
+          "kind": "sign",
+          "editable": false
+        },
+        {
+          "fieldId": "secret",
+          "key": "secret",
+          "value": "test-secret",
+          "enabled": false,
+          "kind": "secret",
+          "ignoreByDefault": true,
+          "required": true
+        }
+      ],
+      "body": "{\"request\":{\"header\":{\"calledDomain\":\"calledDomain\",\"requestTime\":1},\"ownerId\":\"ownerId\"}}",
+      "contentType": "application/json"
+    },
+    "expectedSign": "AA7CD4AAB984BF5C251F87BDDD34CC04",
+    "expectedSignString": "accessTokentest-token 中文 &+=appKeytest-appformatjsonlanguagezhmethodgetPrintTemplateservicecom.vip.lbs.api.service.printtemplate.LbsPrintLabelTmpServicetimestamp1806364800version1.0.0{\"request\":{\"header\":{\"calledDomain\":\"calledDomain\",\"requestTime\":1},\"ownerId\":\"ownerId\"}}"
+  },
+  {
+    "platformId": "vipshop",
+    "apiId": "queryStoreSendInfo",
+    "payload": {
+      "platformId": "vipshop",
+      "apiId": "queryStoreSendInfo",
+      "method": "POST",
+      "urlBase": "https://vop.vipapis.com/",
+      "headerRows": [],
+      "queryRows": [
+        {
+          "fieldId": "appKey",
+          "key": "appKey",
+          "value": "test-app",
+          "enabled": true,
+          "kind": "appKey",
+          "required": true
+        },
+        {
+          "fieldId": "token",
+          "key": "accessToken",
+          "value": "test-token 中文 &+=",
+          "enabled": true,
+          "kind": "token",
+          "required": true
+        },
+        {
+          "fieldId": "protocolMethod",
+          "key": "method",
+          "value": "query_store_send_info",
+          "enabled": true,
+          "kind": "protocolMethod",
+          "editable": false
+        },
+        {
+          "fieldId": "version",
+          "key": "version",
+          "value": "1.0.0",
+          "enabled": true,
+          "kind": "version",
+          "defaultValue": "1.0.0",
+          "editable": false
+        },
+        {
+          "fieldId": "format",
+          "key": "format",
+          "value": "json",
+          "enabled": true,
+          "kind": "format",
+          "defaultValue": "json",
+          "editable": false
+        },
+        {
+          "fieldId": "language",
+          "key": "language",
+          "value": "zh",
+          "enabled": true,
+          "kind": "language",
+          "defaultValue": "zh"
+        },
+        {
+          "fieldId": "service",
+          "key": "service",
+          "value": "com.vip.tms.vop.service.TmsWaybillVopService",
+          "enabled": true,
+          "kind": "service",
+          "editable": false
+        },
+        {
+          "fieldId": "timestamp",
+          "key": "timestamp",
+          "value": "1806364800",
+          "enabled": true,
+          "kind": "timestamp",
+          "controlType": "timestamp10",
+          "autoByDefault": true
+        },
+        {
+          "fieldId": "sign",
+          "key": "sign",
+          "value": "",
+          "enabled": true,
+          "kind": "sign",
+          "editable": false
+        },
+        {
+          "fieldId": "secret",
+          "key": "secret",
+          "value": "test-secret",
+          "enabled": false,
+          "kind": "secret",
+          "ignoreByDefault": true,
+          "required": true
+        }
+      ],
+      "body": "{\"store_send_info_query_request\":{\"tms_request_header\":{\"caller\":\"caller\",\"request_time\":1},\"store_id\":\"store_id\"}}",
+      "contentType": "application/json"
+    },
+    "expectedSign": "9CF0AFE1DED888340B410DFF8501D632",
+    "expectedSignString": "accessTokentest-token 中文 &+=appKeytest-appformatjsonlanguagezhmethodquery_store_send_infoservicecom.vip.tms.vop.service.TmsWaybillVopServicetimestamp1806364800version1.0.0{\"store_send_info_query_request\":{\"tms_request_header\":{\"caller\":\"caller\",\"request_time\":1},\"store_id\":\"store_id\"}}"
+  },
+  {
+    "platformId": "kuaishou",
+    "apiId": "customTemplateList",
+    "payload": {
+      "platformId": "kuaishou",
+      "apiId": "customTemplateList",
+      "method": "GET",
+      "urlBase": "https://open.kwaixiaodian.com/open/express/custom/tempate/list/query",
+      "headerRows": [],
+      "queryRows": [
+        {
+          "fieldId": "appKey",
+          "key": "appkey",
+          "value": "test-app",
+          "enabled": true,
+          "kind": "appKey",
+          "required": true
+        },
+        {
+          "fieldId": "token",
+          "key": "access_token",
+          "value": "test-token 中文 &+=",
+          "enabled": true,
+          "kind": "token",
+          "required": true
+        },
+        {
+          "fieldId": "protocolMethod",
+          "key": "method",
+          "value": "open.express.custom.tempate.list.query",
+          "enabled": true,
+          "kind": "protocolMethod",
+          "editable": false
+        },
+        {
+          "fieldId": "version",
+          "key": "version",
+          "value": "1",
+          "enabled": true,
+          "kind": "version",
+          "defaultValue": "1",
+          "editable": false
+        },
+        {
+          "fieldId": "signMethod",
+          "key": "signMethod",
+          "value": "MD5",
+          "enabled": true,
+          "kind": "signMethod",
+          "defaultValue": "MD5",
+          "editable": false
+        },
+        {
+          "fieldId": "timestamp",
+          "key": "timestamp",
+          "value": "1806364800",
+          "enabled": true,
+          "kind": "timestamp",
+          "controlType": "timestamp10",
+          "autoByDefault": true
+        },
+        {
+          "fieldId": "param",
+          "key": "param",
+          "value": "{\"standardTemplateCode\":\"\",\"type\":1}",
+          "enabled": true,
+          "kind": "param"
+        },
+        {
+          "fieldId": "sign",
+          "key": "sign",
+          "value": "",
+          "enabled": true,
+          "kind": "sign",
+          "editable": false
+        },
+        {
+          "fieldId": "secret",
+          "key": "secret",
+          "value": "test-secret",
+          "enabled": false,
+          "kind": "secret",
+          "ignoreByDefault": true,
+          "required": true
+        }
+      ],
+      "body": "",
+      "contentType": "application/x-www-form-urlencoded"
+    },
+    "expectedSign": "829f4e51e56d17acb30ae5d109619f1f",
+    "expectedSignString": "access_token=test-token 中文 &+=&appkey=test-app&method=open.express.custom.tempate.list.query&param={\"standardTemplateCode\":\"\",\"type\":1}&signMethod=MD5&timestamp=1806364800&version=1&signSecret=test-secret"
+  },
+  {
+    "platformId": "kuaishou",
+    "apiId": "standardTemplateList",
+    "payload": {
+      "platformId": "kuaishou",
+      "apiId": "standardTemplateList",
+      "method": "GET",
+      "urlBase": "https://open.kwaixiaodian.com/open/express/standard/template/list/get",
+      "headerRows": [],
+      "queryRows": [
+        {
+          "fieldId": "appKey",
+          "key": "appkey",
+          "value": "test-app",
+          "enabled": true,
+          "kind": "appKey",
+          "required": true
+        },
+        {
+          "fieldId": "token",
+          "key": "access_token",
+          "value": "test-token 中文 &+=",
+          "enabled": true,
+          "kind": "token",
+          "required": true
+        },
+        {
+          "fieldId": "protocolMethod",
+          "key": "method",
+          "value": "open.express.standard.template.list.get",
+          "enabled": true,
+          "kind": "protocolMethod",
+          "editable": false
+        },
+        {
+          "fieldId": "version",
+          "key": "version",
+          "value": "1",
+          "enabled": true,
+          "kind": "version",
+          "defaultValue": "1",
+          "editable": false
+        },
+        {
+          "fieldId": "signMethod",
+          "key": "signMethod",
+          "value": "MD5",
+          "enabled": true,
+          "kind": "signMethod",
+          "defaultValue": "MD5",
+          "editable": false
+        },
+        {
+          "fieldId": "timestamp",
+          "key": "timestamp",
+          "value": "1806364800",
+          "enabled": true,
+          "kind": "timestamp",
+          "controlType": "timestamp10",
+          "autoByDefault": true
+        },
+        {
+          "fieldId": "param",
+          "key": "param",
+          "value": "{\"expressCompanyCode\":\"\"}",
+          "enabled": true,
+          "kind": "param"
+        },
+        {
+          "fieldId": "sign",
+          "key": "sign",
+          "value": "",
+          "enabled": true,
+          "kind": "sign",
+          "editable": false
+        },
+        {
+          "fieldId": "secret",
+          "key": "secret",
+          "value": "test-secret",
+          "enabled": false,
+          "kind": "secret",
+          "ignoreByDefault": true,
+          "required": true
+        }
+      ],
+      "body": "",
+      "contentType": "application/x-www-form-urlencoded"
+    },
+    "expectedSign": "29ec141d54abcce332338b36ca8c8b85",
+    "expectedSignString": "access_token=test-token 中文 &+=&appkey=test-app&method=open.express.standard.template.list.get&param={\"expressCompanyCode\":\"\"}&signMethod=MD5&timestamp=1806364800&version=1&signSecret=test-secret"
+  },
+  {
+    "platformId": "kuaishou",
+    "apiId": "subscribeQuery",
+    "payload": {
+      "platformId": "kuaishou",
+      "apiId": "subscribeQuery",
+      "method": "GET",
+      "urlBase": "https://open.kwaixiaodian.com/open/express/subscribe/query",
+      "headerRows": [],
+      "queryRows": [
+        {
+          "fieldId": "appKey",
+          "key": "appkey",
+          "value": "test-app",
+          "enabled": true,
+          "kind": "appKey",
+          "required": true
+        },
+        {
+          "fieldId": "token",
+          "key": "access_token",
+          "value": "test-token 中文 &+=",
+          "enabled": true,
+          "kind": "token",
+          "required": true
+        },
+        {
+          "fieldId": "protocolMethod",
+          "key": "method",
+          "value": "open.express.subscribe.query",
+          "enabled": true,
+          "kind": "protocolMethod",
+          "editable": false
+        },
+        {
+          "fieldId": "version",
+          "key": "version",
+          "value": "1",
+          "enabled": true,
+          "kind": "version",
+          "defaultValue": "1",
+          "editable": false
+        },
+        {
+          "fieldId": "signMethod",
+          "key": "signMethod",
+          "value": "MD5",
+          "enabled": true,
+          "kind": "signMethod",
+          "defaultValue": "MD5",
+          "editable": false
+        },
+        {
+          "fieldId": "timestamp",
+          "key": "timestamp",
+          "value": "1806364800",
+          "enabled": true,
+          "kind": "timestamp",
+          "controlType": "timestamp10",
+          "autoByDefault": true
+        },
+        {
+          "fieldId": "param",
+          "key": "param",
+          "value": "",
+          "enabled": true,
+          "kind": "param"
+        },
+        {
+          "fieldId": "sign",
+          "key": "sign",
+          "value": "",
+          "enabled": true,
+          "kind": "sign",
+          "editable": false
+        },
+        {
+          "fieldId": "secret",
+          "key": "secret",
+          "value": "test-secret",
+          "enabled": false,
+          "kind": "secret",
+          "ignoreByDefault": true,
+          "required": true
+        }
+      ],
+      "body": "",
+      "contentType": "application/x-www-form-urlencoded"
+    },
+    "expectedSign": "faf98a186301508a455ecdc0bee0a28f",
+    "expectedSignString": "access_token=test-token 中文 &+=&appkey=test-app&method=open.express.subscribe.query&param=&signMethod=MD5&timestamp=1806364800&version=1&signSecret=test-secret"
   }
 ]

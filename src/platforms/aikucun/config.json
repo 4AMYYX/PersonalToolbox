@@ -2,6 +2,8 @@
   "id": "aikucun",
   "name": "爱库存平台",
   "brandMark": "AKC",
+  "logo": "logo.png",
+  "logoSource": "https://www.aikucun.com/images/favicon.png",
   "auth": [
     {
       "fieldId": "appKey",

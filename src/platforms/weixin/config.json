@@ -2,6 +2,8 @@
   "id": "weixin",
   "name": "微信平台",
   "brandMark": "WX",
+  "logo": "logo.png",
+  "logoSource": "https://res.wx.qq.com/a/wx_fed/assets/res/OTE0YTAw.png",
   "auth": [
     {
       "fieldId": "token",

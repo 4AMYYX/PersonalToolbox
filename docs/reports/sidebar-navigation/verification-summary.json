@@ -1,0 +1,54 @@
+{
+  "version": "1.0.3",
+  "defaultSidebarCollapsed": true,
+  "defaultDomesticDirectoryCollapsed": true,
+  "collapsedWidth": 72,
+  "platformEntries": 12,
+  "directoryShortcut": null,
+  "existingShortcutsChanged": false,
+  "unitTests": {
+    "failed": 0,
+    "passed": 347
+  },
+  "sidebarUi": {
+    "failed": 0,
+    "passed": 22
+  },
+  "completeUi": [
+    {
+      "round": 1,
+      "passed": 797,
+      "failed": 0,
+      "total": 797,
+      "finishedAt": "2026-12-28T03:40:42.985Z"
+    },
+    {
+      "round": 2,
+      "passed": 797,
+      "failed": 0,
+      "total": 797,
+      "finishedAt": "2026-12-28T03:42:55.938Z"
+    },
+    {
+      "round": 3,
+      "passed": 797,
+      "failed": 0,
+      "total": 797,
+      "finishedAt": "2026-12-28T03:45:03.387Z"
+    }
+  ],
+  "syntax": {
+    "files": 187,
+    "failures": 0
+  },
+  "sourceCheck": {
+    "files": 226,
+    "changedPaths": []
+  },
+  "protectedSource": {
+    "protectedFiles": 109,
+    "changedProtectedFiles": []
+  },
+  "businessRequests": "isolated mock/local only",
+  "commitOrPush": false
+}

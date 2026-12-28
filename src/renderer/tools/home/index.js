@@ -83,26 +83,10 @@ export default {
           h('span', { class: 'badge badge--brand', text: `v${store.version}` }),
           h('span', { text: '本地优先 · 数据不出机' })
         ),
-        h('h1', { text: '个人工具箱' }),
+        h('h1', { text: '接口测试工具箱' }),
         h('p', {
           text: '把常用的小工具收进一个窗口。接口调试、文本处理都在本地完成，凭据与草稿只保存在这台电脑上。'
         }),
-        h(
-          'div',
-          { class: 'hero__actions' },
-          h(
-            'a',
-            { class: 'btn btn--primary btn--lg', href: '#/jos-tester' },
-            icon('zap', 16),
-            h('span', { text: '打开京东 SP-API 平台' })
-          ),
-          h(
-            'button',
-            { class: 'btn btn--lg', type: 'button', onclick: () => ctx.router.go('json-tool') },
-            icon('braces', 16),
-            h('span', { text: 'JSON格式化' })
-          )
-        ),
         h(
           'div',
           { class: 'hero__meta' },

@@ -1,0 +1,1962 @@
+[
+  {
+    "platformId": "vipshop",
+    "method": "GET",
+    "payload": {
+      "platformId": "vipshop",
+      "apiId": "getPrintTemplate",
+      "method": "GET",
+      "urlBase": "https://vop.vipapis.com/",
+      "headerRows": [],
+      "queryRows": [
+        {
+          "fieldId": "appKey",
+          "key": "appKey",
+          "value": "test-app",
+          "enabled": true,
+          "kind": "appKey",
+          "required": true
+        },
+        {
+          "fieldId": "token",
+          "key": "accessToken",
+          "value": "test-token 中文 &+=",
+          "enabled": true,
+          "kind": "token",
+          "required": true
+        },
+        {
+          "fieldId": "protocolMethod",
+          "key": "method",
+          "value": "getPrintTemplate",
+          "enabled": true,
+          "kind": "protocolMethod",
+          "editable": false
+        },
+        {
+          "fieldId": "version",
+          "key": "version",
+          "value": "1.0.0",
+          "enabled": true,
+          "kind": "version",
+          "defaultValue": "1.0.0",
+          "editable": false
+        },
+        {
+          "fieldId": "format",
+          "key": "format",
+          "value": "json",
+          "enabled": true,
+          "kind": "format",
+          "defaultValue": "json",
+          "editable": false
+        },
+        {
+          "fieldId": "language",
+          "key": "language",
+          "value": "zh",
+          "enabled": true,
+          "kind": "language",
+          "defaultValue": "zh"
+        },
+        {
+          "fieldId": "service",
+          "key": "service",
+          "value": "com.vip.lbs.api.service.printtemplate.LbsPrintLabelTmpService",
+          "enabled": true,
+          "kind": "service",
+          "editable": false
+        },
+        {
+          "fieldId": "timestamp",
+          "key": "timestamp",
+          "value": "1806364800",
+          "enabled": true,
+          "kind": "timestamp",
+          "controlType": "timestamp10",
+          "autoByDefault": true
+        },
+        {
+          "fieldId": "sign",
+          "key": "sign",
+          "value": "",
+          "enabled": true,
+          "kind": "sign",
+          "editable": false
+        },
+        {
+          "fieldId": "secret",
+          "key": "secret",
+          "value": "test-secret",
+          "enabled": false,
+          "kind": "secret",
+          "ignoreByDefault": true,
+          "required": true
+        },
+        {
+          "key": "zExtra",
+          "value": "中文 &+=/%",
+          "enabled": true
+        },
+        {
+          "key": "aEmpty",
+          "value": "",
+          "enabled": true
+        },
+        {
+          "key": "ignored",
+          "value": "not-sent",
+          "enabled": false
+        },
+        {
+          "key": "templateUrl",
+          "value": "old-proxy",
+          "enabled": true
+        },
+        {
+          "key": "targetPlatform",
+          "value": "old-proxy",
+          "enabled": true
+        }
+      ],
+      "body": " {\n  \"request\": {\"ownerId\": \"商家 &+=\", \"n\": 1}\n}\n",
+      "contentType": "application/json"
+    },
+    "expectedBody": "",
+    "expectedSignString": "aEmptyaccessTokentest-token 中文 &+=appKeytest-appformatjsonlanguagezhmethodgetPrintTemplateservicecom.vip.lbs.api.service.printtemplate.LbsPrintLabelTmpServicetimestamp1806364800version1.0.0zExtra中文 &+=/%",
+    "expectedSign": "F1FDB2A9883CA02B3FE1C22E52DB9128"
+  },
+  {
+    "platformId": "vipshop",
+    "method": "HEAD",
+    "payload": {
+      "platformId": "vipshop",
+      "apiId": "getPrintTemplate",
+      "method": "HEAD",
+      "urlBase": "https://vop.vipapis.com/",
+      "headerRows": [],
+      "queryRows": [
+        {
+          "fieldId": "appKey",
+          "key": "appKey",
+          "value": "test-app",
+          "enabled": true,
+          "kind": "appKey",
+          "required": true
+        },
+        {
+          "fieldId": "token",
+          "key": "accessToken",
+          "value": "test-token 中文 &+=",
+          "enabled": true,
+          "kind": "token",
+          "required": true
+        },
+        {
+          "fieldId": "protocolMethod",
+          "key": "method",
+          "value": "getPrintTemplate",
+          "enabled": true,
+          "kind": "protocolMethod",
+          "editable": false
+        },
+        {
+          "fieldId": "version",
+          "key": "version",
+          "value": "1.0.0",
+          "enabled": true,
+          "kind": "version",
+          "defaultValue": "1.0.0",
+          "editable": false
+        },
+        {
+          "fieldId": "format",
+          "key": "format",
+          "value": "json",
+          "enabled": true,
+          "kind": "format",
+          "defaultValue": "json",
+          "editable": false
+        },
+        {
+          "fieldId": "language",
+          "key": "language",
+          "value": "zh",
+          "enabled": true,
+          "kind": "language",
+          "defaultValue": "zh"
+        },
+        {
+          "fieldId": "service",
+          "key": "service",
+          "value": "com.vip.lbs.api.service.printtemplate.LbsPrintLabelTmpService",
+          "enabled": true,
+          "kind": "service",
+          "editable": false
+        },
+        {
+          "fieldId": "timestamp",
+          "key": "timestamp",
+          "value": "1806364800",
+          "enabled": true,
+          "kind": "timestamp",
+          "controlType": "timestamp10",
+          "autoByDefault": true
+        },
+        {
+          "fieldId": "sign",
+          "key": "sign",
+          "value": "",
+          "enabled": true,
+          "kind": "sign",
+          "editable": false
+        },
+        {
+          "fieldId": "secret",
+          "key": "secret",
+          "value": "test-secret",
+          "enabled": false,
+          "kind": "secret",
+          "ignoreByDefault": true,
+          "required": true
+        },
+        {
+          "key": "zExtra",
+          "value": "中文 &+=/%",
+          "enabled": true
+        },
+        {
+          "key": "aEmpty",
+          "value": "",
+          "enabled": true
+        },
+        {
+          "key": "ignored",
+          "value": "not-sent",
+          "enabled": false
+        },
+        {
+          "key": "templateUrl",
+          "value": "old-proxy",
+          "enabled": true
+        },
+        {
+          "key": "targetPlatform",
+          "value": "old-proxy",
+          "enabled": true
+        }
+      ],
+      "body": " {\n  \"request\": {\"ownerId\": \"商家 &+=\", \"n\": 1}\n}\n",
+      "contentType": "application/json"
+    },
+    "expectedBody": "",
+    "expectedSignString": "aEmptyaccessTokentest-token 中文 &+=appKeytest-appformatjsonlanguagezhmethodgetPrintTemplateservicecom.vip.lbs.api.service.printtemplate.LbsPrintLabelTmpServicetimestamp1806364800version1.0.0zExtra中文 &+=/%",
+    "expectedSign": "F1FDB2A9883CA02B3FE1C22E52DB9128"
+  },
+  {
+    "platformId": "vipshop",
+    "method": "POST",
+    "payload": {
+      "platformId": "vipshop",
+      "apiId": "getPrintTemplate",
+      "method": "POST",
+      "urlBase": "https://vop.vipapis.com/",
+      "headerRows": [],
+      "queryRows": [
+        {
+          "fieldId": "appKey",
+          "key": "appKey",
+          "value": "test-app",
+          "enabled": true,
+          "kind": "appKey",
+          "required": true
+        },
+        {
+          "fieldId": "token",
+          "key": "accessToken",
+          "value": "test-token 中文 &+=",
+          "enabled": true,
+          "kind": "token",
+          "required": true
+        },
+        {
+          "fieldId": "protocolMethod",
+          "key": "method",
+          "value": "getPrintTemplate",
+          "enabled": true,
+          "kind": "protocolMethod",
+          "editable": false
+        },
+        {
+          "fieldId": "version",
+          "key": "version",
+          "value": "1.0.0",
+          "enabled": true,
+          "kind": "version",
+          "defaultValue": "1.0.0",
+          "editable": false
+        },
+        {
+          "fieldId": "format",
+          "key": "format",
+          "value": "json",
+          "enabled": true,
+          "kind": "format",
+          "defaultValue": "json",
+          "editable": false
+        },
+        {
+          "fieldId": "language",
+          "key": "language",
+          "value": "zh",
+          "enabled": true,
+          "kind": "language",
+          "defaultValue": "zh"
+        },
+        {
+          "fieldId": "service",
+          "key": "service",
+          "value": "com.vip.lbs.api.service.printtemplate.LbsPrintLabelTmpService",
+          "enabled": true,
+          "kind": "service",
+          "editable": false
+        },
+        {
+          "fieldId": "timestamp",
+          "key": "timestamp",
+          "value": "1806364800",
+          "enabled": true,
+          "kind": "timestamp",
+          "controlType": "timestamp10",
+          "autoByDefault": true
+        },
+        {
+          "fieldId": "sign",
+          "key": "sign",
+          "value": "",
+          "enabled": true,
+          "kind": "sign",
+          "editable": false
+        },
+        {
+          "fieldId": "secret",
+          "key": "secret",
+          "value": "test-secret",
+          "enabled": false,
+          "kind": "secret",
+          "ignoreByDefault": true,
+          "required": true
+        },
+        {
+          "key": "zExtra",
+          "value": "中文 &+=/%",
+          "enabled": true
+        },
+        {
+          "key": "aEmpty",
+          "value": "",
+          "enabled": true
+        },
+        {
+          "key": "ignored",
+          "value": "not-sent",
+          "enabled": false
+        },
+        {
+          "key": "templateUrl",
+          "value": "old-proxy",
+          "enabled": true
+        },
+        {
+          "key": "targetPlatform",
+          "value": "old-proxy",
+          "enabled": true
+        }
+      ],
+      "body": " {\n  \"request\": {\"ownerId\": \"商家 &+=\", \"n\": 1}\n}\n",
+      "contentType": "application/json"
+    },
+    "expectedBody": " {\n  \"request\": {\"ownerId\": \"商家 &+=\", \"n\": 1}\n}\n",
+    "expectedSignString": "aEmptyaccessTokentest-token 中文 &+=appKeytest-appformatjsonlanguagezhmethodgetPrintTemplateservicecom.vip.lbs.api.service.printtemplate.LbsPrintLabelTmpServicetimestamp1806364800version1.0.0zExtra中文 &+=/% {\n  \"request\": {\"ownerId\": \"商家 &+=\", \"n\": 1}\n}\n",
+    "expectedSign": "F155056CBA35FDD1477176BA76EE4B94"
+  },
+  {
+    "platformId": "vipshop",
+    "method": "PUT",
+    "payload": {
+      "platformId": "vipshop",
+      "apiId": "getPrintTemplate",
+      "method": "PUT",
+      "urlBase": "https://vop.vipapis.com/",
+      "headerRows": [],
+      "queryRows": [
+        {
+          "fieldId": "appKey",
+          "key": "appKey",
+          "value": "test-app",
+          "enabled": true,
+          "kind": "appKey",
+          "required": true
+        },
+        {
+          "fieldId": "token",
+          "key": "accessToken",
+          "value": "test-token 中文 &+=",
+          "enabled": true,
+          "kind": "token",
+          "required": true
+        },
+        {
+          "fieldId": "protocolMethod",
+          "key": "method",
+          "value": "getPrintTemplate",
+          "enabled": true,
+          "kind": "protocolMethod",
+          "editable": false
+        },
+        {
+          "fieldId": "version",
+          "key": "version",
+          "value": "1.0.0",
+          "enabled": true,
+          "kind": "version",
+          "defaultValue": "1.0.0",
+          "editable": false
+        },
+        {
+          "fieldId": "format",
+          "key": "format",
+          "value": "json",
+          "enabled": true,
+          "kind": "format",
+          "defaultValue": "json",
+          "editable": false
+        },
+        {
+          "fieldId": "language",
+          "key": "language",
+          "value": "zh",
+          "enabled": true,
+          "kind": "language",
+          "defaultValue": "zh"
+        },
+        {
+          "fieldId": "service",
+          "key": "service",
+          "value": "com.vip.lbs.api.service.printtemplate.LbsPrintLabelTmpService",
+          "enabled": true,
+          "kind": "service",
+          "editable": false
+        },
+        {
+          "fieldId": "timestamp",
+          "key": "timestamp",
+          "value": "1806364800",
+          "enabled": true,
+          "kind": "timestamp",
+          "controlType": "timestamp10",
+          "autoByDefault": true
+        },
+        {
+          "fieldId": "sign",
+          "key": "sign",
+          "value": "",
+          "enabled": true,
+          "kind": "sign",
+          "editable": false
+        },
+        {
+          "fieldId": "secret",
+          "key": "secret",
+          "value": "test-secret",
+          "enabled": false,
+          "kind": "secret",
+          "ignoreByDefault": true,
+          "required": true
+        },
+        {
+          "key": "zExtra",
+          "value": "中文 &+=/%",
+          "enabled": true
+        },
+        {
+          "key": "aEmpty",
+          "value": "",
+          "enabled": true
+        },
+        {
+          "key": "ignored",
+          "value": "not-sent",
+          "enabled": false
+        },
+        {
+          "key": "templateUrl",
+          "value": "old-proxy",
+          "enabled": true
+        },
+        {
+          "key": "targetPlatform",
+          "value": "old-proxy",
+          "enabled": true
+        }
+      ],
+      "body": " {\n  \"request\": {\"ownerId\": \"商家 &+=\", \"n\": 1}\n}\n",
+      "contentType": "application/json"
+    },
+    "expectedBody": " {\n  \"request\": {\"ownerId\": \"商家 &+=\", \"n\": 1}\n}\n",
+    "expectedSignString": "aEmptyaccessTokentest-token 中文 &+=appKeytest-appformatjsonlanguagezhmethodgetPrintTemplateservicecom.vip.lbs.api.service.printtemplate.LbsPrintLabelTmpServicetimestamp1806364800version1.0.0zExtra中文 &+=/% {\n  \"request\": {\"ownerId\": \"商家 &+=\", \"n\": 1}\n}\n",
+    "expectedSign": "F155056CBA35FDD1477176BA76EE4B94"
+  },
+  {
+    "platformId": "vipshop",
+    "method": "PATCH",
+    "payload": {
+      "platformId": "vipshop",
+      "apiId": "getPrintTemplate",
+      "method": "PATCH",
+      "urlBase": "https://vop.vipapis.com/",
+      "headerRows": [],
+      "queryRows": [
+        {
+          "fieldId": "appKey",
+          "key": "appKey",
+          "value": "test-app",
+          "enabled": true,
+          "kind": "appKey",
+          "required": true
+        },
+        {
+          "fieldId": "token",
+          "key": "accessToken",
+          "value": "test-token 中文 &+=",
+          "enabled": true,
+          "kind": "token",
+          "required": true
+        },
+        {
+          "fieldId": "protocolMethod",
+          "key": "method",
+          "value": "getPrintTemplate",
+          "enabled": true,
+          "kind": "protocolMethod",
+          "editable": false
+        },
+        {
+          "fieldId": "version",
+          "key": "version",
+          "value": "1.0.0",
+          "enabled": true,
+          "kind": "version",
+          "defaultValue": "1.0.0",
+          "editable": false
+        },
+        {
+          "fieldId": "format",
+          "key": "format",
+          "value": "json",
+          "enabled": true,
+          "kind": "format",
+          "defaultValue": "json",
+          "editable": false
+        },
+        {
+          "fieldId": "language",
+          "key": "language",
+          "value": "zh",
+          "enabled": true,
+          "kind": "language",
+          "defaultValue": "zh"
+        },
+        {
+          "fieldId": "service",
+          "key": "service",
+          "value": "com.vip.lbs.api.service.printtemplate.LbsPrintLabelTmpService",
+          "enabled": true,
+          "kind": "service",
+          "editable": false
+        },
+        {
+          "fieldId": "timestamp",
+          "key": "timestamp",
+          "value": "1806364800",
+          "enabled": true,
+          "kind": "timestamp",
+          "controlType": "timestamp10",
+          "autoByDefault": true
+        },
+        {
+          "fieldId": "sign",
+          "key": "sign",
+          "value": "",
+          "enabled": true,
+          "kind": "sign",
+          "editable": false
+        },
+        {
+          "fieldId": "secret",
+          "key": "secret",
+          "value": "test-secret",
+          "enabled": false,
+          "kind": "secret",
+          "ignoreByDefault": true,
+          "required": true
+        },
+        {
+          "key": "zExtra",
+          "value": "中文 &+=/%",
+          "enabled": true
+        },
+        {
+          "key": "aEmpty",
+          "value": "",
+          "enabled": true
+        },
+        {
+          "key": "ignored",
+          "value": "not-sent",
+          "enabled": false
+        },
+        {
+          "key": "templateUrl",
+          "value": "old-proxy",
+          "enabled": true
+        },
+        {
+          "key": "targetPlatform",
+          "value": "old-proxy",
+          "enabled": true
+        }
+      ],
+      "body": " {\n  \"request\": {\"ownerId\": \"商家 &+=\", \"n\": 1}\n}\n",
+      "contentType": "application/json"
+    },
+    "expectedBody": " {\n  \"request\": {\"ownerId\": \"商家 &+=\", \"n\": 1}\n}\n",
+    "expectedSignString": "aEmptyaccessTokentest-token 中文 &+=appKeytest-appformatjsonlanguagezhmethodgetPrintTemplateservicecom.vip.lbs.api.service.printtemplate.LbsPrintLabelTmpServicetimestamp1806364800version1.0.0zExtra中文 &+=/% {\n  \"request\": {\"ownerId\": \"商家 &+=\", \"n\": 1}\n}\n",
+    "expectedSign": "F155056CBA35FDD1477176BA76EE4B94"
+  },
+  {
+    "platformId": "vipshop",
+    "method": "DELETE",
+    "payload": {
+      "platformId": "vipshop",
+      "apiId": "getPrintTemplate",
+      "method": "DELETE",
+      "urlBase": "https://vop.vipapis.com/",
+      "headerRows": [],
+      "queryRows": [
+        {
+          "fieldId": "appKey",
+          "key": "appKey",
+          "value": "test-app",
+          "enabled": true,
+          "kind": "appKey",
+          "required": true
+        },
+        {
+          "fieldId": "token",
+          "key": "accessToken",
+          "value": "test-token 中文 &+=",
+          "enabled": true,
+          "kind": "token",
+          "required": true
+        },
+        {
+          "fieldId": "protocolMethod",
+          "key": "method",
+          "value": "getPrintTemplate",
+          "enabled": true,
+          "kind": "protocolMethod",
+          "editable": false
+        },
+        {
+          "fieldId": "version",
+          "key": "version",
+          "value": "1.0.0",
+          "enabled": true,
+          "kind": "version",
+          "defaultValue": "1.0.0",
+          "editable": false
+        },
+        {
+          "fieldId": "format",
+          "key": "format",
+          "value": "json",
+          "enabled": true,
+          "kind": "format",
+          "defaultValue": "json",
+          "editable": false
+        },
+        {
+          "fieldId": "language",
+          "key": "language",
+          "value": "zh",
+          "enabled": true,
+          "kind": "language",
+          "defaultValue": "zh"
+        },
+        {
+          "fieldId": "service",
+          "key": "service",
+          "value": "com.vip.lbs.api.service.printtemplate.LbsPrintLabelTmpService",
+          "enabled": true,
+          "kind": "service",
+          "editable": false
+        },
+        {
+          "fieldId": "timestamp",
+          "key": "timestamp",
+          "value": "1806364800",
+          "enabled": true,
+          "kind": "timestamp",
+          "controlType": "timestamp10",
+          "autoByDefault": true
+        },
+        {
+          "fieldId": "sign",
+          "key": "sign",
+          "value": "",
+          "enabled": true,
+          "kind": "sign",
+          "editable": false
+        },
+        {
+          "fieldId": "secret",
+          "key": "secret",
+          "value": "test-secret",
+          "enabled": false,
+          "kind": "secret",
+          "ignoreByDefault": true,
+          "required": true
+        },
+        {
+          "key": "zExtra",
+          "value": "中文 &+=/%",
+          "enabled": true
+        },
+        {
+          "key": "aEmpty",
+          "value": "",
+          "enabled": true
+        },
+        {
+          "key": "ignored",
+          "value": "not-sent",
+          "enabled": false
+        },
+        {
+          "key": "templateUrl",
+          "value": "old-proxy",
+          "enabled": true
+        },
+        {
+          "key": "targetPlatform",
+          "value": "old-proxy",
+          "enabled": true
+        }
+      ],
+      "body": " {\n  \"request\": {\"ownerId\": \"商家 &+=\", \"n\": 1}\n}\n",
+      "contentType": "application/json"
+    },
+    "expectedBody": " {\n  \"request\": {\"ownerId\": \"商家 &+=\", \"n\": 1}\n}\n",
+    "expectedSignString": "aEmptyaccessTokentest-token 中文 &+=appKeytest-appformatjsonlanguagezhmethodgetPrintTemplateservicecom.vip.lbs.api.service.printtemplate.LbsPrintLabelTmpServicetimestamp1806364800version1.0.0zExtra中文 &+=/% {\n  \"request\": {\"ownerId\": \"商家 &+=\", \"n\": 1}\n}\n",
+    "expectedSign": "F155056CBA35FDD1477176BA76EE4B94"
+  },
+  {
+    "platformId": "vipshop",
+    "method": "OPTIONS",
+    "payload": {
+      "platformId": "vipshop",
+      "apiId": "getPrintTemplate",
+      "method": "OPTIONS",
+      "urlBase": "https://vop.vipapis.com/",
+      "headerRows": [],
+      "queryRows": [
+        {
+          "fieldId": "appKey",
+          "key": "appKey",
+          "value": "test-app",
+          "enabled": true,
+          "kind": "appKey",
+          "required": true
+        },
+        {
+          "fieldId": "token",
+          "key": "accessToken",
+          "value": "test-token 中文 &+=",
+          "enabled": true,
+          "kind": "token",
+          "required": true
+        },
+        {
+          "fieldId": "protocolMethod",
+          "key": "method",
+          "value": "getPrintTemplate",
+          "enabled": true,
+          "kind": "protocolMethod",
+          "editable": false
+        },
+        {
+          "fieldId": "version",
+          "key": "version",
+          "value": "1.0.0",
+          "enabled": true,
+          "kind": "version",
+          "defaultValue": "1.0.0",
+          "editable": false
+        },
+        {
+          "fieldId": "format",
+          "key": "format",
+          "value": "json",
+          "enabled": true,
+          "kind": "format",
+          "defaultValue": "json",
+          "editable": false
+        },
+        {
+          "fieldId": "language",
+          "key": "language",
+          "value": "zh",
+          "enabled": true,
+          "kind": "language",
+          "defaultValue": "zh"
+        },
+        {
+          "fieldId": "service",
+          "key": "service",
+          "value": "com.vip.lbs.api.service.printtemplate.LbsPrintLabelTmpService",
+          "enabled": true,
+          "kind": "service",
+          "editable": false
+        },
+        {
+          "fieldId": "timestamp",
+          "key": "timestamp",
+          "value": "1806364800",
+          "enabled": true,
+          "kind": "timestamp",
+          "controlType": "timestamp10",
+          "autoByDefault": true
+        },
+        {
+          "fieldId": "sign",
+          "key": "sign",
+          "value": "",
+          "enabled": true,
+          "kind": "sign",
+          "editable": false
+        },
+        {
+          "fieldId": "secret",
+          "key": "secret",
+          "value": "test-secret",
+          "enabled": false,
+          "kind": "secret",
+          "ignoreByDefault": true,
+          "required": true
+        },
+        {
+          "key": "zExtra",
+          "value": "中文 &+=/%",
+          "enabled": true
+        },
+        {
+          "key": "aEmpty",
+          "value": "",
+          "enabled": true
+        },
+        {
+          "key": "ignored",
+          "value": "not-sent",
+          "enabled": false
+        },
+        {
+          "key": "templateUrl",
+          "value": "old-proxy",
+          "enabled": true
+        },
+        {
+          "key": "targetPlatform",
+          "value": "old-proxy",
+          "enabled": true
+        }
+      ],
+      "body": " {\n  \"request\": {\"ownerId\": \"商家 &+=\", \"n\": 1}\n}\n",
+      "contentType": "application/json"
+    },
+    "expectedBody": " {\n  \"request\": {\"ownerId\": \"商家 &+=\", \"n\": 1}\n}\n",
+    "expectedSignString": "aEmptyaccessTokentest-token 中文 &+=appKeytest-appformatjsonlanguagezhmethodgetPrintTemplateservicecom.vip.lbs.api.service.printtemplate.LbsPrintLabelTmpServicetimestamp1806364800version1.0.0zExtra中文 &+=/% {\n  \"request\": {\"ownerId\": \"商家 &+=\", \"n\": 1}\n}\n",
+    "expectedSign": "F155056CBA35FDD1477176BA76EE4B94"
+  },
+  {
+    "platformId": "vipshop",
+    "method": "TRACE",
+    "payload": {
+      "platformId": "vipshop",
+      "apiId": "getPrintTemplate",
+      "method": "TRACE",
+      "urlBase": "https://vop.vipapis.com/",
+      "headerRows": [],
+      "queryRows": [
+        {
+          "fieldId": "appKey",
+          "key": "appKey",
+          "value": "test-app",
+          "enabled": true,
+          "kind": "appKey",
+          "required": true
+        },
+        {
+          "fieldId": "token",
+          "key": "accessToken",
+          "value": "test-token 中文 &+=",
+          "enabled": true,
+          "kind": "token",
+          "required": true
+        },
+        {
+          "fieldId": "protocolMethod",
+          "key": "method",
+          "value": "getPrintTemplate",
+          "enabled": true,
+          "kind": "protocolMethod",
+          "editable": false
+        },
+        {
+          "fieldId": "version",
+          "key": "version",
+          "value": "1.0.0",
+          "enabled": true,
+          "kind": "version",
+          "defaultValue": "1.0.0",
+          "editable": false
+        },
+        {
+          "fieldId": "format",
+          "key": "format",
+          "value": "json",
+          "enabled": true,
+          "kind": "format",
+          "defaultValue": "json",
+          "editable": false
+        },
+        {
+          "fieldId": "language",
+          "key": "language",
+          "value": "zh",
+          "enabled": true,
+          "kind": "language",
+          "defaultValue": "zh"
+        },
+        {
+          "fieldId": "service",
+          "key": "service",
+          "value": "com.vip.lbs.api.service.printtemplate.LbsPrintLabelTmpService",
+          "enabled": true,
+          "kind": "service",
+          "editable": false
+        },
+        {
+          "fieldId": "timestamp",
+          "key": "timestamp",
+          "value": "1806364800",
+          "enabled": true,
+          "kind": "timestamp",
+          "controlType": "timestamp10",
+          "autoByDefault": true
+        },
+        {
+          "fieldId": "sign",
+          "key": "sign",
+          "value": "",
+          "enabled": true,
+          "kind": "sign",
+          "editable": false
+        },
+        {
+          "fieldId": "secret",
+          "key": "secret",
+          "value": "test-secret",
+          "enabled": false,
+          "kind": "secret",
+          "ignoreByDefault": true,
+          "required": true
+        },
+        {
+          "key": "zExtra",
+          "value": "中文 &+=/%",
+          "enabled": true
+        },
+        {
+          "key": "aEmpty",
+          "value": "",
+          "enabled": true
+        },
+        {
+          "key": "ignored",
+          "value": "not-sent",
+          "enabled": false
+        },
+        {
+          "key": "templateUrl",
+          "value": "old-proxy",
+          "enabled": true
+        },
+        {
+          "key": "targetPlatform",
+          "value": "old-proxy",
+          "enabled": true
+        }
+      ],
+      "body": " {\n  \"request\": {\"ownerId\": \"商家 &+=\", \"n\": 1}\n}\n",
+      "contentType": "application/json"
+    },
+    "expectedBody": "",
+    "expectedSignString": "aEmptyaccessTokentest-token 中文 &+=appKeytest-appformatjsonlanguagezhmethodgetPrintTemplateservicecom.vip.lbs.api.service.printtemplate.LbsPrintLabelTmpServicetimestamp1806364800version1.0.0zExtra中文 &+=/%",
+    "expectedSign": "F1FDB2A9883CA02B3FE1C22E52DB9128"
+  },
+  {
+    "platformId": "kuaishou",
+    "method": "GET",
+    "payload": {
+      "platformId": "kuaishou",
+      "apiId": "customTemplateList",
+      "method": "GET",
+      "urlBase": "https://open.kwaixiaodian.com/open/express/custom/tempate/list/query",
+      "headerRows": [],
+      "queryRows": [
+        {
+          "fieldId": "appKey",
+          "key": "appkey",
+          "value": "test-app",
+          "enabled": true,
+          "kind": "appKey",
+          "required": true
+        },
+        {
+          "fieldId": "token",
+          "key": "access_token",
+          "value": "test-token 中文 &+=",
+          "enabled": true,
+          "kind": "token",
+          "required": true
+        },
+        {
+          "fieldId": "protocolMethod",
+          "key": "method",
+          "value": "stale.method",
+          "enabled": true,
+          "kind": "protocolMethod",
+          "editable": false
+        },
+        {
+          "fieldId": "version",
+          "key": "version",
+          "value": "1",
+          "enabled": true,
+          "kind": "version",
+          "defaultValue": "1",
+          "editable": false
+        },
+        {
+          "fieldId": "signMethod",
+          "key": "signMethod",
+          "value": "MD5",
+          "enabled": true,
+          "kind": "signMethod",
+          "defaultValue": "MD5",
+          "editable": false
+        },
+        {
+          "fieldId": "timestamp",
+          "key": "timestamp",
+          "value": "1806364800",
+          "enabled": true,
+          "kind": "timestamp",
+          "controlType": "timestamp10",
+          "autoByDefault": true
+        },
+        {
+          "fieldId": "param",
+          "key": "param",
+          "value": " { \"standardTemplateCode\": \"商家 &+=\", \"type\": 1 } ",
+          "enabled": true,
+          "kind": "param"
+        },
+        {
+          "fieldId": "sign",
+          "key": "sign",
+          "value": "",
+          "enabled": true,
+          "kind": "sign",
+          "editable": false
+        },
+        {
+          "fieldId": "secret",
+          "key": "secret",
+          "value": "test-secret",
+          "enabled": false,
+          "kind": "secret",
+          "ignoreByDefault": true,
+          "required": true
+        },
+        {
+          "key": "zExtra",
+          "value": "中文 &+=/%",
+          "enabled": true
+        },
+        {
+          "key": "aEmpty",
+          "value": "",
+          "enabled": true
+        },
+        {
+          "key": "ignored",
+          "value": "not-sent",
+          "enabled": false
+        },
+        {
+          "key": "templateUrl",
+          "value": "old-proxy",
+          "enabled": true
+        },
+        {
+          "key": "targetPlatform",
+          "value": "old-proxy",
+          "enabled": true
+        }
+      ],
+      "body": " {\n  \"request\": {\"ownerId\": \"商家 &+=\", \"n\": 1}\n}\n",
+      "contentType": "application/x-www-form-urlencoded"
+    },
+    "expectedBody": "",
+    "expectedSignString": "aEmpty=&access_token=test-token 中文 &+=&appkey=test-app&method=open.express.custom.tempate.list.query&param= { \"standardTemplateCode\": \"商家 &+=\", \"type\": 1 } &signMethod=MD5&timestamp=1806364800&version=1&zExtra=中文 &+=/%&signSecret=test-secret",
+    "expectedSign": "6209439bf11c4485e91ea89136d0ecf2"
+  },
+  {
+    "platformId": "kuaishou",
+    "method": "HEAD",
+    "payload": {
+      "platformId": "kuaishou",
+      "apiId": "customTemplateList",
+      "method": "HEAD",
+      "urlBase": "https://open.kwaixiaodian.com/open/express/custom/tempate/list/query",
+      "headerRows": [],
+      "queryRows": [
+        {
+          "fieldId": "appKey",
+          "key": "appkey",
+          "value": "test-app",
+          "enabled": true,
+          "kind": "appKey",
+          "required": true
+        },
+        {
+          "fieldId": "token",
+          "key": "access_token",
+          "value": "test-token 中文 &+=",
+          "enabled": true,
+          "kind": "token",
+          "required": true
+        },
+        {
+          "fieldId": "protocolMethod",
+          "key": "method",
+          "value": "stale.method",
+          "enabled": true,
+          "kind": "protocolMethod",
+          "editable": false
+        },
+        {
+          "fieldId": "version",
+          "key": "version",
+          "value": "1",
+          "enabled": true,
+          "kind": "version",
+          "defaultValue": "1",
+          "editable": false
+        },
+        {
+          "fieldId": "signMethod",
+          "key": "signMethod",
+          "value": "MD5",
+          "enabled": true,
+          "kind": "signMethod",
+          "defaultValue": "MD5",
+          "editable": false
+        },
+        {
+          "fieldId": "timestamp",
+          "key": "timestamp",
+          "value": "1806364800",
+          "enabled": true,
+          "kind": "timestamp",
+          "controlType": "timestamp10",
+          "autoByDefault": true
+        },
+        {
+          "fieldId": "param",
+          "key": "param",
+          "value": " { \"standardTemplateCode\": \"商家 &+=\", \"type\": 1 } ",
+          "enabled": true,
+          "kind": "param"
+        },
+        {
+          "fieldId": "sign",
+          "key": "sign",
+          "value": "",
+          "enabled": true,
+          "kind": "sign",
+          "editable": false
+        },
+        {
+          "fieldId": "secret",
+          "key": "secret",
+          "value": "test-secret",
+          "enabled": false,
+          "kind": "secret",
+          "ignoreByDefault": true,
+          "required": true
+        },
+        {
+          "key": "zExtra",
+          "value": "中文 &+=/%",
+          "enabled": true
+        },
+        {
+          "key": "aEmpty",
+          "value": "",
+          "enabled": true
+        },
+        {
+          "key": "ignored",
+          "value": "not-sent",
+          "enabled": false
+        },
+        {
+          "key": "templateUrl",
+          "value": "old-proxy",
+          "enabled": true
+        },
+        {
+          "key": "targetPlatform",
+          "value": "old-proxy",
+          "enabled": true
+        }
+      ],
+      "body": " {\n  \"request\": {\"ownerId\": \"商家 &+=\", \"n\": 1}\n}\n",
+      "contentType": "application/x-www-form-urlencoded"
+    },
+    "expectedBody": "",
+    "expectedSignString": "aEmpty=&access_token=test-token 中文 &+=&appkey=test-app&method=open.express.custom.tempate.list.query&param= { \"standardTemplateCode\": \"商家 &+=\", \"type\": 1 } &signMethod=MD5&timestamp=1806364800&version=1&zExtra=中文 &+=/%&signSecret=test-secret",
+    "expectedSign": "6209439bf11c4485e91ea89136d0ecf2"
+  },
+  {
+    "platformId": "kuaishou",
+    "method": "POST",
+    "payload": {
+      "platformId": "kuaishou",
+      "apiId": "customTemplateList",
+      "method": "POST",
+      "urlBase": "https://open.kwaixiaodian.com/open/express/custom/tempate/list/query",
+      "headerRows": [],
+      "queryRows": [
+        {
+          "fieldId": "appKey",
+          "key": "appkey",
+          "value": "test-app",
+          "enabled": true,
+          "kind": "appKey",
+          "required": true
+        },
+        {
+          "fieldId": "token",
+          "key": "access_token",
+          "value": "test-token 中文 &+=",
+          "enabled": true,
+          "kind": "token",
+          "required": true
+        },
+        {
+          "fieldId": "protocolMethod",
+          "key": "method",
+          "value": "stale.method",
+          "enabled": true,
+          "kind": "protocolMethod",
+          "editable": false
+        },
+        {
+          "fieldId": "version",
+          "key": "version",
+          "value": "1",
+          "enabled": true,
+          "kind": "version",
+          "defaultValue": "1",
+          "editable": false
+        },
+        {
+          "fieldId": "signMethod",
+          "key": "signMethod",
+          "value": "MD5",
+          "enabled": true,
+          "kind": "signMethod",
+          "defaultValue": "MD5",
+          "editable": false
+        },
+        {
+          "fieldId": "timestamp",
+          "key": "timestamp",
+          "value": "1806364800",
+          "enabled": true,
+          "kind": "timestamp",
+          "controlType": "timestamp10",
+          "autoByDefault": true
+        },
+        {
+          "fieldId": "param",
+          "key": "param",
+          "value": " { \"standardTemplateCode\": \"商家 &+=\", \"type\": 1 } ",
+          "enabled": true,
+          "kind": "param"
+        },
+        {
+          "fieldId": "sign",
+          "key": "sign",
+          "value": "",
+          "enabled": true,
+          "kind": "sign",
+          "editable": false
+        },
+        {
+          "fieldId": "secret",
+          "key": "secret",
+          "value": "test-secret",
+          "enabled": false,
+          "kind": "secret",
+          "ignoreByDefault": true,
+          "required": true
+        },
+        {
+          "key": "zExtra",
+          "value": "中文 &+=/%",
+          "enabled": true
+        },
+        {
+          "key": "aEmpty",
+          "value": "",
+          "enabled": true
+        },
+        {
+          "key": "ignored",
+          "value": "not-sent",
+          "enabled": false
+        },
+        {
+          "key": "templateUrl",
+          "value": "old-proxy",
+          "enabled": true
+        },
+        {
+          "key": "targetPlatform",
+          "value": "old-proxy",
+          "enabled": true
+        }
+      ],
+      "body": " {\n  \"request\": {\"ownerId\": \"商家 &+=\", \"n\": 1}\n}\n",
+      "contentType": "application/x-www-form-urlencoded"
+    },
+    "expectedBody": "",
+    "expectedSignString": "aEmpty=&access_token=test-token 中文 &+=&appkey=test-app&method=open.express.custom.tempate.list.query&param= { \"standardTemplateCode\": \"商家 &+=\", \"type\": 1 } &signMethod=MD5&timestamp=1806364800&version=1&zExtra=中文 &+=/%&signSecret=test-secret",
+    "expectedSign": "6209439bf11c4485e91ea89136d0ecf2"
+  },
+  {
+    "platformId": "kuaishou",
+    "method": "PUT",
+    "payload": {
+      "platformId": "kuaishou",
+      "apiId": "customTemplateList",
+      "method": "PUT",
+      "urlBase": "https://open.kwaixiaodian.com/open/express/custom/tempate/list/query",
+      "headerRows": [],
+      "queryRows": [
+        {
+          "fieldId": "appKey",
+          "key": "appkey",
+          "value": "test-app",
+          "enabled": true,
+          "kind": "appKey",
+          "required": true
+        },
+        {
+          "fieldId": "token",
+          "key": "access_token",
+          "value": "test-token 中文 &+=",
+          "enabled": true,
+          "kind": "token",
+          "required": true
+        },
+        {
+          "fieldId": "protocolMethod",
+          "key": "method",
+          "value": "stale.method",
+          "enabled": true,
+          "kind": "protocolMethod",
+          "editable": false
+        },
+        {
+          "fieldId": "version",
+          "key": "version",
+          "value": "1",
+          "enabled": true,
+          "kind": "version",
+          "defaultValue": "1",
+          "editable": false
+        },
+        {
+          "fieldId": "signMethod",
+          "key": "signMethod",
+          "value": "MD5",
+          "enabled": true,
+          "kind": "signMethod",
+          "defaultValue": "MD5",
+          "editable": false
+        },
+        {
+          "fieldId": "timestamp",
+          "key": "timestamp",
+          "value": "1806364800",
+          "enabled": true,
+          "kind": "timestamp",
+          "controlType": "timestamp10",
+          "autoByDefault": true
+        },
+        {
+          "fieldId": "param",
+          "key": "param",
+          "value": " { \"standardTemplateCode\": \"商家 &+=\", \"type\": 1 } ",
+          "enabled": true,
+          "kind": "param"
+        },
+        {
+          "fieldId": "sign",
+          "key": "sign",
+          "value": "",
+          "enabled": true,
+          "kind": "sign",
+          "editable": false
+        },
+        {
+          "fieldId": "secret",
+          "key": "secret",
+          "value": "test-secret",
+          "enabled": false,
+          "kind": "secret",
+          "ignoreByDefault": true,
+          "required": true
+        },
+        {
+          "key": "zExtra",
+          "value": "中文 &+=/%",
+          "enabled": true
+        },
+        {
+          "key": "aEmpty",
+          "value": "",
+          "enabled": true
+        },
+        {
+          "key": "ignored",
+          "value": "not-sent",
+          "enabled": false
+        },
+        {
+          "key": "templateUrl",
+          "value": "old-proxy",
+          "enabled": true
+        },
+        {
+          "key": "targetPlatform",
+          "value": "old-proxy",
+          "enabled": true
+        }
+      ],
+      "body": " {\n  \"request\": {\"ownerId\": \"商家 &+=\", \"n\": 1}\n}\n",
+      "contentType": "application/x-www-form-urlencoded"
+    },
+    "expectedBody": "",
+    "expectedSignString": "aEmpty=&access_token=test-token 中文 &+=&appkey=test-app&method=open.express.custom.tempate.list.query&param= { \"standardTemplateCode\": \"商家 &+=\", \"type\": 1 } &signMethod=MD5&timestamp=1806364800&version=1&zExtra=中文 &+=/%&signSecret=test-secret",
+    "expectedSign": "6209439bf11c4485e91ea89136d0ecf2"
+  },
+  {
+    "platformId": "kuaishou",
+    "method": "PATCH",
+    "payload": {
+      "platformId": "kuaishou",
+      "apiId": "customTemplateList",
+      "method": "PATCH",
+      "urlBase": "https://open.kwaixiaodian.com/open/express/custom/tempate/list/query",
+      "headerRows": [],
+      "queryRows": [
+        {
+          "fieldId": "appKey",
+          "key": "appkey",
+          "value": "test-app",
+          "enabled": true,
+          "kind": "appKey",
+          "required": true
+        },
+        {
+          "fieldId": "token",
+          "key": "access_token",
+          "value": "test-token 中文 &+=",
+          "enabled": true,
+          "kind": "token",
+          "required": true
+        },
+        {
+          "fieldId": "protocolMethod",
+          "key": "method",
+          "value": "stale.method",
+          "enabled": true,
+          "kind": "protocolMethod",
+          "editable": false
+        },
+        {
+          "fieldId": "version",
+          "key": "version",
+          "value": "1",
+          "enabled": true,
+          "kind": "version",
+          "defaultValue": "1",
+          "editable": false
+        },
+        {
+          "fieldId": "signMethod",
+          "key": "signMethod",
+          "value": "MD5",
+          "enabled": true,
+          "kind": "signMethod",
+          "defaultValue": "MD5",
+          "editable": false
+        },
+        {
+          "fieldId": "timestamp",
+          "key": "timestamp",
+          "value": "1806364800",
+          "enabled": true,
+          "kind": "timestamp",
+          "controlType": "timestamp10",
+          "autoByDefault": true
+        },
+        {
+          "fieldId": "param",
+          "key": "param",
+          "value": " { \"standardTemplateCode\": \"商家 &+=\", \"type\": 1 } ",
+          "enabled": true,
+          "kind": "param"
+        },
+        {
+          "fieldId": "sign",
+          "key": "sign",
+          "value": "",
+          "enabled": true,
+          "kind": "sign",
+          "editable": false
+        },
+        {
+          "fieldId": "secret",
+          "key": "secret",
+          "value": "test-secret",
+          "enabled": false,
+          "kind": "secret",
+          "ignoreByDefault": true,
+          "required": true
+        },
+        {
+          "key": "zExtra",
+          "value": "中文 &+=/%",
+          "enabled": true
+        },
+        {
+          "key": "aEmpty",
+          "value": "",
+          "enabled": true
+        },
+        {
+          "key": "ignored",
+          "value": "not-sent",
+          "enabled": false
+        },
+        {
+          "key": "templateUrl",
+          "value": "old-proxy",
+          "enabled": true
+        },
+        {
+          "key": "targetPlatform",
+          "value": "old-proxy",
+          "enabled": true
+        }
+      ],
+      "body": " {\n  \"request\": {\"ownerId\": \"商家 &+=\", \"n\": 1}\n}\n",
+      "contentType": "application/x-www-form-urlencoded"
+    },
+    "expectedBody": "",
+    "expectedSignString": "aEmpty=&access_token=test-token 中文 &+=&appkey=test-app&method=open.express.custom.tempate.list.query&param= { \"standardTemplateCode\": \"商家 &+=\", \"type\": 1 } &signMethod=MD5&timestamp=1806364800&version=1&zExtra=中文 &+=/%&signSecret=test-secret",
+    "expectedSign": "6209439bf11c4485e91ea89136d0ecf2"
+  },
+  {
+    "platformId": "kuaishou",
+    "method": "DELETE",
+    "payload": {
+      "platformId": "kuaishou",
+      "apiId": "customTemplateList",
+      "method": "DELETE",
+      "urlBase": "https://open.kwaixiaodian.com/open/express/custom/tempate/list/query",
+      "headerRows": [],
+      "queryRows": [
+        {
+          "fieldId": "appKey",
+          "key": "appkey",
+          "value": "test-app",
+          "enabled": true,
+          "kind": "appKey",
+          "required": true
+        },
+        {
+          "fieldId": "token",
+          "key": "access_token",
+          "value": "test-token 中文 &+=",
+          "enabled": true,
+          "kind": "token",
+          "required": true
+        },
+        {
+          "fieldId": "protocolMethod",
+          "key": "method",
+          "value": "stale.method",
+          "enabled": true,
+          "kind": "protocolMethod",
+          "editable": false
+        },
+        {
+          "fieldId": "version",
+          "key": "version",
+          "value": "1",
+          "enabled": true,
+          "kind": "version",
+          "defaultValue": "1",
+          "editable": false
+        },
+        {
+          "fieldId": "signMethod",
+          "key": "signMethod",
+          "value": "MD5",
+          "enabled": true,
+          "kind": "signMethod",
+          "defaultValue": "MD5",
+          "editable": false
+        },
+        {
+          "fieldId": "timestamp",
+          "key": "timestamp",
+          "value": "1806364800",
+          "enabled": true,
+          "kind": "timestamp",
+          "controlType": "timestamp10",
+          "autoByDefault": true
+        },
+        {
+          "fieldId": "param",
+          "key": "param",
+          "value": " { \"standardTemplateCode\": \"商家 &+=\", \"type\": 1 } ",
+          "enabled": true,
+          "kind": "param"
+        },
+        {
+          "fieldId": "sign",
+          "key": "sign",
+          "value": "",
+          "enabled": true,
+          "kind": "sign",
+          "editable": false
+        },
+        {
+          "fieldId": "secret",
+          "key": "secret",
+          "value": "test-secret",
+          "enabled": false,
+          "kind": "secret",
+          "ignoreByDefault": true,
+          "required": true
+        },
+        {
+          "key": "zExtra",
+          "value": "中文 &+=/%",
+          "enabled": true
+        },
+        {
+          "key": "aEmpty",
+          "value": "",
+          "enabled": true
+        },
+        {
+          "key": "ignored",
+          "value": "not-sent",
+          "enabled": false
+        },
+        {
+          "key": "templateUrl",
+          "value": "old-proxy",
+          "enabled": true
+        },
+        {
+          "key": "targetPlatform",
+          "value": "old-proxy",
+          "enabled": true
+        }
+      ],
+      "body": " {\n  \"request\": {\"ownerId\": \"商家 &+=\", \"n\": 1}\n}\n",
+      "contentType": "application/x-www-form-urlencoded"
+    },
+    "expectedBody": "",
+    "expectedSignString": "aEmpty=&access_token=test-token 中文 &+=&appkey=test-app&method=open.express.custom.tempate.list.query&param= { \"standardTemplateCode\": \"商家 &+=\", \"type\": 1 } &signMethod=MD5&timestamp=1806364800&version=1&zExtra=中文 &+=/%&signSecret=test-secret",
+    "expectedSign": "6209439bf11c4485e91ea89136d0ecf2"
+  },
+  {
+    "platformId": "kuaishou",
+    "method": "OPTIONS",
+    "payload": {
+      "platformId": "kuaishou",
+      "apiId": "customTemplateList",
+      "method": "OPTIONS",
+      "urlBase": "https://open.kwaixiaodian.com/open/express/custom/tempate/list/query",
+      "headerRows": [],
+      "queryRows": [
+        {
+          "fieldId": "appKey",
+          "key": "appkey",
+          "value": "test-app",
+          "enabled": true,
+          "kind": "appKey",
+          "required": true
+        },
+        {
+          "fieldId": "token",
+          "key": "access_token",
+          "value": "test-token 中文 &+=",
+          "enabled": true,
+          "kind": "token",
+          "required": true
+        },
+        {
+          "fieldId": "protocolMethod",
+          "key": "method",
+          "value": "stale.method",
+          "enabled": true,
+          "kind": "protocolMethod",
+          "editable": false
+        },
+        {
+          "fieldId": "version",
+          "key": "version",
+          "value": "1",
+          "enabled": true,
+          "kind": "version",
+          "defaultValue": "1",
+          "editable": false
+        },
+        {
+          "fieldId": "signMethod",
+          "key": "signMethod",
+          "value": "MD5",
+          "enabled": true,
+          "kind": "signMethod",
+          "defaultValue": "MD5",
+          "editable": false
+        },
+        {
+          "fieldId": "timestamp",
+          "key": "timestamp",
+          "value": "1806364800",
+          "enabled": true,
+          "kind": "timestamp",
+          "controlType": "timestamp10",
+          "autoByDefault": true
+        },
+        {
+          "fieldId": "param",
+          "key": "param",
+          "value": " { \"standardTemplateCode\": \"商家 &+=\", \"type\": 1 } ",
+          "enabled": true,
+          "kind": "param"
+        },
+        {
+          "fieldId": "sign",
+          "key": "sign",
+          "value": "",
+          "enabled": true,
+          "kind": "sign",
+          "editable": false
+        },
+        {
+          "fieldId": "secret",
+          "key": "secret",
+          "value": "test-secret",
+          "enabled": false,
+          "kind": "secret",
+          "ignoreByDefault": true,
+          "required": true
+        },
+        {
+          "key": "zExtra",
+          "value": "中文 &+=/%",
+          "enabled": true
+        },
+        {
+          "key": "aEmpty",
+          "value": "",
+          "enabled": true
+        },
+        {
+          "key": "ignored",
+          "value": "not-sent",
+          "enabled": false
+        },
+        {
+          "key": "templateUrl",
+          "value": "old-proxy",
+          "enabled": true
+        },
+        {
+          "key": "targetPlatform",
+          "value": "old-proxy",
+          "enabled": true
+        }
+      ],
+      "body": " {\n  \"request\": {\"ownerId\": \"商家 &+=\", \"n\": 1}\n}\n",
+      "contentType": "application/x-www-form-urlencoded"
+    },
+    "expectedBody": "",
+    "expectedSignString": "aEmpty=&access_token=test-token 中文 &+=&appkey=test-app&method=open.express.custom.tempate.list.query&param= { \"standardTemplateCode\": \"商家 &+=\", \"type\": 1 } &signMethod=MD5&timestamp=1806364800&version=1&zExtra=中文 &+=/%&signSecret=test-secret",
+    "expectedSign": "6209439bf11c4485e91ea89136d0ecf2"
+  },
+  {
+    "platformId": "kuaishou",
+    "method": "TRACE",
+    "payload": {
+      "platformId": "kuaishou",
+      "apiId": "customTemplateList",
+      "method": "TRACE",
+      "urlBase": "https://open.kwaixiaodian.com/open/express/custom/tempate/list/query",
+      "headerRows": [],
+      "queryRows": [
+        {
+          "fieldId": "appKey",
+          "key": "appkey",
+          "value": "test-app",
+          "enabled": true,
+          "kind": "appKey",
+          "required": true
+        },
+        {
+          "fieldId": "token",
+          "key": "access_token",
+          "value": "test-token 中文 &+=",
+          "enabled": true,
+          "kind": "token",
+          "required": true
+        },
+        {
+          "fieldId": "protocolMethod",
+          "key": "method",
+          "value": "stale.method",
+          "enabled": true,
+          "kind": "protocolMethod",
+          "editable": false
+        },
+        {
+          "fieldId": "version",
+          "key": "version",
+          "value": "1",
+          "enabled": true,
+          "kind": "version",
+          "defaultValue": "1",
+          "editable": false
+        },
+        {
+          "fieldId": "signMethod",
+          "key": "signMethod",
+          "value": "MD5",
+          "enabled": true,
+          "kind": "signMethod",
+          "defaultValue": "MD5",
+          "editable": false
+        },
+        {
+          "fieldId": "timestamp",
+          "key": "timestamp",
+          "value": "1806364800",
+          "enabled": true,
+          "kind": "timestamp",
+          "controlType": "timestamp10",
+          "autoByDefault": true
+        },
+        {
+          "fieldId": "param",
+          "key": "param",
+          "value": " { \"standardTemplateCode\": \"商家 &+=\", \"type\": 1 } ",
+          "enabled": true,
+          "kind": "param"
+        },
+        {
+          "fieldId": "sign",
+          "key": "sign",
+          "value": "",
+          "enabled": true,
+          "kind": "sign",
+          "editable": false
+        },
+        {
+          "fieldId": "secret",
+          "key": "secret",
+          "value": "test-secret",
+          "enabled": false,
+          "kind": "secret",
+          "ignoreByDefault": true,
+          "required": true
+        },
+        {
+          "key": "zExtra",
+          "value": "中文 &+=/%",
+          "enabled": true
+        },
+        {
+          "key": "aEmpty",
+          "value": "",
+          "enabled": true
+        },
+        {
+          "key": "ignored",
+          "value": "not-sent",
+          "enabled": false
+        },
+        {
+          "key": "templateUrl",
+          "value": "old-proxy",
+          "enabled": true
+        },
+        {
+          "key": "targetPlatform",
+          "value": "old-proxy",
+          "enabled": true
+        }
+      ],
+      "body": " {\n  \"request\": {\"ownerId\": \"商家 &+=\", \"n\": 1}\n}\n",
+      "contentType": "application/x-www-form-urlencoded"
+    },
+    "expectedBody": "",
+    "expectedSignString": "aEmpty=&access_token=test-token 中文 &+=&appkey=test-app&method=open.express.custom.tempate.list.query&param= { \"standardTemplateCode\": \"商家 &+=\", \"type\": 1 } &signMethod=MD5&timestamp=1806364800&version=1&zExtra=中文 &+=/%&signSecret=test-secret",
+    "expectedSign": "6209439bf11c4485e91ea89136d0ecf2"
+  }
+]

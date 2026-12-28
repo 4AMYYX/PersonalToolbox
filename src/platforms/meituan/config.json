@@ -2,6 +2,8 @@
   "id": "meituan",
   "name": "美团平台",
   "brandMark": "MT",
+  "logo": "logo.png",
+  "logoSource": "https://s3plus.meituan.net/v1/mss_e2821d7f0cfe4ac1bf9202ecf9590e67/cdn-prod/file:1040877d/favicon-mt.ico",
   "auth": [
     {
       "fieldId": "appKey",

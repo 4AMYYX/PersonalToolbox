@@ -1,0 +1,902 @@
+[
+  {
+    "Path": "tests\\address-config-migration.test.mjs",
+    "Hash": "0AC85A1D77972CAFC729398C47310825ADADE6397090B69D2F17BD516BCAEB6F"
+  },
+  {
+    "Path": "tests\\platform-data-store.test.mjs",
+    "Hash": "2B80D046C548DDC8DC082AD9694B8C2C9F85ACB872F9546793A8B85CBC02E9A2"
+  },
+  {
+    "Path": "tests\\path-signing.test.mjs",
+    "Hash": "D2954A6248A97824AA4F988810A20FDDB9C3886CCEB4925740FD3C743C4BDE9F"
+  },
+  {
+    "Path": "tests\\path-parameters.test.mjs",
+    "Hash": "FFBFF61C33EEE19466FF89C999F51E3B12E458AA6B5CB1F32B0878E59CCCE4B5"
+  },
+  {
+    "Path": "tests\\parameter-config.test.mjs",
+    "Hash": "892336CA89D9867BBA1A401591555C2779DD5DA07AC14B0AF6D3703B8E2F7D83"
+  },
+  {
+    "Path": "tests\\logistics-platform.test.mjs",
+    "Hash": "B68E3D72B5EFF80ECF33E55888A68517D7C057396F6C4B81D47472B077FA0E1D"
+  },
+  {
+    "Path": "tests\\request-parameters.test.mjs",
+    "Hash": "BB973AB544CD07AC6FD911A5CB3060BB6061ED5FDF33107C821D1C9B29F3BF51"
+  },
+  {
+    "Path": "tests\\logistics-ipc.mjs",
+    "Hash": "85FEF379939A07A96DCDD144577404BA88D46C38F52992739F3C371085075049"
+  },
+  {
+    "Path": "tests\\request-history.test.mjs",
+    "Hash": "33869B549D64C5A61E52EF534891043BBAB2707B82264DA89A15E99D755282E8"
+  },
+  {
+    "Path": "tests\\live-api.mjs",
+    "Hash": "A1BC9CB1FF5A2F2AF2BBBF3D1D2ABF7C426C54FAE1885ED84B65D082538CD8EF"
+  },
+  {
+    "Path": "tests\\request-history-ipc.mjs",
+    "Hash": "849E161FF625B33D38FDB7D2E555BB08D820C5BB438935F59662B7EB276A2A90"
+  },
+  {
+    "Path": "tests\\liquid-glass-map.test.mjs",
+    "Hash": "16ECA9D33A3A6926690562FEFADF8590E59D22EFE7D8FDBF74D057145BD0D493"
+  },
+  {
+    "Path": "tests\\request-download.test.mjs",
+    "Hash": "5CC492DF45D08AABC3B3EF8B904D1064EFF75CEF7B105015C990854A58879D99"
+  },
+  {
+    "Path": "tests\\json-tree.test.mjs",
+    "Hash": "A2C5E7B524BE86F14BDBC85DFF8C1D048971A21CA54202F1A99801EED36DDC9F"
+  },
+  {
+    "Path": "tests\\request-builder.test.mjs",
+    "Hash": "D5F429CD9F12A505DBE8CC9D10E7BEC21CA95E6EE4F3355C631DE58716BD1448"
+  },
+  {
+    "Path": "tests\\jos-session.test.mjs",
+    "Hash": "8B2700DC6A7F00E128428A7BC89C8FF630EC43496DCBB42990A585F124DDD9FF"
+  },
+  {
+    "Path": "tests\\query-params.test.mjs",
+    "Hash": "5A1EAA71D3505E68FDE8CF6D5158878F5EC753582AC69376BC8796987F9B257B"
+  },
+  {
+    "Path": "tests\\jd-signer.test.mjs",
+    "Hash": "2C23088C9F7E05201097E90F26DE40112ACB852DC55F27EA5507B1B1C23605BC"
+  },
+  {
+    "Path": "tests\\transport.test.mjs",
+    "Hash": "A5EEF4E6D9F689106290DDBCE4918BC454C389749EA05E26BB3E20B590CA0655"
+  },
+  {
+    "Path": "tests\\signing.test.mjs",
+    "Hash": "1630C75606D91DEF2F273A3D783DDF4C6204622F01FCCA8EF403D89CBAA52BBD"
+  },
+  {
+    "Path": "tests\\restart.test.mjs",
+    "Hash": "CA5369A04BC7DB874DC80F95F4B5D1FCEFD3C3714061DFA2F0D339AA13D7C9EF"
+  },
+  {
+    "Path": "tests\\version.test.mjs",
+    "Hash": "814803E5D6DE22B4D964A30D7EC320207EC21EA8BB576EDFDEDA91B34F561043"
+  },
+  {
+    "Path": "tests\\vipshop-kuaishou.test.mjs",
+    "Hash": "A13FF277C68A82928FB1ED296D4F89278EBE013053E77E038B0EB391CF988154"
+  },
+  {
+    "Path": "tests\\jd-compatibility.test.mjs",
+    "Hash": "8296103D8CD53C8F0B1A02BD15D95743789FE8F31B90E17169C4FFC37B72514E"
+  },
+  {
+    "Path": "tests\\http-core.test.mjs",
+    "Hash": "0179B0133E457ABC29DC1BCA1B518106C7636E6E24C9109941135584FEF8AF6B"
+  },
+  {
+    "Path": "tests\\history-store-concurrency.test.mjs",
+    "Hash": "445389BDC6D0D3718BC2D562DBE8DE17F82F8CDAE02CCD9AB6DCE12BC6EF97FD"
+  },
+  {
+    "Path": "src\\shared\\request-history.js",
+    "Hash": "2D9A56A52C91FAB80FE7C62B160A391EE116082AA9B12A3965682500C3549DC2"
+  },
+  {
+    "Path": "src\\shared\\path-parameters.js",
+    "Hash": "15A31A03E13881E15100EF7DDB6EAE8C6943AB4D48992F6A43E16C70F107BDBE"
+  },
+  {
+    "Path": "src\\shared\\navigation.js",
+    "Hash": "D7CC58D99A1C6C08444D4EDF76D88F0A5296B74D65109532BB879C8C23732BBC"
+  },
+  {
+    "Path": "src\\shared\\http-methods.js",
+    "Hash": "0B4C845FC53D89CBFDA23B06910B432AB12AF02996B224824DAAF8D87AE68FA0"
+  },
+  {
+    "Path": "tests\\diff-hunks.test.mjs",
+    "Hash": "11750512EFD27D458F4A4622ACC1D47C58C95101464AB562438A5495E9C5642C"
+  },
+  {
+    "Path": "tests\\crypto-tool.test.mjs",
+    "Hash": "55C55AA45ED7E3550DE9098B2E231DA792C6AF699535149EC10374314D0A24AE"
+  },
+  {
+    "Path": "tests\\credential-history.mjs",
+    "Hash": "A27C610DCDE9B04DF952E0F288F3BED2D48345145ADFE42ADA1B52D1873B6F09"
+  },
+  {
+    "Path": "tests\\core-store-sanitization.test.mjs",
+    "Hash": "60F826056CC6D1C509A0B77C0317D87CD6AE0D06BE97D64ACF5B63CFDB564B4B"
+  },
+  {
+    "Path": "tests\\app-resource-path.test.mjs",
+    "Hash": "F94A4B53F0C5207937E6082B7145904BAEC0748FEC1E4B0AA4E02250116799DC"
+  },
+  {
+    "Path": "tests\\apis.test.mjs",
+    "Hash": "C464B2E0636B7A98961E63CDFDC3406E241C5EE63E69254D570900597B0BBF59"
+  },
+  {
+    "Path": "tests\\address-config.test.mjs",
+    "Hash": "8983198F389B8655A28C2E9BCDD435BD1F6A61512E63995E8EBAF569EF829556"
+  },
+  {
+    "Path": "tests\\diff-myers.test.mjs",
+    "Hash": "080F6CFD44BA062E1BEB61E517BAADBFB0558DCDA2592DAFF0F9093BF7F05B9E"
+  },
+  {
+    "Path": "tests\\diff-merge.test.mjs",
+    "Hash": "5361B5BDF6C1574F919A6084A86B049913BFDB314239AB32D594B8E8C6726B61"
+  },
+  {
+    "Path": "tests\\diff-inline.test.mjs",
+    "Hash": "352E7E3CDF88DDCFE8B4B04B5934474461B2CB5FE9B1DC23E4C70461031E3505"
+  },
+  {
+    "Path": "tests\\expanded-platform-ipc.mjs",
+    "Hash": "6C16A9D98F033AC3A1823D796DA8011DDD4BB936CEB7B2A2D8FBABAFFA152A67"
+  },
+  {
+    "Path": "tests\\diff-normalize.test.mjs",
+    "Hash": "488DA0EA249B540C5C2E7040AB4A3061F5ABDBFD66FA1F1B1437E6BDD92E10E3"
+  },
+  {
+    "Path": "tests\\expanded-platforms.test.mjs",
+    "Hash": "30D43F6DA9253E694C4651E9830BF3888541B692269E0CD436FEBACDB9DCE1D2"
+  },
+  {
+    "Path": "src\\main\\app-resource-path.js",
+    "Hash": "E115E6FD30917062B148B8BFE625FEE68C6974EBA2816049A5047E3864DA8DC9"
+  },
+  {
+    "Path": "src\\preload\\index.cjs",
+    "Hash": "720B3107EECDA4B5357CBBCA90E52F87190417D9174BAD1DDF59B33463803F4C"
+  },
+  {
+    "Path": "src\\main\\menu.js",
+    "Hash": "534775BBDDE79DABF1960432BBBCF8E91E0B4E234FEDE53D3D7722DF0D154A27"
+  },
+  {
+    "Path": "src\\main\\logger.js",
+    "Hash": "818E21A60FD0C3EC52DF0F69955B64D02E5C8DC397E57B8B889D2933C2E47147"
+  },
+  {
+    "Path": "src\\main\\window.js",
+    "Hash": "081FEF67C9F90C269310AD92407AA3863573412380570113DF62096EEED53E28"
+  },
+  {
+    "Path": "src\\main\\window-state.js",
+    "Hash": "1627D62A6D22FC3565D432604E1F21BF3F09FF8AE5E78C68D2EEF3F69E97777D"
+  },
+  {
+    "Path": "src\\main\\version.js",
+    "Hash": "A790060F0E37CC8C1A54EDD56F030C12B5EF6620D3E4257BBBD61ADDA1374164"
+  },
+  {
+    "Path": "src\\main\\smoke.js",
+    "Hash": "A8FD831D3CB279FCDFBA0B15E11C21685C8F68553A8A79A08C1346E2B7E61902"
+  },
+  {
+    "Path": "src\\main\\smoke-http-fixture.js",
+    "Hash": "F066F423B2EBBFF1364F0D2640129ECF06E0BECD7578259CD72A1203BB588380"
+  },
+  {
+    "Path": "tests\\fixtures\\vipshop-kuaishou-vectors.json",
+    "Hash": "7EAD49FE1C8042195237C81F196E859D6A42BA4FE15D14379AFD0725E7717ADB"
+  },
+  {
+    "Path": "tests\\fixtures\\logistics-request.mjs",
+    "Hash": "1015527BAA010DC41CB52FD793AD3C53BF81AB912656FD81EE2BD99EB704486A"
+  },
+  {
+    "Path": "tests\\fixtures\\jd-1.0.2-compatibility.json",
+    "Hash": "2E61B95EB8E32FA5AFAD43D8E9F684B7A8191EB69837DF018B823976FC7E22E4"
+  },
+  {
+    "Path": "tests\\fixtures\\expanded-platform-vectors.json",
+    "Hash": "DBBF52D3CBB3EA014AD8C2951482299B92E72316ED457196598AA90D099F5B95"
+  },
+  {
+    "Path": "src\\main\\request-history-store.js",
+    "Hash": "F7B8E82A7EC4E19B2B0FCF7E5049A9F4C24A1D4A8CC509629721864A8C726717"
+  },
+  {
+    "Path": "src\\main\\protocol.js",
+    "Hash": "B14C36B09599E2579178BDEF776386B1E31EC61E5F9F74B0C53E17AB4E4C179C"
+  },
+  {
+    "Path": "src\\main\\platform-data-store.js",
+    "Hash": "637177B646081E5EF2D608A2DBB246BF68DAC7AAD61A040CC7171781087AC3B2"
+  },
+  {
+    "Path": "src\\main\\restart.js",
+    "Hash": "E30918A4824DF10E3C884F1AF33AB2F981BC99D3EB0B60A7EB2527BF0385EC77"
+  },
+  {
+    "Path": "src\\main\\security.js",
+    "Hash": "0D1DB6B5DF6B4DDE8DF014E06A729C0AB7F34F93429FA36E4750AEA2A9925DEE"
+  },
+  {
+    "Path": "src\\main\\http-core.js",
+    "Hash": "32AD6B8BC51E14175072D154B74015B382C1D2C57E5AACB534184A95123A8217"
+  },
+  {
+    "Path": "src\\main\\index.js",
+    "Hash": "33D84AA646EBB71436D29B4265E0361030BBAD2FACD857E2612159FF09E03210"
+  },
+  {
+    "Path": "src\\shared\\crypto\\catalog.js",
+    "Hash": "DA97AF804E5BA4AC705238EBFB77A54436386E829BBBBFDADF82F99AA5C85B2F"
+  },
+  {
+    "Path": "src\\shared\\diff\\normalize.js",
+    "Hash": "87A3DD2145B7B70267FA932855D0AE33D71E6C93213491AF050BCEBDFE6AF477"
+  },
+  {
+    "Path": "src\\shared\\diff\\myers.js",
+    "Hash": "BB967039806C1C292BB0A0CF83F1BD529E543E157439FD554C2A9CA106AF4B4D"
+  },
+  {
+    "Path": "src\\shared\\diff\\merge.js",
+    "Hash": "ED0C6B2E73AA8608A8302F807437814DE52BE47576E7B1EE1775DF721A540515"
+  },
+  {
+    "Path": "src\\shared\\diff\\inline.js",
+    "Hash": "9383306D89C405DD0E3D7AC44657CC4505739772F7A400DAC3B9EC01F61EA18E"
+  },
+  {
+    "Path": "src\\shared\\diff\\index.js",
+    "Hash": "6EB6CEF7052BC4B2E5F9A917D071B911B687D32DD201D2E98CCFBE8FC8F11C91"
+  },
+  {
+    "Path": "src\\shared\\diff\\hunks.js",
+    "Hash": "4093931E41644640EA815E27B1B677A6F5C6C38AC08B59F90AF6B5DCCE5F89A8"
+  },
+  {
+    "Path": "src\\main\\ipc\\http.js",
+    "Hash": "CC561CC25F66956E82B1398E3157EC71B8FE18FC043850E32B458E5A235BEE9F"
+  },
+  {
+    "Path": "src\\main\\ipc\\app.js",
+    "Hash": "C1708FADCB8ADAF6A30F8FB615DE1CFCA069C438E309AEF2D5F8709B8B8AF233"
+  },
+  {
+    "Path": "src\\main\\ipc\\index.js",
+    "Hash": "6D84F55CA9AC431F5A1A14DEB394D82D6C21FD6F3B8D9F52285B18B2B75A5F36"
+  },
+  {
+    "Path": "src\\main\\signers\\jd.js",
+    "Hash": "5EFA05F345951EB7AFC0A9D829CCECC9313A57619AA6AA9A105CCEDC42B038AE"
+  },
+  {
+    "Path": "src\\main\\signers\\index.js",
+    "Hash": "0B38B0BE250A4A5561739E5FC29CB797C53628328715C0429D6D864DF069DED5"
+  },
+  {
+    "Path": "src\\main\\ipc\\store.js",
+    "Hash": "110FE0F679A9F765C5443B902F7B6ABB99409266ECCB4D546AB1ECCE591CA2A1"
+  },
+  {
+    "Path": "src\\main\\ipc\\platform-data.js",
+    "Hash": "DEB99F3C876CD82338E751BAD88A218816C5C1F972F5D535FC97CAB833CD4EB3"
+  },
+  {
+    "Path": "src\\renderer\\index.html",
+    "Hash": "5B3A9630823D09C540FB37B4E4A6DD2BE83710B32D6C149AF1F68DDF394AA6EA"
+  },
+  {
+    "Path": "src\\main\\crypto\\worker.js",
+    "Hash": "661D31EFC33229A0E97E00D1B52734D49956A8DCA2766B3E1D9317C1753B90F8"
+  },
+  {
+    "Path": "src\\main\\crypto\\service.js",
+    "Hash": "BAC0432EB37DAA011AC7A9F770DFA53A0C3A0827F48F77E1D4017F355FC270A0"
+  },
+  {
+    "Path": "src\\main\\crypto\\engine.js",
+    "Hash": "A822722484A1224F91B81A8F29E6DB8FBC661E5597EC130B66B533D2F92D1BB7"
+  },
+  {
+    "Path": "src\\renderer\\core\\toast.js",
+    "Hash": "90BAF6F214382C2E966F78939F4384829700D00A0033C66C02F0B229B89509C7"
+  },
+  {
+    "Path": "src\\renderer\\core\\theme.js",
+    "Hash": "8C28BC04BE6CDF9CF9462F3AD37EF804A6D53621BACC0D88D2276A079943C208"
+  },
+  {
+    "Path": "src\\renderer\\core\\store.js",
+    "Hash": "03A297E4764F0A00B7A92510224D16AD5D8712F70EF1751FD5C952EB7A34B6EE"
+  },
+  {
+    "Path": "src\\renderer\\core\\router.js",
+    "Hash": "7D3739ED734B696B2198DEBC215BAAB9813FFA2BDD6CEF1DED43C27B57D31B24"
+  },
+  {
+    "Path": "src\\renderer\\core\\registry.js",
+    "Hash": "D9EB28D04A936676BE1CA8A07037A3D3D95079834B137392601764FB2C832DF0"
+  },
+  {
+    "Path": "src\\renderer\\core\\page-state.js",
+    "Hash": "925697E7ACA340ADFA1A2E6AC9F18B877D906A44E6506E77CC76976F19EA20C2"
+  },
+  {
+    "Path": "src\\renderer\\core\\modal.js",
+    "Hash": "C16EDC5296BFD517176389055EB8033B1BF66ABA0F9B12F709F048F2F01BEAC3"
+  },
+  {
+    "Path": "src\\renderer\\core\\liquid-glass.js",
+    "Hash": "776F99976EC0E920799CA4F1428D0C67D0CFC6DE53C59D44FE786EF3A836A8C1"
+  },
+  {
+    "Path": "src\\renderer\\core\\liquid-glass-map.js",
+    "Hash": "163C3ADB48217E0C85165725C2BFB11DBDF0B57B671D03B33AFC22D3AC4C4235"
+  },
+  {
+    "Path": "src\\renderer\\core\\json.js",
+    "Hash": "1AFE20F5EF2A8DA5A6C41A9D2B6556B7403E32097A3E218D9C146EED4BCF1893"
+  },
+  {
+    "Path": "src\\renderer\\core\\json-tree.js",
+    "Hash": "A07D881A15B896983C0D21C9F9AEC324DCE2EBE8CA3248D25B41B83A3A7F75CC"
+  },
+  {
+    "Path": "src\\renderer\\core\\input-context.js",
+    "Hash": "6410A7E97DF1B7794FB8C3E37E686B0913456257176C21972F9DD4C3E6017949"
+  },
+  {
+    "Path": "src\\renderer\\core\\icons.js",
+    "Hash": "9853A2E8A865BDF4CEB3B9ED0A1CA4E59291E9D9F57F3F2D811D0C7C5AAE2EBD"
+  },
+  {
+    "Path": "src\\renderer\\core\\format.js",
+    "Hash": "40477BF8CA2DB7E425C5096A254159DE9B60A2F4A6107475E4B175981AE4373B"
+  },
+  {
+    "Path": "src\\renderer\\core\\dom.js",
+    "Hash": "8C078038A9D48ED3F8E2B31F1395B2C1DB961A7BB13AACE498C6D20AEF3563E6"
+  },
+  {
+    "Path": "src\\renderer\\core\\clipboard.js",
+    "Hash": "A44F5620B136FE3FCB0FC3E7AA66D6A7D0D8542776C1DA4888C51F86DC4133CC"
+  },
+  {
+    "Path": "src\\platforms\\youzan\\renderer\\manifest.js",
+    "Hash": "B7A25331CE9636265106019E61D45C5D5945077E00197BAE3207BAB6E42FF6A2"
+  },
+  {
+    "Path": "src\\platforms\\common\\renderer\\store.js",
+    "Hash": "629403EE869E615B5B45FF24A1CE7D966A0FB6623AE745F89D6BBFA9A7D3A5F8"
+  },
+  {
+    "Path": "src\\platforms\\common\\renderer\\adapter.js",
+    "Hash": "2C1384412B80F6DAB7DE66861106E2563D808893F35A7235A99382FB22EC78E9"
+  },
+  {
+    "Path": "src\\renderer\\tools\\youzan\\manifest.js",
+    "Hash": "E5E770A582A6591F88EFB53E72FD785663247780CFFB649F880ADC9B340580F3"
+  },
+  {
+    "Path": "src\\platforms\\aikucun\\renderer\\manifest.js",
+    "Hash": "B7A25331CE9636265106019E61D45C5D5945077E00197BAE3207BAB6E42FF6A2"
+  },
+  {
+    "Path": "src\\renderer\\components\\topbar.js",
+    "Hash": "972DEEF258C4ED2EE120A06AB3B3260FA789B96680516F8294F25BAC93BE172B"
+  },
+  {
+    "Path": "src\\renderer\\components\\sidebar.js",
+    "Hash": "105CDD9E22F896AAE99522C89D390D194B802209D7B2CFEE5B5159EFB4317668"
+  },
+  {
+    "Path": "src\\renderer\\components\\palette.js",
+    "Hash": "1CC9BBE68D2D4EBA2EEF3DF274DBAE32773094DCBCC85A11A5AA4ADD190FD625"
+  },
+  {
+    "Path": "src\\renderer\\app.js",
+    "Hash": "2F2035EFCBF6ACCFEE9946D0FF60D05FD4CFBC02A58FE0E7C46932A7D9E33CD0"
+  },
+  {
+    "Path": "src\\platforms\\jd-logistics-cloud\\renderer\\store.js",
+    "Hash": "D6BA42C94537FC438405C379DB069FB817A16998E831D510FBDC0BFC789A9BFB"
+  },
+  {
+    "Path": "src\\platforms\\youzan\\main\\signer.js",
+    "Hash": "9131D2523A33F30979384515C5AECC29BA77C4E9F2EAE637C009B241CE7F57AB"
+  },
+  {
+    "Path": "src\\renderer\\tools\\xml-tool\\index.js",
+    "Hash": "C76C4A998E0AAA2EBFB27AC41B6A56131803212103DB56D14D94E25050D6B78C"
+  },
+  {
+    "Path": "src\\platforms\\jd-logistics-cloud\\renderer\\manifest.js",
+    "Hash": "FA73CD2D72F05B2EE0835F62B2F192490580DC76BAA27ADBC1D62E78754EEF78"
+  },
+  {
+    "Path": "src\\platforms\\jd-logistics-cloud\\protocol.js",
+    "Hash": "2D30C2D980A6ED0A9E9538730B681F7A603FCC1BCED92A1DB4B9A5942003E918"
+  },
+  {
+    "Path": "src\\platforms\\youzan\\logo.png",
+    "Hash": "ADCD7206DFD457B9ECE10B0D943C0B15C0BD1C966220E977E7A2663AB82C743C"
+  },
+  {
+    "Path": "src\\platforms\\youzan\\config.json",
+    "Hash": "B233C0B85A8BAC7A998890DD65CCB6643CA249E681CD3EDB711176BB920EBEAB"
+  },
+  {
+    "Path": "src\\platforms\\common\\main\\request.js",
+    "Hash": "67B0FDE9E31EDA97DF3175348D5ABDF4562BB13BD1E9B53F17B5050DA8BFEFBE"
+  },
+  {
+    "Path": "src\\platforms\\aikucun\\main\\signer.js",
+    "Hash": "093607C21C4BE0B09D6D8FB3ECA0557B74E77DDC541669AEDA2D45B6EF202797"
+  },
+  {
+    "Path": "src\\platforms\\aikucun\\logo.png",
+    "Hash": "F41B015242974FF9F28E327EB7D8A78BED116A3D4CE06F2DCF9089862F0137E1"
+  },
+  {
+    "Path": "src\\platforms\\aikucun\\config.json",
+    "Hash": "2F80F037AF7BADE8338A56EDDCD5907E8F6B6A5DD214A6F0082770B427F4B7E3"
+  },
+  {
+    "Path": "src\\platforms\\expanded-platforms.js",
+    "Hash": "F317B45704DD67D092675B8EA26F2B4E148CFDC4A516DA92494C434E21E0A714"
+  },
+  {
+    "Path": "src\\renderer\\dev\\workspace-smoke.js",
+    "Hash": "F381344068F9DDA86936A8B201EBE42A4558E64AB0B3694F55128841FAD7541F"
+  },
+  {
+    "Path": "src\\renderer\\dev\\smoke.js",
+    "Hash": "306A72A5DC292C40B098532A566E5AEF1A1DC84429257C15DE42E7F27B089D2E"
+  },
+  {
+    "Path": "src\\renderer\\dev\\response-style-smoke.js",
+    "Hash": "2EEAEDD1CCF847613C86A2EEFB39DFF6AEA7029B03EC8A4058DEFC9BC24C64CF"
+  },
+  {
+    "Path": "src\\renderer\\dev\\payload-expansion-smoke.js",
+    "Hash": "6D3CCEB9E4E84E129889AACBEB062DEABCD6D064FF7C924420D95E0C2698ACCB"
+  },
+  {
+    "Path": "src\\renderer\\dev\\logistics-smoke.js",
+    "Hash": "8915E9FC7E03592F948E20E54313D91C92BFF56E362CE0A9DC2E6ABF94E2504C"
+  },
+  {
+    "Path": "src\\renderer\\dev\\liquid-material-smoke.js",
+    "Hash": "D6B89A6AFDC7CABA355035161DFA82F9F7AA4FA6DD32ABD9326B510F293C9409"
+  },
+  {
+    "Path": "src\\renderer\\dev\\jd-regression-smoke.js",
+    "Hash": "7D4AAAB77C446E73170320C07DB8E377E8A2738759585245A30B579DF66D6CBC"
+  },
+  {
+    "Path": "src\\renderer\\dev\\expanded-platforms-smoke.js",
+    "Hash": "3F20A334CDC465AD8F87C3A202A45C3905F2CE14D80291063060B3D8D1362CFD"
+  },
+  {
+    "Path": "src\\renderer\\dev\\diff-smoke.js",
+    "Hash": "43DDBE42399F805B6ACAF9D0D37EFF21B0F83AF54EA11807F415E38652CC604A"
+  },
+  {
+    "Path": "src\\renderer\\dev\\crypto-smoke.js",
+    "Hash": "51C11A91817EFB6608D6D2AA9BFC717F5227BAD2CE7442B30CB5BBB7F9241EE0"
+  },
+  {
+    "Path": "src\\renderer\\tools\\jd-logistics-cloud\\manifest.js",
+    "Hash": "323AFD0A705537F275915FDF897E9A737636DE1CF993E4EC3881431A58461F10"
+  },
+  {
+    "Path": "src\\renderer\\tools\\index.js",
+    "Hash": "A5C2B2961F2E89466C39C23ABC90C295891D59C4D9E18E5383DB4A8115DCB116"
+  },
+  {
+    "Path": "src\\renderer\\tools\\xiaohongshu\\manifest.js",
+    "Hash": "8B843E93E5AE21D1CEA4C72A10EF9310CEABF54FE2C119C4A0A14C76EED7D7AD"
+  },
+  {
+    "Path": "src\\renderer\\tools\\home\\index.js",
+    "Hash": "F98B95FBE3B532EA39F94682DB6313AAFD7ED6AB402A38F6AE2AEC70E2745ACD"
+  },
+  {
+    "Path": "src\\platforms\\jd-logistics-cloud\\main\\signer.js",
+    "Hash": "1FF0448A09B62C575E33D90A06C411D6DE410E009E4809503AECDE1B98BC5FEC"
+  },
+  {
+    "Path": "src\\platforms\\xiaohongshu\\renderer\\manifest.js",
+    "Hash": "B7A25331CE9636265106019E61D45C5D5945077E00197BAE3207BAB6E42FF6A2"
+  },
+  {
+    "Path": "src\\platforms\\jd-logistics-cloud\\address-config.json",
+    "Hash": "8541A22A6996BE9010654F7E9358C99B88765CCE7545CAD7BDD32D0E088E3F00"
+  },
+  {
+    "Path": "src\\platforms\\cainiao\\renderer\\manifest.js",
+    "Hash": "B7A25331CE9636265106019E61D45C5D5945077E00197BAE3207BAB6E42FF6A2"
+  },
+  {
+    "Path": "src\\renderer\\tools\\weixin\\manifest.js",
+    "Hash": "9F91DC6F33A8D29F11868C5CD2005988DF8D8987F0D442682A5EF0C8217885B9"
+  },
+  {
+    "Path": "src\\platforms\\douyin\\renderer\\manifest.js",
+    "Hash": "7718B18591BDB21423F5F796B487809E589C21C8A96614855A10B4B70FED5C01"
+  },
+  {
+    "Path": "src\\platforms\\douyin\\parameters.js",
+    "Hash": "C3FB28EDF33DFD1765EF38A143EEE3974319B1E8DDC0DA8C9A780C775A4ED4CC"
+  },
+  {
+    "Path": "src\\platforms\\renderer-registry.js",
+    "Hash": "9560E412714B8BA403F4818C93D4A1EDD8255DA34ECE75183CBEA57E26FF28D1"
+  },
+  {
+    "Path": "src\\renderer\\tools\\douyin\\manifest.js",
+    "Hash": "CFB05E4A441B852213373556AF0B0AFA34D03D040023791009C7513BB7BA12B2"
+  },
+  {
+    "Path": "src\\platforms\\xiaohongshu\\main\\signer.js",
+    "Hash": "FFA193F8E82C7D669410F68344FD463874EACEE740DE502F1021C2B7E4A98058"
+  },
+  {
+    "Path": "src\\platforms\\xiaohongshu\\logo.png",
+    "Hash": "2912C4DF1AB479D734EF132E9C45B4F17AFA80B2AA3EAF4438ACD54AFC70B20A"
+  },
+  {
+    "Path": "src\\platforms\\xiaohongshu\\config.json",
+    "Hash": "528C1BDF4800FEDFF019CEEEB49F7A6576877C824A496FA3B453CC20221D9580"
+  },
+  {
+    "Path": "src\\platforms\\cainiao\\main\\signer.js",
+    "Hash": "95D5F39A24E68A4743F8DD80F2F8EF318F36E34B3D0DF1B63BC65C897996266A"
+  },
+  {
+    "Path": "src\\platforms\\cainiao\\logo.png",
+    "Hash": "302F10E3139A6AF3F3B1FB1C6E7257E049E2654108A08B5E2C4738E9656978AE"
+  },
+  {
+    "Path": "src\\platforms\\cainiao\\config.json",
+    "Hash": "3E8BFD9843492332E792C85E57E38F2766CFCE7BC0EFBB2734E315947675C8AB"
+  },
+  {
+    "Path": "src\\renderer\\tools\\pinduoduo\\manifest.js",
+    "Hash": "58AD50AB6121705542033DEE7C86452E8EDDB8043CAB70FDD24F3EB435D7C005"
+  },
+  {
+    "Path": "src\\renderer\\tools\\vipshop\\manifest.js",
+    "Hash": "F18EE9E5AD20D11EFAEABFCAE9C9098337C455FC033B84A9611E8F68A853D6CC"
+  },
+  {
+    "Path": "src\\platforms\\douyin\\main\\signer.js",
+    "Hash": "9056FDABBC4FAC1B573148604EB085C2EEFA59926F8C61056F0B6B6A824016F7"
+  },
+  {
+    "Path": "src\\platforms\\douyin\\logo.png",
+    "Hash": "5CD60C4C07CEFE693675E92A9D0A6F115A2A8C289E618BAB525BF984D7F13B50"
+  },
+  {
+    "Path": "src\\platforms\\douyin\\config.json",
+    "Hash": "88ADC4E1D35DA329D18D842328E9CD10AD1DCB9D1A320F7F6229AFC031BEFCE8"
+  },
+  {
+    "Path": "src\\renderer\\tools\\diff-tool\\session.js",
+    "Hash": "B729E24E3CC00C28E1EDF852C74D29B0FB9484960618AE8A2BFEB818C9033AA2"
+  },
+  {
+    "Path": "src\\renderer\\tools\\diff-tool\\panes.js",
+    "Hash": "CDE5AB26E40F36BFD9C259EFFA64767EDC806C2D6D774B3A085846E8278F289F"
+  },
+  {
+    "Path": "src\\renderer\\tools\\diff-tool\\index.js",
+    "Hash": "74DD7326726D386E97D42A13ED24E8C52461EFE81B357090E54AD0DC0428AB6A"
+  },
+  {
+    "Path": "src\\renderer\\tools\\settings\\index.js",
+    "Hash": "B745688581F3B3C3E623C2ACFDC1E410E73B70D78B535FEADB9881D379423366"
+  },
+  {
+    "Path": "src\\renderer\\tools\\platform-workspace.js",
+    "Hash": "9255B1CE2FBCE768B9D3A3B6E3E9009F993EE17673F1B5EF3708869BA11BB522"
+  },
+  {
+    "Path": "src\\platforms\\kuaishou\\config.json",
+    "Hash": "D50760F862315FB5A21281DCB66495C5F6AC81CEE1EBFC89AC4B39DCE634DBC3"
+  },
+  {
+    "Path": "src\\renderer\\tools\\crypto-tool\\index.js",
+    "Hash": "B4C1960A6DF97F35E986067A0934970DB863D409C1022B3E6D70FFFC8782B874"
+  },
+  {
+    "Path": "src\\platforms\\weixin\\renderer\\manifest.js",
+    "Hash": "B7A25331CE9636265106019E61D45C5D5945077E00197BAE3207BAB6E42FF6A2"
+  },
+  {
+    "Path": "src\\renderer\\tools\\meituan\\manifest.js",
+    "Hash": "D2686E59A2DA6303E2B56041A36833FF1601E839B34CCE764ACFCB2BCECB3256"
+  },
+  {
+    "Path": "src\\platforms\\kuaishou\\renderer\\manifest.js",
+    "Hash": "19F331D648FB127982F58534A6DAE85481DE6A64A9E62A8D4C9AAFC92917ACB7"
+  },
+  {
+    "Path": "src\\platforms\\jd-sp-api\\renderer\\signing.js",
+    "Hash": "05BEEC18EAE9ED136048D430D849B13D0415656CAA8C0DF14179FAE296F026E2"
+  },
+  {
+    "Path": "src\\platforms\\jd-sp-api\\renderer\\request-validation.js",
+    "Hash": "F209407989558E45E9FAD03FA33C9EF31E24DDEB596A26510709C07FA54A3D90"
+  },
+  {
+    "Path": "src\\platforms\\jd-sp-api\\renderer\\parameter-config.js",
+    "Hash": "6AB2B4E2C09D185A8D9C83073DC9DF32C15BC7CC5BEC17A62711213E6FA0691C"
+  },
+  {
+    "Path": "src\\platforms\\jd-sp-api\\renderer\\manifest.js",
+    "Hash": "A62B3AF4B4EF30D72670EE8C6F60F423D64C503791921068D8AEDCA412E39B48"
+  },
+  {
+    "Path": "src\\platforms\\jd-sp-api\\renderer\\default-apis.js",
+    "Hash": "EE1457BFF78BBC34FFF79AAA3EF652C49EE1562C9BD562B830B63B9007AC1370"
+  },
+  {
+    "Path": "src\\platforms\\jd-sp-api\\renderer\\address-config.js",
+    "Hash": "E9806740614CD197D2C924C6393B1C00DF435247E0ADF4233D54CC5C76948F0F"
+  },
+  {
+    "Path": "src\\platforms\\jd-sp-api\\migration.js",
+    "Hash": "809CDFDB34C8E47B91334110B6E350A777C8210D2D235C12E577F21999AF285C"
+  },
+  {
+    "Path": "src\\renderer\\tools\\cainiao\\manifest.js",
+    "Hash": "85ABECBD37D61B1162043E610BD98B182B5C873F021B2CA7DB6221A433B5290D"
+  },
+  {
+    "Path": "src\\platforms\\weixin\\main\\signer.js",
+    "Hash": "63072E7641C6344309B9DF122CE04130A892E1F523A59344674707791136617A"
+  },
+  {
+    "Path": "src\\platforms\\weixin\\logo.png",
+    "Hash": "058BF1B3661DAC713BB1807FBADBE1E6C2B1F5513D93ECAE61C986EBB76B1EDF"
+  },
+  {
+    "Path": "src\\platforms\\weixin\\config.json",
+    "Hash": "D60C09B6D155424E418195F65E35316E680650CCEAA25E65B708B4B53D62E0EF"
+  },
+  {
+    "Path": "src\\platforms\\meituan\\renderer\\manifest.js",
+    "Hash": "B7A25331CE9636265106019E61D45C5D5945077E00197BAE3207BAB6E42FF6A2"
+  },
+  {
+    "Path": "src\\platforms\\kuaishou\\main\\signer.js",
+    "Hash": "958FFE93908054A60D4F84E05FC81CE85DB2AF08A3C9EE46E24415E9D2DEEC54"
+  },
+  {
+    "Path": "src\\platforms\\kuaishou\\logo.png",
+    "Hash": "598E72000D600538A77BD48C00A94C31B5603CB374E73C05E37CE0EFE6F278C6"
+  },
+  {
+    "Path": "src\\platforms\\pinduoduo\\logo.png",
+    "Hash": "B4F29E73875CA7D6AA5D1BFCFDB2AA5893CD3602A4F3FD873C59ACF1D49CBE53"
+  },
+  {
+    "Path": "src\\platforms\\pinduoduo\\config.json",
+    "Hash": "544651AB9BC5C6BE638736022E93178FA7BB2BED3768EA69B849BACD697BB708"
+  },
+  {
+    "Path": "src\\platforms\\pinduoduo\\renderer\\manifest.js",
+    "Hash": "B7A25331CE9636265106019E61D45C5D5945077E00197BAE3207BAB6E42FF6A2"
+  },
+  {
+    "Path": "src\\platforms\\jd-sp-api\\main\\signer.js",
+    "Hash": "2F091D9F77E2B75D6A61A2953A1D11746DBFDA956D519BFFC74E044AC453654D"
+  },
+  {
+    "Path": "src\\renderer\\tools\\aikucun\\manifest.js",
+    "Hash": "8BC1353EE7CB90BCF4A6306BA54C1E5693A05BF0DF89FBDFB7D31ADA14E25E38"
+  },
+  {
+    "Path": "src\\platforms\\jd-sp-api\\catalog-upgrade.js",
+    "Hash": "C968088CEE527BD497A4000DAD894EB56D3BFC745735772BFDDD8020DABBFD08"
+  },
+  {
+    "Path": "src\\platforms\\jd-sp-api\\address-config.json",
+    "Hash": "03D37846A1F8439D11862E527383CD8FAE8C6F29F240446737ED0440DD5B6A86"
+  },
+  {
+    "Path": "src\\platforms\\vipshop\\logo.jpg",
+    "Hash": "62907898116B3A4978508A05A245C369FE0178ADAA3849E1D5A6C992BC63F06E"
+  },
+  {
+    "Path": "src\\platforms\\vipshop\\config.json",
+    "Hash": "4A0B3B34CAAABA372874B88139269DE1BC3550972FE4B77F45F6745C2EDD4292"
+  },
+  {
+    "Path": "src\\platforms\\pinduoduo\\main\\signer.js",
+    "Hash": "4411DA74E13C9D2E9EC09DA49BDEF0244582F5ED7D40D95D923CF04AD3CFA88B"
+  },
+  {
+    "Path": "src\\platforms\\meituan\\main\\signer.js",
+    "Hash": "138A139E01AEBE0A853EBAB8CB393BDB30F249E20DB9127A8872C21ECC6FA7F8"
+  },
+  {
+    "Path": "src\\platforms\\meituan\\logo.png",
+    "Hash": "794FCE966DB4224FD5E7F10C45F13B4F19074A195DD1EF72624380B300A353B5"
+  },
+  {
+    "Path": "src\\platforms\\meituan\\config.json",
+    "Hash": "1AEC760DD8A89F9920403CC35D644B76059EE7274942F3BBF74DA9FBA3C304A8"
+  },
+  {
+    "Path": "src\\renderer\\tools\\kuaishou\\manifest.js",
+    "Hash": "948A079578C14AEBB56E87C58B421649CD0E7095C598B6209DD24D8025C79368"
+  },
+  {
+    "Path": "src\\renderer\\styles\\glass.css",
+    "Hash": "BE84B3C0EB4EC7E8EEFBFDD39B3CF0BE12118248056F94293B07F8A228F13B70"
+  },
+  {
+    "Path": "src\\renderer\\styles\\components.css",
+    "Hash": "88DF826449C89F7D7EB6A517FB7DE310824A335E4998DE8F2A61AF23A3F101F2"
+  },
+  {
+    "Path": "src\\renderer\\styles\\base.css",
+    "Hash": "65C91C99E41FC9C6A0BC02EA59BFB875A47077812EAA29E81367F802F2C9F09F"
+  },
+  {
+    "Path": "src\\renderer\\styles\\layout.css",
+    "Hash": "EBE3D12EDA9A56AC2F43CCAF9DEDB544DB120F6132BDB1848AAAE53F744BDB32"
+  },
+  {
+    "Path": "src\\renderer\\styles\\tokens.css",
+    "Hash": "EFD0D439CD1745FCB92FEBAD0F6C7C1AF8FDA8529D3B82764682283AEA3670AF"
+  },
+  {
+    "Path": "src\\renderer\\tools\\about\\index.js",
+    "Hash": "E48B5F7E7A2F66EA12259423DEA44139F8A2AFE70326916FA14BFFCB61DE563D"
+  },
+  {
+    "Path": "src\\platforms\\vipshop\\main\\signer.js",
+    "Hash": "0861E2C5B28DF30A1787CE3D1251DB199B768747B139FFB97DDDCCBD18184364"
+  },
+  {
+    "Path": "src\\renderer\\tools\\json-tool\\index.js",
+    "Hash": "F5B8FF66D4024288281722C60749A9348C6148D8EE9C50358A03C7074CCDF52C"
+  },
+  {
+    "Path": "src\\platforms\\vipshop\\renderer\\manifest.js",
+    "Hash": "19F331D648FB127982F58534A6DAE85481DE6A64A9E62A8D4C9AAFC92917ACB7"
+  },
+  {
+    "Path": "src\\renderer\\tools\\jos-tester\\history.js",
+    "Hash": "C395E6728A9D584F63C225EDA2BFEF5EC56E658253DC93A044CFA4529E27CA87"
+  },
+  {
+    "Path": "src\\renderer\\tools\\jos-tester\\drawer.js",
+    "Hash": "0A3C35DBA865E98C44CDD898E99404A165E7F5CB6637AA548FCE2302B21DA20A"
+  },
+  {
+    "Path": "src\\renderer\\tools\\jos-tester\\authorization-history.js",
+    "Hash": "0E8195982DDCBA66C43A42B939852232E926B61E172C4C147E7BD5B6BCB7BB4A"
+  },
+  {
+    "Path": "src\\renderer\\tools\\jos-tester\\apis.js",
+    "Hash": "D115255811F1B8E418EC78D24C9697CFB743E8E7AF4CA1F49476B5650ED30A53"
+  },
+  {
+    "Path": "src\\renderer\\tools\\jos-tester\\page-search.js",
+    "Hash": "900F86D4F81138F7981C1DAECC9DA94BF18529D4FCB4B6A3AE7C592AA1B50454"
+  },
+  {
+    "Path": "src\\renderer\\tools\\jos-tester\\manifest.js",
+    "Hash": "F98973DDE4726EB3D855C9770F0EF9F72C4F39888620EBB043B545F81A87287D"
+  },
+  {
+    "Path": "src\\renderer\\tools\\jos-tester\\parameter-config.js",
+    "Hash": "8CCFD300C3A5D375F017CC7E0D0B9E5F25EFB6C093716CF3CAB269F79154AE6B"
+  },
+  {
+    "Path": "src\\renderer\\tools\\jos-tester\\path-parameters-dialog.js",
+    "Hash": "690E5F12705F4DE8A6932BB70196CA220C60C32CFBC0DA36357913B73EDAD695"
+  },
+  {
+    "Path": "src\\renderer\\styles\\tools\\crypto.css",
+    "Hash": "1ECD89B7891B5CFB3640E5FD28F4E282144CCE664A9082BD92179C45E9C499BF"
+  },
+  {
+    "Path": "src\\renderer\\styles\\tools\\xml.css",
+    "Hash": "201A5C1089D9CFB23EB9682B2F9E242E4818E9A863FBF3C75909ED237CCCAD74"
+  },
+  {
+    "Path": "src\\renderer\\styles\\tools\\settings.css",
+    "Hash": "81D950801F21000C373C53712D1880377AF96FBCD5AE9E4E1E12F2709A238388"
+  },
+  {
+    "Path": "src\\renderer\\styles\\tools\\logistics.css",
+    "Hash": "430F1EBB4EBEB5ED767B16DD4780AB1A191F0F5B7705B06C3517E2F91FD08C2A"
+  },
+  {
+    "Path": "src\\renderer\\styles\\tools\\json.css",
+    "Hash": "6FBDC80ACF15058DFCBEB67872B7C187A1DA25F47F856D6ED82E196C0D5BE976"
+  },
+  {
+    "Path": "src\\renderer\\styles\\tools\\jos.css",
+    "Hash": "E70512DF88D8D2F713F14D42B1BFC606EF896A22681B0AFCB08D7EB3963B7EEA"
+  },
+  {
+    "Path": "src\\renderer\\styles\\tools\\home.css",
+    "Hash": "52E75129675E60B5A7C2C219C21EF6583C71A1A1B1327112A83D741A764EE15C"
+  },
+  {
+    "Path": "src\\renderer\\styles\\tools\\diff.css",
+    "Hash": "8D85004206BDF6CBC9F52DF40192A7F67BCDA14954D0969E10580AB12CD0F363"
+  },
+  {
+    "Path": "src\\renderer\\tools\\jos-tester\\request-download.js",
+    "Hash": "110FFC709A571C800A44BC55C0CD69561D477309F081131008ACD08066F0E778"
+  },
+  {
+    "Path": "src\\renderer\\tools\\jos-tester\\request-details.js",
+    "Hash": "2BFC93DF0CC94C4CA22ED7929513BD4A7F43EFD1200CE785E15B7051AF91C39C"
+  },
+  {
+    "Path": "src\\renderer\\tools\\jos-tester\\request-builder.js",
+    "Hash": "95D616D99DA49159A391CFD6677A5E6A9FF26813F6134F40904BE4FC790016E3"
+  },
+  {
+    "Path": "src\\renderer\\tools\\jos-tester\\query-params.js",
+    "Hash": "3A0EF6111502C839EFE99E6B097253DBE23640AC9502BBBED1D07323BB19FBCB"
+  },
+  {
+    "Path": "src\\renderer\\tools\\jos-tester\\session.js",
+    "Hash": "2DDABE6854CB1A9ABD43BAD8BBD0161D59CFF313F2572A695219D5F8A43217B6"
+  },
+  {
+    "Path": "src\\renderer\\tools\\jos-tester\\request-parameters.js",
+    "Hash": "50EEC8F8CFCE961604AD1B011FDD9C9209AA3455A778A62B1C1183FEFEC58D69"
+  },
+  {
+    "Path": "src\\renderer\\tools\\jos-tester\\signing.js",
+    "Hash": "A4369E52EE595FD66EAEE9DFA43FBDF475881A5046372DF1056C485C1AA0E7BE"
+  },
+  {
+    "Path": "src\\renderer\\tools\\jos-tester\\transport.js",
+    "Hash": "73B9C9C59392E2E2DBFB93BB316503BC07C6552E5F5B1760630A70877B93CC2F"
+  },
+  {
+    "Path": "src\\renderer\\tools\\jos-tester\\view.js",
+    "Hash": "56CDFA2A4013619EBC686834C6A61DE04369BB73EBECA19F256AE744583ECA02"
+  },
+  {
+    "Path": "src\\renderer\\tools\\jos-tester\\workspace.js",
+    "Hash": "AD39B53C0D754AF51D4A6769E698FD08D196848C8B632BD9A447320620BD072B"
+  }
+]

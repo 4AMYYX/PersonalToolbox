@@ -63,7 +63,7 @@ export function jsonObject(text, allowEmpty = false) {
 export function sorted(entries) { return entries.slice().sort((a, b) => a.key < b.key ? -1 : a.key > b.key ? 1 : 0); }
 export function entriesWithout(ctx, keys) { return ctx.active.filter(({ key }) => !keys.includes(key)); }
 
-export function finishRequest(ctx, { query = [], form = [], body = ctx.logicalBody, sign = '', signString = '', sortedEntries = [], algorithm, computedValues = {} } = {}) {
+export function finishRequest(ctx, { query = [], form = [], body = ctx.logicalBody, contentType = 'application/json', sign = '', signString = '', sortedEntries = [], algorithm, computedValues = {} } = {}) {
   const url = new URL(ctx.url);
   url.search = new URLSearchParams(query.map(({ key, value }) => [key, value])).toString();
   const noBody = ['GET', 'HEAD', 'TRACE'].includes(ctx.method);
@@ -76,7 +76,7 @@ export function finishRequest(ctx, { query = [], form = [], body = ctx.logicalBo
   if (noBody) actualBody = '';
   const headers = { ...ctx.headers };
   for (const key of Object.keys(headers)) if (key.toLowerCase() === 'content-type') delete headers[key];
-  if (!noBody) headers['Content-Type'] = form.length ? 'application/x-www-form-urlencoded; charset=utf-8' : 'application/json; charset=utf-8';
+  if (!noBody) headers['Content-Type'] = `${form.length ? 'application/x-www-form-urlencoded' : contentType}; charset=utf-8`;
   const snapshot = {
     platformId: ctx.config.id, method: ctx.method, url: url.toString(), headers,
     queryParams: query, formParams: form, body: actualBody, logicalBody: ctx.logicalBody,

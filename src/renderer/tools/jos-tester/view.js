@@ -513,7 +513,9 @@ export function mountJosTester(container, ctx) {
       h(
         'div',
         { class: 'jos-head__main' },
-        h('span', { class: 'jos-head__icon', 'aria-hidden': 'true' }, platform.brandMark || 'JD'),
+        platform.logoUrl
+          ? h('img', { class: 'jos-head__logo', src: platform.logoUrl, alt: '', 'aria-hidden': 'true' })
+          : h('span', { class: 'jos-head__icon', 'aria-hidden': 'true' }, platform.brandMark || 'JD'),
         h(
           'div',
           { class: 'jos-head__titles' },
@@ -681,7 +683,8 @@ export function mountJosTester(container, ctx) {
       state.addressRegistered = true;
       delete requestAddressInput.dataset.unregistered;
       state.domain = parsed.domain;
-      state.suffix = normalizeSuffix(parsed.suffix);
+      // A registered API may intentionally use the gateway root (e.g. VOP).
+      state.suffix = normalizeSuffix(parsed.suffix || (selectedApi()?.suffix === '/' ? '/' : ''));
       if (state.manualPathTemplate) {
         try { getPathParameterFields(state.manualPathTemplate, value); }
         catch { state.manualPathTemplate = ''; }

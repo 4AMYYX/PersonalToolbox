@@ -14,6 +14,9 @@ export async function runPayloadExpansionSmoke({ router, openJosPage, record }) 
   };
 
   router.go('json-tool'); await sleep(180);
+  // Compare settled layouts: focusing a button while the page is translated
+  // by its entrance animation can scroll an overflow-hidden parent by 6px.
+  document.querySelector('.json-page').getAnimations().forEach((animation) => animation.finish());
   const jsonExpand = document.querySelector('.json-output-expand');
   const expandIcon = jsonExpand.innerHTML;
   jsonExpand.click();
@@ -24,6 +27,7 @@ export async function runPayloadExpansionSmoke({ router, openJosPage, record }) 
 
   await openJosPage();
   const page = document.querySelector('.jos-page');
+  page.getAnimations().forEach((animation) => animation.finish());
   const request = document.querySelector('.jos-request-panel');
   const response = document.querySelector('.jos-response-panel');
   const scroll = element('jos-scroll-region');

@@ -39,10 +39,10 @@ for (const config of EXPANDED_PLATFORM_CONFIGS) test(`${config.name}独立加密
 });
 test('所有新平台重建存储后可读，彼此隔离，全局清除覆盖全部文件', async () => {
   const fresh = await import('../src/main/ipc/platform-data.js?reload=expanded');
-  assert.equal((await fresh.platformDataInfo()).historyCount, 8);
+  assert.equal((await fresh.platformDataInfo()).historyCount, 10);
   assert.equal((await invoke('jd-logistics-cloud', 'load')).history.length, 0);
   for (const config of EXPANDED_PLATFORM_CONFIGS) assert.equal((await invoke(config.id, 'load')).history.length, 1);
-  assert.equal((await platformDataInfo()).historyCount, 8);
+  assert.equal((await platformDataInfo()).historyCount, 10);
   await clearPlatformData();
   assert.equal((await platformDataInfo()).historyCount, 0);
   for (const config of EXPANDED_PLATFORM_CONFIGS) await assert.rejects(fs.stat(path.join(directory, 'platforms', `${config.id}.bin`)), { code: 'ENOENT' });

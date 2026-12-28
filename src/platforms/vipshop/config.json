@@ -1,0 +1,142 @@
+{
+  "id": "vipshop",
+  "name": "唯品会平台",
+  "brandMark": "VPH",
+  "logo": "logo.jpg",
+  "logoSource": "https://apps.apple.com/cn/app/id417200582",
+  "auth": [
+    {
+      "fieldId": "appKey",
+      "key": "appKey",
+      "required": true
+    },
+    {
+      "fieldId": "token",
+      "key": "accessToken",
+      "required": true
+    },
+    {
+      "fieldId": "secret",
+      "key": "secret",
+      "required": true
+    }
+  ],
+  "parameters": [
+    {
+      "fieldId": "appKey",
+      "key": "appKey",
+      "required": true
+    },
+    {
+      "fieldId": "token",
+      "key": "accessToken",
+      "required": true
+    },
+    {
+      "fieldId": "protocolMethod",
+      "key": "method",
+      "editable": false
+    },
+    {
+      "fieldId": "version",
+      "key": "version",
+      "defaultValue": "1.0.0",
+      "editable": false
+    },
+    {
+      "fieldId": "format",
+      "key": "format",
+      "defaultValue": "json",
+      "editable": false
+    },
+    {
+      "fieldId": "language",
+      "key": "language",
+      "defaultValue": "zh"
+    },
+    {
+      "fieldId": "timestamp",
+      "key": "timestamp",
+      "controlType": "timestamp10",
+      "autoByDefault": true
+    },
+    {
+      "fieldId": "sign",
+      "key": "sign",
+      "editable": false
+    },
+    {
+      "fieldId": "secret",
+      "key": "secret",
+      "required": true,
+      "ignoreByDefault": true
+    }
+  ],
+  "contentType": "application/json",
+  "urlParameters": true,
+  "signatureAlgorithm": "HMAC-MD5 · 大写十六进制",
+  "signatureField": "sign",
+  "signatureDocs": "https://vop.vip.com/doccenter/viewdoc/8#A4",
+  "bodyHint": "请求报文参与签名，请与实际发送内容保持完全一致",
+  "addressConfig": {
+    "schemaVersion": 1,
+    "platforms": {
+      "vipshop": {
+        "name": "唯品会平台",
+        "baseUrls": {
+          "prod": {
+            "label": "正式",
+            "url": "https://vop.vipapis.com",
+            "production": true
+          }
+        },
+        "apis": {
+          "getPrintTemplate": {
+            "name": "获取模板",
+            "apiName": "getPrintTemplate",
+            "method": "POST",
+            "suffix": "/",
+            "sample": "{\"request\":{\"header\":{\"calledDomain\":\"calledDomain\",\"requestTime\":1},\"ownerId\":\"ownerId\"}}",
+            "docsUrl": "https://vop.vip.com/home#/api/method/detail/com.vip.lbs.api.service.printtemplate.LbsPrintLabelTmpService-1.0.0/getPrintTemplate",
+            "requestBody": true,
+            "requestBodyRequired": true,
+            "requestBodyMode": "json",
+            "paramsLocation": "query",
+            "supportsCustomMethod": true,
+            "supportsCustomSuffix": true,
+            "parameters": [
+              {
+                "fieldId": "service",
+                "key": "service",
+                "defaultValue": "com.vip.lbs.api.service.printtemplate.LbsPrintLabelTmpService",
+                "editable": false
+              }
+            ]
+          },
+          "queryStoreSendInfo": {
+            "name": "发货地址",
+            "apiName": "query_store_send_info",
+            "method": "POST",
+            "suffix": "/",
+            "sample": "{\"store_send_info_query_request\":{\"tms_request_header\":{\"caller\":\"caller\",\"request_time\":1},\"store_id\":\"store_id\"}}",
+            "docsUrl": "",
+            "requestBody": true,
+            "requestBodyRequired": true,
+            "requestBodyMode": "json",
+            "paramsLocation": "query",
+            "supportsCustomMethod": true,
+            "supportsCustomSuffix": true,
+            "parameters": [
+              {
+                "fieldId": "service",
+                "key": "service",
+                "defaultValue": "com.vip.tms.vop.service.TmsWaybillVopService",
+                "editable": false
+              }
+            ]
+          }
+        }
+      }
+    }
+  }
+}

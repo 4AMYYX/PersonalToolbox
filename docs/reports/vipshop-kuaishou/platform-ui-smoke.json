@@ -1,0 +1,1356 @@
+{
+  "results": [
+    {
+      "name": "平台扩展 · 侧栏序号连续且原生菜单顺序一致",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "平台扩展 · 没有新增华为入口且京东入口唯一",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "平台扩展 · 唯品会与快手已接入且位于美团与小红书之间",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "平台扩展 · 抖音平台独立标题和请求页签",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "平台扩展 · 抖音平台接口数量",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "平台扩展 · 抖音平台/getCustomTemplateList地址带斜杠且方法可选",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "平台扩展 · 抖音平台/getCustomTemplateList保留正式环境确认",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "平台扩展 · 抖音平台/getCustomTemplateList签名快照和实际响应",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "平台扩展 · 抖音平台/getCustomTemplateList密钥不外发",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "平台扩展 · 抖音平台/getCustomTemplateList实际表单参数展示完整",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "平台扩展 · 抖音平台/getCustomTemplateList历史独立加密保存",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "平台扩展 · 抖音平台按实际字段数量保存授权",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "平台扩展 · 抖音平台历史只读不覆盖当前凭据",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "平台扩展 · 抖音平台详情显示表单参数",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "平台扩展 · 抖音平台/templateList地址带斜杠且方法可选",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "平台扩展 · 抖音平台/templateList保留正式环境确认",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "平台扩展 · 抖音平台/templateList签名快照和实际响应",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "平台扩展 · 抖音平台/templateList密钥不外发",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "平台扩展 · 抖音平台/templateList实际表单参数展示完整",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "平台扩展 · 抖音平台/templateList历史独立加密保存",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "平台扩展 · 抖音平台/listShopNetsite地址带斜杠且方法可选",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "平台扩展 · 抖音平台/listShopNetsite保留正式环境确认",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "平台扩展 · 抖音平台/listShopNetsite签名快照和实际响应",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "平台扩展 · 抖音平台/listShopNetsite密钥不外发",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "平台扩展 · 抖音平台/listShopNetsite实际表单参数展示完整",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "平台扩展 · 抖音平台/listShopNetsite历史独立加密保存",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "平台扩展 · 抖音平台新页签不复制凭据",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "平台扩展 · 抖音平台空白页签关闭不误报丢弃内容",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "平台扩展 · 抖音平台页签切换保留原页面",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "平台扩展 · 抖音平台请求报文可展开还原",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "平台扩展 · 拼多多平台独立标题和请求页签",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "平台扩展 · 拼多多平台接口数量",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "平台扩展 · 拼多多平台/waybillSearch地址带斜杠且方法可选",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "平台扩展 · 拼多多平台/waybillSearch保留正式环境确认",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "平台扩展 · 拼多多平台/waybillSearch签名快照和实际响应",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "平台扩展 · 拼多多平台/waybillSearch密钥不外发",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "平台扩展 · 拼多多平台/waybillSearch历史独立加密保存",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "平台扩展 · 拼多多平台按实际字段数量保存授权",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "平台扩展 · 拼多多平台历史只读不覆盖当前凭据",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "平台扩展 · 拼多多平台/customaresGet地址带斜杠且方法可选",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "平台扩展 · 拼多多平台/customaresGet保留正式环境确认",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "平台扩展 · 拼多多平台/customaresGet签名快照和实际响应",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "平台扩展 · 拼多多平台/customaresGet密钥不外发",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "平台扩展 · 拼多多平台/customaresGet历史独立加密保存",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "平台扩展 · 拼多多平台/stdtemplatesGet地址带斜杠且方法可选",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "平台扩展 · 拼多多平台/stdtemplatesGet保留正式环境确认",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "平台扩展 · 拼多多平台/stdtemplatesGet签名快照和实际响应",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "平台扩展 · 拼多多平台/stdtemplatesGet密钥不外发",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "平台扩展 · 拼多多平台/stdtemplatesGet历史独立加密保存",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "平台扩展 · 拼多多平台新页签不复制凭据",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "平台扩展 · 拼多多平台空白页签关闭不误报丢弃内容",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "平台扩展 · 拼多多平台页签切换保留原页面",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "平台扩展 · 拼多多平台请求报文可展开还原",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "平台扩展 · 菜鸟平台独立标题和请求页签",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "平台扩展 · 菜鸟平台接口数量",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "平台扩展 · 菜鸟平台/stdtemplatesGet地址带斜杠且方法可选",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "平台扩展 · 菜鸟平台/stdtemplatesGet保留正式环境确认",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "平台扩展 · 菜鸟平台/stdtemplatesGet签名快照和实际响应",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "平台扩展 · 菜鸟平台/stdtemplatesGet密钥不外发",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "平台扩展 · 菜鸟平台/stdtemplatesGet历史独立加密保存",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "平台扩展 · 菜鸟平台按实际字段数量保存授权",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "平台扩展 · 菜鸟平台历史只读不覆盖当前凭据",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "平台扩展 · 菜鸟平台/waybillSearch地址带斜杠且方法可选",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "平台扩展 · 菜鸟平台/waybillSearch保留正式环境确认",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "平台扩展 · 菜鸟平台/waybillSearch签名快照和实际响应",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "平台扩展 · 菜鸟平台/waybillSearch密钥不外发",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "平台扩展 · 菜鸟平台/waybillSearch历史独立加密保存",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "平台扩展 · 菜鸟平台新页签不复制凭据",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "平台扩展 · 菜鸟平台空白页签关闭不误报丢弃内容",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "平台扩展 · 菜鸟平台页签切换保留原页面",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "平台扩展 · 菜鸟平台请求报文可展开还原",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "平台扩展 · 美团平台独立标题和请求页签",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "平台扩展 · 美团平台接口数量",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "平台扩展 · 美团平台/printTemplate地址带斜杠且方法可选",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "平台扩展 · 美团平台/printTemplate保留正式环境确认",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "平台扩展 · 美团平台/printTemplate签名快照和实际响应",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "平台扩展 · 美团平台/printTemplate密钥不外发",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "平台扩展 · 美团平台/printTemplate实际表单参数展示完整",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "平台扩展 · 美团平台/printTemplate历史独立加密保存",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "平台扩展 · 美团平台按实际字段数量保存授权",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "平台扩展 · 美团平台历史只读不覆盖当前凭据",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "平台扩展 · 美团平台详情显示表单参数",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "平台扩展 · 美团平台/queryLabelTemplateList地址带斜杠且方法可选",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "平台扩展 · 美团平台/queryLabelTemplateList保留正式环境确认",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "平台扩展 · 美团平台/queryLabelTemplateList签名快照和实际响应",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "平台扩展 · 美团平台/queryLabelTemplateList密钥不外发",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "平台扩展 · 美团平台/queryLabelTemplateList实际表单参数展示完整",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "平台扩展 · 美团平台/queryLabelTemplateList历史独立加密保存",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "平台扩展 · 美团平台/queryLabelAccountList地址带斜杠且方法可选",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "平台扩展 · 美团平台/queryLabelAccountList保留正式环境确认",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "平台扩展 · 美团平台/queryLabelAccountList签名快照和实际响应",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "平台扩展 · 美团平台/queryLabelAccountList密钥不外发",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "平台扩展 · 美团平台/queryLabelAccountList实际表单参数展示完整",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "平台扩展 · 美团平台/queryLabelAccountList历史独立加密保存",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "平台扩展 · 美团平台/queryLogisticsCompany地址带斜杠且方法可选",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "平台扩展 · 美团平台/queryLogisticsCompany保留正式环境确认",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "平台扩展 · 美团平台/queryLogisticsCompany签名快照和实际响应",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "平台扩展 · 美团平台/queryLogisticsCompany密钥不外发",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "平台扩展 · 美团平台/queryLogisticsCompany实际表单参数展示完整",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "平台扩展 · 美团平台/queryLogisticsCompany历史独立加密保存",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "平台扩展 · 美团平台新页签不复制凭据",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "平台扩展 · 美团平台空白页签关闭不误报丢弃内容",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "平台扩展 · 美团平台页签切换保留原页面",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "平台扩展 · 美团平台请求报文可展开还原",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "平台扩展 · 唯品会平台独立标题和请求页签",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "平台扩展 · 唯品会平台官方图标本地加载且侧栏标题尺寸一致",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "平台扩展 · 唯品会平台接口数量",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "平台扩展 · 唯品会平台/getPrintTemplateservice和method随接口切换",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "平台扩展 · 唯品会平台/getPrintTemplate地址带斜杠且方法可选",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "平台扩展 · 唯品会平台/getPrintTemplate保留正式环境确认",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "平台扩展 · 唯品会平台/getPrintTemplate签名快照和实际响应",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "平台扩展 · 唯品会平台/getPrintTemplate密钥不外发",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "平台扩展 · 唯品会平台/getPrintTemplate根路径保持斜杠且无需空后缀确认",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "平台扩展 · 唯品会平台/getPrintTemplate原始JSON同时发送和签名",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "平台扩展 · 唯品会平台/getPrintTemplate历史独立加密保存",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "平台扩展 · 唯品会平台按实际字段数量保存授权",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "平台扩展 · 唯品会平台历史只读不覆盖当前凭据",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "平台扩展 · 唯品会平台/queryStoreSendInfoservice和method随接口切换",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "平台扩展 · 唯品会平台/queryStoreSendInfo地址带斜杠且方法可选",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "平台扩展 · 唯品会平台/queryStoreSendInfo保留正式环境确认",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "平台扩展 · 唯品会平台/queryStoreSendInfo签名快照和实际响应",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "平台扩展 · 唯品会平台/queryStoreSendInfo密钥不外发",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "平台扩展 · 唯品会平台/queryStoreSendInfo根路径保持斜杠且无需空后缀确认",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "平台扩展 · 唯品会平台/queryStoreSendInfo原始JSON同时发送和签名",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "平台扩展 · 唯品会平台/queryStoreSendInfo历史独立加密保存",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "平台扩展 · 唯品会平台切换方法后仍按实际空body签名发送",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "平台扩展 · 唯品会平台方法还原保留原始请求草稿",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "平台扩展 · 唯品会平台新页签不复制凭据",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "平台扩展 · 唯品会平台空白页签关闭不误报丢弃内容",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "平台扩展 · 唯品会平台页签切换保留原页面",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "平台扩展 · 唯品会平台请求报文可展开还原",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "平台扩展 · 唯品会平台深色主题图标仍正常显示",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "平台扩展 · 快手平台独立标题和请求页签",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "平台扩展 · 快手平台官方图标本地加载且侧栏标题尺寸一致",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "平台扩展 · 快手平台接口数量",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "平台扩展 · 快手平台/customTemplateList方法自动关联且禁用独立body编辑",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "平台扩展 · 快手平台/customTemplateList地址带斜杠且方法可选",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "平台扩展 · 快手平台/customTemplateList保留正式环境确认",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "平台扩展 · 快手平台/customTemplateList签名快照和实际响应",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "平台扩展 · 快手平台/customTemplateList密钥不外发",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "平台扩展 · 快手平台/customTemplateListparam特殊字符完整进入Query签名",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "平台扩展 · 快手平台/customTemplateList历史独立加密保存",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "平台扩展 · 快手平台按实际字段数量保存授权",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "平台扩展 · 快手平台历史只读不覆盖当前凭据",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "平台扩展 · 快手平台/standardTemplateList方法自动关联且禁用独立body编辑",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "平台扩展 · 快手平台/standardTemplateList地址带斜杠且方法可选",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "平台扩展 · 快手平台/standardTemplateList保留正式环境确认",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "平台扩展 · 快手平台/standardTemplateList签名快照和实际响应",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "平台扩展 · 快手平台/standardTemplateList密钥不外发",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "平台扩展 · 快手平台/standardTemplateListparam特殊字符完整进入Query签名",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "平台扩展 · 快手平台/standardTemplateList历史独立加密保存",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "平台扩展 · 快手平台/subscribeQuery方法自动关联且禁用独立body编辑",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "平台扩展 · 快手平台/subscribeQuery地址带斜杠且方法可选",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "平台扩展 · 快手平台/subscribeQuery保留正式环境确认",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "平台扩展 · 快手平台/subscribeQuery签名快照和实际响应",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "平台扩展 · 快手平台/subscribeQuery密钥不外发",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "平台扩展 · 快手平台/subscribeQueryparam特殊字符完整进入Query签名",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "平台扩展 · 快手平台/subscribeQuery历史独立加密保存",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "平台扩展 · 快手平台切换方法后仍按实际空body签名发送",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "平台扩展 · 快手平台方法还原保留原始请求草稿",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "平台扩展 · 快手平台新页签不复制凭据",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "平台扩展 · 快手平台空白页签关闭不误报丢弃内容",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "平台扩展 · 快手平台页签切换保留原页面",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "平台扩展 · 快手平台请求报文可展开还原",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "平台扩展 · 快手平台深色主题图标仍正常显示",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "平台扩展 · 小红书平台独立标题和请求页签",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "平台扩展 · 小红书平台接口数量",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "平台扩展 · 小红书平台/queryEbillTemplates地址带斜杠且方法可选",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "平台扩展 · 小红书平台/queryEbillTemplates保留正式环境确认",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "平台扩展 · 小红书平台/queryEbillTemplates签名快照和实际响应",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "平台扩展 · 小红书平台/queryEbillTemplates密钥不外发",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "平台扩展 · 小红书平台/queryEbillTemplatesJSON公共字段正确合并",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "平台扩展 · 小红书平台/queryEbillTemplates历史独立加密保存",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "平台扩展 · 小红书平台按实际字段数量保存授权",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "平台扩展 · 小红书平台历史只读不覆盖当前凭据",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "平台扩展 · 小红书平台/queryEbillSubscribes地址带斜杠且方法可选",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "平台扩展 · 小红书平台/queryEbillSubscribes保留正式环境确认",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "平台扩展 · 小红书平台/queryEbillSubscribes签名快照和实际响应",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "平台扩展 · 小红书平台/queryEbillSubscribes密钥不外发",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "平台扩展 · 小红书平台/queryEbillSubscribesJSON公共字段正确合并",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "平台扩展 · 小红书平台/queryEbillSubscribes历史独立加密保存",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "平台扩展 · 小红书平台新页签不复制凭据",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "平台扩展 · 小红书平台空白页签关闭不误报丢弃内容",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "平台扩展 · 小红书平台页签切换保留原页面",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "平台扩展 · 小红书平台请求报文可展开还原",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "平台扩展 · 微信平台独立标题和请求页签",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "平台扩展 · 微信平台接口数量",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "平台扩展 · 微信平台/templateGet地址带斜杠且方法可选",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "平台扩展 · 微信平台/templateGet保留正式环境确认",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "平台扩展 · 微信平台/templateGet签名快照和实际响应",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "平台扩展 · 微信平台/templateGet密钥不外发",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "平台扩展 · 微信平台/templateGet历史独立加密保存",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "平台扩展 · 微信平台按实际字段数量保存授权",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "平台扩展 · 微信平台历史只读不覆盖当前凭据",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "平台扩展 · 微信平台/accountGet地址带斜杠且方法可选",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "平台扩展 · 微信平台/accountGet保留正式环境确认",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "平台扩展 · 微信平台/accountGet签名快照和实际响应",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "平台扩展 · 微信平台/accountGet密钥不外发",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "平台扩展 · 微信平台/accountGet历史独立加密保存",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "平台扩展 · 微信平台新页签不复制凭据",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "平台扩展 · 微信平台空白页签关闭不误报丢弃内容",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "平台扩展 · 微信平台页签切换保留原页面",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "平台扩展 · 微信平台请求报文可展开还原",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "平台扩展 · 爱库存平台独立标题和请求页签",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "平台扩展 · 爱库存平台接口数量",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "平台扩展 · 爱库存平台/templateList地址带斜杠且方法可选",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "平台扩展 · 爱库存平台/templateList保留正式环境确认",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "平台扩展 · 爱库存平台/templateList签名快照和实际响应",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "平台扩展 · 爱库存平台/templateListnonce和协议appsecret一致",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "平台扩展 · 爱库存平台/templateList历史独立加密保存",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "平台扩展 · 爱库存平台按实际字段数量保存授权",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "平台扩展 · 爱库存平台历史只读不覆盖当前凭据",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "平台扩展 · 爱库存平台/waybillServiceApply地址带斜杠且方法可选",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "平台扩展 · 爱库存平台/waybillServiceApply保留正式环境确认",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "平台扩展 · 爱库存平台/waybillServiceApply签名快照和实际响应",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "平台扩展 · 爱库存平台/waybillServiceApplynonce和协议appsecret一致",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "平台扩展 · 爱库存平台/waybillServiceApply历史独立加密保存",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "平台扩展 · 爱库存平台/customTemplateList地址带斜杠且方法可选",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "平台扩展 · 爱库存平台/customTemplateList保留正式环境确认",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "平台扩展 · 爱库存平台/customTemplateList签名快照和实际响应",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "平台扩展 · 爱库存平台/customTemplateListnonce和协议appsecret一致",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "平台扩展 · 爱库存平台/customTemplateList历史独立加密保存",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "平台扩展 · 爱库存平台新页签不复制凭据",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "平台扩展 · 爱库存平台空白页签关闭不误报丢弃内容",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "平台扩展 · 爱库存平台页签切换保留原页面",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "平台扩展 · 爱库存平台请求报文可展开还原",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "平台扩展 · 有赞平台独立标题和请求页签",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "平台扩展 · 有赞平台接口数量",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "平台扩展 · 有赞平台/getTemplate地址带斜杠且方法可选",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "平台扩展 · 有赞平台/getTemplate保留正式环境确认",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "平台扩展 · 有赞平台/getTemplate签名快照和实际响应",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "平台扩展 · 有赞平台/getTemplate密钥不外发",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "平台扩展 · 有赞平台/getTemplate历史独立加密保存",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "平台扩展 · 有赞平台按实际字段数量保存授权",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "平台扩展 · 有赞平台历史只读不覆盖当前凭据",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "平台扩展 · 有赞平台/queryNetsite地址带斜杠且方法可选",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "平台扩展 · 有赞平台/queryNetsite保留正式环境确认",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "平台扩展 · 有赞平台/queryNetsite签名快照和实际响应",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "平台扩展 · 有赞平台/queryNetsite密钥不外发",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "平台扩展 · 有赞平台/queryNetsite历史独立加密保存",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "平台扩展 · 有赞平台新页签不复制凭据",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "平台扩展 · 有赞平台空白页签关闭不误报丢弃内容",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "平台扩展 · 有赞平台页签切换保留原页面",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "平台扩展 · 有赞平台请求报文可展开还原",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "平台扩展 · douyin跨平台切回保留DOM和报文",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "平台扩展 · pinduoduo跨平台切回保留DOM和报文",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "平台扩展 · cainiao跨平台切回保留DOM和报文",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "平台扩展 · meituan跨平台切回保留DOM和报文",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "平台扩展 · vipshop跨平台切回保留DOM和报文",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "平台扩展 · kuaishou跨平台切回保留DOM和报文",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "平台扩展 · xiaohongshu跨平台切回保留DOM和报文",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "平台扩展 · weixin跨平台切回保留DOM和报文",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "平台扩展 · aikucun跨平台切回保留DOM和报文",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "平台扩展 · youzan跨平台切回保留DOM和报文",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "平台扩展 · 跨JSON/XML后新增平台状态保留",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "平台扩展 · light/error提示清晰且对比度合格",
+      "ok": true,
+      "detail": "8.31"
+    },
+    {
+      "name": "平台扩展 · light/success提示清晰且对比度合格",
+      "ok": true,
+      "detail": "7.13"
+    },
+    {
+      "name": "平台扩展 · light/warning提示清晰且对比度合格",
+      "ok": true,
+      "detail": "6.85"
+    },
+    {
+      "name": "平台扩展 · light/info提示清晰且对比度合格",
+      "ok": true,
+      "detail": "8.72"
+    },
+    {
+      "name": "平台扩展 · dark/error提示清晰且对比度合格",
+      "ok": true,
+      "detail": "8.31"
+    },
+    {
+      "name": "平台扩展 · dark/success提示清晰且对比度合格",
+      "ok": true,
+      "detail": "7.13"
+    },
+    {
+      "name": "平台扩展 · dark/warning提示清晰且对比度合格",
+      "ok": true,
+      "detail": "6.85"
+    },
+    {
+      "name": "平台扩展 · dark/info提示清晰且对比度合格",
+      "ok": true,
+      "detail": "8.72"
+    },
+    {
+      "name": "平台扩展 · 原SP和物流云历史未被新增平台覆盖",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "运行时错误为零",
+      "ok": true,
+      "detail": ""
+    }
+  ],
+  "version": "1.0.3",
+  "captures": [
+    "C:\\Users\\YYYYX\\AppData\\Local\\Temp\\toolbox-vip-ks-20261228-103130\\expanded-ui-verified\\glass-expanded-douyin.png",
+    "C:\\Users\\YYYYX\\AppData\\Local\\Temp\\toolbox-vip-ks-20261228-103130\\expanded-ui-verified\\glass-expanded-pinduoduo.png",
+    "C:\\Users\\YYYYX\\AppData\\Local\\Temp\\toolbox-vip-ks-20261228-103130\\expanded-ui-verified\\glass-expanded-cainiao.png",
+    "C:\\Users\\YYYYX\\AppData\\Local\\Temp\\toolbox-vip-ks-20261228-103130\\expanded-ui-verified\\glass-expanded-meituan.png",
+    "C:\\Users\\YYYYX\\AppData\\Local\\Temp\\toolbox-vip-ks-20261228-103130\\expanded-ui-verified\\glass-expanded-vipshop.png",
+    "C:\\Users\\YYYYX\\AppData\\Local\\Temp\\toolbox-vip-ks-20261228-103130\\expanded-ui-verified\\glass-vipshop-dark.png",
+    "C:\\Users\\YYYYX\\AppData\\Local\\Temp\\toolbox-vip-ks-20261228-103130\\expanded-ui-verified\\glass-expanded-kuaishou.png",
+    "C:\\Users\\YYYYX\\AppData\\Local\\Temp\\toolbox-vip-ks-20261228-103130\\expanded-ui-verified\\glass-kuaishou-dark.png",
+    "C:\\Users\\YYYYX\\AppData\\Local\\Temp\\toolbox-vip-ks-20261228-103130\\expanded-ui-verified\\glass-expanded-xiaohongshu.png",
+    "C:\\Users\\YYYYX\\AppData\\Local\\Temp\\toolbox-vip-ks-20261228-103130\\expanded-ui-verified\\glass-expanded-weixin.png",
+    "C:\\Users\\YYYYX\\AppData\\Local\\Temp\\toolbox-vip-ks-20261228-103130\\expanded-ui-verified\\glass-expanded-aikucun.png",
+    "C:\\Users\\YYYYX\\AppData\\Local\\Temp\\toolbox-vip-ks-20261228-103130\\expanded-ui-verified\\glass-expanded-youzan.png",
+    "C:\\Users\\YYYYX\\AppData\\Local\\Temp\\toolbox-vip-ks-20261228-103130\\expanded-ui-verified\\glass-toast-light-error.png",
+    "C:\\Users\\YYYYX\\AppData\\Local\\Temp\\toolbox-vip-ks-20261228-103130\\expanded-ui-verified\\glass-toast-light-success.png",
+    "C:\\Users\\YYYYX\\AppData\\Local\\Temp\\toolbox-vip-ks-20261228-103130\\expanded-ui-verified\\glass-toast-light-warning.png",
+    "C:\\Users\\YYYYX\\AppData\\Local\\Temp\\toolbox-vip-ks-20261228-103130\\expanded-ui-verified\\glass-toast-light-info.png",
+    "C:\\Users\\YYYYX\\AppData\\Local\\Temp\\toolbox-vip-ks-20261228-103130\\expanded-ui-verified\\glass-toast-dark-error.png",
+    "C:\\Users\\YYYYX\\AppData\\Local\\Temp\\toolbox-vip-ks-20261228-103130\\expanded-ui-verified\\glass-toast-dark-success.png",
+    "C:\\Users\\YYYYX\\AppData\\Local\\Temp\\toolbox-vip-ks-20261228-103130\\expanded-ui-verified\\glass-toast-dark-warning.png",
+    "C:\\Users\\YYYYX\\AppData\\Local\\Temp\\toolbox-vip-ks-20261228-103130\\expanded-ui-verified\\glass-toast-dark-info.png"
+  ],
+  "finishedAt": "2026-12-28T02:37:55.107Z",
+  "total": 265,
+  "passed": 265,
+  "failed": 0
+}

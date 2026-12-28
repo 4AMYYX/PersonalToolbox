@@ -2,6 +2,8 @@
   "id": "cainiao",
   "name": "菜鸟平台",
   "brandMark": "CN",
+  "logo": "logo.png",
+  "logoSource": "https://img.alicdn.com/imgextra/i1/O1CN01LVMCKo1JF89bzI5ZG_!!6000000000998-2-tps-150-151.png",
   "auth": [
     {
       "fieldId": "appKey",

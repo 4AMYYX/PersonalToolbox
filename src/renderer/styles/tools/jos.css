@@ -51,6 +51,14 @@
   letter-spacing: -0.06em;
 }
 
+.jos-head__logo {
+  flex: 0 0 auto;
+  width: 38px;
+  height: 38px;
+  border-radius: 11px;
+  object-fit: contain;
+}
+
 .jos-page .jos-panel .panel__title::before {
   display: none;
 }

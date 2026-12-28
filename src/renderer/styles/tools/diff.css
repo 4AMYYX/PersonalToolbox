@@ -1,0 +1,387 @@
+.view[data-tool="diff-tool"] {
+  overflow: hidden;
+}
+
+.view[data-tool="diff-tool"] .tool-root {
+  height: 100%;
+}
+
+.diff-page {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 100%;
+  max-width: 1600px;
+  height: 100%;
+  min-height: 0;
+  margin: 0 auto;
+  padding: 16px 20px 18px;
+}
+
+.diff-page .page-head {
+  flex: 0 0 auto;
+  margin-bottom: 0;
+}
+
+/* ============ 工具条 ============ */
+
+.diff-toolbar {
+  display: flex;
+  flex: 0 0 auto;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  padding: 6px 10px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--surface);
+}
+
+.diff-toolbar__group {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.diff-toolbar__spacer {
+  flex: 1 1 auto;
+}
+
+.diff-toolbar__count {
+  min-width: 72px;
+  color: var(--muted);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ============ 原文区 ============ */
+
+.diff-source {
+  display: grid;
+  flex: 0 0 auto;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.diff-source__pane {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+  padding: 10px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--surface);
+}
+
+.diff-source__head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.diff-source__title {
+  color: var(--ink-2);
+  font-size: 12.5px;
+  font-weight: 700;
+}
+
+.diff-source__input {
+  height: 132px;
+  min-height: 72px;
+  max-height: 40vh;
+  padding: 8px 10px;
+  resize: vertical;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 1.6;
+  white-space: pre;
+  overflow: auto;
+  tab-size: 4;
+}
+
+.diff-session.is-source-collapsed .diff-source__input {
+  display: none;
+}
+
+/* ============ 差异视图骨架 ============ */
+
+.diff-panes {
+  display: grid;
+  flex: 1 1 auto;
+  grid-template-columns: minmax(0, 1fr) 44px minmax(0, 1fr);
+  min-height: 0;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--surface);
+}
+
+.diff-pane {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+}
+
+.diff-pane__head {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 8px;
+  height: 32px;
+  padding: 0 12px;
+  border-bottom: 1px solid var(--line);
+  background: linear-gradient(180deg, var(--surface), var(--surface-2));
+  color: var(--ink-2);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.diff-pane__body {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: auto;
+}
+
+/* 差异块操作中缝；阶段 3 放入逐块合并按钮。 */
+.diff-hunk-actions {
+  min-height: 0;
+  border-inline: 1px solid var(--line);
+  background: var(--diff-gutter-bg);
+}
+
+/* ============ 状态条 ============ */
+
+.diff-statusbar {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 12px;
+  padding: 4px 2px;
+  color: var(--muted);
+  font-size: 11.5px;
+}
+
+.diff-statusbar__text {
+  font-variant-numeric: tabular-nums;
+}
+
+.diff-statusbar__legend {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-left: auto;
+}
+
+.diff-legend {
+  padding: 1px 8px;
+  border-radius: 6px;
+  font-size: 11px;
+}
+
+.diff-legend--add {
+  background: var(--diff-add-bg);
+  color: var(--diff-add-ink);
+}
+
+.diff-legend--del {
+  background: var(--diff-del-bg);
+  color: var(--diff-del-ink);
+}
+
+.diff-legend--mod {
+  background: var(--diff-mod-bg);
+  color: var(--diff-mod-ink);
+}
+
+@media (max-width: 900px) {
+  .diff-source {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* ============ 差异行（阶段 2） ============ */
+
+.diff-pane__body {
+  position: relative;
+}
+
+.diff-vlist__spacer {
+  width: 1px;
+}
+
+.diff-vlist__content {
+  position: absolute;
+  top: 0;
+  left: 0;
+  min-width: 100%;
+  width: max-content;
+}
+
+.diff-row {
+  display: flex;
+  height: 22px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 22px;
+}
+
+.diff-row__no {
+  flex: 0 0 56px;
+  padding: 0 8px;
+  border-right: 1px solid var(--line);
+  background: var(--diff-gutter-bg);
+  color: var(--muted-2);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  user-select: none;
+}
+
+.diff-row__text {
+  flex: 1 1 auto;
+  min-width: 0;
+  padding: 0 8px;
+  white-space: pre;
+}
+
+.diff-row--add {
+  background: var(--diff-add-bg);
+  color: var(--diff-add-ink);
+}
+
+.diff-row--del {
+  background: var(--diff-del-bg);
+  color: var(--diff-del-ink);
+}
+
+.diff-row--mod {
+  background: var(--diff-mod-bg);
+  color: var(--diff-mod-ink);
+}
+
+.diff-row--ignored {
+  color: var(--muted-2);
+}
+
+.diff-row--empty {
+  background: var(--diff-empty-bg);
+}
+
+.diff-row--fold {
+  background: var(--surface-2);
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.diff-row--fold:hover {
+  background: var(--surface-3);
+}
+
+.diff-row.is-current {
+  box-shadow: inset 3px 0 0 var(--brand);
+}
+
+.diff-inline {
+  background: var(--diff-inline-bg);
+  border-radius: 3px;
+}
+
+/* ============ 差异块操作中缝（阶段 3） ============ */
+
+.diff-hunk-actions {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.diff-hunk-actions__head {
+  flex: 0 0 auto;
+  height: 32px;
+  border-bottom: 1px solid var(--line);
+  background: linear-gradient(180deg, var(--surface), var(--surface-2));
+}
+
+.diff-hunk-actions__body {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.diff-hunk-actions__row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  height: 22px;
+}
+
+.diff-hunk-action {
+  display: grid;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+  padding: 0;
+  border: 1px solid var(--line-2);
+  border-radius: 5px;
+  background: var(--surface);
+  color: var(--ink-3);
+  cursor: pointer;
+}
+
+.diff-hunk-action:hover {
+  border-color: var(--brand);
+  color: var(--brand);
+}
+
+/* Workspace and tabs */
+.diff-page { gap: 9px; }
+.diff-tabs { display: flex; align-items: center; gap: 6px; flex: 0 0 auto; overflow-x: auto; scrollbar-width: thin; padding: 2px; }
+.diff-tab-group { display: inline-flex; flex: 0 0 auto; align-items: center; padding: 2px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); }
+.diff-tab-group.is-active { border-color: var(--brand); background: var(--brand-soft); }
+.diff-tab, .diff-tab-close, .diff-tab-add { border: 0; background: transparent; color: var(--muted); cursor: pointer; font: inherit; }
+.diff-tab { padding: 6px 10px; border-radius: 7px; font-size: 12px; white-space: nowrap; }
+.diff-tab-group.is-active .diff-tab { color: var(--brand-ink); font-weight: 700; }
+.diff-tab-close { display: grid; place-items: center; width: 23px; height: 24px; border-radius: 6px; }
+.diff-tab-close:hover { background: var(--diff-del-bg); color: var(--diff-del-ink); }
+.diff-tab-add { display: inline-flex; align-items: center; gap: 5px; flex: 0 0 auto; padding: 7px 10px; border: 1px dashed var(--line-2); border-radius: 9px; font-size: 12px; }
+.diff-tab-add:hover { color: var(--brand-ink); border-color: var(--brand); }
+.diff-session-host, .diff-session-panel, .diff-session { flex: 1 1 auto; min-width: 0; min-height: 0; height: 100%; }
+.diff-session { display: flex; flex-direction: column; gap: 9px; }
+.diff-source { gap: 0; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+.diff-source__pane { border: 0; border-radius: 0; padding: 8px 10px; }
+.diff-source__pane + .diff-source__pane { border-left: 1px solid var(--line); }
+.diff-source__input { height: clamp(76px, 15vh, 132px); background: var(--surface-2); }
+.diff-toolbar { position: relative; border-radius: 10px; gap: 6px; padding: 5px 8px; }
+.diff-menu { position: relative; flex: 0 0 auto; }
+.diff-menu > summary { display: inline-flex; align-items: center; gap: 5px; padding: 5px 8px; border: 1px solid var(--line); border-radius: 8px; color: var(--ink-2); font-size: 12px; cursor: pointer; list-style: none; }
+.diff-menu > summary::-webkit-details-marker { display: none; }
+.diff-menu[open] > summary, .diff-menu > summary:hover { border-color: var(--brand); color: var(--brand-ink); }
+.diff-menu__body { position: absolute; z-index: 8; top: calc(100% + 5px); right: 0; display: grid; gap: 9px; min-width: 150px; padding: 12px; border: 1px solid var(--line-2); border-radius: 10px; background: var(--surface); box-shadow: var(--shadow-lg); }
+.diff-panes { position: relative; grid-template-columns: minmax(0, 1fr) 62px minmax(0, 1fr); border-radius: 12px; }
+.diff-pane__head, .diff-hunk-actions__head { height: 38px; }
+.diff-pane__head .icon-btn { width: 26px; height: 26px; }
+.diff-pane__body > .empty { display: none; }
+.diff-empty-notice {
+  position: absolute; grid-column: 1 / -1; grid-row: 1 / -1; inset: 38px 0 0;
+  width: auto; height: auto; min-width: 0; min-height: 0;
+  pointer-events: none; background: var(--surface);
+}
+.diff-empty-notice .empty__icon { flex: 0 0 42px; }
+.diff-empty-notice .empty__detail { max-width: min(100%, 36rem); overflow-wrap: anywhere; }
+.diff-empty-notice[hidden] { display: none; }
+.diff-hunk-action { width: 25px; height: 20px; }
+.diff-hunk-action--left { order: -1; }
+.diff-hunk-action--left:hover { background: var(--diff-del-bg); color: var(--diff-del-ink); }
+.diff-hunk-action--right:hover { background: var(--diff-add-bg); color: var(--diff-add-ink); }
+.diff-page.is-diff-expanded { max-width: none; padding: 0; gap: 0; }
+.is-diff-expanded > .page-head, .is-diff-expanded > .diff-tabs, .is-diff-expanded .diff-source { display: none; }
+.is-diff-expanded .diff-session { gap: 0; }
+.is-diff-expanded .diff-panes { border: 0; border-radius: 0; }
+.is-diff-expanded .diff-toolbar, .is-diff-expanded .diff-statusbar { border-radius: 0; padding-inline: 14px; }
+@media (max-width: 900px) {
+  .diff-source { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .diff-toolbar__spacer { display: none; }
+}

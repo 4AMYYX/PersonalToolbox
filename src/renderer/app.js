@@ -120,7 +120,7 @@ async function boot() {
 
   const startTool = store.settings.lastTool || 'home';
   await router.start(startTool);
-  document.title = `个人工具箱 v${store.version}`;
+  document.title = `接口测试工具箱 v${store.version}`;
 
   window.__toolboxReady = true;
   window.__toolboxDebug = {
@@ -141,6 +141,17 @@ async function boot() {
   });
 
   if (new URLSearchParams(location.search).has('smoke')) {
+    if (new URLSearchParams(location.search).has('sidebar')) {
+      const results = [];
+      const record = (name, ok, detail = '') => results.push({ name, ok: Boolean(ok), detail: String(detail) });
+      try {
+        const { runSidebarSmoke } = await import('./dev/sidebar-smoke.js');
+        await runSidebarSmoke({ ...window.__toolboxDebug, record });
+        record('运行时错误为零', rendererErrors.length === 0, rendererErrors.join('\n'));
+      } catch (error) { record('侧栏专项异常', false, error?.stack || error); }
+      await window.toolbox.smoke.done({ results, version: store.version });
+      return;
+    }
     if (new URLSearchParams(location.search).has('expanded')) {
       const results = [];
       const record = (name, ok, detail = '') => results.push({ name, ok: Boolean(ok), detail: String(detail) });

@@ -2,6 +2,8 @@
   "id": "douyin",
   "name": "抖音平台",
   "brandMark": "DY",
+  "logo": "logo.png",
+  "logoSource": "https://www.douyin.com/favicon.ico",
   "auth": [
     {
       "fieldId": "token",

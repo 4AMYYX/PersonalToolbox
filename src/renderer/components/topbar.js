@@ -21,8 +21,8 @@ export function createTopbar({ container, onToggleTheme, onOpenAbout, onRestart 
   const aboutButton = h('button', {
     class: 'icon-btn',
     type: 'button',
-    title: '关于个人工具箱',
-    'aria-label': '关于个人工具箱',
+    title: '关于接口测试工具箱',
+    'aria-label': '关于接口测试工具箱',
     onclick: onOpenAbout
   }, icon('info', 17));
 
@@ -45,7 +45,7 @@ export function createTopbar({ container, onToggleTheme, onOpenAbout, onRestart 
   const restartButton = h('button', {
     class: 'btn btn--sm topbar__restart',
     type: 'button',
-    title: '关闭并重新启动个人工具箱',
+    title: '关闭并重新启动接口测试工具箱',
     'aria-label': '重启客户端',
     'data-testid': 'restart-client',
     onclick: () => onRestart?.()
@@ -61,7 +61,7 @@ export function createTopbar({ container, onToggleTheme, onOpenAbout, onRestart 
     h(
       'div',
       { class: 'topbar__crumbs' },
-      h('span', { class: 'topbar__root', text: '个人工具箱' }),
+      h('span', { class: 'topbar__root', text: '接口测试工具箱' }),
       icon('chevron-right', 13, 'topbar__sep'),
       current
     ),

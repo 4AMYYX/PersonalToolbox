@@ -21,6 +21,7 @@ export function createPlatformAdapter(config, { bodyPreview = (body) => String(b
   }
   return {
     id: config.id, name: config.name, brandMark: config.brandMark,
+    logoUrl: config.logo ? `app://bundle/platforms/${config.id}/${config.logo}` : '',
     parametersInUrl: config.urlParameters,
     logicalBodyForBodyless: config.id === 'douyin',
     bodyHint: config.bodyHint,

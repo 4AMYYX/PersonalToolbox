@@ -1,0 +1,129 @@
+{
+  "results": [
+    {
+      "name": "侧栏折叠 · 每次启动默认图标侧栏和折叠的平台目录",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "侧栏折叠 · 折叠宽度为72像素且文字序号隐藏",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "侧栏折叠 · 十二个平台按原顺序归入国内快递平台",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "侧栏折叠 · 目录不占工具序号快捷键且原生菜单映射不变",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "侧栏折叠 · 隐藏子平台不占布局和Tab焦点",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "侧栏折叠 · 展开侧栏准确调整内容区域且不自动展开目录",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "侧栏折叠 · 点击目录只显示子平台不跳转页面",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "侧栏折叠 · 点击展开后的平台正常进入原工具",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "侧栏折叠 · 侧栏收起后已展开目录保持图标列表",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "侧栏折叠 · 折叠释放空间并保留请求DOM内容和光标",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "侧栏折叠 · 收起当前平台目录不改变页面并高亮目录",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "侧栏折叠 · 通过原路由进入隐藏平台不会自动展开任一开关",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "侧栏折叠 · 跨JSON和XML返回仍保留请求内容和目录状态",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "侧栏折叠 · 图标模式搜索仍打开原命令面板",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "侧栏折叠 · 图标菜单具有名称提示及保留设置版本入口",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "侧栏折叠 · light图标模式所有品牌图标显示且没有横向溢出",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "侧栏折叠 · light展开后文字和子平台恢复",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "侧栏折叠 · dark图标模式所有品牌图标显示且没有横向溢出",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "侧栏折叠 · dark展开后文字和子平台恢复",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "侧栏折叠 · 最小窗口图标列表可滚动且底部按钮留在窗口内",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "侧栏折叠 · 滚动可到达最后一项设置",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "运行时错误为零",
+      "ok": true,
+      "detail": ""
+    }
+  ],
+  "version": "1.0.3",
+  "captures": [
+    "C:\\Users\\YYYYX\\AppData\\Local\\Temp\\toolbox-sidebar-20261228-112655\\sidebar-ui\\glass-sidebar-startup.png",
+    "C:\\Users\\YYYYX\\AppData\\Local\\Temp\\toolbox-sidebar-20261228-112655\\sidebar-ui\\glass-sidebar-wide-directory-closed.png",
+    "C:\\Users\\YYYYX\\AppData\\Local\\Temp\\toolbox-sidebar-20261228-112655\\sidebar-ui\\glass-sidebar-wide-directory-open.png",
+    "C:\\Users\\YYYYX\\AppData\\Local\\Temp\\toolbox-sidebar-20261228-112655\\sidebar-ui\\glass-sidebar-icons-light.png",
+    "C:\\Users\\YYYYX\\AppData\\Local\\Temp\\toolbox-sidebar-20261228-112655\\sidebar-ui\\glass-sidebar-wide-light.png",
+    "C:\\Users\\YYYYX\\AppData\\Local\\Temp\\toolbox-sidebar-20261228-112655\\sidebar-ui\\glass-sidebar-icons-dark.png",
+    "C:\\Users\\YYYYX\\AppData\\Local\\Temp\\toolbox-sidebar-20261228-112655\\sidebar-ui\\glass-sidebar-wide-dark.png",
+    "C:\\Users\\YYYYX\\AppData\\Local\\Temp\\toolbox-sidebar-20261228-112655\\sidebar-ui\\glass-sidebar-minimum.png"
+  ],
+  "finishedAt": "2026-12-28T03:30:57.549Z",
+  "total": 22,
+  "passed": 22,
+  "failed": 0
+}

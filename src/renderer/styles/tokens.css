@@ -46,6 +46,16 @@
   --info: #0369a1;
   --info-soft: rgba(3, 105, 161, 0.09);
 
+  --diff-add-bg: #e7f6ee;
+  --diff-add-ink: #06603a;
+  --diff-del-bg: #fdeaea;
+  --diff-del-ink: #9f1d1d;
+  --diff-mod-bg: #fdf3e0;
+  --diff-mod-ink: #8a4b06;
+  --diff-inline-bg: rgba(180, 83, 9, 0.22);
+  --diff-gutter-bg: #f4f7fb;
+  --diff-empty-bg: #f1f4f9;
+
   --code-bg: #0b1220;
   --code-bg-2: #0f1a2e;
   --code-ink: #dce7f6;
@@ -109,6 +119,16 @@
   --err-soft: rgba(248, 113, 113, 0.12);
   --info: #38bdf8;
   --info-soft: rgba(56, 189, 248, 0.12);
+
+  --diff-add-bg: #10281f;
+  --diff-add-ink: #6ee7b7;
+  --diff-del-bg: #2c1618;
+  --diff-del-ink: #fca5a5;
+  --diff-mod-bg: #2b2110;
+  --diff-mod-ink: #fcd34d;
+  --diff-inline-bg: rgba(251, 191, 36, 0.26);
+  --diff-gutter-bg: #0f1728;
+  --diff-empty-bg: #131d30;
 
   --code-bg: #050a14;
   --code-bg-2: #0a1220;

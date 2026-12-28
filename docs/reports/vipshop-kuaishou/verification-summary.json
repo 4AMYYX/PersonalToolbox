@@ -1,0 +1,59 @@
+{
+  "version": "1.0.3",
+  "scope": {
+    "platforms": [
+      "vipshop",
+      "kuaishou"
+    ],
+    "businessApis": 5
+  },
+  "unitTests": {
+    "passed": 347,
+    "failed": 0
+  },
+  "ipcTests": {
+    "passed": 23,
+    "failed": 0
+  },
+  "electronNodeTests": {
+    "passed": 112,
+    "failed": 0
+  },
+  "platformUiSmoke": {
+    "passed": 265,
+    "failed": 0
+  },
+  "completeUiSmoke": [
+    {
+      "round": 1,
+      "passed": 768,
+      "failed": 0,
+      "total": 768,
+      "finishedAt": "2026-12-28T02:40:45.383Z"
+    },
+    {
+      "round": 2,
+      "passed": 768,
+      "failed": 0,
+      "total": 768,
+      "finishedAt": "2026-12-28T02:43:08.346Z"
+    },
+    {
+      "round": 3,
+      "passed": 768,
+      "failed": 0,
+      "total": 768,
+      "finishedAt": "2026-12-28T02:45:31.515Z"
+    }
+  ],
+  "syntaxCheck": {
+    "failures": 0,
+    "files": 186
+  },
+  "sourceCheck": {
+    "changedPaths": [],
+    "files": 225
+  },
+  "liveBusinessRequests": false,
+  "commitOrPush": false
+}

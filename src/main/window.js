@@ -17,7 +17,7 @@ export function createMainWindow({ smoke = false } = {}) {
     minWidth: 1120,
     minHeight: 700,
     show: false,
-    title: '个人工具箱',
+    title: '接口测试工具箱',
     icon: APP_ICON,
     backgroundColor: '#f3f5f9',
     autoHideMenuBar: true,
@@ -37,7 +37,7 @@ export function createMainWindow({ smoke = false } = {}) {
 
   win.setMenuBarVisibility(false);
 
-  win.loadURL('app://bundle/index.html' + (smoke ? `?smoke=1${process.argv.includes('--smoke-material') ? '&material=1' : ''}${process.argv.includes('--smoke-logistics') ? '&logistics=1' : ''}${process.argv.includes('--smoke-expanded') ? '&expanded=1' : ''}` : ''));
+  win.loadURL('app://bundle/index.html' + (smoke ? `?smoke=1${process.argv.includes('--smoke-material') ? '&material=1' : ''}${process.argv.includes('--smoke-logistics') ? '&logistics=1' : ''}${process.argv.includes('--smoke-expanded') ? '&expanded=1' : ''}${process.argv.includes('--smoke-sidebar') ? '&sidebar=1' : ''}` : ''));
   if (saved.maximized && !smoke) win.maximize();
   win.once('ready-to-show', () => { if (!smoke) win.show(); });
   if (!smoke) trackWindowState(win);

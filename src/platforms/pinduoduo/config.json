@@ -2,6 +2,8 @@
   "id": "pinduoduo",
   "name": "拼多多平台",
   "brandMark": "PDD",
+  "logo": "logo.png",
+  "logoSource": "https://www.pinduoduo.com/favicon.png",
   "auth": [
     {
       "fieldId": "token",

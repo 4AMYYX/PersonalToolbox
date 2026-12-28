@@ -1,0 +1,157 @@
+{
+  "id": "kuaishou",
+  "name": "快手平台",
+  "brandMark": "KS",
+  "logo": "logo.png",
+  "logoSource": "https://p2-ec.eckwai.com/kos/nlav12333/web-assets/kwaishop-open-platform-portal-homepage-pc/favicon.ico",
+  "auth": [
+    {
+      "fieldId": "appKey",
+      "key": "appkey",
+      "required": true
+    },
+    {
+      "fieldId": "token",
+      "key": "access_token",
+      "required": true
+    },
+    {
+      "fieldId": "secret",
+      "key": "secret",
+      "required": true
+    }
+  ],
+  "parameters": [
+    {
+      "fieldId": "appKey",
+      "key": "appkey",
+      "required": true
+    },
+    {
+      "fieldId": "token",
+      "key": "access_token",
+      "required": true
+    },
+    {
+      "fieldId": "protocolMethod",
+      "key": "method",
+      "editable": false
+    },
+    {
+      "fieldId": "version",
+      "key": "version",
+      "defaultValue": "1",
+      "editable": false
+    },
+    {
+      "fieldId": "signMethod",
+      "key": "signMethod",
+      "defaultValue": "MD5",
+      "editable": false
+    },
+    {
+      "fieldId": "timestamp",
+      "key": "timestamp",
+      "controlType": "timestamp10",
+      "autoByDefault": true
+    },
+    {
+      "fieldId": "sign",
+      "key": "sign",
+      "editable": false
+    },
+    {
+      "fieldId": "secret",
+      "key": "secret",
+      "required": true,
+      "ignoreByDefault": true
+    }
+  ],
+  "contentType": "application/x-www-form-urlencoded",
+  "urlParameters": true,
+  "methodFromPath": true,
+  "signatureAlgorithm": "MD5 · 小写十六进制",
+  "signatureField": "sign",
+  "signatureDocs": "https://open.kwaixiaodian.com/docs/dev?pageSign=8cca5d25ba0015e5045a7ebec6383b741614263875756#section-7",
+  "bodyHint": "param 为业务 JSON，仅通过 Query 发送；secret 请填写签名密钥 signSecret，不是 appSecret",
+  "addressConfig": {
+    "schemaVersion": 1,
+    "platforms": {
+      "kuaishou": {
+        "name": "快手平台",
+        "baseUrls": {
+          "prod": {
+            "label": "正式",
+            "url": "https://open.kwaixiaodian.com",
+            "production": true
+          }
+        },
+        "apis": {
+          "customTemplateList": {
+            "name": "获取自定义区模板列表",
+            "apiName": "open.express.custom.tempate.list.query",
+            "method": "GET",
+            "suffix": "/open/express/custom/tempate/list/query",
+            "sample": "",
+            "docsUrl": "https://open.kwaixiaodian.com/docs/api?apiName=open.express.custom.tempate.list.query",
+            "requestBody": false,
+            "requestBodyRequired": false,
+            "requestBodyMode": "none",
+            "paramsLocation": "query",
+            "supportsCustomMethod": true,
+            "supportsCustomSuffix": true,
+            "parameters": [
+              {
+                "fieldId": "param",
+                "key": "param",
+                "defaultValue": "{\"standardTemplateCode\":\"\",\"type\":1}"
+              }
+            ]
+          },
+          "standardTemplateList": {
+            "name": "获取所有标准电子面单模板",
+            "apiName": "open.express.standard.template.list.get",
+            "method": "GET",
+            "suffix": "/open/express/standard/template/list/get",
+            "sample": "",
+            "docsUrl": "https://open.kwaixiaodian.com/docs/api?apiName=open.express.standard.template.list.get",
+            "requestBody": false,
+            "requestBodyRequired": false,
+            "requestBodyMode": "none",
+            "paramsLocation": "query",
+            "supportsCustomMethod": true,
+            "supportsCustomSuffix": true,
+            "parameters": [
+              {
+                "fieldId": "param",
+                "key": "param",
+                "defaultValue": "{\"expressCompanyCode\":\"\"}"
+              }
+            ]
+          },
+          "subscribeQuery": {
+            "name": "查询订购关系",
+            "apiName": "open.express.subscribe.query",
+            "method": "GET",
+            "suffix": "/open/express/subscribe/query",
+            "sample": "",
+            "docsUrl": "https://open.kwaixiaodian.com/docs/api?apiName=open.express.subscribe.query",
+            "requestBody": false,
+            "requestBodyRequired": false,
+            "requestBodyMode": "none",
+            "paramsLocation": "query",
+            "supportsCustomMethod": true,
+            "supportsCustomSuffix": true,
+            "parameters": [
+              {
+                "fieldId": "param",
+                "key": "param",
+                "defaultValue": ""
+              }
+            ]
+          }
+        }
+      }
+    }
+  }
+}

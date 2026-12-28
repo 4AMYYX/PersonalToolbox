@@ -9,11 +9,11 @@ import { getRendererPlatform } from '../src/platforms/renderer-registry.js';
 import { forward } from '../src/main/http-core.js';
 import { NAVIGATION_ITEMS } from '../src/shared/navigation.js';
 
-test('新增8个平台21个接口，均独立注册，不包含华为或其他未授权平台', () => {
-  assert.equal(EXPANDED_PLATFORM_CONFIGS.length, 8); assert.equal(vectors.length, 21);
-  assert.deepEqual(EXPANDED_PLATFORM_CONFIGS.map(({ id }) => id), ['douyin','pinduoduo','cainiao','meituan','xiaohongshu','weixin','aikucun','youzan']);
+test('新增10个平台26个接口，均独立注册，不包含华为或其他未授权平台', () => {
+  assert.equal(EXPANDED_PLATFORM_CONFIGS.length, 10); assert.equal(vectors.length, 26);
+  assert.deepEqual(EXPANDED_PLATFORM_CONFIGS.map(({ id }) => id), ['douyin','pinduoduo','cainiao','meituan','vipshop','kuaishou','xiaohongshu','weixin','aikucun','youzan']);
   const signers = EXPANDED_PLATFORM_CONFIGS.map(({ id }) => getPlatformSigner(id));
-  assert.equal(new Set(signers).size, 8);
+  assert.equal(new Set(signers).size, 10);
   for (const config of EXPANDED_PLATFORM_CONFIGS) {
     const platform = getRendererPlatform(config.id);
     platform.addressConfig.validate(platform.addressConfig.default);
@@ -26,11 +26,16 @@ test('新增8个平台21个接口，均独立注册，不包含华为或其他�
   assert.throws(() => getPlatformSigner('huawei'), /不支持/);
 });
 test('新增平台后的原生快捷键无重复，10号之后使用Ctrl Shift组合而非无效Ctrl10', () => {
-  assert.equal(NAVIGATION_ITEMS.length, 16);
-  assert.equal(new Set(NAVIGATION_ITEMS.map(({ accelerator }) => accelerator)).size, 16);
+  assert.equal(NAVIGATION_ITEMS.length, 19);
+  assert.equal(new Set(NAVIGATION_ITEMS.map(({ accelerator }) => accelerator)).size, 19);
   assert.equal(NAVIGATION_ITEMS[2].id, 'jd-logistics-cloud');
+  assert.deepEqual(NAVIGATION_ITEMS.slice(6, 10).map(({ id }) => id), ['meituan','vipshop','kuaishou','xiaohongshu']);
+  assert.equal(NAVIGATION_ITEMS[7].accelerator, 'CmdOrCtrl+8');
+  assert.equal(NAVIGATION_ITEMS[8].accelerator, 'CmdOrCtrl+9');
   assert.equal(NAVIGATION_ITEMS[9].accelerator, 'CmdOrCtrl+Shift+1');
-  assert.equal(NAVIGATION_ITEMS[15].id, 'settings');
+  assert.equal(NAVIGATION_ITEMS[15].id, 'diff-tool');
+  assert.equal(NAVIGATION_ITEMS[18].id, 'settings');
+  assert.equal(NAVIGATION_ITEMS[18].accelerator, undefined);
 });
 for (const vector of vectors) {
   test(`独立Python签名向量 ${vector.platformId}/${vector.apiId}`, () => {
@@ -38,7 +43,7 @@ for (const vector of vectors) {
     const snapshot = getPlatformSigner(vector.platformId)(payload, () => 'fixed-nonce');
     assert.equal(snapshot.sign, vector.expectedSign);
     assert.equal(snapshot.signString, vector.expectedSignString);
-    assert.equal(snapshot.method, 'POST');
+    assert.equal(snapshot.method, vector.payload.method);
     assert.equal(snapshot.platformId, vector.platformId);
     assert.deepEqual(payload, vector.payload, '签名不得修改用户原始输入');
     if (vector.platformId !== 'aikucun') {
@@ -62,6 +67,28 @@ for (const vector of vectors) {
     if (vector.platformId === 'xiaohongshu') {
       const data = JSON.parse(snapshot.body); assert.equal(data.sign, snapshot.sign); assert.equal(data.appId, 'test-app');
       assert.equal(new URL(snapshot.url).search, '');
+    }
+    if (vector.platformId === 'vipshop') {
+      const params = new URL(snapshot.url).searchParams;
+      assert.equal(snapshot.method, 'POST');
+      assert.equal(snapshot.body, payload.body);
+      assert.equal(snapshot.signString.endsWith(payload.body), true);
+      assert.equal(snapshot.sign, snapshot.sign.toUpperCase());
+      assert.equal(params.get('sign'), snapshot.sign);
+      assert.equal(params.has('secret'), false);
+      assert.equal(snapshot.headers['Content-Type'].startsWith('application/json'), true);
+    }
+    if (vector.platformId === 'kuaishou') {
+      const params = new URL(snapshot.url).searchParams;
+      assert.equal(snapshot.method, 'GET');
+      assert.equal(snapshot.body, '');
+      assert.equal('Content-Type' in snapshot.headers, false);
+      assert.equal(snapshot.sign, snapshot.sign.toLowerCase());
+      assert.equal(snapshot.signString.endsWith('signSecret=test-secret'), true);
+      assert.equal(params.get('sign'), snapshot.sign);
+      assert.equal(params.get('signMethod'), 'MD5');
+      assert.equal(params.has('secret'), false);
+      assert.equal(params.get('param'), payload.queryRows.find((row) => row.fieldId === 'param').value);
     }
   });
   test(`本地HTTP实发 ${vector.platformId}/${vector.apiId}`, async (t) => {

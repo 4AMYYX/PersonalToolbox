@@ -2,6 +2,8 @@
   "id": "xiaohongshu",
   "name": "小红书平台",
   "brandMark": "XHS",
+  "logo": "logo.png",
+  "logoSource": "https://picasso-static.xiaohongshu.com/fe-platform/f43dc4a8baf03678996c62d8db6ebc01a82256ff.png",
   "auth": [
     {
       "fieldId": "appKey",

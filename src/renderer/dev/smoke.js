@@ -6,6 +6,8 @@ import { runLiquidMaterialSmoke } from './liquid-material-smoke.js';
 import { runLogisticsSmoke } from './logistics-smoke.js';
 import { runExpandedPlatformsSmoke } from './expanded-platforms-smoke.js';
 import { runCryptoSmoke } from './crypto-smoke.js';
+import { runDiffSmoke } from './diff-smoke.js';
+import { runSidebarSmoke } from './sidebar-smoke.js';
 
 const REQUIRED_SP_API_IDS = [
   'postWaybill',
@@ -53,6 +55,7 @@ export async function runSmoke({ store, router, errors, version, appInfo, glass 
 
   try {
     await sleep(700);
+    await runSidebarSmoke({ router, record });
     record('版本号已注入', /^\d+\.\d+\.\d+/.test(version), version);
     record('工具注册表可用', getVisibleTools().length >= 4, `${getVisibleTools().length} 个可见工具`);
     record('侧栏菜单渲染', document.querySelectorAll('.nav-item').length >= 4, `${document.querySelectorAll('.nav-item').length} 个菜单项`);
@@ -879,6 +882,7 @@ export async function runSmoke({ store, router, errors, version, appInfo, glass 
     await runLogisticsSmoke({ router, store, record });
     await runExpandedPlatformsSmoke({ router, store, record });
     await runCryptoSmoke({ router, record });
+    await runDiffSmoke({ router, record });
     record('运行时错误为零', errors.length === 0, errors.join(' | ').slice(0, 300));
     record('应用信息', Boolean(appInfo?.electron), `Electron ${appInfo?.electron || '?'}`);
   } catch (error) {

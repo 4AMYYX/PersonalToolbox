@@ -105,19 +105,24 @@ export function runSmoke(win) {
 
   ipcMain.handle('smoke:capture', async (_event, name) => {
     const safeName = String(name || 'shot').replace(/[^a-z0-9_-]/gi, '-');
-    const revealForCapture = (safeName === 'xml-tool' || safeName.startsWith('glass-')) && !win.isVisible();
-    if (revealForCapture) {
-      win.showInactive();
-      await new Promise((resolve) => setTimeout(resolve, 180));
+    // Resizing a hidden window can suspend animation frames, even without
+    // background throttling. Reveal without activation for every capture.
+    const revealForCapture = !win.isVisible();
+    try {
+      if (revealForCapture) {
+        win.showInactive();
+        await new Promise((resolve) => setTimeout(resolve, 180));
+      }
+      await win.webContents.executeJavaScript('new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)))');
+      const image = await win.capturePage(undefined, { stayHidden: true, stayAwake: true });
+      const file = path.join(screenshotsDir, `${safeName}.png`);
+      fs.writeFileSync(file, image.toPNG());
+      captures.push(file);
+      console.log(`[smoke] 截图 ${file}`);
+      return file;
+    } finally {
+      if (revealForCapture && !win.isDestroyed()) win.hide();
     }
-    await win.webContents.executeJavaScript('new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)))');
-    const image = await win.capturePage(undefined, { stayHidden: true, stayAwake: true });
-    if (revealForCapture) win.hide();
-    const file = path.join(screenshotsDir, `${safeName}.png`);
-    fs.writeFileSync(file, image.toPNG());
-    captures.push(file);
-    console.log(`[smoke] 截图 ${file}`);
-    return file;
   });
 
   ipcMain.handle('smoke:record', (_event, results) => {

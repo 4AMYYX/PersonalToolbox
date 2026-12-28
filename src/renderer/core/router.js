@@ -86,7 +86,7 @@ export function createRouter({ view, context, onChange }) {
     }
     current = entry;
     view.scrollTop = entry.scrollTop;
-    document.title = `${tool.title} · 个人工具箱 v${context.version}`;
+    document.title = `${tool.title} · 接口测试工具箱 v${context.version}`;
     onChange?.(tool);
   }
 

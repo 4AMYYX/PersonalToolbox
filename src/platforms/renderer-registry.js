@@ -4,12 +4,14 @@ import { platform as douyin } from './douyin/renderer/manifest.js';
 import { platform as pinduoduo } from './pinduoduo/renderer/manifest.js';
 import { platform as cainiao } from './cainiao/renderer/manifest.js';
 import { platform as meituan } from './meituan/renderer/manifest.js';
+import { platform as vipshop } from './vipshop/renderer/manifest.js';
+import { platform as kuaishou } from './kuaishou/renderer/manifest.js';
 import { platform as xiaohongshu } from './xiaohongshu/renderer/manifest.js';
 import { platform as weixin } from './weixin/renderer/manifest.js';
 import { platform as aikucun } from './aikucun/renderer/manifest.js';
 import { platform as youzan } from './youzan/renderer/manifest.js';
 
-const PLATFORMS = new Map([jdSpApiPlatform, jdLogisticsCloudPlatform, douyin, pinduoduo, cainiao, meituan, xiaohongshu, weixin, aikucun, youzan].map((platform) => [platform.id, platform]));
+const PLATFORMS = new Map([jdSpApiPlatform, jdLogisticsCloudPlatform, douyin, pinduoduo, cainiao, meituan, vipshop, kuaishou, xiaohongshu, weixin, aikucun, youzan].map((platform) => [platform.id, platform]));
 
 export function getRendererPlatform(platformId) {
   const platform = PLATFORMS.get(String(platformId ?? ''));

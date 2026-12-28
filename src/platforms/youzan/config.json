@@ -2,6 +2,8 @@
   "id": "youzan",
   "name": "有赞平台",
   "brandMark": "YZ",
+  "logo": "logo.png",
+  "logoSource": "https://b.kdtcdn.cn/v2/image/wap/weixin_share_default_logo.png",
   "auth": [
     {
       "fieldId": "token",

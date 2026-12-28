@@ -1,6 +1,6 @@
 # 个人工具箱（PersonalToolbox）· 技术设计
 
-> 状态：v1.0.1；京东地址配置化与平台目录拆分已完成源码、单元及 Electron 冒烟验收
+> 状态：v1.0.3；当前已接入 12 个平台、文本对比及加解密工具，采用两层折叠导航。各阶段验收记录见 README 与 docs/reports。
 > 定位：Windows 桌面工具箱；首个工具为京东 SP-API 平台通用请求调试台，菜单可持续扩展其他个人工具。
 
 ---
@@ -103,7 +103,9 @@ PersonalToolbox/
 │  └─ tools/
 │     ├─ index.js
 │     ├─ home/  jos-tester/  json-tool/  settings/  about/
-│     └─ jos-tester/             # 通用请求页面与共享参数表 UI
+│     ├─ jos-tester/             # 通用请求页面与共享参数表 UI
+│     └─ diff-tool/              # 文本对比：原文区 + 双栏虚拟列表 + 中缝合并按钮
+├─ src/shared/diff/              # 文本对比纯逻辑（拆行 / Myers / 差异块 / 行内 / 合并），不依赖 DOM
 ├─ src/renderer/dev/smoke.js    # 仅 ?smoke=1 加载的 UI 冒烟脚本
 └─ tests/                       # 签名 / HTTP / 版本 / 接口目录 + live 脚本
 ```
@@ -121,7 +123,7 @@ export default {
   group: '文本工具',         // 工作台 / 接口调试 / 文本工具 / 系统
   icon: 'sparkles',         // core/icons.js 中的图标名
   order: 40,
-  shortcut: 6,              // 仅 UI 提示；原生快捷键在 main/menu.js
+  shortcut: 6,              // 实际序号按可见工具顺序生成；快捷键映射见 shared/navigation.js
   description: '一句话说明',
   keywords: ['搜索', '关键词'],
   mount(container, ctx) {}, // ctx = { store, version, router }
