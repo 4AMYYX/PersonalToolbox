@@ -1,33 +1,33 @@
 /* Liquid glass workbench. Chrome refracts the backdrop; code stays on quiet,
    opaque surfaces so long editing sessions keep predictable contrast. */
 :root {
-  --bg: #DCEBFA;
-  --bg-soft: #CFDFF3;
-  --surface: #F4F8FF;
-  --surface-2: #EAF2FD;
-  --surface-3: #DCE8F8;
-  --ink: #173353;
-  --ink-2: #2B4868;
-  --ink-3: #405E80;
-  --muted: #4F6C8D;
-  --muted-2: #647F9C;
-  --line: rgba(40,100,220,.16);
-  --line-2: rgba(40,100,220,.27);
+  --bg: #f4f5f7;
+  --bg-soft: #eceef1;
+  --surface: #ffffff;
+  --surface-2: #f8f9fb;
+  --surface-3: #eef0f3;
+  --ink: #17191d;
+  --ink-2: #30343a;
+  --ink-3: #4b515a;
+  --muted: #555c66;
+  --muted-2: #6b727c;
+  --line: rgba(37, 43, 52, .12);
+  --line-2: rgba(37, 43, 52, .2);
   --brand: #2864DC;
   --brand-2: #288FC0;
   --brand-ink: #2864DC;
-  --brand-soft: rgba(40,100,220,.13);
-  --brand-softer: rgba(40,100,220,.065);
-  --glass: rgba(255, 255, 255, .12);
-  --glass-raised: rgba(255, 255, 255, .28);
-  --glass-edge: rgba(255, 255, 255, .84);
-  --glass-shadow: inset 1px 1.5px 1px var(--glass-edge), inset -1px -1px 1px rgba(92, 143, 177, .22), inset 0 0 14px rgba(255, 255, 255, .12), 0 12px 28px -20px rgba(25, 70, 105, .42);
-  --glass-filter: blur(2.3px) saturate(1.2);
+  --brand-soft: rgba(40, 100, 180, .09);
+  --brand-softer: rgba(40, 100, 180, .045);
+  --glass: rgba(255, 255, 255, .34);
+  --glass-raised: rgba(255, 255, 255, .62);
+  --glass-edge: rgba(255, 255, 255, .94);
+  --glass-shadow: inset 1px 1.5px 1px var(--glass-edge), inset -1px -1px 1px rgba(95, 103, 115, .12), inset 0 0 14px rgba(255, 255, 255, .18), 0 12px 28px -20px rgba(35, 42, 52, .3);
+  --glass-filter: blur(2.3px) saturate(1.08);
   --glass-control-filter: blur(.6px) saturate(1.2);
   --glass-overlay-filter: blur(14px) saturate(1.2);
-  --glass-overlay: rgba(244,248,255,.82);
-  --sidebar-bg: rgba(244,248,255,.12);
-  --topbar-bg: rgba(244,248,255,.16);
+  --glass-overlay: rgba(255, 255, 255, .88);
+  --sidebar-bg: rgba(255, 255, 255, .36);
+  --topbar-bg: rgba(255, 255, 255, .48);
   --radius: 14px;
   --radius-lg: 20px;
 }
@@ -61,8 +61,8 @@
 
 body {
   background:
-    radial-gradient(ellipse at 8% 16%, color-mix(in srgb, var(--brand) 16%, transparent), transparent 48%),
-    radial-gradient(ellipse at 90% 80%, color-mix(in srgb, var(--brand-2) 15%, transparent), transparent 52%),
+    radial-gradient(ellipse at 8% 16%, rgba(255, 255, 255, .7), transparent 48%),
+    radial-gradient(ellipse at 90% 80%, rgba(220, 224, 230, .32), transparent 52%),
     var(--bg);
 }
 
@@ -182,7 +182,7 @@ body {
 .request-tab-add:hover { background: var(--glass-raised); color: var(--brand-ink); }
 .request-workspace:has(.is-payload-expanded) .request-tabs { display: none; }
 
-/* A: clear panes. Light mode uses the approved Glacier Blue palette.
+/* A: clear panes. Light mode uses the neutral white palette.
    The static SVG map bends the real backdrop at the bevel, not the foreground. */
 .liquid-glass-definitions { position: fixed; left: 0; top: 0; overflow: hidden; pointer-events: none; }
 [data-liquid-glass="surface"] {
@@ -192,7 +192,7 @@ body {
   backdrop-filter: var(--liquid-filter) var(--glass-control-filter);
 }
 .card, .panel, .jos-address-card, .jos-params-section, .jos-content-type-section, .jos-auth-actions {
-  background-image: linear-gradient(132deg, rgba(255,255,255,.16), transparent 22% 78%, rgba(119,183,226,.06));
+  background-image: linear-gradient(132deg, rgba(255,255,255,.5), transparent 22% 78%, rgba(120,128,140,.035));
   border-color: var(--glass-edge);
 }
 .panel { border-radius: 19px; }
@@ -206,18 +206,18 @@ body {
 
 /* B: a convex, polished cap on controls. Text and click targets remain native. */
 .btn, .sidebar-search, .request-tab-group, .json-report-group, .tabs {
-  background-image: linear-gradient(180deg, rgba(255,255,255,.44), rgba(255,255,255,.07) 30%, transparent 52%, rgba(132,190,228,.08) 85%, rgba(255,255,255,.15));
+  background-image: linear-gradient(180deg, rgba(255,255,255,.72), rgba(255,255,255,.16) 30%, transparent 52%, rgba(125,132,143,.035) 85%, rgba(255,255,255,.28));
   border-color: var(--glass-edge);
-  box-shadow: inset 1px 1.5px 1px rgba(255,255,255,.8), inset -1px -1px 1px rgba(81,132,167,.2), 0 5px 12px -9px rgba(25,70,105,.5);
+  box-shadow: inset 1px 1.5px 1px rgba(255,255,255,.92), inset -1px -1px 1px rgba(70,78,90,.12), 0 5px 12px -9px rgba(35,42,52,.34);
 }
 .btn, .request-tab-group, .request-tab { border-radius: 999px; }
 .btn--sm, .btn--lg { border-radius: 999px; }
 .request-tab-close { border-radius: 999px; }
 .request-tab-group.is-active {
-  background-image: linear-gradient(180deg, rgba(255,255,255,.44), rgba(255,255,255,.07) 30%, transparent 52%, rgba(132,190,228,.08) 85%, rgba(255,255,255,.15));
+  background-image: linear-gradient(180deg, rgba(255,255,255,.72), rgba(255,255,255,.16) 30%, transparent 52%, rgba(125,132,143,.035) 85%, rgba(255,255,255,.28));
   background-color: var(--brand-soft);
   border-color: var(--brand);
-  box-shadow: inset 1px 1.5px 1px var(--glass-edge), inset 0 -1px 1px rgba(51,116,167,.18), 0 5px 14px -10px var(--brand);
+  box-shadow: inset 1px 1.5px 1px var(--glass-edge), inset 0 -1px 1px rgba(51,76,110,.12), 0 5px 14px -10px var(--brand);
 }
 .btn--primary, .btn.topbar__restart, .btn.jos-auth-save, .jos-send,
 .btn--primary:hover, .btn.topbar__restart:hover, .btn.jos-auth-save:hover, .jos-send:hover {
@@ -238,10 +238,10 @@ body {
 [data-theme="dark"] .btn--ghost { background: transparent; box-shadow: none; }
 .input, .select, .textarea { background-color: var(--glass-raised); }
 
-/* D contributes transmission and cool reflected light locally; the page's
-   Glacier Blue background is not replaced by a colourful wallpaper. */
+/* D contributes transmission and neutral reflected light locally over the
+   white workbench background. */
 .drawer, .modal-card, .history-card, .authorization-history-card, .palette {
-  background-image: linear-gradient(125deg, rgba(255,255,255,.17), transparent 28% 80%, rgba(112,182,255,.065));
+  background-image: linear-gradient(125deg, rgba(255,255,255,.44), transparent 28% 80%, rgba(120,128,140,.045));
   box-shadow: var(--glass-shadow), var(--shadow-lg);
 }
 @media (prefers-reduced-transparency: reduce) {
@@ -265,8 +265,8 @@ body {
   *, *::before, *::after { animation-duration: .001ms !important; transition-duration: .001ms !important; scroll-behavior: auto !important; }
 }
 
-/* Approved palette A: light mode only. Dark material and semantic status colours
-   keep their existing values. This is the same palette used in the selection preview. */
+/* Primary button gloss. Dark material and semantic status colours keep their
+   existing values. */
 :root[data-theme="light"] :is(.btn--primary,.btn.topbar__restart,.btn.jos-auth-save,.jos-send),
 :root[data-theme="light"] :is(.btn--primary,.btn.topbar__restart,.btn.jos-auth-save,.jos-send):hover {
   background-image: linear-gradient(180deg,rgba(255,255,255,.36),rgba(255,255,255,.04) 36%,transparent 50%,rgba(255,255,255,.13)),linear-gradient(135deg,var(--brand),var(--brand-2));

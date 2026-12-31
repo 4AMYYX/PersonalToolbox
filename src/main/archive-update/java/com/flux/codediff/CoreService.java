@@ -27,6 +27,7 @@ final class CoreService {
             case "ping" -> ping();
             case "browser-open" -> archiveBrowser.open(args);
             case "browser-children" -> archiveBrowser.children(args, progress);
+            case "browser-classes" -> archiveBrowser.classes(args, progress);
             case "browser-view" -> archiveBrowser.view(args, progress);
             case "browser-copy-path" -> archiveBrowser.copyPath(args);
             case "browser-release" -> archiveBrowser.release(Json.str(args,"browserId"));

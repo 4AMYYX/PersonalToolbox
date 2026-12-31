@@ -6,10 +6,13 @@ import { toast } from './toast.js';
 export function createJsonContextMenu(host, tree) {
   let target = null;
   const close = () => { if (menu.matches(':popover-open')) menu.hidePopover(); menu.hidden = true; target = null; };
+  function valueText(value) {
+    return typeof value === 'string' ? value : JSON.stringify(value);
+  }
   async function copy(kind) {
     if (!target) return;
     const value = kind === 'path' ? target.jsonPath : target.jsonValue;
-    const text = kind === 'path' || typeof value === 'string' ? value : JSON.stringify(value);
+    const text = kind === 'path' ? value : valueText(value);
     const message = kind === 'path' ? '字段路径已复制' : '字段值已复制';
     close();
     if (text === '') {
@@ -17,8 +20,16 @@ export function createJsonContextMenu(host, tree) {
       catch { toast('复制失败，请重试', { tone: 'error' }); }
     } else await copyText(text, message);
   }
+  function showLength() {
+    if (!target) return;
+    const text = valueText(target.jsonValue);
+    const length = Array.from(text ?? '').length;
+    close();
+    toast(`值长度：${length} 个字符`, { tone: 'info' });
+  }
   const menu = h('div', { class: 'input-context-menu json-key-menu', popover: 'manual', role: 'menu', 'aria-label': '字段操作', hidden: true },
     h('button', { class: 'input-context-menu__item', type: 'button', role: 'menuitem', onclick: () => void copy('value') }, '复制值'),
+    h('button', { class: 'input-context-menu__item', type: 'button', role: 'menuitem', onclick: showLength }, '计算值长度'),
     h('button', { class: 'input-context-menu__item', type: 'button', role: 'menuitem', onclick: () => void copy('path') }, '复制路径'));
   host.append(menu);
   function open(event) {

@@ -221,6 +221,7 @@
 }
 
 .diff-row {
+  position: relative;
   display: flex;
   height: 22px;
   font-family: var(--font-mono);
@@ -248,17 +249,30 @@
 
 .diff-row--add {
   background: var(--diff-add-bg);
-  color: var(--diff-add-ink);
+  color: #8f1720;
 }
 
 .diff-row--del {
   background: var(--diff-del-bg);
-  color: var(--diff-del-ink);
+  color: #8f1720;
 }
 
 .diff-row--mod {
-  background: var(--diff-mod-bg);
-  color: var(--diff-mod-ink);
+  background: #fff0f0;
+  color: #8f1720;
+}
+
+.diff-row--add::after,
+.diff-row--del::after,
+.diff-row--mod::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 56px;
+  height: 2px;
+  background: #dc2626;
+  pointer-events: none;
 }
 
 .diff-row--ignored {
@@ -284,8 +298,10 @@
 }
 
 .diff-inline {
-  background: var(--diff-inline-bg);
-  border-radius: 3px;
+  background: #fecaca;
+  color: #991b1b;
+  border-bottom: 2px solid #dc2626;
+  border-radius: 2px;
 }
 
 /* ============ 差异块操作中缝（阶段 3） ============ */
@@ -416,10 +432,10 @@
 .diff-inline-editor .CodeMirror-linenumber { color: var(--muted-2); padding: 0 7px; }
 .diff-inline-editor .CodeMirror-cursor { border-left-color: var(--ink); }
 .diff-inline-editor .CodeMirror-selected { background: var(--brand-soft); }
-.diff-inline-editor .cm-diff-add { background: var(--diff-add-bg); }
-.diff-inline-editor .cm-diff-del { background: var(--diff-del-bg); }
-.diff-inline-editor .cm-diff-mod { background: var(--diff-mod-bg); }
-.diff-inline-editor .cm-diff-inline { background: var(--diff-inline-bg); border-radius: 2px; }
+.diff-inline-editor .cm-diff-add,
+.diff-inline-editor .cm-diff-del,
+.diff-inline-editor .cm-diff-mod { background: #fff0f0; color: #8f1720; box-shadow: inset 0 -2px #dc2626; }
+.diff-inline-editor .cm-diff-inline { background: #fecaca; color: #991b1b; border-bottom: 2px solid #dc2626; border-radius: 2px; }
 .cm-diff-gap { background: var(--diff-empty-bg); }
 .cm-diff-fold { display: inline-block; color: var(--muted); background: var(--surface-2); cursor: pointer; padding: 0 8px; }
 .diff-inline-gutter { position: absolute; inset: 0; overflow: hidden; }

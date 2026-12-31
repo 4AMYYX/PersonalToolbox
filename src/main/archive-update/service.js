@@ -98,8 +98,9 @@ export function registerArchiveUpdateIpc() {
           return view(session);
         }
         if (!session.browser) throw new Error('请先导入 class、JAR 或 WAR 文件');
-        if (!['children','view','copy-path'].includes(action)) throw new Error('反编译工具仅支持只读查看');
-        return await engine().request(action === 'children' ? 'browser-children' : action === 'copy-path' ? 'browser-copy-path' : 'browser-view', {browserId:session.browser.browserId,nodeId:input.nodeId},progress);
+        if (!['children','classes','view','copy-path'].includes(action)) throw new Error('反编译工具仅支持只读查看');
+        const request = action === 'children' ? 'browser-children' : action === 'classes' ? 'browser-classes' : action === 'copy-path' ? 'browser-copy-path' : 'browser-view';
+        return await engine().request(request, {browserId:session.browser.browserId,nodeId:input.nodeId},progress);
       }
       if (action === 'mode') {
         if (session.kind !== 'war' || !['class','jar'].includes(input.mode)) throw new Error('更新模式不正确');

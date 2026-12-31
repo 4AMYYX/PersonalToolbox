@@ -35,6 +35,23 @@ export async function prepareUpdateFixtures(root) {
   fixtures.compareRight = await write('compare-right.jar',{...fixtures.new.entries,'added.txt':strToU8('added'),'changed.txt':strToU8('new config'),'image.bin':new Uint8Array([0,1,3])});
   fixtures.invalidJar = path.join(root,'invalid.jar'); await fs.writeFile(fixtures.invalidJar,'not a JAR');
   fixtures.browserWar = await write('browser.war',{'WEB-INF/classes/example/deep/Sample.class':fixtures.old.entries['example/deep/Sample.class'],'WEB-INF/lib/library.jar':zipSync({...fixtures.new.entries,'nested/deeper.jar':zipSync(fixtures.alternate.entries)}),'WEB-INF/web.xml':strToU8('<web-app/>'),'image.bin':new Uint8Array([0,1,2])});
+  const cross = path.join(root,'cross-jar');
+  const helperDir = path.join(cross,'helper'), callerDir = path.join(cross,'caller');
+  await fs.mkdir(helperDir,{recursive:true}); await fs.mkdir(callerDir,{recursive:true});
+  const helperSource = path.join(helperDir,'HelperFactory.java');
+  await fs.writeFile(helperSource,'package example.deep; public class HelperFactory { public static String make(String value) { return "helper:" + value; } }');
+  const helperCompile = spawnSync(path.join(buildJdk,'bin/javac.exe'),['--release','8','-encoding','UTF-8','-d',helperDir,helperSource],{encoding:'utf8',windowsHide:true});
+  if(helperCompile.status!==0)throw new Error(helperCompile.stderr||'跨 JAR helper 编译失败');
+  const callerSource = path.join(callerDir,'Caller.java');
+  await fs.writeFile(callerSource,'package example.deep; public class Caller { public String call(String value) { return value != null ? HelperFactory.make("sample") : "missing"; } }');
+  const callerCompile = spawnSync(path.join(buildJdk,'bin/javac.exe'),['--release','17','-encoding','UTF-8','-classpath',helperDir,'-d',callerDir,callerSource],{encoding:'utf8',windowsHide:true});
+  if(callerCompile.status!==0)throw new Error(callerCompile.stderr||'跨 JAR caller 编译失败');
+  const helperBytes=await fs.readFile(path.join(helperDir,'example/deep/HelperFactory.class'));
+  const callerBytes=await fs.readFile(path.join(callerDir,'example/deep/Caller.class'));
+  fixtures.crossJarWar=await write('cross-jar.war',{
+    'WEB-INF/lib/caller-17.jar':zipSync({'example/deep/Caller.class':callerBytes}),
+    'WEB-INF/lib/helper-8.jar':zipSync({'example/deep/HelperFactory.class':helperBytes})
+  });
   fixtures.notJava=path.join(root,'not-java.txt');await fs.writeFile(fixtures.notJava,'not a supported import');
   return fixtures;
 }

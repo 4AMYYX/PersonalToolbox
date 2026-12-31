@@ -102,10 +102,19 @@
 .decompile__children[hidden] { display: none; }
 .decompile__empty-folder { padding: 6px; color: var(--muted); font-size: 11px; }
 .decompile__editor { flex: 1; min-height: 0; overflow: hidden; }
-.decompile__editor .CodeMirror { height: 100%; background: var(--surface); color: var(--ink); font: 12px/22px var(--font-mono); }
+.decompile__editor .CodeMirror { height: 100%; background: var(--surface); color: var(--ink); font: 12px/22px var(--font-mono); font-variant-ligatures: none; font-feature-settings: "calt" 0, "liga" 0, "dlig" 0; }
+.decompile__editor .cm-keyword { color: #7c3aed; font-weight: 600; }
+.decompile__editor .cm-type { color: #0369a1; }
+.decompile__editor .cm-atom { color: #a16207; }
+.decompile__editor .cm-number { color: #0f766e; }
+.decompile__editor .cm-string, .decompile__editor .cm-string-2 { color: #15803d; }
+.decompile__editor .cm-comment { color: #64748b; font-style: italic; }
+.decompile__editor .cm-meta { color: #9333ea; }
 .decompile__editor .CodeMirror-gutters { background: var(--surface-2); border-color: var(--line); }
 .decompile__editor .CodeMirror-linenumber { color: var(--muted); }
 .decompile__status { display: flex; gap: 6px 14px; flex-wrap: wrap; padding: 7px 12px; border-top: 1px solid var(--line); max-height: 72px; overflow: auto; }
+.decompile__history { display: inline-flex; flex: 0 0 auto; gap: 2px; }
+.decompile__history-button:disabled { opacity: .38; cursor: default; }
 .decompile__status .archive-update__progress { margin: 0 0 0 auto; font-size: 11px; }
 @media (max-width: 900px) { .decompile__workspace { grid-template-columns: minmax(140px,var(--decompile-tree-width,210px)) 8px minmax(0,1fr); } .decompile-page { padding-inline: 12px; } }
 .decompile-page.is-code-expanded { padding: 0; gap: 0; }
@@ -117,4 +126,6 @@
 .decompile__find .input { max-width:360px; }
 .decompile-search-match { background:#ffe18a; color:#322700; }
 .decompile-search-current { background:#ff9d38; color:#261400; }
+.decompile-linkable { text-decoration: underline; text-decoration-color: #2563eb; text-decoration-thickness: 1.5px; text-underline-offset: 2px; cursor: pointer; }
+.decompile-linkable:hover { background: color-mix(in srgb, #2563eb 12%, transparent); text-decoration-thickness: 2px; }
 .archive-diff__gap { background:var(--surface-2); }

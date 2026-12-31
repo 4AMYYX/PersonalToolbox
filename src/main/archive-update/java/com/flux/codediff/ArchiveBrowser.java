@@ -34,6 +34,8 @@ final class ArchiveBrowser {
         Node top;
         Map<String,Node> nodes = new LinkedHashMap<>();
         Map<String,Map<String,Object>> previews = new LinkedHashMap<>();
+        Map<String,List<String>> methods = new LinkedHashMap<>();
+        java.util.Set<String> invalidArchives = new java.util.HashSet<>();
     }
     private final Map<String,Browser> browsers = new LinkedHashMap<>();
     private final Decompiler decompiler = new Decompiler();
@@ -121,23 +123,68 @@ final class ArchiveBrowser {
     Object children(Map<String,Object> args, ProgressSink progress) throws IOException {
         Browser browser = browser(args); Node node = node(browser,args);
         if (!node.kind.equals("archive") && !node.kind.equals("directory")) return List.of();
-        if (node.children == null) {
-            if (node.depth >= 5) throw new IOException("内嵌 JAR 超过 5 层，无法继续展开。");
-            progress.send("正在展开内嵌 JAR：" + node.name);
-            Path copy = browser.root.resolve(UUID.randomUUID() + ".jar");
-            try {
-                // Bounded streaming avoids loading a whole nested JAR into the Java heap.
-                try (ZipFile zip = new ZipFile(node.archive.toFile(),StandardCharsets.UTF_8);
-                     InputStream in = zip.getInputStream(zip.getEntry(node.entry)); var out = Files.newOutputStream(copy)) {
-                    if (node.size > MAX_ARCHIVE) throw new IOException("内嵌 JAR 超过 512 MB。");
-                    byte[] buffer = new byte[65536]; long size = 0; int n; CRC32 crc = new CRC32();
-                    while ((n=in.read(buffer)) != -1) { size += n; if (size > MAX_ARCHIVE) throw new IOException("内嵌 JAR 超过 512 MB。"); out.write(buffer,0,n); crc.update(buffer,0,n); }
-                    if (size != node.size || crc.getValue() != zip.getEntry(node.entry).getCrc()) throw new IOException("内嵌 JAR 校验失败。");
-                }
-                node.depth++; try { scan(browser,node,copy); } finally { node.depth--; }
-            } catch (IOException | RuntimeException error) { Files.deleteIfExists(copy); throw error; }
-        }
+        loadNestedArchive(browser,node,progress);
         return node.children.values().stream().sorted(Comparator.comparing((Node n) -> n.kind.equals("directory") || n.kind.equals("archive") ? 0 : 1).thenComparing(n -> n.name,String.CASE_INSENSITIVE_ORDER)).map(Node::map).toList();
+    }
+
+    private static void loadNestedArchive(Browser browser, Node node, ProgressSink progress) throws IOException {
+        if (node.children != null) return;
+        if (node.depth >= 5) throw new IOException("内嵌 JAR 超过 5 层，无法继续展开。");
+        if (browser.invalidArchives.contains(node.id)) throw new IOException("内嵌 JAR 无法读取：" + node.name);
+        if (progress != null) progress.send("正在索引内嵌 JAR：" + node.name);
+        Path copy = browser.root.resolve(UUID.randomUUID() + ".jar");
+        try {
+            // Bounded streaming avoids loading a whole nested JAR into the Java heap.
+            try (ZipFile zip = new ZipFile(node.archive.toFile(),StandardCharsets.UTF_8);
+                 InputStream in = zip.getInputStream(zip.getEntry(node.entry)); var out = Files.newOutputStream(copy)) {
+                if (node.size > MAX_ARCHIVE) throw new IOException("内嵌 JAR 超过 512 MB。");
+                byte[] buffer = new byte[65536]; long size = 0; int n; CRC32 crc = new CRC32();
+                while ((n=in.read(buffer)) != -1) { size += n; if (size > MAX_ARCHIVE) throw new IOException("内嵌 JAR 超过 512 MB。"); out.write(buffer,0,n); crc.update(buffer,0,n); }
+                ZipEntry entry = zip.getEntry(node.entry);
+                if (entry == null || size != node.size || crc.getValue() != entry.getCrc()) throw new IOException("内嵌 JAR 校验失败。");
+            }
+            node.depth++; try { scan(browser,node,copy); } finally { node.depth--; }
+        } catch (IOException | RuntimeException error) {
+            browser.invalidArchives.add(node.id); Files.deleteIfExists(copy); throw error;
+        }
+    }
+
+    Object classes(Map<String,Object> args, ProgressSink progress) throws IOException {
+        Browser browser = browser(args);
+        // Index embedded JARs across a WAR without requiring the user to expand every tree node.
+        while (true) {
+            List<Node> pending = browser.nodes.values().stream().filter(n -> n.kind.equals("archive") && n.children == null && !browser.invalidArchives.contains(n.id)).toList();
+            if (pending.isEmpty()) break;
+            for (Node archive : pending) {
+                try { loadNestedArchive(browser,archive,progress); }
+                catch (IOException ignored) { browser.invalidArchives.add(archive.id); }
+            }
+        }
+        String source = args.get("source") instanceof String text ? text : "";
+        var identifiers = new java.util.HashSet<String>();
+        var matcher = java.util.regex.Pattern.compile("[A-Za-z_$][\\w$]*").matcher(source);
+        while (matcher.find()) identifiers.add(matcher.group());
+        List<Map<String,Object>> result = new ArrayList<>();
+        for (Node node : browser.nodes.values()) {
+            if (!node.kind.equals("class") || node.entry == null || !node.entry.endsWith(".class")) continue;
+            String name = node.entry;
+            for (String prefix : List.of("WEB-INF/classes/", "BOOT-INF/classes/")) {
+                if (name.startsWith(prefix)) { name = name.substring(prefix.length()); break; }
+            }
+            name = name.substring(0, name.length() - 6).replace('/', '.').replace('$', '.');
+            String simpleName = name.substring(name.lastIndexOf('.') + 1);
+            List<String> methods = List.of();
+            if (!source.isEmpty() && (identifiers.contains(simpleName) || identifiers.contains(node.name.replaceFirst("\\.class$", "")))) {
+                methods = browser.methods.get(node.id);
+                if (methods == null) {
+                    try { methods = ClassFileInfo.parse(bytes(node, MAX_PREVIEW)).methods.stream().sorted().toList(); }
+                    catch (IOException ignored) { methods = List.of(); }
+                    browser.methods.put(node.id, methods);
+                }
+            }
+            result.add(Map.of("id", node.id, "name", name, "methods", methods));
+        }
+        return result;
     }
 
     Object view(Map<String,Object> args, ProgressSink progress) throws IOException {

@@ -11,9 +11,13 @@
 
 /* ============ 侧栏 ============ */
 .sidebar {
-  --nav-directory-first: #1e40af;
-  --nav-directory-child: #0369a1;
-  --nav-tool-ink: #111111;
+  --nav-directory-first: #111827;
+  --nav-directory-child: #111827;
+  --nav-tool-ink: #111827;
+  --ink-2: #111827;
+  --muted: #111827;
+  --muted-2: #111827;
+  color: #111827;
   display: flex;
   flex-direction: column;
   min-height: 0;
@@ -27,6 +31,10 @@
   --nav-directory-first: #93c5fd;
   --nav-directory-child: #7dd3fc;
   --nav-tool-ink: #f1f5f9;
+  --ink-2: #cbdfea;
+  --muted: #9db8cb;
+  --muted-2: #819eb3;
+  color: #f1f5f9;
 }
 
 .sidebar-brand {

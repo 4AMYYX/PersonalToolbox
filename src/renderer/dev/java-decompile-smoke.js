@@ -14,6 +14,7 @@ export async function runJavaDecompileSmoke({router,record}){
  const node=(name,host=button('tree'))=>[...host.querySelectorAll('.decompile__node')].find(n=>n.getAttribute('aria-label')===name);
  const click=async element=>{if(!element)throw Error('树节点不存在');element.click();await idle();};
  const expand=async name=>{const n=node(name);if(n.getAttribute('aria-expanded')!=='true')await click(n);return n;};
+ const clickLink=async link=>{if(!link)throw Error('跨类跳转链接不存在');const rect=link.getBoundingClientRect();link.dispatchEvent(new MouseEvent('mousedown',{bubbles:true,cancelable:true,button:0,clientX:rect.left+Math.max(1,rect.width/2),clientY:rect.top+rect.height/2}));await idle();};
  const entries=[...document.querySelectorAll('.nav-item')].map(n=>n.dataset.tool);
  check('反编译菜单在JAR包对比之前',entries.indexOf('java-decompile')<entries.indexOf('jar-compare'));
  check('空状态只读且无文件可复制',editor().getOption('readOnly')&&button('copy').disabled);
@@ -46,5 +47,12 @@ export async function runJavaDecompileSmoke({router,record}){
  button('collapse').click();check('收起目录不改变当前代码',node('browser.war').getAttribute('aria-expanded')==='false'&&editor().getValue().includes('new-0'));
  button('clear').click();await idle();check('清空导入移除目录和代码',!node('browser.war')&&button('copy').disabled);
  button('undo').click();await idle();check('撤销清空可重新展开原WAR',Boolean(node('WEB-INF')));
+ await pick('crossJarWar');await expand('WEB-INF');await expand('lib');await expand('caller-17.jar');await expand('example');await expand('deep');await click(node('Caller.class'));
+ check('Java 17 caller 与 Java 8 helper 跨 JAR 方法引用可解析',editor().getValue().includes('!=')&&Boolean(document.querySelector('.decompile-linkable[title*="HelperFactory.make"]')));
+ check('Java 运算符按源码显示，禁用 != 连字',getComputedStyle(button('editor').querySelector('.CodeMirror')).fontVariantLigatures==='none');
+ const helperLink=[...button('editor').querySelectorAll('.decompile-linkable')].find(item=>item.title.includes('HelperFactory.make'));
+ await clickLink(helperLink);check('从 JAR caller 跳转到另一 JAR 的静态方法声明',document.querySelector('.decompile__title').textContent.includes('helper-8.jar')&&editor().getValue().includes('static String make'));
+ await button('history-back').click();await idle();check('左箭头回到静态方法调用处',document.querySelector('.decompile__title').textContent.includes('caller-17.jar')&&editor().getValue().includes('HelperFactory.make'));
+ await button('history-forward').click();await idle();check('右箭头前进回静态方法声明',document.querySelector('.decompile__title').textContent.includes('helper-8.jar')&&editor().getValue().includes('static String make'));
  check('反编译专项未残留弹窗',!document.querySelector('[role="alertdialog"][open]'));
 }

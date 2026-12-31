@@ -6,6 +6,8 @@ import java.io.EOFException;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.util.LinkedHashSet;
+import java.util.Set;
 
 /**
  * Parses just enough of a JVM class file (constant pool, class header,
@@ -20,8 +22,9 @@ public final class ClassFileInfo {
     public final boolean inner;
     public final int major;
     public final int minor;
+    public final Set<String> methods;
 
-    private ClassFileInfo(String internalName, String outerInternalName, boolean inner, int major, int minor) {
+    private ClassFileInfo(String internalName, String outerInternalName, boolean inner, int major, int minor, Set<String> methods) {
         this.internalName = internalName;
         int slash = internalName.lastIndexOf('/');
         this.packagePath = slash < 0 ? "" : internalName.substring(0, slash);
@@ -31,6 +34,7 @@ public final class ClassFileInfo {
         this.outerInternalName = outerInternalName;
         this.major = major;
         this.minor = minor;
+        this.methods = Set.copyOf(methods);
     }
 
     public String entryPath() { return internalName + ".class"; }
@@ -98,8 +102,9 @@ public final class ClassFileInfo {
             }
             int interfaces = in.readUnsignedShort();
             in.skipNBytes((long) interfaces * 2L);
-            skipMembers(in);
-            skipMembers(in);
+            skipMembers(in, null, utf8);
+            Set<String> methods = new LinkedHashSet<>();
+            skipMembers(in, methods, utf8);
 
             boolean inner = false;
             String outer = null;
@@ -147,7 +152,7 @@ public final class ClassFileInfo {
                 }
             }
             if (outer == null) outer = inner ? deriveOuter(internal) : internal;
-            return new ClassFileInfo(internal, outer, inner, major, minor);
+            return new ClassFileInfo(internal, outer, inner, major, minor, methods);
         } catch (EOFException e) {
             throw new IOException(I18n.t("class 文件不完整", "Incomplete class file"), e);
         } catch (RuntimeException e) {
@@ -155,12 +160,16 @@ public final class ClassFileInfo {
         }
     }
 
-    private static void skipMembers(DataInputStream in) throws IOException {
+    private static void skipMembers(DataInputStream in, Set<String> names, String[] utf8) throws IOException {
         int count = in.readUnsignedShort();
         for (int i = 0; i < count; i++) {
             in.readUnsignedShort(); // access
-            in.readUnsignedShort(); // name
-            in.readUnsignedShort(); // descriptor
+            int nameIdx = in.readUnsignedShort();
+            int descriptorIdx = in.readUnsignedShort();
+            if (names != null && nameIdx > 0 && nameIdx < utf8.length && descriptorIdx > 0 && descriptorIdx < utf8.length
+                    && utf8[nameIdx] != null && utf8[descriptorIdx] != null) {
+                names.add(utf8[nameIdx] + "/" + methodParameterCount(utf8[descriptorIdx]));
+            }
             int attrs = in.readUnsignedShort();
             for (int a = 0; a < attrs; a++) {
                 in.readUnsignedShort();
@@ -168,6 +177,21 @@ public final class ClassFileInfo {
                 in.skipNBytes(len);
             }
         }
+    }
+
+    private static int methodParameterCount(String descriptor) {
+        if (descriptor.isEmpty() || descriptor.charAt(0) != '(') return -1;
+        int count = 0;
+        for (int i = 1; i < descriptor.length() && descriptor.charAt(i) != ')'; count++) {
+            char type = descriptor.charAt(i++);
+            while (type == '[' && i < descriptor.length()) type = descriptor.charAt(i++);
+            if (type == 'L') {
+                int end = descriptor.indexOf(';', i);
+                if (end < 0) return -1;
+                i = end + 1;
+            }
+        }
+        return count;
     }
 
     private static String deriveOuter(String internal) {
